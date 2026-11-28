@@ -6680,6 +6680,228 @@ html body #tavPg .zevc b{font:800 14px Unbounded,system-ui,sans-serif}
 html body #tavPg .zevc small{font-size:12px;opacity:.8}
 @media (max-height:540px){html body #tavPg .zev .zgb{padding:12px}html body #tavPg .zevc{padding:8px}html body #tavPg .zevc i{font-size:24px}}
 @media (max-height:540px),(max-width:600px){html body #tavPg .zready{height:28px;padding:0 10px;font-size:10px}}
+/*SK159C*//* 0.159.0 Tavern skin B — «За барною стійкою» */
+html body #tavPg.skB{--chw:clamp(200px,17vw,250px);--L:16px;--R:calc(var(--chw) + 32px);--cw:120px;color:#efe4cf}
+html body #tavPg.skB .zroom{background:url("tb/fcabin.webp") center/cover!important;filter:brightness(.36) saturate(.85) blur(2px)!important}
+html body #tavPg.skB .ztable:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(50% 40% at 38% 0%,rgba(255,170,110,.20),transparent 70%),radial-gradient(120% 90% at 45% 45%,transparent 30%,rgba(8,3,2,.85) 100%);z-index:0}
+html body #tavPg.skB .zsideL,html body #tavPg.skB .zsideR,html body #tavPg.skB .zcandle{display:none!important}
+html body #tavPg.skB .ztable{background:none!important}html body #tavPg.skB .ztable:after{display:none!important}
+/* ---------- board in perspective ---------- */
+html body #tavPg.skB .zfelt{display:block!important;position:absolute!important;left:calc(var(--L) + 28px)!important;right:calc(var(--R) + 28px)!important;top:286px!important;bottom:150px!important;border-radius:22px!important;padding:0!important;
+ background:var(--skpts) center/calc(100% - 24px) calc(100% - 24px) no-repeat,radial-gradient(80% 90% at 50% 60%,#4a2014,#1a0c07)!important;
+ box-shadow:0 0 0 10px #4a2416,0 0 0 12px #1a0c07,0 0 0 13px rgba(243,234,216,.18),0 40px 60px -20px #000!important;transform:perspective(1100px) rotateX(26deg)!important;transform-origin:50% 100%!important;filter:none!important;opacity:1!important}
+html body #tavPg.skB .zfelt:after{content:"";position:absolute;left:50%;top:12px;bottom:12px;width:12px;transform:translateX(-50%);background:linear-gradient(90deg,#3a1c10,#6b3a22,#3a1c10);box-shadow:0 0 0 1px #1a0c07}
+/* ---------- counter ---------- */
+html body #tavPg.skB .skctr{position:absolute;left:var(--L);right:var(--R);top:228px;height:40px;border-radius:10px;z-index:1;background:linear-gradient(#a8643a 0,#7a4527 22%,#4a2416 70%,#2a120b);box-shadow:inset 0 2px 0 rgba(255,220,180,.25),0 16px 26px -10px #000}
+html body #tavPg.skB.skF .skctr{display:none}
+/* ---------- keeper column ---------- */
+html body #tavPg.skB .zkeep{position:static!important;display:block!important;transform:none!important;width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important}
+html body #tavPg.skB .zkeep>.zhp{position:absolute!important;left:30px!important;top:62px!important;width:128px!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;z-index:5;transform:none!important;margin:0!important}
+html body #tavPg.skB .zkeep>.zhp .av{width:118px!important;height:118px!important;border-radius:50%!important;padding:5px;background:linear-gradient(145deg,#f3ead8,#b89b77)!important;box-shadow:0 0 0 3px #1a0c07,0 0 0 7px #e0896f,0 0 0 9px #1a0c07,0 18px 30px -10px #000!important;overflow:hidden}
+html body #tavPg.skB .zkeep>.zhp .av svg{border-radius:50%}
+html body #tavPg.skB .zkeep>.zhp .stars{display:none!important}
+html body #tavPg.skB .zkeep>.zhp em{position:absolute!important;right:-14px!important;top:0!important;left:auto!important;bottom:auto!important;width:42px!important;height:42px!important;padding:0 0 4px!important;border:0!important;border-radius:0!important;display:flex!important;align-items:center!important;justify-content:center!important;font:900 15px Unbounded,system-ui,sans-serif!important;color:#fff!important;font-style:normal!important;background:radial-gradient(circle at 35% 30%,#f39a90,#b3302b 72%)!important;clip-path:path("M21 40 C8 31 2 24 2 15 C2 7.5 7.5 3 13.5 3 C17 3 19.5 5 21 7.5 C22.5 5 25 3 28.5 3 C34.5 3 40 7.5 40 15 C40 24 34 31 21 40Z")!important;box-shadow:none!important}
+html body #tavPg.skB .zkeep>.zhp .skarm{right:-14px;top:44px}
+html body #tavPg.skB .skrib{position:relative;z-index:2;display:block;margin-top:-12px;padding:6px 16px;background:linear-gradient(#f3ead8,#d9c9ab);color:#2a120b;font:800 13px/1.1 Unbounded,system-ui,sans-serif;white-space:nowrap;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);max-width:200px;overflow:hidden;text-overflow:ellipsis}
+html body #tavPg.skB .zkeep>.zk{position:absolute!important;top:236px!important;width:46px!important;height:46px!important;padding:0!important;border-radius:50%!important;background:none!important;border:0!important;box-shadow:0 8px 14px -6px #000!important;z-index:5;transform:none!important;margin:0!important}
+html body #tavPg.skB .zkeep>.zk:nth-of-type(1){left:28px!important}html body #tavPg.skB .zkeep>.zk:nth-of-type(2){left:84px!important}html body #tavPg.skB .zkeep>.zk:nth-of-type(3){left:140px!important}
+html body #tavPg.skB .zkeep>.zk svg.tvmed{width:46px!important;height:46px!important}
+html body #tavPg.skB .zkeep>.zk.on{box-shadow:0 0 0 3px #bfe3ff,0 0 18px rgba(191,227,255,.6)!important;border-radius:50%}
+html body #tavPg.skB .zkeep>.zk small,html body #tavPg.skB .zpow small{position:absolute!important;right:-12px!important;top:-12px!important;left:auto!important;bottom:auto!important;width:24px!important;height:26px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;display:block!important;font-size:0!important}
+html body #tavPg.skB .shx{position:relative;display:block;width:100%;height:100%;font-style:normal}html body #tavPg.skB .shx svg{position:absolute;inset:0;width:100%;height:100%}html body #tavPg.skB .shx b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 12px Unbounded,system-ui,sans-serif;color:#2a120b}
+html body #tavPg.skB .zround{position:absolute!important;left:150px!important;top:20px!important;right:auto!important;bottom:auto!important;width:auto!important;max-width:300px;height:auto!important;padding:10px 14px!important;border-radius:16px 16px 16px 4px!important;display:flex!important;gap:8px;align-items:baseline;padding:7px 12px!important;background:#efe4cf!important;color:#2a120b!important;box-shadow:0 10px 20px -8px #000!important;z-index:6!important;white-space:nowrap!important;text-align:left!important;transform:none!important}
+html body #tavPg.skB .zround b{display:block;font:800 13px Unbounded,system-ui,sans-serif}html body #tavPg.skB .zround span{display:block;font:500 12.5px/1.35 Onest,sans-serif;color:#5a4636}
+html body #tavPg.skB.skF .zround{display:none!important}
+/* ---------- shop as cards on the counter ---------- */
+html body #tavPg.skB.skH .zrow.zop{position:absolute!important;left:calc(var(--L) + 196px)!important;right:calc(var(--R) + 10px)!important;top:40px!important;height:214px!important;display:flex!important;justify-content:center!important;align-items:flex-end!important;gap:16px!important;padding:0!important;z-index:4;transform:none!important}
+html body #tavPg.skB.skH .zrow.zop .zw{position:relative!important;transform:translateY(var(--y,0)) rotate(var(--r,0deg));transform-origin:50% 130%;margin:0!important;flex:none}
+html body #tavPg.skB.skH .zrow.zop .zw .zu{width:var(--cw)!important;height:calc(var(--cw)*1.36)!important;border-radius:12px!important;padding:5px!important;border:0!important;
+ background:linear-gradient(145deg,#6b3a22,#3a1c10 45%,#5a2e19)!important;box-shadow:0 0 0 2px #1a0c07,0 0 0 3.5px var(--fc,#7a6a60),0 14px 24px -10px #000!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;overflow:visible!important}
+html body #tavPg.skB.skH .zrow.zop .zw .zu:before{content:"";position:absolute;left:5px;right:5px;top:5px;bottom:5px;border-radius:8px;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--fc) 80%,#fff 20%),var(--fc) 32%,#1d1210 60%);z-index:0}
+html body #tavPg.skB.skH .zrow.zop .zw .zu .av{position:relative;z-index:1;width:calc(var(--cw)*.62)!important;height:calc(var(--cw)*.62)!important;margin-top:calc(var(--cw)*.1);border-radius:50%!important;box-shadow:0 0 0 3px #f3ead8,0 0 0 5px #1a0c07!important;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;font-size:calc(var(--cw)*.3);background:#1a0c07}
+html body #tavPg.skB.skH .zrow.zop .zw .zu.skS .av{border-radius:0!important;box-shadow:none!important;background:none!important;width:calc(var(--cw)*.8)!important;height:calc(var(--cw)*.64)!important;overflow:visible}
+html body #tavPg.skB .zu.skS .av svg.ill,html body #tavPg.skB .zc.skS .av svg.ill{width:100%;height:100%}
+html body #tavPg.skB.skH .zrow.zop .zw .zu>b{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;opacity:1!important;z-index:2;margin-top:4px;width:calc(100% + 8px);padding:5px 8px!important;background:linear-gradient(#f3ead8,#d9c9ab)!important;color:#2a120b!important;font:800 calc(var(--cw)*.083)/1.1 Unbounded,system-ui,sans-serif!important;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%);text-shadow:none!important;border-radius:0!important;letter-spacing:-.01em}
+html body #tavPg.skB.skH .zrow.zop .zw .zu .zt{position:absolute!important;left:50%!important;top:-9px!important;right:auto!important;transform:translateX(-50%) scale(.82)!important;z-index:3;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html body #tavPg.skB.skH .zrow.zop .zw .zu.skS .zt{display:none!important}
+html body #tavPg.skB.skH .zrow.zop .zw .pr{position:absolute!important;left:-9px!important;top:-9px!important;right:auto!important;width:28px!important;height:31px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;font-size:0!important;z-index:7!important;display:block!important}
+html body #tavPg.skB.skH .zrow.zop .zw .pr .shx b{font-size:14px}
+html body #tavPg.skB.skH .zrow.zop .zw .zu .zfa{position:absolute!important;right:6px!important;top:8px!important;left:auto!important;z-index:3;transform:scale(.8)}
+html body #tavPg.skB.skH .zrow.zop .zw .zu .zkw{position:absolute!important;right:-8px!important;top:calc(var(--cw)*.36)!important;left:auto!important;z-index:3;display:flex;flex-direction:column;gap:2px}
+html body #tavPg.skB.skH .zrow.zop .zw .zu.no{filter:saturate(.55) brightness(.75)}
+html body #tavPg.skB.skH .zrow.zop.fz .zw .zu{box-shadow:0 0 0 2px #1a0c07,0 0 0 4px #bfe3ff,0 0 24px rgba(191,227,255,.55),0 14px 24px -10px #000!important}
+/* stat coins: shared look */
+html body #tavPg.skB .zu .za,html body #tavPg.skB .zu .zh,html body #tavPg.skB .zc .za,html body #tavPg.skB .zc .zh{position:absolute!important;width:30px!important;height:30px!important;min-width:0!important;padding:0!important;border:0!important;display:flex!important;align-items:center!important;justify-content:center!important;font:900 13px Unbounded,system-ui,sans-serif!important;color:#fff!important;text-shadow:0 1px 0 rgba(0,0,0,.35)!important;z-index:4;top:auto!important;transform:none!important;margin:0!important}
+html body #tavPg.skB .zu .za,html body #tavPg.skB .zc .za{left:-10px!important;right:auto!important;bottom:-10px!important;border-radius:50%!important;background:radial-gradient(circle at 35% 30%,#8fbaf3,#3767b4 72%)!important;box-shadow:0 0 0 2.5px #1a0c07,0 0 0 4px #9cc3f5!important}
+html body #tavPg.skB .zu .zh,html body #tavPg.skB .zc .zh{right:-10px!important;left:auto!important;bottom:-10px!important;border-radius:0!important;background:radial-gradient(circle at 35% 30%,#f39a90,#b3302b 72%)!important;box-shadow:none!important;clip-path:path("M15 28 C6 22 1.5 17 1.5 10.5 C1.5 5.5 5.2 2 9.5 2 C12 2 13.8 3.4 15 5.5 C16.2 3.4 18 2 20.5 2 C24.8 2 28.5 5.5 28.5 10.5 C28.5 17 24 22 15 28Z")!important;padding-bottom:3px!important;filter:drop-shadow(0 0 0 #1a0c07)}
+html body #tavPg.skB .zu .zh.low{background:radial-gradient(circle at 35% 30%,#ffb4a8,#d03a30 72%)!important}
+/* tier gems */
+html body #tavPg.skB .sg{display:flex;gap:3px;padding:3px 6px;border-radius:99px;background:#1a0c07;border:1.5px solid var(--fc,#e0896f);font-style:normal}html body #tavPg.skB .sg i{width:6px;height:6px;transform:rotate(45deg);background:#4a3a32}html body #tavPg.skB .sg i.on{background:#efe4cf}
+/* ---------- table tokens: medallions ---------- */
+html body #tavPg.skB .zrow.zme{top:auto!important;bottom:calc(150px + (100vh - 436px)*.16)!important;left:calc(var(--L) + 20px)!important;right:calc(var(--R) + 20px)!important;height:150px!important;z-index:4;transform:none!important}
+html body #tavPg.skB.skF .zrow.zme{bottom:180px!important}
+html body #tavPg.skB.skF .zrow.zop{position:absolute!important;left:calc(var(--L) + 20px)!important;right:calc(var(--R) + 20px)!important;top:auto!important;bottom:calc(100vh - 470px)!important;height:150px!important;z-index:4;transform:none!important}
+html body #tavPg.skB.skF .zfelt{top:200px!important}
+html body #tavPg.skB .zrow.zme .zu,html body #tavPg.skB.skF .zrow.zop .zu{width:104px!important;height:136px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;overflow:visible!important}
+html body #tavPg.skB .zrow.zme .zu .av,html body #tavPg.skB.skF .zrow.zop .zu .av{width:92px!important;height:92px!important;border-radius:50%!important;padding:4px;background:linear-gradient(145deg,#f3ead8,#b89b77)!important;box-shadow:0 0 0 3px #1a0c07,0 0 0 6px var(--fc,#7a6a60),0 0 0 8px #1a0c07,0 14px 24px -8px #000!important;overflow:hidden;flex:none}
+html body #tavPg.skB .zrow.zme .zu .av svg,html body #tavPg.skB.skF .zrow.zop .zu .av svg{border-radius:50%}
+html body #tavPg.skB .zrow.zme .zu>b,html body #tavPg.skB.skF .zrow.zop .zu>b{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;opacity:1!important;z-index:2;margin-top:8px;max-width:118px;padding:4px 10px!important;background:linear-gradient(#f3ead8,#d9c9ab)!important;color:#2a120b!important;font:800 10px/1.1 Unbounded,system-ui,sans-serif!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);text-shadow:none!important;border-radius:0!important}
+html body #tavPg.skB .zrow.zme .zu .za,html body #tavPg.skB.skF .zrow.zop .zu .za{left:-2px!important;top:66px!important;bottom:auto!important}
+html body #tavPg.skB .zrow.zme .zu .zh,html body #tavPg.skB.skF .zrow.zop .zu .zh{right:-2px!important;top:66px!important;bottom:auto!important}
+html body #tavPg.skB .zrow.zme .zu .zt,html body #tavPg.skB.skF .zrow.zop .zu .zt{position:absolute!important;top:-10px!important;left:50%!important;right:auto!important;transform:translateX(-50%) scale(.85)!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;z-index:3}
+html body #tavPg.skB .zrow.zme .zu .zfa,html body #tavPg.skB.skF .zrow.zop .zu .zfa{position:absolute!important;left:2px!important;top:2px!important;right:auto!important;z-index:3;transform:scale(.8)}
+html body #tavPg.skB .zrow.zme .zu .zkw,html body #tavPg.skB.skF .zrow.zop .zu .zkw{position:absolute!important;right:-8px!important;top:10px!important;left:auto!important;z-index:3}
+html body #tavPg.skB .zrow.zme .zu .zord{position:absolute!important;left:-8px!important;top:-6px!important;right:auto!important;width:22px!important;height:22px!important;border-radius:50%!important;background:#efe4cf!important;color:#1d1915!important;font:900 11px/22px Unbounded,system-ui,sans-serif!important;text-align:center;box-shadow:0 0 0 2px #1a0c07!important;z-index:5;padding:0!important}
+html body #tavPg.skB .zrow.zme .zu.gd .av,html body #tavPg.skB.skF .zrow.zop .zu.gd .av{background:linear-gradient(145deg,#fff6df,#d6ae6e)!important;box-shadow:0 0 0 3px #1a0c07,0 0 0 6px #f3d9a6,0 0 0 8px #1a0c07,0 0 26px rgba(243,217,166,.5)!important}
+html body #tavPg.skB .zrow.zme .zu.sel .av,html body #tavPg.skB.skH .zrow.zop .zw .zu.sel{outline:none!important;box-shadow:0 0 0 3px #1a0c07,0 0 0 6px #efe4cf,0 0 0 8px #1a0c07,0 0 30px 6px rgba(239,228,207,.35)!important}
+html body #tavPg.skB .zrow.zme .zcell{width:116px!important}
+html body #tavPg.skB .zrow.zme .zslot{width:92px!important;height:92px!important;border-radius:50%!important;border:2px dashed rgba(239,228,207,.35)!important;background:rgba(26,12,7,.35)!important;margin-bottom:40px!important}
+/* synergy chips */
+html body #tavPg.skB .zfc{position:absolute!important;left:var(--L)!important;right:var(--R)!important;top:282px!important;bottom:auto!important;transform:none!important;display:flex!important;justify-content:center!important;gap:8px!important;z-index:5;background:none!important;width:auto!important;height:auto!important}
+html body #tavPg.skB .zfc span{display:inline-flex!important;align-items:center;gap:6px;padding:5px 12px 5px 9px!important;border-radius:99px!important;background:#1a0c07!important;border:1.5px solid var(--fc,#7a6a60)!important;color:#efe4cf!important;font:700 12px Onest,sans-serif!important;box-shadow:none!important}
+html body #tavPg.skB.skF .zfc{display:none!important}
+/* ---------- my hero ---------- */
+html body #tavPg.skB .zme-hero{left:22px!important;right:auto!important;bottom:14px!important;top:auto!important;transform:none!important;display:flex!important;align-items:flex-end!important;gap:14px!important;z-index:7;width:auto!important;height:auto!important}
+html body #tavPg.skB .zme-hero .zhp{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;width:auto!important;height:auto!important;transform:none!important;margin:0!important}
+html body #tavPg.skB .zme-hero .zhp .av{width:112px!important;height:112px!important;border-radius:50%!important;padding:5px;background:linear-gradient(145deg,#f3ead8,#b89b77)!important;box-shadow:0 0 0 3px #1a0c07,0 0 0 7px #e0896f,0 0 0 9px #1a0c07,0 0 50px rgba(224,137,111,.3)!important;overflow:hidden}
+html body #tavPg.skB .zme-hero .zhp .av svg{border-radius:50%}
+html body #tavPg.skB .zme-hero .zhp em{position:absolute!important;right:-26px!important;top:2px!important;left:auto!important;bottom:auto!important;width:42px!important;height:42px!important;padding:0 0 4px!important;border:0!important;border-radius:0!important;display:flex!important;align-items:center!important;justify-content:center!important;font:900 15px Unbounded,system-ui,sans-serif!important;color:#fff!important;font-style:normal!important;background:radial-gradient(circle at 35% 30%,#f39a90,#b3302b 72%)!important;clip-path:path("M21 40 C8 31 2 24 2 15 C2 7.5 7.5 3 13.5 3 C17 3 19.5 5 21 7.5 C22.5 5 25 3 28.5 3 C34.5 3 40 7.5 40 15 C40 24 34 31 21 40Z")!important;box-shadow:none!important;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+html body #tavPg.skB .skarm{position:absolute;z-index:3;right:-26px;top:48px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding-bottom:3px;font:900 14px Unbounded,system-ui,sans-serif;color:#1d1915;font-style:normal;background:linear-gradient(#e3e9ee,#7d8c99);clip-path:path("M20 2 L36 7.5 V19 C36 29 29 35 20 39 C11 35 4 29 4 19 V7.5 Z")}
+html body #tavPg.skB .zme-hero .skrib{margin-top:-14px}
+html body #tavPg.skB .zpow{position:relative!important;width:52px!important;height:52px!important;padding:0!important;border:0!important;background:none!important;border-radius:50%!important;margin:0 0 30px 22px!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;transform:none!important;box-shadow:0 8px 14px -6px #000!important}
+html body #tavPg.skB .zpow svg.tvmed{width:52px!important;height:52px!important}
+html body #tavPg.skB .zpow .shinf{position:absolute;right:-12px;top:-12px;width:24px;height:26px}
+html body #tavPg.skB .zpow.used{filter:grayscale(.8) brightness(.7)}
+/* ---------- hand: fan ---------- */
+html body #tavPg.skB .zhand{left:calc(var(--L) + 240px)!important;right:calc(var(--R) + 200px)!important;bottom:-30px!important;top:auto!important;height:200px!important;display:flex!important;justify-content:center!important;align-items:flex-end!important;gap:0!important;transform:none!important;z-index:8;width:auto!important}
+html body #tavPg.skB .zhand .zc{width:124px!important;height:170px!important;margin:0 -8px!important;border-radius:12px!important;padding:5px!important;border:0!important;background:linear-gradient(145deg,#6b3a22,#3a1c10 45%,#5a2e19)!important;box-shadow:0 0 0 2px #1a0c07,0 0 0 3.5px var(--fc,#7a6a60),0 -6px 24px -8px #000!important;transform:rotate(var(--rot,0deg)) translateY(var(--ty,0px))!important;transform-origin:50% 140%;transition:transform .2s,margin .2s!important;display:flex!important;flex-direction:column!important;align-items:center!important;overflow:visible!important;gap:0!important}
+html body #tavPg.skB .zhand .zc:hover,html body #tavPg.skB .zhand .zc.sel{transform:rotate(0) translateY(-34px)!important;z-index:5;margin:0 6px!important}
+html body #tavPg.skB .zhand .zc:before{content:"";position:absolute;left:5px;right:5px;top:5px;bottom:5px;border-radius:8px;background:radial-gradient(circle at 50% 28%,color-mix(in srgb,var(--fc) 80%,#fff 20%),var(--fc) 32%,#1d1210 60%);z-index:0}
+html body #tavPg.skB .zhand .zc .av{position:relative;z-index:1;width:74px!important;height:74px!important;margin-top:12px;border-radius:50%!important;box-shadow:0 0 0 3px #f3ead8,0 0 0 5px #1a0c07!important;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:34px;background:#1a0c07;flex:none}
+html body #tavPg.skB .zhand .zc.skS .av{border-radius:0!important;box-shadow:none!important;background:none!important;width:100px!important;height:78px!important;overflow:visible}
+html body #tavPg.skB .zhand .zc>b{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;opacity:1!important;z-index:2;margin-top:4px;width:calc(100% + 8px);padding:5px 8px!important;background:linear-gradient(#f3ead8,#d9c9ab)!important;color:#2a120b!important;font:800 10px/1.1 Unbounded,system-ui,sans-serif!important;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%);text-shadow:none!important}
+html body #tavPg.skB .zhand .zc .fc{position:relative;z-index:2;font:700 8.5px Onest,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--fc) 45%,#fff 55%)!important;margin-top:5px;background:none!important;padding:0!important}
+html body #tavPg.skB .zhand .zc .fx{position:relative;z-index:2;font:500 9.5px/1.3 Onest,sans-serif!important;color:rgba(239,228,207,.8)!important;text-align:center;padding:4px 8px 0!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;background:none!important}
+html body #tavPg.skB .zhand .zc .zt{position:absolute!important;left:50%!important;top:-9px!important;right:auto!important;transform:translateX(-50%) scale(.8)!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;z-index:3}
+html body #tavPg.skB .zhand .zc.skS .zt{left:-8px!important;transform:none!important;width:26px;height:26px;border-radius:50%!important;background:#1a0c07!important;border:1.5px solid #efe4cf!important;color:#efe4cf!important;display:flex!important;align-items:center;justify-content:center;font-size:12px!important}
+/* ---------- gold ---------- */
+html body #tavPg.skB .zgold{right:calc(var(--R) + 14px)!important;left:auto!important;bottom:18px!important;top:auto!important;width:auto!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:flex-end!important;gap:6px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;transform:none!important;z-index:7}
+html body #tavPg.skB .zgold>b{order:2;font:900 30px/1 Unbounded,system-ui,sans-serif!important;color:#efe4cf!important;background:none!important;padding:0!important;border:0!important;box-shadow:none!important;width:auto!important;height:auto!important}
+html body #tavPg.skB .zgold>b:after{content:" / 10";font-size:14px;opacity:.45}
+html body #tavPg.skB .zgold .pips{order:1;display:flex!important;gap:4px!important}
+html body #tavPg.skB .zgold .pips i{width:15px!important;height:17px!important;border-radius:0!important;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#4a3a32!important;box-shadow:none!important;border:0!important}
+html body #tavPg.skB .zgold .pips i.on{background:linear-gradient(#f3cf6a,#c9962e)!important}
+/* ---------- chalkboard lobby ---------- */
+html body #tavPg.skB .zlb{position:absolute!important;right:16px!important;left:auto!important;top:16px!important;bottom:auto!important;width:var(--chw)!important;height:auto!important;max-height:calc(100vh - 330px)!important;padding:14px 12px 12px!important;border-radius:9px!important;display:flex!important;flex-direction:column!important;gap:0!important;overflow:hidden!important;z-index:6;transform:none!important;
+ background:radial-gradient(120% 80% at 30% 20%,#2c3d35,#16211c)!important;box-shadow:inset 0 0 40px rgba(0,0,0,.5),0 0 0 10px #5a2e19,0 0 0 12px #1a0c07,0 0 0 13px rgba(243,234,216,.18),0 20px 40px -16px #000!important}
+html body #tavPg.skB .zlb .skch{font:700 14px Onest,sans-serif;color:#e9efe9;text-align:center;margin:0 0 8px;opacity:.9;letter-spacing:.02em}
+html body #tavPg.skB .zlb .zpl{position:relative!important;display:flex!important;align-items:center!important;gap:9px!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;padding:5px 4px!important;margin:0!important;border:0!important;border-bottom:1px dashed rgba(233,239,233,.18)!important;border-radius:0!important;background:none!important;box-shadow:none!important;flex:none!important;transform:none!important}
+html body #tavPg.skB .zlb .zpl .tr{display:block!important;position:static!important;width:14px;font:900 10px Unbounded,system-ui,sans-serif!important;color:#e9efe9!important;opacity:.65;background:none!important;box-shadow:none!important;border:0!important;padding:0!important;text-align:center}
+html body #tavPg.skB .zlb .zpl .av{width:36px!important;height:36px!important;border-radius:50%!important;box-shadow:0 0 0 2px #e9efe9!important;flex:none;overflow:hidden}
+html body #tavPg.skB .zlb .zpl>div{display:block!important;flex:1;min-width:0;opacity:1!important;position:static!important;order:0!important;transform:none!important;width:auto!important;pointer-events:none}
+html body #tavPg.skB .zlb .zpl:before,html body #tavPg.skB .zlb .zpl:after{content:none!important;display:none!important}
+html body #tavPg.skB .zlb .zpl small{background:none!important;padding:0!important;border:0!important;box-shadow:none!important;display:block!important;font:600 12px Onest,sans-serif!important;color:#e9efe9!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:1!important}
+html body #tavPg.skB .zlb .zpl .hb{display:block!important;height:3px!important;margin-top:4px;background:rgba(233,239,233,.15)!important;border-radius:2px}html body #tavPg.skB .zlb .zpl .hb i{background:#e9efe9!important;opacity:.7}
+html body #tavPg.skB .zlb .zpl em{position:static!important;display:flex!important;gap:4px;background:none!important;padding:0!important;box-shadow:none!important;border:0!important;font-style:normal}
+html body #tavPg.skB .zlb .zpl em .skh,html body #tavPg.skB .zlb .zpl em .ska{font:800 11px Onest,sans-serif;color:#e9efe9;font-style:normal}
+html body #tavPg.skB .zlb .zpl em .skh:before{content:"♥";margin-right:2px;color:#f39a90}html body #tavPg.skB .zlb .zpl em .ska:before{content:"⛨";margin-right:2px;color:#c9d3dc}
+html body #tavPg.skB .zlb .zpl.me{background:rgba(233,239,233,.06)!important}
+html body #tavPg.skB .zlb .zpl.nx:after,html body #tavPg.skB .zlb .zpl.vs:after{content:""!important;display:block!important;position:absolute;inset:-1px -5px;border:2px solid #f3e9d6;border-radius:40% 55% 45% 60%/60% 45% 55% 40%;opacity:.85;pointer-events:none}
+html body #tavPg.skB .zlb .zpl.out{opacity:.32!important;filter:none!important}html body #tavPg.skB .zlb .zpl.out small{text-decoration:line-through}
+/* ---------- right column: next/log, timer, ready ---------- */
+html body #tavPg.skB .zs1bar{position:absolute!important;right:16px!important;left:auto!important;top:auto!important;bottom:200px!important;width:var(--chw)!important;height:auto!important;display:flex!important;flex-direction:column!important;gap:6px!important;transform:none!important;background:none!important;z-index:6}
+html body #tavPg.skB .zs1bar .zs1b{width:100%!important;justify-content:center}
+html body #tavPg.skB .zrail{position:absolute!important;right:16px!important;left:auto!important;top:auto!important;bottom:16px!important;width:var(--chw)!important;height:170px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:14px!important;transform:none!important;background:none!important;border:0!important;box-shadow:none!important;z-index:7}
+html body #tavPg.skB .zrail .ztimer{order:1;flex:none!important;position:relative!important;inset:auto!important;width:auto!important;min-width:64px;height:auto!important;padding:8px 12px!important;border-radius:12px!important;background:#1a0c07!important;border:1.5px solid rgba(239,228,207,.25)!important;color:#efe4cf!important;font:900 20px Unbounded,system-ui,sans-serif!important;text-align:center;box-shadow:none!important}
+html body #tavPg.skB .zrail .ztimer.hurry{color:#ffb4a8!important;border-color:#e0896f!important;animation:skHurry .9s ease-in-out infinite}
+@keyframes skHurry{50%{transform:scale(1.07)}}
+html body #tavPg.skB .zrail .zgo{display:none!important}
+html body #tavPg.skB .zrail .zready{order:2;flex:none!important;inset:auto!important;margin:0!important;position:relative!important;width:116px!important;height:116px!important;padding:0!important;border:0!important;border-radius:50%!important;color:#efe4cf!important;font:900 13px/1.2 Unbounded,system-ui,sans-serif!important;letter-spacing:.02em;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center;
+ background:radial-gradient(circle at 50% 50%,#a43a2a 0 52%,#c9594a 52% 56%,#a43a2a 56% 62%,transparent 63%),url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 124 124'%3E%3Cpath d='M62 4 72 12 85 9 91 21 104 24 104 37 115 45 110 57 117 68 108 78 110 91 98 96 94 109 81 109 72 119 62 112 50 119 42 109 29 109 25 96 13 91 15 78 6 68 13 57 8 45 19 37 19 24 32 21 38 9 51 12Z' fill='%238e2f1f' stroke='%231a0c07' stroke-width='4'/%3E%3C/svg%3E") center/100% 100% no-repeat!important;box-shadow:none!important;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6));transform:rotate(-6deg)!important;transition:transform .15s!important}
+html body #tavPg.skB .zrail .zready:hover{transform:rotate(0) scale(1.05)!important}
+html body #tavPg.skB .zrail .zready:active{transform:rotate(0) scale(.96)!important}
+/* ---------- buttons top-left ---------- */
+html body #tavPg.skB .zback,html body #tavPg.skB .zhelp{top:16px!important;width:40px!important;height:40px!important;border-radius:12px!important;background:rgba(26,12,7,.75)!important;border:1px solid rgba(239,228,207,.2)!important;z-index:9;bottom:auto!important;right:auto!important}
+html body #tavPg.skB .zback{left:16px!important}html body #tavPg.skB .zhelp{left:64px!important}
+/* ---------- hover preview card (full card) ---------- */
+html body #tavPg.skB .zcard{border-radius:16px!important;padding:9px!important;border:0!important;background:linear-gradient(145deg,#6b3a22,#3a1c10 45%,#5a2e19)!important;box-shadow:0 0 0 2px #1a0c07,0 0 0 4px var(--rc,#e0896f),0 24px 50px -12px #000!important;color:#efe4cf!important}
+html body #tavPg.skB .zcard h3{display:block;margin:6px auto 4px!important;padding:7px 14px;background:linear-gradient(#f3ead8,#d9c9ab);color:#2a120b!important;font:800 14px Unbounded,system-ui,sans-serif!important;text-align:center;clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%)}
+
+@media (min-height:501px) and (max-height:820px){html body #tavPg.skB .zlb .zpl{padding:3px 4px!important}html body #tavPg.skB .zlb .zpl .av{width:30px!important;height:30px!important}html body #tavPg.skB .zlb .skch{margin-bottom:4px}}
+/* ======================= phone landscape ======================= */
+@media (max-height:500px){
+html body #tavPg.skB{--chw:118px;--L:8px;--R:134px;--cw:72px}
+html body #tavPg.skB .ztable:before{background:radial-gradient(120% 90% at 45% 45%,transparent 30%,rgba(8,3,2,.85) 100%)}
+html body #tavPg.skB .zfelt{left:calc(var(--L) + 62px)!important;right:calc(var(--R) + 8px)!important;top:128px!important;bottom:50px!important;border-radius:14px!important;box-shadow:0 0 0 6px #4a2416,0 0 0 8px #1a0c07,0 20px 30px -12px #000!important;transform:perspective(700px) rotateX(18deg)!important}
+html body #tavPg.skB .skctr{left:calc(var(--L) + 56px);right:var(--R);top:106px;height:18px;border-radius:6px}
+html body #tavPg.skB .zkeep>.zhp{left:6px!important;top:52px!important;width:60px!important}
+html body #tavPg.skB .zkeep>.zhp .av{width:52px!important;height:52px!important;padding:3px;box-shadow:0 0 0 2px #1a0c07,0 0 0 4px #e0896f,0 0 0 5px #1a0c07!important}
+html body #tavPg.skB .zkeep>.zhp .skrib{display:none}
+html body #tavPg.skB .zkeep>.zhp em{width:26px!important;height:26px!important;right:-10px!important;top:-4px!important;font-size:10px!important;clip-path:path("M13 25 C5 19.4 1.2 15 1.2 9.4 C1.2 4.7 4.7 1.9 8.4 1.9 C10.6 1.9 12.1 3.1 13 4.7 C13.9 3.1 15.4 1.9 17.6 1.9 C21.3 1.9 24.8 4.7 24.8 9.4 C24.8 15 21 19.4 13 25Z")!important}
+html body #tavPg.skB .zkeep>.zhp .skarm{right:-10px;top:20px}
+html body #tavPg.skB .zkeep>.zk{width:38px!important;height:38px!important;left:14px!important}
+html body #tavPg.skB .zkeep>.zk svg.tvmed{width:38px!important;height:38px!important}
+html body #tavPg.skB .zkeep>.zk:nth-of-type(1){top:124px!important;left:14px!important}html body #tavPg.skB .zkeep>.zk:nth-of-type(2){top:176px!important;left:14px!important}html body #tavPg.skB .zkeep>.zk:nth-of-type(3){top:228px!important;left:14px!important}
+html body #tavPg.skB .zkeep>.zk small,html body #tavPg.skB .zpow small{width:20px!important;height:22px!important;right:-9px!important;top:-9px!important}
+html body #tavPg.skB .shx b{font-size:10px}
+html body #tavPg.skB .zround{display:none!important}
+html body #tavPg.skB.skH .zrow.zop{left:calc(var(--L) + 66px)!important;right:calc(var(--R) + 4px)!important;top:6px!important;height:110px!important;gap:8px!important}
+html body #tavPg.skB.skH .zrow.zop .zw .zu{padding:3px!important;border-radius:9px!important}
+html body #tavPg.skB.skH .zrow.zop .zw .zu:before{left:3px;right:3px;top:3px;bottom:3px;border-radius:6px}
+html body #tavPg.skB.skH .zrow.zop .zw .zu>b{display:block!important;font-size:7px!important;padding:3px 5px!important;margin-top:3px}
+html body #tavPg.skB.skH .zrow.zop .zw .pr{width:22px!important;height:24px!important;left:-7px!important;top:-7px!important}
+html body #tavPg.skB.skH .zrow.zop .zw .pr .shx b{font-size:11px}
+html body #tavPg.skB.skH .zrow.zop .zw .zu .zt{top:-8px!important;transform:translateX(-50%) scale(.62)!important}
+html body #tavPg.skB.skH .zrow.zop .zw .zu .zfa{display:none!important}
+html body #tavPg.skB .zu .za,html body #tavPg.skB .zu .zh,html body #tavPg.skB .zc .za,html body #tavPg.skB .zc .zh{width:22px!important;height:22px!important;font-size:10px!important}
+html body #tavPg.skB .zu .za,html body #tavPg.skB .zc .za{left:-7px!important;bottom:-7px!important}html body #tavPg.skB .zu .zh,html body #tavPg.skB .zc .zh{right:-7px!important;bottom:-7px!important;clip-path:path("M11 21 C4.4 16.4 1.1 12.6 1.1 7.7 C1.1 4 3.8 1.5 7 1.5 C8.8 1.5 10.1 2.5 11 4 C11.9 2.5 13.2 1.5 15 1.5 C18.2 1.5 20.9 4 20.9 7.7 C20.9 12.6 17.6 16.4 11 21Z")!important}
+html body #tavPg.skB .zrow.zme{left:calc(var(--L) + 66px)!important;right:calc(var(--R) + 8px)!important;bottom:62px!important;height:96px!important}
+html body #tavPg.skB.skF .zrow.zme{bottom:56px!important}
+html body #tavPg.skB.skF .zrow.zop{left:calc(var(--L) + 66px)!important;right:calc(var(--R) + 8px)!important;bottom:auto!important;top:40px!important;height:96px!important}
+html body #tavPg.skB.skF .zfelt{top:30px!important}
+html body #tavPg.skB .zrow.zme .zcell{width:68px!important}
+html body #tavPg.skB .zrow.zme .zu,html body #tavPg.skB.skF .zrow.zop .zu{width:66px!important;height:90px!important}
+html body #tavPg.skB .zrow.zme .zu .av,html body #tavPg.skB.skF .zrow.zop .zu .av{width:56px!important;height:56px!important;padding:3px;box-shadow:0 0 0 2px #1a0c07,0 0 0 4px var(--fc,#7a6a60),0 0 0 5px #1a0c07!important}
+html body #tavPg.skB .zrow.zme .zu>b,html body #tavPg.skB.skF .zrow.zop .zu>b{display:block!important;font-size:7px!important;padding:3px 6px!important;margin-top:5px;max-width:76px}
+html body #tavPg.skB .zrow.zme .zu .za,html body #tavPg.skB.skF .zrow.zop .zu .za{top:38px!important;left:-4px!important}html body #tavPg.skB .zrow.zme .zu .zh,html body #tavPg.skB.skF .zrow.zop .zu .zh{top:38px!important;right:-4px!important}
+html body #tavPg.skB .zrow.zme .zu .zt,html body #tavPg.skB.skF .zrow.zop .zu .zt{top:-8px!important;transform:translateX(-50%) scale(.6)!important}
+html body #tavPg.skB .zrow.zme .zu .zfa,html body #tavPg.skB.skF .zrow.zop .zu .zfa,html body #tavPg.skB .zrow.zme .zu .zkw,html body #tavPg.skB.skF .zrow.zop .zu .zkw{display:none!important}
+html body #tavPg.skB .zrow.zme .zu .zord{width:16px!important;height:16px!important;font-size:8px!important;line-height:16px!important;left:-4px!important;top:-4px!important}
+html body #tavPg.skB .zrow.zme .zslot{width:54px!important;height:54px!important;margin-bottom:28px!important}
+html body #tavPg.skB .zfc{top:128px!important;display:none!important}
+html body #tavPg.skB .zme-hero{left:6px!important;bottom:6px!important;gap:6px!important}
+html body #tavPg.skB .zme-hero .zhp .av{width:50px!important;height:50px!important;padding:3px;box-shadow:0 0 0 2px #1a0c07,0 0 0 4px #e0896f,0 0 0 5px #1a0c07!important}
+html body #tavPg.skB .zme-hero .skrib{display:none}
+html body #tavPg.skB .zme-hero .zhp em{width:26px!important;height:26px!important;right:-14px!important;top:-6px!important;font-size:10px!important;clip-path:path("M13 25 C5 19.4 1.2 15 1.2 9.4 C1.2 4.7 4.7 1.9 8.4 1.9 C10.6 1.9 12.1 3.1 13 4.7 C13.9 3.1 15.4 1.9 17.6 1.9 C21.3 1.9 24.8 4.7 24.8 9.4 C24.8 15 21 19.4 13 25Z")!important}
+html body #tavPg.skB .skarm{width:24px;height:24px;right:-14px;top:20px;font-size:9px;clip-path:path("M12 1 L22 4.5 V11.5 C22 17.5 17.5 21 12 23.5 C6.5 21 2 17.5 2 11.5 V4.5 Z")}
+html body #tavPg.skB .zpow{width:38px!important;height:38px!important;margin:0 0 4px 12px!important}html body #tavPg.skB .zpow svg.tvmed{width:38px!important;height:38px!important}
+html body #tavPg.skB .zhand{left:calc(var(--L) + 130px)!important;right:calc(var(--R) + 96px)!important;bottom:-74px!important;height:130px!important}
+html body #tavPg.skB .zhand .zc{width:84px!important;height:116px!important;padding:3px!important;margin:0 -6px!important}
+html body #tavPg.skB .zhand .zc:hover,html body #tavPg.skB .zhand .zc.sel{transform:rotate(0) translateY(-70px)!important}
+html body #tavPg.skB .zhand .zc .av{width:48px!important;height:48px!important;margin-top:8px;font-size:22px}
+html body #tavPg.skB .zhand .zc.skS .av{width:66px!important;height:52px!important}
+html body #tavPg.skB .zhand .zc>b{font-size:7.5px!important;padding:3px 5px!important}
+html body #tavPg.skB .zhand .zc .fc,html body #tavPg.skB .zhand .zc .fx{display:none!important}
+html body #tavPg.skB .zgold{right:calc(var(--R) + 6px)!important;bottom:6px!important;gap:3px!important}
+html body #tavPg.skB .zgold>b{font-size:18px!important}html body #tavPg.skB .zgold>b:after{font-size:10px}
+html body #tavPg.skB .zgold .pips i{width:9px!important;height:10px!important}
+html body #tavPg.skB .zgold .pips{gap:2px!important}
+html body #tavPg.skB .zlb{right:8px!important;top:8px!important;width:var(--chw)!important;max-height:none!important;padding:8px 6px!important;display:grid!important;grid-template-columns:1fr 1fr;gap:4px 4px!important;box-shadow:inset 0 0 30px rgba(0,0,0,.5),0 0 0 5px #5a2e19,0 0 0 6px #1a0c07!important}
+html body #tavPg.skB .zlb .skch{grid-column:1/-1;font-size:9.5px;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #tavPg.skB .zlb .zpl{flex-direction:column!important;gap:2px!important;padding:2px 0!important;border:0!important}
+html body #tavPg.skB .zlb .zpl .tr,html body #tavPg.skB .zlb .zpl>div{display:none!important}
+html body #tavPg.skB .zlb .zpl .av{width:28px!important;height:28px!important}
+html body #tavPg.skB .zlb .zpl em .skh,html body #tavPg.skB .zlb .zpl em .ska{font-size:9px}
+html body #tavPg.skB .zlb .zpl.nx:after,html body #tavPg.skB .zlb .zpl.vs:after{inset:-2px 4px}
+html body #tavPg.skB .zs1bar{left:80px!important;right:auto!important;top:8px!important;bottom:auto!important;width:auto!important;flex-direction:row!important;gap:4px!important}html body #tavPg.skB .zs1bar .zs1b.nx{display:none!important}html body #tavPg.skB .zs1bar .zs1b{width:auto!important;height:30px!important}
+html body #tavPg.skB .zs1bar .zs1b{padding:5px 6px!important;font-size:11px!important;min-height:0!important}
+html body #tavPg.skB .zrail{right:8px!important;bottom:6px!important;width:var(--chw)!important;height:100px!important;gap:6px!important;flex-direction:column-reverse!important}
+html body #tavPg.skB .zrail .ztimer{font-size:12px!important;padding:3px 8px!important;min-width:0}
+html body #tavPg.skB .zrail .zready{width:70px!important;height:70px!important;font-size:8.5px!important}
+html body #tavPg.skB .zback,html body #tavPg.skB .zhelp{top:8px!important;width:30px!important;height:30px!important;border-radius:9px!important}
+html body #tavPg.skB .zback{left:8px!important}html body #tavPg.skB .zhelp{left:42px!important}
+}
+/*SK159CEND*/
 </style>
 </head>
 <body>
@@ -10100,7 +10322,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.158.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.159.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -12360,6 +12582,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.159.0',d:'29.11.2026',uk:['Таверна в новому вбранні: вітрина — картки на барній стійці, корчмар з репліками, стіл-дошка в перспективі, крейдяна дошка суперників, рука віялом і печатка «Готово»','Броня героїв: слабші герої отримують від 3 до 10 броні — вона приймає удар першою','Тамада тепер дає +1/+1 трьом випадковим героям після перемоги','Влад і Паша в Таверні намальовані в загальному стилі'],en:['The Tavern got a new look: the shelf is cards on the bar, the innkeeper talks, the board is in perspective, rivals on a chalkboard, the hand as a fan and a wax-seal Ready button','Hero armour: weaker heroes get 3–10 armour that takes hits first','The Toastmaster now gives +1/+1 to three random heroes after a win','Vlad and Pasha are drawn in the tavern style']},
 {v:'0.158.0',d:'28.11.2026',uk:['Таверна: «Події в корчмі» — кожен 3-й хід обираєш одну з двох подій: золото, застілля, ремонт корчми, мандрівний чаклун, подарунок, лікар, тренування, коваль','Кнопка «Готово ▶» над таймером — почати бій, не чекаючи','Прибрано темний прямокутник, що з’являвся на герої при кличі; на телефоні підказка не перекриває карти в руці'],en:['Tavern: «Tavern events» — every 3rd turn pick one of two bonuses','A «Ready ▶» button to start the fight without waiting','Removed a dark box that flashed on heroes; phone hints no longer cover your hand']},
 {v:'0.157.0',d:'28.11.2026',uk:['Таверна: нагороди в 2,5 раза більші — до 300 монет за 1 місце (до 1500 на день), завдання дня +250, медаль фракції +500','Чаклуни — юніти під заклинання: Учень чарівника, Травниця (заклинання дешевші на 1), Писар (кожне 2-ге заклинання — ще одне в подарунок), Алхімік, Чарівниця (заклинання спрацьовують двічі)','Нові заклинання: Весілля, Ярмарок, Дзеркало, Бійка в корчмі, Кальянний дим','Суперники тепер теж грають героями: кожен обирає свого, зліва видно портрет героя, і вони використовують його силу'],en:['Tavern: rewards ×2.5 — up to 300 coins for 1st place (1500 a day), daily quest +250, faction medal +500','Spell-casters: Apprentice mage, Herbalist (spells cost 1 less), Scribe (every 2nd spell gives one more), Alchemist, Sorceress (spells work twice)','New spells: Wedding, Fair, Mirror, Tavern brawl, Hookah smoke']},
 {v:'0.156.0',d:'28.11.2026',uk:['Таверна: героя з вітрини можна тягнути одразу на стіл — він купиться і стане на те місце, куди відпустиш','Нейтральні герої ◇ — є в кожній грі й пасують до будь-якого столу: П’яничка, Вантажник, Кравчиня, Листоноша, Батюшка, Олігарх','Нові герої: Кишеньковий злодій (поцупити з вітрини), Дзеркальник (копія героя), Тамада (+1/+1 столу після виграного раунду), Сваха (міняє героя на сильнішого)','Легенди ★6: Гетьман, Відьма з Лисої гори, Кобзар, Характерник — їх немає на вітрині, лише «Розкопки» за трійку героя ★5','Заклинання кидаєш прямо на героя — воно спрацьовує на ньому; або торкнись заклинання, потім героя','Твій герой на ПК тепер зліва внизу, не під картами'],en:['Tavern: drag a hero from the shelf straight onto a table spot','Neutral heroes ◇ in every game: Tipsy, Porter, Tailor, Postman, Priest, Tycoon','New heroes: Pickpocket, Mirror maker, Toastmaster, Matchmaker']},
@@ -16576,11 +16799,11 @@ async function tvFight(){ if(!TV||TV.phase!=='hire') return; const eot=tvEot(TV.
     if(S.includes(att)) ptr[turn]++; turn=1-turn; await tvWait(220); }
   if(!TV) return;
   let msg; const tierSum=L=>L.reduce((s,u)=>s+u.t,0); const cap=TV.round<=3?5:TV.round<=7?10:15;
-  if(A.length && !B.length){ const d=Math.min(cap,opp.tier+tierSum(A)); opp.hp-=d; msg=tvT('win')+' · '+opp.n+' −'+d+'♥'; try{ sfx('win'); }catch(e){} }
-  else if(B.length && !A.length){ const d=Math.min(cap,opp.tier+tierSum(B)); TV.hp-=d; msg=tvT('lose',{n:d}); tvSnd('death'); }
+  if(A.length && !B.length){ const d=Math.min(cap,opp.tier+tierSum(A)); tvDmg(opp,d); msg=tvT('win')+' · '+opp.n+' −'+d+'♥'; try{ sfx('win'); }catch(e){} }
+  else if(B.length && !A.length){ const d=Math.min(cap,opp.tier+tierSum(B)); tvDmg(TV,d); msg=tvT('lose',{n:d}); tvSnd('death'); }
   else msg=tvT('draw');
   const rest=TV.bots.filter(b=>b.hp>0 && b!==opp); for(let i=rest.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [rest[i],rest[j]]=[rest[j],rest[i]]; }
-  for(let i=0;i+1<rest.length;i+=2){ const x=rest[i], y=rest[i+1]; const px=tvPow(x.band)*(.75+Math.random()*.5), py=tvPow(y.band)*(.75+Math.random()*.5); const [w,l]=px>=py?[x,y]:[y,x]; l.hp-=Math.min(cap,w.tier+Math.ceil(w.band.length/2)); x.last=x.band.map(tvCl); y.last=y.band.map(tvCl); }
+  for(let i=0;i+1<rest.length;i+=2){ const x=rest[i], y=rest[i+1]; const px=tvPow(x.band)*(.75+Math.random()*.5), py=tvPow(y.band)*(.75+Math.random()*.5); const [w,l]=px>=py?[x,y]:[y,x]; tvDmg(l,Math.min(cap,w.tier+Math.ceil(w.band.length/2))); x.last=x.band.map(tvCl); y.last=y.band.map(tvCl); }
   tvPaint(msg,1); await tvWait(2300); if(!TV) return;
   const left=TV.bots.filter(b=>b.hp>0).length;
   if(TV.hp<=0 || left===0){ TV.end={place: TV.hp<=0 ? left+1 : 1}; TV.fight=null; try{ ambStop(); ambPlay(120); }catch(e){} tvPaint(); return; }
@@ -17235,7 +17458,7 @@ window.addEventListener('resize',()=>{ try{ if(TV && $('tavPg')){ clearTimeout(w
  const _st=tvStart; tvStart=function(h){ const r=_st.apply(this,arguments); try{ const taken=[TV.hero&&TV.hero.k]; TV.bots.forEach(b=>{ const L=TV_H.filter(x=>!taken.includes(x[0])); const H=tvRand(L); taken.push(H[0]); b.hk=H[0]; b.hn=tvL(H[1],H[2]); b.av0=b.av0||b.av; b.av=tvAvU(H[0]); }); tvPaint(); }catch(e){} return r; };
  const PW={vlad:b=>gr(b,1,1),pasha:b=>gr(b,1,1),liza:b=>gr(b,1,2),cheat:b=>gr(b,1,1),somm:b=>gr(b,1,1),khan:b=>{ const x=b.band[0]; if(x){ if(!x.kw.includes('taunt')) x.kw.push('taunt'); x.h+=3; } },
   barman:b=>gr(b,2,1),banker:b=>gr(b,1,1),dicer:b=>{ const r=2+Math.floor(Math.random()*11); r>=11?b.band.forEach(x=>{x.a++;x.h++;}):gr(b,1,1); },fort:b=>gr(b,2,2),thief:b=>gr(b,1,1),mirror:b=>{ const x=b.band.slice().sort((a,c)=>c.t-a.t)[0]; if(x&&b.band.length<7) b.band.push(tvMk(tvDef(x.k))); },
-  tamada:b=>{ if(b.won) b.band.forEach(x=>{x.a++;x.h++;}); },svaha:b=>{ const i=b.band.findIndex(x=>x.t<5); if(i>=0){ const L=TV_U.filter(d=>d[3]===b.band[i].t+1&&d[0]!=='ap'); if(L.length) b.band[i]=tvMk(tvRand(L)); } }};
+  tamada:b=>{ if(b.won) b.band.slice().sort(()=>Math.random()-.5).slice(0,3).forEach(x=>{x.a++;x.h++;}); },svaha:b=>{ const i=b.band.findIndex(x=>x.t<5); if(i>=0){ const L=TV_U.filter(d=>d[3]===b.band[i].t+1&&d[0]!=='ap'); if(L.length) b.band[i]=tvMk(tvRand(L)); } }};
  function gr(b,a,h){ if(!b.band.length) return; const x=tvRand(b.band); x.a+=a; x.h+=h; }
  const _bt=tvBotTurn; tvBotTurn=function(b,r){ _bt.apply(this,arguments); try{ const f=PW[b.hk]; if(f&&Math.random()<.6) f(b); }catch(e){} };
  // remember wins for the Toastmaster
@@ -17266,6 +17489,61 @@ window.addEventListener('resize',()=>{ try{ if(TV && $('tavPg')){ clearTimeout(w
  const _p=tvPaint; tvPaint=function(){ const r=_p.apply(this,arguments); try{ if(TV&&TV.phase==='hire'&&!TV.searching){ const rail=document.querySelector('#tavPg .zrail'); if(rail&&!rail.querySelector('.zready')){ const b=sH('button','zready',tx('ready')); b.type='button'; b.onclick=e=>{ e.stopPropagation(); if(TV&&TV.phase==='hire'&&!document.querySelector('#tavPg .zev')){ TV.until=Date.now(); try{ tvSnd('eot'); }catch(_){} } }; rail.appendChild(b); } } }catch(e){} return r; };
 })();
 
+/*SK159J*//* 0.159.0 Таверна: новий вигляд «За барною стійкою» — картки, медальйони, крейдяна дошка, броня героїв */
+(function(){
+ Object.assign(AVATARS, {"pt101": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 280\"><defs><linearGradient id=\"y301\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#9fb4cc\"/><stop offset=\"1\" stop-color=\"#3c4a66\"/></linearGradient></defs><rect width=\"280\" height=\"280\" fill=\"url(#y301)\"/><path d=\"M44 280 C46 214 92 190 140 190 C188 190 234 214 236 280Z\" fill=\"#1f2128\"/><path d=\"M30 280 C38 222 88 202 140 202 C192 202 242 222 250 280Z\" fill=\"#2a2c34\"/><path d=\"M112 206 Q140 224 168 206\" stroke=\"#14151a\" stroke-width=\"8\" fill=\"none\"/><path d=\"M122 214 V252 M158 214 V252\" stroke=\"#e9e4da\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"122\" cy=\"254\" r=\"4\" fill=\"#e9e4da\"/><circle cx=\"158\" cy=\"254\" r=\"4\" fill=\"#e9e4da\"/><rect x=\"117\" y=\"172\" width=\"46\" height=\"44\" rx=\"10\" fill=\"#f0c8a6\"/><path d=\"M118 196 Q140 210 162 196 V206 Q140 218 118 206Z\" fill=\"#000\" opacity=\".12\"/><ellipse cx=\"86\" cy=\"134\" rx=\"11\" ry=\"16\" fill=\"#f0c8a6\"/><ellipse cx=\"194\" cy=\"134\" rx=\"11\" ry=\"16\" fill=\"#f0c8a6\"/><ellipse cx=\"140\" cy=\"128\" rx=\"54\" ry=\"64\" fill=\"#f0c8a6\"/><circle cx=\"118\" cy=\"126\" r=\"5\" fill=\"#2a1d16\"/><circle cx=\"162\" cy=\"126\" r=\"5\" fill=\"#2a1d16\"/><circle cx=\"119.5\" cy=\"124.5\" r=\"1.4\" fill=\"#fff\"/><circle cx=\"163.5\" cy=\"124.5\" r=\"1.4\" fill=\"#fff\"/><path d=\"M102 110 Q118 102 130 109\" stroke=\"#1d1410\" stroke-width=\"7\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M150 109 Q162 102 178 110\" stroke=\"#1d1410\" stroke-width=\"7\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M140 128 Q134 148 140 152 Q146 154 150 150\" stroke=\"#000\" stroke-opacity=\".22\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M126 170 Q142 176 158 164\" stroke=\"#7a2a22\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M84 122 Q78 62 140 58 Q198 60 196 116 Q188 92 168 88 Q150 104 112 100 Q96 104 84 122Z\" fill=\"#1d1410\"/><path d=\"M112 100 Q132 92 150 72 Q140 98 120 104Z\" fill=\"#2e231b\"/></svg>", "pt102": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 280\"><defs><linearGradient id=\"y302\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f3d9b8\"/><stop offset=\"1\" stop-color=\"#c58a5a\"/></linearGradient></defs><rect width=\"280\" height=\"280\" fill=\"url(#y302)\"/><path d=\"M30 280 C38 222 88 202 140 202 C192 202 242 222 250 280Z\" fill=\"#7a4e32\"/><path d=\"M116 204 L140 226 L164 204 L156 200 L140 214 L124 200Z\" fill=\"#f4efe6\"/><path d=\"M60 262 Q70 244 84 240 M220 262 Q210 244 196 240\" stroke=\"#5e3a24\" stroke-width=\"4\" fill=\"none\"/><rect x=\"117\" y=\"172\" width=\"46\" height=\"44\" rx=\"10\" fill=\"#f3cfae\"/><path d=\"M118 196 Q140 210 162 196 V206 Q140 218 118 206Z\" fill=\"#000\" opacity=\".12\"/><ellipse cx=\"86\" cy=\"134\" rx=\"11\" ry=\"16\" fill=\"#f3cfae\"/><ellipse cx=\"194\" cy=\"134\" rx=\"11\" ry=\"16\" fill=\"#f3cfae\"/><ellipse cx=\"140\" cy=\"128\" rx=\"54\" ry=\"64\" fill=\"#f3cfae\"/><circle cx=\"118\" cy=\"126\" r=\"5\" fill=\"#2a1d16\"/><circle cx=\"162\" cy=\"126\" r=\"5\" fill=\"#2a1d16\"/><circle cx=\"119.5\" cy=\"124.5\" r=\"1.4\" fill=\"#fff\"/><circle cx=\"163.5\" cy=\"124.5\" r=\"1.4\" fill=\"#fff\"/><path d=\"M102 110 Q118 102 130 109\" stroke=\"#6b4a2e\" stroke-width=\"6\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M150 109 Q162 102 178 110\" stroke=\"#6b4a2e\" stroke-width=\"6\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M140 128 Q134 148 140 152 Q146 154 150 150\" stroke=\"#000\" stroke-opacity=\".22\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M128 170 Q140 174 154 169\" stroke=\"#7a2a22\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M86 124 Q82 70 140 62 Q198 70 194 124 Q190 104 184 98 L96 98 Q90 104 86 124Z\" fill=\"#8a5e3a\" opacity=\".45\"/><path d=\"M94 110 Q94 62 140 58 Q186 62 186 110 Q180 92 170 86 Q162 96 152 88 Q142 98 132 88 Q122 96 112 86 Q100 92 94 110Z\" fill=\"#8a5e3a\"/></svg>"});
+ Object.assign(TV_AV, {vlad:'pt101', pasha:'pt102'});
+ const ILL = {"wedding": "<g fill=\"none\" stroke-linecap=\"round\">\n<circle cx=\"82\" cy=\"92\" r=\"34\" stroke=\"#2a120b\" stroke-width=\"16\"/><circle cx=\"82\" cy=\"92\" r=\"34\" stroke=\"#f3ead8\" stroke-width=\"10\"/>\n<circle cx=\"122\" cy=\"92\" r=\"34\" stroke=\"#2a120b\" stroke-width=\"16\"/><circle cx=\"122\" cy=\"92\" r=\"34\" stroke=\"#f3ead8\" stroke-width=\"10\"/>\n<path d=\"M82 58 A34 34 0 0 1 116 92\" stroke=\"#f3ead8\" stroke-width=\"10\"/></g>\n<path d=\"M122 40 l12 12 -12 14 -12 -14z\" fill=\"#e0896f\" stroke=\"#2a120b\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\n<path d=\"M114 52 h16\" stroke=\"#2a120b\" stroke-width=\"3\"/>\n<g stroke=\"#f3ead8\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M150 36 l8 -8\"/><path d=\"M156 50 h12\"/><path d=\"M98 30 l-6 -8\"/></g>", "brawl": "<g transform=\"translate(70 98) scale(-1 1) rotate(18)\"><rect x=\"-22\" y=\"-30\" width=\"44\" height=\"58\" rx=\"6\" fill=\"#f3ead8\" stroke=\"#2a120b\" stroke-width=\"5\"/>\n<path d=\"M22 -16 h10 a8 8 0 0 1 8 8 v12 a8 8 0 0 1 -8 8 h-10\" fill=\"none\" stroke=\"#2a120b\" stroke-width=\"5\"/>\n<path d=\"M-12 -20 v40 M0 -20 v40 M12 -20 v40\" stroke=\"#2a120b\" stroke-width=\"3\" opacity=\".35\"/>\n<path d=\"M-26 -30 q4 -16 16 -10 q6 -12 18 -4 q12 -8 18 6 q2 8 -4 8 h-48 z\" fill=\"#fffaf0\" stroke=\"#2a120b\" stroke-width=\"5\" stroke-linejoin=\"round\"/></g><g transform=\"translate(132 98)  rotate(18)\"><rect x=\"-22\" y=\"-30\" width=\"44\" height=\"58\" rx=\"6\" fill=\"#f3ead8\" stroke=\"#2a120b\" stroke-width=\"5\"/>\n<path d=\"M22 -16 h10 a8 8 0 0 1 8 8 v12 a8 8 0 0 1 -8 8 h-10\" fill=\"none\" stroke=\"#2a120b\" stroke-width=\"5\"/>\n<path d=\"M-12 -20 v40 M0 -20 v40 M12 -20 v40\" stroke=\"#2a120b\" stroke-width=\"3\" opacity=\".35\"/>\n<path d=\"M-26 -30 q4 -16 16 -10 q6 -12 18 -4 q12 -8 18 6 q2 8 -4 8 h-48 z\" fill=\"#fffaf0\" stroke=\"#2a120b\" stroke-width=\"5\" stroke-linejoin=\"round\"/></g><g fill=\"#e0896f\" stroke=\"#2a120b\" stroke-width=\"3\"><circle cx=\"101\" cy=\"44\" r=\"6\"/><circle cx=\"86\" cy=\"34\" r=\"4\"/><circle cx=\"116\" cy=\"32\" r=\"5\"/></g><g stroke=\"#e0896f\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M101 20 v-8\"/><path d=\"M80 24 l-6 -6\"/><path d=\"M122 24 l6 -6\"/></g>", "smoke": "<path d=\"M86 150 q-22 -8 -18 -32 q4 -20 32 -22 q28 2 32 22 q4 24 -18 32 z\" fill=\"#e0896f\" stroke=\"#2a120b\" stroke-width=\"5\"/>\n<path d=\"M78 124 q22 10 44 0\" fill=\"none\" stroke=\"#f3ead8\" stroke-width=\"4\" opacity=\".7\"/>\n<rect x=\"94\" y=\"56\" width=\"12\" height=\"42\" fill=\"#f3ead8\" stroke=\"#2a120b\" stroke-width=\"5\"/>\n<path d=\"M84 74 h32\" stroke=\"#2a120b\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n<path d=\"M82 40 h36 l-6 16 h-24 z\" fill=\"#f3ead8\" stroke=\"#2a120b\" stroke-width=\"5\" stroke-linejoin=\"round\"/>\n<path d=\"M120 110 q34 4 40 -14 q4 -14 -8 -18\" fill=\"none\" stroke=\"#2a120b\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n<g fill=\"none\" stroke=\"#f3ead8\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M96 34 q-10 -8 0 -16 q10 -8 0 -16\"/><path d=\"M110 30 q10 -8 2 -16\"/></g>"};
+ const FC = {yard:'#8a6440',hook:'#6a4a9e',guard:'#3567a0',sharp:'#2f7a52',master:'#4f7486',trade:'#a5466b',music:'#2f8a86',cook:'#b0602f',neutral:'#7a6a60'};
+ const SPC = {buff:'#8e2f1f',eco:'#2f7a52',def:'#2f5d6e',shop:'#3567a0'};
+ const SPK = {wedding:'buff',brawl:'buff',feast:'buff',toast:'buff',shot:'buff',smoke:'def',shieldS:'def',coin:'eco',piggy:'eco',luck:'eco',fair:'shop',recruit:'shop',book:'shop',mug:'buff',mirrorS:'shop'};
+ // armour: weaker heroes (by the balance sim) get more
+ window.TV_ARM = {thief:0,tamada:0,liza:0,dicer:3,khan:4,somm:4,fort:4,cheat:6,barman:6,pasha:8,banker:9,svaha:10,mirror:10,vlad:10};
+ window.tvDmg = function(o,d){ const a=Math.min(Math.max(0,o.arm||0),d); o.arm=(o.arm||0)-a; o.hp-=d-a; return a; };
+ const _st=tvStart; tvStart=function(h){ const r=_st.apply(this,arguments); try{ TV.arm=TV_ARM[TV.hero.k]||0; TV.bots.forEach(b=>{ b.arm=TV_ARM[b.hk]||0; }); tvPaint(); }catch(e){} return r; };
+ // Toastmaster: three random heroes instead of the whole table
+ try{ const th=TV_H.find(h=>h[0]==='tamada'); if(th){ th[3]='Тост (пасив): після кожного виграного раунду три випадкові герої на столі +1/+1'; th[4]='Toast (passive): after each round you win, three random heroes +1/+1'; } }catch(e){}
+ const _hs=tvHireStart; tvHireStart=function(){ let keep=null;
+  try{ if(TV&&TV.hero&&TV.hero.k==='tamada'&&TV.log&&TV.log[0]&&TV.log[0].k==='w'&&TV.log[0].r===TV.round&&!TV._tam){ keep=TV.band.map(x=>[x,x.a,x.h]); } }catch(e){}
+  const r=_hs.apply(this,arguments);
+  try{ if(keep&&TV._tam===TV.round){ keep.forEach(([x,a,h])=>{ x.a=a; x.h=h; }); TV.band.slice().sort(()=>Math.random()-.5).slice(0,3).forEach(x=>{ x.a++; x.h++; }); } }catch(e){}
+  return r; };
+
+ const L=(u,e)=>lang==='en'?e:u;
+ const gems=t=>'<i class="sg">'+Array.from({length:6},(_,i)=>'<i'+(i<t?' class="on"':'')+'></i>').join('')+'</i>';
+ const HEX=n=>'<i class="shx"><svg viewBox="0 0 60 66"><path d="M30 2 56 17 56 49 30 64 4 49 4 17Z" fill="#e8b33a" stroke="#2a120b" stroke-width="5"/><path d="M30 10 49 21 49 45 30 56 11 45 11 21Z" fill="none" stroke="#fff3c4" stroke-width="2" opacity=".7"/></svg><b>'+n+'</b></i>';
+ const PTS=(()=>{ let s=''; const n=14,W=100/n; for(let i=0;i<n;i++){ const x=i*W; s+='<path d="M'+(x+.6)+' 0 L'+(x+W/2)+' 44 L'+(x+W-.6)+' 0Z" fill="'+(i%2?'#8e2f1f':'#efe4cf')+'" opacity="'+(i%2?.62:.26)+'"/><path d="M'+(x+.6)+' 100 L'+(x+W/2)+' 56 L'+(x+W-.6)+' 100Z" fill="'+(i%2?'#efe4cf':'#8e2f1f')+'" opacity="'+(i%2?.26:.62)+'"/>'; } return 'url("data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">'+s+'</svg>')+'")'; })();
+ const unitById=id=>{ if(!TV) return null; const L2=[].concat(TV.shop||[],TV.band||[],TV.hand||[],TV.fight?TV.fight.A:[],TV.fight?TV.fight.B:[]); return L2.find(u=>String(u.id)===String(id)); };
+ const LINES=[['Свіжі гості за стійкою!','Fresh faces at the bar!'],['Наймай, поки пиво не скінчилось.','Hire them before the beer runs out.'],['Хто сьогодні платить?','Who’s paying tonight?'],['Три однакові — і буде золотий.','Three of a kind makes a golden one.']];
+ function deco(){ const pg=$('tavPg'); if(!pg||!TV||TV.phase==='hero') return; pg.classList.add('skB'); const hire=TV.phase==='hire'; pg.classList.toggle('skH',hire); pg.classList.toggle('skF',!hire);
+  pg.style.setProperty('--skpts',PTS);
+  // units: faction colour, tier gems
+  pg.querySelectorAll('.zu,.zc').forEach(z=>{ if(z.classList.contains('demo')) return; const u=unitById(z.dataset.id); if(!u) return; if(z.dataset.sk==='1'&&z.dataset.skt==String(u.t)+u.g) return; z.dataset.sk='1'; z.dataset.skt=String(u.t)+u.g;
+   if(u.sp){ const k=SPK[u.k]||'buff'; z.style.setProperty('--fc',SPC[k]); z.classList.add('skS'); if(ILL[u.k]){ const a=z.querySelector('.av'); if(a&&!a.querySelector('svg.ill')) a.innerHTML='<svg class="ill" viewBox="0 0 200 160">'+ILL[u.k]+'</svg>'; } }
+   else { z.style.setProperty('--fc',FC[u.f]||FC.neutral); const zt=z.querySelector('.zt'); if(zt) zt.innerHTML=gems(u.t); } });
+  if(hire){ const ws=[...pg.querySelectorAll('.zrow.zop .zw')]; const n=ws.length; ws.forEach((w,i)=>{ const t=i-(n-1)/2; w.style.setProperty('--r',(t*2.6).toFixed(1)+'deg'); w.style.setProperty('--y',(t*t*3.2).toFixed(1)+'px'); const pr=w.querySelector('.pr'); if(pr&&!pr.querySelector('.shx')&&!pr.classList.contains('fr')) pr.innerHTML=HEX(pr.textContent); }); }
+  // keeper ribbon + round line
+  const kh=pg.querySelector('.zkeep>.zhp'); if(kh&&!kh.querySelector('.skrib')){ kh.insertAdjacentHTML('beforeend','<b class="skrib">'+(hire?tvT('keeper'):(TV.opp?TV.opp.n:''))+'</b>'); if(!hire&&TV.opp&&TV.opp.arm>0) kh.insertAdjacentHTML('beforeend','<i class="skarm">'+TV.opp.arm+'</i>'); }
+  pg.querySelectorAll('.zkeep>.zk small').forEach(s=>{ if(!s.querySelector('.shx')) s.innerHTML=HEX(s.textContent); });
+  if(!pg.querySelector('.skctr')){ const tb=pg.querySelector('.ztable'); if(tb) tb.insertAdjacentHTML('beforeend','<div class="skctr"></div>'); }
+  const zr=pg.querySelector('.zround'); if(zr){ zr.innerHTML='<b>'+tvT('round',{n:TV.round})+'</b>'+(hire?'<span>'+L(...LINES[(TV.round-1)%LINES.length])+'</span>':''); }
+  // my hero: name ribbon + armour
+  const mh=pg.querySelector('.zme-hero .zhp'); if(mh){ if(!mh.querySelector('.skrib')) mh.insertAdjacentHTML('beforeend','<b class="skrib">'+TV.hero.n+'</b>'); const old=mh.querySelector('.skarm'); if(old) old.remove(); if(TV.arm>0) mh.insertAdjacentHTML('beforeend','<i class="skarm">'+TV.arm+'</i>'); }
+  const pw=pg.querySelector('.zme-hero .zpow'); if(pw){ const s=pw.querySelector('small'); if(s&&!s.querySelector('.shx')) s.innerHTML=HEX(s.textContent); if(TV.hero.cost==null&&!pw.querySelector('.shinf')) pw.insertAdjacentHTML('beforeend','<i class="shx shinf"><svg viewBox="0 0 60 66"><path d="M30 2 56 17 56 49 30 64 4 49 4 17Z" fill="#e8b33a" stroke="#2a120b" stroke-width="5"/><path d="M30 33 C26 27 17 26 17 33 C17 40 26 39 30 33 C34 27 43 26 43 33 C43 40 34 39 30 33Z" fill="none" stroke="#2a120b" stroke-width="4.5"/></svg></i>'); }
+  // chalkboard lobby
+  const lb=pg.querySelector('.zlb'); if(lb){ if(!lb.querySelector('.skch')) lb.insertAdjacentHTML('afterbegin','<h4 class="skch">'+L('Сьогодні за столом','At the table tonight')+'</h4>');
+   lb.querySelectorAll('.zpl').forEach(z=>{ const a=z.querySelector('.av'); const nm=a&&a.dataset.nm; const b=z.classList.contains('me')?TV:TV.bots.find(x=>x.n===nm); const em=z.querySelector('em'); if(em&&b){ const hp=Math.max(0,b.hp); em.innerHTML='<i class="skh">'+hp+'</i>'+((b.arm||0)>0?'<i class="ska">'+b.arm+'</i>':''); } }); }
+  // synergy chips in faction colours
+  const fc=pg.querySelector('.zfc'); if(fc){ const cnt={}; TV.band.forEach(u=>{ if(u.f&&u.k!=='ap') cnt[u.f]=(cnt[u.f]||0)+1; }); const ks=Object.keys(cnt); [...fc.children].forEach((c,i)=>{ if(ks[i]) c.style.setProperty('--fc',FC[ks[i]]||FC.neutral); }); }
+  // shop cards: fit the width
+  if(hire){ const ro=pg.querySelector('.zrow.zop'); if(ro){ const n=Math.max(4,ro.children.length); const w=ro.clientWidth; const mob=innerHeight<=500; const cw=Math.max(mob?56:96,Math.min(mob?70:132,(w-(n-1)*(mob?8:16))/n)); pg.style.setProperty('--cw',cw.toFixed(0)+'px'); } }
+ }
+ window.tvSkin=deco;
+ const _p=tvPaint; tvPaint=function(){ const r=_p.apply(this,arguments); try{ deco(); }catch(e){ console.warn(e); } return r; };
+ const _ru=window.tvUpd; if(typeof _ru==='function') window.tvUpd=function(){ const r=_ru.apply(this,arguments); try{ deco(); }catch(e){} return r; };
+ addEventListener('resize',()=>{ try{ if(TV) deco(); }catch(e){} });
+})();
+/*SK159JEND*/
 </script>
 </body>
 </html>
