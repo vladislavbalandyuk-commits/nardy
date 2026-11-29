@@ -7135,6 +7135,9 @@ html body #tavPg.skB.skF .zkeep>.zhp.skhcard{top:50px!important;left:12px!import
 html body #tavPg.skB .zhand{bottom:-6px!important}
 @media (max-height:500px){html body #tavPg.skB .zhand{bottom:-30px!important;z-index:9}html body #tavPg.skB .zhand .zc:hover,html body #tavPg.skB .zhand .zc.sel{transform:rotate(0) translateY(-44px)!important}}
 /*SK162CEND*/
+/*SK163H*/html body #tavPg .ztable .zmid:not(.big){transform:translateX(-50%);max-width:min(560px,84%);width:max-content;white-space:normal;padding:9px 16px 10px;border-radius:12px;background:#f3ead8;color:#2a120b;border:2px solid #2a120b;box-shadow:0 6px 0 rgba(42,18,11,.55),0 12px 26px rgba(0,0,0,.45);text-shadow:none;font:700 13.5px/1.4 'Unbounded',system-ui,sans-serif;z-index:4}
+@media (max-width:900px){html body #tavPg .ztable .zmid:not(.big){font-size:10.5px;padding:6px 11px 7px;border-radius:10px;max-width:min(420px,60%)!important;white-space:normal}}
+/*SK163HEND*/
 </style>
 </head>
 <body>
@@ -10555,7 +10558,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.163.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.163.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -12815,6 +12818,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.163.1',d:'29.11.2026',uk:['Таверна: підказка на порожньому столі більше не налазить на слоти — тепер вона на табличці внизу'],en:['Tavern: the empty-table tip no longer overlaps the slots — it sits on a plate at the bottom']},
 {v:'0.163.0',d:'29.11.2026',uk:['Таверна: твій герой тепер у рамці-картці, як на екрані вибору','Рука з купленими картами завжди видна, навіть на телефоні'],en:['Tavern: your hero now sits in a card frame, like on the pick screen','The hand with bought cards is always visible, even on phones']},
 {v:'0.162.1',d:'29.11.2026',uk:['Таверна: у вітрині атака й серце всередині картки — більше не налазять на сусідів','Напис «Перемога/Поразка/Нічия» вміщається в печатку'],en:['Tavern: shop attack and health sit inside the card, no more overlap','Victory/Defeat/Draw fits inside the seal']},
 {v:'0.162.0',d:'29.11.2026',uk:['Таверна: пошук гостей тепер за дубовим столом — гості сідають на місця, а корчмар ставить печатку «8/8 · Граємо»','Щит на картках у бою більше не овальний'],en:['Tavern: the search is now a long oak table — guests take their seats and the innkeeper stamps “8/8 · Let’s play”','The shield on battle cards is no longer oval']},
@@ -17888,6 +17892,10 @@ window.addEventListener('resize',()=>{ try{ if(TV && $('tavPg')){ clearTimeout(w
    new MutationObserver(()=>{ if(o.classList.contains('done')&&!o.querySelector('.sksearchseal')){ h.textContent=L('Усі за столом!','Everyone’s seated!'); const s=sH('span','sksearchseal'); s.innerHTML='<svg viewBox="0 0 220 220"><path d="M110 10 C135 8 150 22 168 30 C190 40 206 62 208 88 C212 116 206 140 192 162 C176 186 150 206 120 208 C92 212 64 204 44 186 C22 166 10 140 12 110 C14 80 26 52 50 32 C68 18 88 12 110 10Z" fill="#2f7a52" stroke="#12301f" stroke-width="4"/><circle cx="110" cy="110" r="80" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-dasharray="2 6"/><text x="110" y="104" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="900" font-size="26" fill="#efe4cf">8 / 8</text><text x="110" y="134" text-anchor="middle" font-family="Onest,sans-serif" font-weight="800" font-size="15" fill="#efe4cf">'+L('ГРАЄМО','LET’S PLAY')+'</text></svg>'; tb.appendChild(s); } }).observe(o,{attributes:true,attributeFilter:['class']}); } }catch(e){ console.warn(e); } return r; };
 })();
 /*SK162JEND*/
+/*SK163HJ*//* 0.163.1: the empty-table tip sits on a plate just above the slot row */
+(function(){ const place=()=>{ try{ const m=document.querySelector('#tavPg .ztable .zmid:not(.big)'); const r=document.querySelector('#tavPg .zrow.zme'); if(!m||!r) return; const t=m.offsetParent?m.offsetParent.getBoundingClientRect().top:0; m.style.setProperty('top',(r.getBoundingClientRect().top-t-m.offsetHeight-10)+'px','important'); }catch(e){} };
+ const _p=tvPaint; tvPaint=function(){ const r=_p.apply(this,arguments); place(); requestAnimationFrame(place); return r; }; addEventListener('resize',place); })();
+/*SK163HJEND*/
 </script>
 </body>
 </html>
