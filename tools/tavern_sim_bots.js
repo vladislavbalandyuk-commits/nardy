@@ -31,7 +31,7 @@ const out=await p.evaluate((LOBBIES)=>{
      side.forEach(x=>{ if(x.h<=0) return; if(x.k==='vlad'){ x.a+=x.g; x.h+=x.g; } if(x.k==='bench'){ x.ac=(x.ac||0)+1; if(x.ac%3===0){ x.a+=3*x.g; x.h+=3*x.g; } } }); } } };
   while(A.length&&B.length&&guard++<300){ const S=turn?B:A, O=turn?A:B; if(ptr[turn]>=S.length) ptr[turn]=0; const att=S[ptr[turn]]; let times=att.kw.includes('wind')?2:1;
    if(att.a<=0){ ptr[turn]++; turn=1-turn; if(A.every(u=>u.a<=0)&&B.every(u=>u.a<=0)) break; continue; }
-   for(let k=0;k<times&&O.length&&S.includes(att)&&att.h>0;k++){ const def=pick(O); const six=att.f==='sharp'&&Math.random()<1/3; const r1=hitTo(def,att.a*(six?2:1),att.kw.includes('venom')), r2=hitTo(att,def.a,def.kw.includes('venom'));
+   for(let k=0;k<times&&O.length&&S.includes(att)&&att.h>0;k++){ const def=pick(O); const six=att.f==='sharp'&&Math.random()<.5; const r1=hitTo(def,att.a*(six?2:1),att.kw.includes('venom')), r2=hitTo(att,def.a,def.kw.includes('venom'));
     if(def.k==='bear'&&def.h>0&&typeof r1==='number'&&r1>0) def.a+=def.g; if(att.k==='bear'&&att.h>0&&typeof r2==='number'&&r2>0) att.a+=att.g;
     if(att.k==='violin'&&att.h>0) S.forEach(x=>{ if(x.f==='music'&&x.h>0) x.a+=att.g; });
     TVX_HIT(att,def,S,O,r1,r2);
