@@ -7139,6 +7139,34 @@ html body #tavPg.skB .zhand{bottom:-6px!important}
 @media (max-width:900px){html body #tavPg .ztable .zmid:not(.big){font-size:10.5px;padding:6px 11px 7px;border-radius:10px;max-width:min(420px,60%)!important;white-space:normal}}
 /*SK163HEND*/
 /*SK164C*//*SK164CEND*/
+/*SK166C*/html body #tavPg .skscale{display:none!important}
+html body #tavPg .skodds{position:absolute;right:20px;top:14px;width:300px;z-index:6;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+html body #tavPg .skodds .skob{width:100%;box-sizing:border-box;padding:16px 16px 10px;border-radius:14px;background:linear-gradient(#2a1a12,#1a0f0a);border:2px solid #5a2e19;box-shadow:0 0 0 2px #1a0c07,0 18px 30px -12px #000;color:#f3ead8}
+html body #tavPg .skodds .ol{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;column-gap:8px;row-gap:2px}
+html body #tavPg .skodds .ol .op{text-align:right;justify-self:end}html body #tavPg .skodds .ol .dr{text-align:center;opacity:.75}
+html body #tavPg .skodds .ol small{font:600 11px/1.2 system-ui,sans-serif;color:#c9b9a2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+html body #tavPg .skodds .ol b{font:800 24px/1.1 Unbounded,system-ui,sans-serif;font-variant-numeric:tabular-nums;transition:color .3s}
+html body #tavPg .skodds .ol b.me.up{color:#3fd39a}html body #tavPg .skodds .ol b.me.dn{color:#e0896f}
+html body #tavPg .skodds .obar{position:relative;height:12px;border-radius:999px;margin-top:8px;overflow:hidden;background:#8e2f1f;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+html body #tavPg .skodds .obar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#f3efe7,#d9d2c5);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+html body #tavPg .skodds .obar em{position:absolute;top:0;bottom:0;background:#6b5a4c;transition:all .6s cubic-bezier(.2,.8,.2,1)}
+html body #tavPg .skodds .obar::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:rgba(26,12,7,.7)}
+html body #tavPg .skodds .gmspark{margin:10px 0 4px;height:44px}html body #tavPg .skodds .gmspark:empty{display:none}html body #tavPg .skodds .gmspark svg{width:100%;height:100%;display:block;overflow:visible}
+html body #tavPg .skodds .gmspark .mid{stroke:rgba(255,255,255,.15);stroke-dasharray:3 4;fill:none}html body #tavPg .skodds .gmspark .ln{fill:none;stroke:#3fd39a;stroke-width:2;vector-effect:non-scaling-stroke}html body #tavPg .skodds .gmspark .ar{fill:rgba(63,211,154,.1)}
+html body #tavPg .skodds .ocap{margin:0;font:500 10.5px/1.3 system-ui,sans-serif;color:#9d8c78;text-align:center}
+html body #tavPg.skH .skodds{display:none}
+html body #tavPg .skchalk{top:236px!important}
+@media (max-width:900px){html body #tavPg .skodds{right:6px;top:6px;width:150px}html body #tavPg .skodds .skrib2{font-size:8px;padding:3px 8px}html body #tavPg .skodds .skob{padding:9px 9px 6px;border-radius:10px}
+ html body #tavPg .skodds .ol small{font-size:8.5px;max-width:60px}html body #tavPg .skodds .ol b{font-size:15px}html body #tavPg .skodds .ol small.dr{font-size:7.5px}html body #tavPg .skodds .obar{height:7px;margin-top:5px}
+ html body #tavPg .skodds .gmspark{height:22px;margin:5px 0 0}html body #tavPg .skodds .ocap{display:none}}
+html body #tavPg .zgold>b:after{content:" / " attr(data-max)!important}
+html body #tavPg .zgold .zgnext{order:3;font:700 11px/1 Unbounded,system-ui,sans-serif;color:#3fd39a;background:rgba(18,30,24,.85);border:1px solid rgba(63,211,154,.35);border-radius:999px;padding:4px 8px}
+html body #tavPg .sktip{position:fixed;z-index:90;pointer-events:none;box-sizing:border-box;padding:10px 12px;border-radius:12px;background:#f3ead8;color:#2a120b;border:2px solid #2a120b;box-shadow:0 5px 0 rgba(42,18,11,.5),0 14px 30px rgba(0,0,0,.5);font:500 12.5px/1.4 system-ui,sans-serif;animation:sktipIn .15s ease-out}
+html body #tavPg .sktip b{font:800 12.5px/1.3 Unbounded,system-ui,sans-serif}
+@keyframes sktipIn{from{opacity:0;transform:translateY(4px)}}
+html body #tavPg [data-tip]{cursor:help}html body #tavPg button[data-tip]{cursor:pointer}
+@media (max-width:900px){html body #tavPg .zgold .zgnext{font-size:8px;padding:2px 6px}html body #tavPg .sktip{font-size:11px}html body #tavPg .sktip b{font-size:11px}}
+/*SK166CEND*/
 </style>
 </head>
 <body>
@@ -10559,7 +10587,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.165.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.166.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -12819,6 +12847,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.166.0',d:'29.11.2026',uk:['Таверна: замість терезів — шанс на перемогу, як у нардах. Гра розігрує бій 300 разів після кожного удару й показує відсотки та графік','Золото показує свою справжню межу (зі Скарбничкою — / 11) і золото, яке прийде наступного ходу','Наведи (або затримай палець) на свого героя, здоров’я, броню, золото чи кнопки — з’явиться підказка, що це'],en:['Tavern: the scales became a chance to win, like in nardy — the fight is replayed 300 times after every strike, with percentages and a chart','Gold shows its real cap (with the Piggy bank — / 11) and the gold coming next turn','Hover (or hold a finger) on your hero, health, armour, gold or buttons to see what they mean']},
 {v:'0.165.0',d:'29.11.2026',uk:['Таверна: балансний патч — 22 героям додали атаки чи здоров’я; Власник кальянної, Баронеса, Олігарх, Міксолог і Бандуристка ростять стіл повільніше','Шулери б’ють удвічі на 4–6 (було 5–6)','Точило тепер 2 золота (★2), Весілля — 5 золота','Кальянний дим можна кинути на будь-якого героя','Розвідка тепер справді відкриває вибір, а відкриття більше не зникає, коли спрацьовує інший ефект'],en:['Tavern: balance patch — 22 heroes got more attack or health; Hookah owner, Baroness, Tycoon, Mixologist and Bandura player grow the table slower','Sharps hit double on 4–6 (was 5–6)','Whetstone now costs 2 (★2), Wedding costs 5','Hookah smoke can be dropped on any hero','Scouting really opens the choice now, and a discover no longer vanishes when another effect fires']},
 {v:'0.164.0',d:'29.11.2026',uk:['Таверна: великий балансний патч — у кожної фракції тепер дві легенди ★6, їх дають «Розкопки» з трійки ★5','36 нових героїв і 6 нових заклинань','Боти грають по-справжньому: збирають фракцію, крутять вітрину заради трійок, морозять, ставлять героїв у правильному порядку й користуються силами','Події в корчмі прибрано'],en:['Tavern: a big balance patch — every faction now has two ★6 legends from the ★5 «Excavation»','36 new heroes and 6 new spells','Bots really play now: they build a faction, roll for triples, freeze, order their table and use their powers','Tavern events removed']},
 {v:'0.163.1',d:'29.11.2026',uk:['Таверна: підказка на порожньому столі більше не налазить на слоти — тепер вона на табличці внизу'],en:['Tavern: the empty-table tip no longer overlaps the slots — it sits on a plate at the bottom']},
@@ -18160,6 +18189,95 @@ window.addEventListener('resize',()=>{ try{ if(TV && $('tavPg')){ clearTimeout(w
  const _p=tvPaint; tvPaint=function(){ const pg=$('tavPg'); const keep=pg?[...pg.querySelectorAll(':scope>.zdisc')]:[]; const r=_p.apply(this,arguments); try{ const pg2=$('tavPg'); if(pg2) keep.forEach(o=>{ if(!o.isConnected) pg2.appendChild(o); }); }catch(e){} return r; };
 })();
 /*SK165JEND*/
+/*SK166J*//* 0.166.0 Таверна: замість терезів — шанс на перемогу, як у нардах: сотні розіграшів бою, відсотки і графік */
+(function(){
+ const L=(u,e)=>lang==='en'?e:u; const N=300;
+ const pick=O=>{ const tn=O.filter(u=>u.kw.includes('taunt')); return tvRand(tn.length?tn:O); };
+ // one quick, silent copy of a Tavern fight; start = run the start-of-combat effects too
+ function sim(A0,B0,start){ const A=A0.map(tvCl), B=B0.map(tvCl); const sides=[A,B];
+  if(start) for(const [S,O] of [[A,B],[B,A]]){ const nm=S.filter(u=>u.f==='master').length; const nbnd=S.filter(x=>x.k==='band').reduce((q,x)=>q+x.g,0);
+   S.slice().forEach((u,i)=>{ if(u.f==='guard'){ [S[i-1],S[i+1]].forEach(x=>{ if(x){ x.a+=1; x.h+=1; } }); }
+    if(u.f==='master'&&nm>1){ u.a+=nm-1; u.h+=nm-1; }
+    if(u.k==='trick'&&O.length) for(let k=0;k<u.g;k++){ const x=tvRand(O); x.a=Math.max(0,x.a-3); }
+    if(u.k==='khan') S.forEach(x=>{ if(x!==u&&x.f==='guard') x.h+=2*u.g; });
+    if(u.k==='captain') S.forEach(x=>{ if(x.f==='guard'){ x.a+=2*u.g; x.h+=2*u.g; } });
+    if(u.k==='grand'){ const o=S.filter(x=>x!==u&&!x.kw.includes('wind')).sort((p,q)=>q.a-p.a)[0]; if(o) o.kw.push('wind'); }
+    if(u.k==='pasha'&&S[0]&&!S[0].kw.includes('wind')) S[0].kw.push('wind');
+    if(u.f==='music'&&S[i+1]){ S[i+1].a+=1+nbnd; S[i+1].h+=1+nbnd; } if(u.k==='piper'&&S[i+1]) S[i+1].h+=u.g; if(u.k==='accord') [S[i-1],S[i+1]].forEach(x=>{ if(x) x.a+=2*u.g; });
+    if(u.k==='shash'&&O.length) for(let k=0;k<u.g;k++){ const x=tvRand(O); x.h=Math.max(1,x.h-2); }
+    if(u.k==='hetman') S.forEach(x=>{ if(x!==u){ x.a+=3*u.g; x.h+=3*u.g; } }); if(u.k==='witch') O.forEach(x=>{ x.a=Math.max(0,x.a-2*u.g); });
+    if(u.k==='priest') for(let k=0;k<u.g;k++){ const x=S.find(y=>y!==u&&!y.rb); if(x){ x.rb=true; if(!x.kw.includes('reborn')) x.kw.push('reborn'); } } });
+   try{ TVX_START(S,O,[]); }catch(e){} }
+  let turn=A.length>B.length?0:B.length>A.length?1:Math.random()<.5?0:1; const ptr=[0,0]; let guard=0;
+  const hitTo=(u,d,v)=>{ if(d<=0) return 0; if(u.sh){ u.sh=false; return 'b'; } u.h-=d; if(v&&u.h>0) u.h=0; return d; };
+  const settle=S0=>{ for(const side of sides){ for(let j=side.length-1;j>=0;j--){ const u=side[j]; if(u.h>0) continue; side.splice(j,1); if(side===S0&&j<ptr[S0===A?0:1]) ptr[S0===A?0:1]--;
+     if(u.rb) side.splice(j,0,{...tvCl(u),h:1,rb:false,sh:false,kw:u.kw.filter(k=>k!=='reborn')});
+     if(u.k==='mayor') for(let k=0;k<2*u.g;k++) if(side.length<7) side.splice(j,0,{...tvMk(tvDef('ap')),a:2,h:2});
+     if(u.k==='bro') for(let k=0;k<u.g;k++) if(side.length<7) side.splice(j,0,tvMk(tvDef('ap')));
+     if(u.k==='yard'){ const r=side.filter(x=>x.h>0); if(r.length) r[r.length-1].a+=2*u.g; }
+     if(u.k==='king') side.forEach(x=>{ if(x.f==='yard'){ x.a+=2*u.g; x.h+=2*u.g; } });
+     if(u.f==='cook'){ const al=side.filter(x=>x.h>0); if(al.length){ const x=tvRand(al); x.a++; x.h++; } }
+     if(u.k==='kboy') for(let k=0;k<u.g;k++){ const al=side.filter(x=>x.h>0); if(al.length){ const x=tvRand(al); x.a++; x.h++; } }
+     if(u.k==='host') side.forEach(x=>{ if(x.h>0){ x.a+=2*u.g; x.h+=2*u.g; } });
+     if(u.f==='yard'){ const ys=side.filter(x=>x.f==='yard'&&x.h>0); if(ys.length){ const x=tvRand(ys); x.a+=1; x.h+=1; } }
+     if(u.k==='drunk') for(let k=0;k<u.g;k++){ const al=side.filter(x=>x.h>0); if(al.length) tvRand(al).a+=2; }
+     try{ TVX_DIE(u,side,side===A?B:A,[],n=>{ if(side.length<7){ side.splice(j,0,n); if(side===S0&&j<ptr[S0===A?0:1]) ptr[S0===A?0:1]++; } },false); }catch(e){}
+     side.forEach(x=>{ if(x.h<=0) return; if(x.k==='vlad'){ x.a+=x.g; x.h+=x.g; } if(x.k==='bench'){ x.ac=(x.ac||0)+1; if(x.ac%3===0){ x.a+=3*x.g; x.h+=3*x.g; } } }); } } };
+  while(A.length&&B.length&&guard++<300){ const S=turn?B:A, O=turn?A:B; if(ptr[turn]>=S.length) ptr[turn]=0; const att=S[ptr[turn]]; let times=att.kw.includes('wind')?2:1;
+   if(att.a<=0){ ptr[turn]++; turn=1-turn; if(A.every(u=>u.a<=0)&&B.every(u=>u.a<=0)) break; continue; }
+   for(let k=0;k<times&&O.length&&S.includes(att)&&att.h>0;k++){ const def=pick(O); const six=att.f==='sharp'&&Math.random()<.5; const r1=hitTo(def,att.a*(six?2:1),att.kw.includes('venom')), r2=hitTo(att,def.a,def.kw.includes('venom'));
+    if(def.k==='bear'&&def.h>0&&typeof r1==='number'&&r1>0) def.a+=def.g; if(att.k==='bear'&&att.h>0&&typeof r2==='number'&&r2>0) att.a+=att.g;
+    if(att.k==='violin'&&att.h>0) S.forEach(x=>{ if(x.f==='music'&&x.h>0) x.a+=att.g; });
+    try{ TVX_HIT(att,def,S,O,r1,r2); }catch(e){}
+    if(att.k==='cheat'&&att.h>0&&k===times-1&&times<3&&Math.random()<1/3) times++; settle(S); }
+   if(S.includes(att)) ptr[turn]++; turn=1-turn; }
+  return A.length&&!B.length?1:B.length&&!A.length?-1:0; }
+ window.tvOdds=function(A,B,start,n){ let w=0,d=0,l=0; const keep=TV&&TV.nextGold; for(let i=0;i<(n||N);i++){ const r=sim(A,B,start); if(r>0) w++; else if(r<0) l++; else d++; } if(TV) TV.nextGold=keep; const t=w+d+l||1; return {w:w/t,d:d/t,l:l/t}; };
+
+ // state per fight
+ let F=null;
+ function calc(start){ if(!TV||!TV.fight) return; const fx=TV.fight; if(!F||F.f!==fx) F={f:fx,h:[],started:false};
+  const A=fx.A.filter(u=>u.h>0), B=fx.B.filter(u=>u.h>0); let o;
+  if(!A.length||!B.length) o={w:A.length&&!B.length?1:0,d:!A.length&&!B.length?1:0,l:B.length&&!A.length?1:0}; else o=tvOdds(A,B,start);
+  F.o=o; F.h.push(o.w); draw(); }
+ function spark(h){ if(h.length<2) return ''; const W=260,H=44; const pts=h.map((v,i)=>[i*W/(h.length-1),H-v*H]); const ln=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><path class="mid" d="M0 '+H/2+' H'+W+'"/><path class="ar" d="'+ln+' L'+W+' '+H+' L0 '+H+'Z"/><path class="ln" d="'+ln+'"/></svg>'; }
+ function draw(){ const pg=$('tavPg'); if(!pg||!TV||TV.phase!=='fight'||!TV.fight||!F||!F.o){ return; } let s=pg.querySelector('.skodds'); if(!s){ s=sH('div','skodds'); pg.appendChild(s); }
+  const o=F.o, w=Math.round(o.w*100), l=Math.round(o.l*100), d=Math.max(0,100-w-l); const me=(TV.hero&&TV.hero.n)||L('Ти','You'), op=(TV.opp&&TV.opp.n)||L('Суперник','Opponent'); const prev=F.h.length>1?F.h[F.h.length-2]:null;
+  s.innerHTML='<b class="skrib2">'+L('Шанс на перемогу','Chance to win')+'</b><div class="skob"><div class="ol"><small class="me">'+me+'</small><small class="dr">'+(d>=1?L('нічия','draw')+' '+d+'%':'')+'</small><small class="op">'+op+'</small><b class="me'+(prev!=null&&o.w>prev+.02?' up':prev!=null&&o.w<prev-.02?' dn':'')+'">'+w+'%</b><b class="dr"></b><b class="op">'+l+'%</b></div>'
+   +'<div class="obar"><i style="width:'+w+'%"></i><em style="width:'+d+'%;left:'+w+'%"></em></div><div class="gmspark">'+spark(F.h)+'</div><p class="ocap">'+L(N+' розіграшів цього бою після кожного удару','Each strike: '+N+' replays of this fight')+'</p></div>'; }
+ // fight starts: the chance before the start-of-combat effects; then after every strike
+ let t=0; const later=()=>{ clearTimeout(t); t=setTimeout(()=>{ try{ if(TV&&TV.phase==='fight') calc(false); }catch(e){} },420/((TV&&TV.speed)||1)); };
+ const _p=tvPaint; tvPaint=function(){ const r=_p.apply(this,arguments); try{ if(TV&&TV.phase==='fight'&&TV.fight){ if(!F||F.f!==TV.fight){ F=null; calc(true); } else { draw(); if(!TV.fight.A.length||!TV.fight.B.length) calc(false); } } }catch(e){} return r; };
+ const _fe=tvFxEl; tvFxEl=function(e,kind){ const r=_fe.apply(this,arguments); try{ if((kind==='slash'||kind==='death')&&TV&&TV.phase==='fight') later(); }catch(_){} return r; };
+})();
+
+/* 0.166.0: gold shows its real cap (+Piggy bank / Treasurer) and gold promised for next turn; hover/tap tips for the hero, health, armour, gold and buttons */
+(function(){ const L=(u,e)=>lang==='en'?e:u;
+ const TIP={
+  hero:()=>{ const h=TV&&TV.hero; return h?'<b>'+h.n+'</b>'+(h.p?'<br>'+h.p:''):''; },
+  hp:()=>L('<b>Здоров’я</b><br>Програв раунд — втрачаєш стільки, скільки рівнів таверни суперника плюс рівні його героїв, що вижили. Дійшло до 0 — ти вибув.','<b>Health</b><br>Lose a round and you lose the opponent’s tavern tier plus the tiers of their surviving heroes. At 0 you are out.'),
+  arm:()=>L('<b>Броня</b><br>Забирає шкоду першою, до здоров’я. Не відновлюється. Слабші герої мають її більше.','<b>Armour</b><br>Takes damage before your health. It never comes back. Weaker heroes start with more.'),
+  gold:()=>{ const gb=TV&&TV.gb||0, ng=TV&&TV.nextGold||0; return L('<b>Золото</b><br>Герой коштує 3, оновлення вітрини 1. Щоходу золота більше, до '+(10+gb)+'.','<b>Gold</b><br>A hero costs 3, a refresh 1. You get more every turn, up to '+(10+gb)+'.')+(gb?L('<br>Скарбничка: +'+gb+' щоходу.','<br>Piggy bank: +'+gb+' every turn.'):'')+(ng?L('<br>Наступного ходу ще +'+ng+'.','<br>Next turn another +'+ng+'.'):''); },
+  up:()=>L('<b>Підвищити таверну</b><br>На вітрині з’являться сильніші герої. Щоходу дешевшає на 1.','<b>Upgrade the tavern</b><br>Stronger heroes appear on the shelf. It gets 1 cheaper every turn.'),
+  re:()=>L('<b>Оновити вітрину</b><br>Нові герої за 1 золото.','<b>Refresh</b><br>New heroes for 1 gold.'),
+  frz:()=>L('<b>Заморозити</b><br>Вітрина залишиться на наступний хід.','<b>Freeze</b><br>The shelf stays for next turn.'),
+  pow:()=>{ const h=TV&&TV.hero; return h?L('<b>Сила героя</b><br>','<b>Hero power</b><br>')+(h.p||''):''; }};
+ let tipEl=null, tipFor=null, tt=0;
+ const show=(el,k)=>{ const html=TIP[k]&&TIP[k](); if(!html) return; hide(); const pg=$('tavPg'); if(!pg) return; tipEl=sH('div','sktip'); tipEl.innerHTML=html; pg.appendChild(tipEl); tipFor=el;
+  const r=el.getBoundingClientRect(), w=Math.min(260,innerWidth-16); tipEl.style.width=w+'px'; const th=tipEl.offsetHeight; let x=r.left+r.width/2-w/2; x=Math.max(8,Math.min(innerWidth-w-8,x)); let y=r.top-th-10; if(y<8) y=r.bottom+10; tipEl.style.left=x+'px'; tipEl.style.top=y+'px'; };
+ const hide=()=>{ if(tipEl) tipEl.remove(); tipEl=null; tipFor=null; };
+ const bind=(el,k)=>{ if(!el||el.dataset.tip) return; el.dataset.tip=k; el.removeAttribute('title');
+  el.addEventListener('mouseenter',()=>{ if(matchMedia('(hover:hover)').matches) show(el,k); }); el.addEventListener('mouseleave',hide);
+  el.addEventListener('touchstart',()=>{ clearTimeout(tt); tt=setTimeout(()=>{ show(el,k); setTimeout(()=>{ if(tipFor===el) hide(); },2600); },380); },{passive:true});
+  ['touchend','touchmove','touchcancel'].forEach(t=>el.addEventListener(t,()=>clearTimeout(tt),{passive:true})); };
+ const _p=tvPaint; tvPaint=function(){ hide(); const r=_p.apply(this,arguments); try{ const pg=$('tavPg'); if(pg&&TV&&TV.phase==='hire'){
+   const mh=pg.querySelector('.zme-hero'); if(mh){ const av=mh.querySelector('.av'); bind(av||mh,'hero'); bind(mh.querySelector('em'),'hp'); bind(mh.querySelector('.skarm'),'arm'); }
+   const ks=pg.querySelectorAll('.zkeep .zk'); bind(ks[0],'up'); bind(ks[1],'re'); bind(ks[2],'frz'); bind(pg.querySelector('.zpow'),'pow');
+   const g=pg.querySelector('.zgold'); if(g){ bind(g,'gold'); const gb=TV.gb||0, mx=10+gb; const b=g.querySelector('b'); if(b) b.dataset.max=mx; const pips=g.querySelector('.pips'); if(pips){ while(pips.children.length<mx){ pips.appendChild(sH('i',pips.children.length<TV.gold?'on':'')); } }
+    const ng=TV.nextGold||0; let c=g.querySelector('.zgnext'); if(ng>0){ if(!c){ c=sH('span','zgnext'); g.appendChild(c); } c.textContent='+'+ng+' '+L('наступного ходу','next turn'); } else if(c) c.remove(); } } }catch(e){} return r; };
+})();
+/*SK166JEND*/
 </script>
 </body>
 </html>
