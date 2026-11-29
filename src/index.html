@@ -6963,7 +6963,7 @@ html body #tavPg.skB .skstamp svg{position:absolute;inset:0;width:100%;height:10
 html body #tavPg.skB .zres.w .skstamp svg path{fill:#2f7a52}html body #tavPg.skB .zres.l .skstamp svg path{fill:#8e2f1f}html body #tavPg.skB .zres.d .skstamp svg path{fill:#7a6a60}
 html body #tavPg.skB .zres .skstamp svg path{stroke:#1a0c07;stroke-width:4}
 html body #tavPg.skB .zres.w .skstamp{transform:rotate(-10deg)}html body #tavPg.skB .zres.l .skstamp{transform:rotate(8deg)}
-html body #tavPg.skB .zres .skstamp h2{position:relative;margin:0 0 30px!important;font:900 26px Unbounded,system-ui,sans-serif!important;color:#efe4cf!important;text-shadow:none!important}
+html body #tavPg.skB .zres .skstamp h2{position:relative;max-width:150px;margin:0 0 6px!important;font:900 19px Unbounded,system-ui,sans-serif!important;letter-spacing:-.01em;line-height:1!important;text-transform:uppercase;color:#efe4cf!important;text-shadow:none!important}
 @keyframes skStamp{0%{opacity:0;transform:scale(2.2) rotate(-20deg)}100%{opacity:1}}
 @keyframes skPap{from{opacity:0;transform:translateY(20px) rotate(-6deg)}}
 /* ---------- game end ---------- */
@@ -7095,6 +7095,19 @@ html body #tavPg.skB.skF .zrow .zu.sh .av{box-shadow:inset 0 -10px 16px -10px rg
 html body #tavPg.skB.skF .zrow .zu.fx-buff .av,html body #tavPg.skB.skF .zrow .zu.fx-cry .av{filter:brightness(1.25)!important}
 html body #tavPg.skB.skF .zrow .zu.glow{animation:skGlowR .7s!important}
 @keyframes skGlowR{30%{box-shadow:0 0 0 2px #1a0c07,0 0 0 5px #9fe0b6,0 0 30px rgba(159,224,182,.7)}}
+/* shop: stats sit inside the card, no overlap with neighbours */
+html body #tavPg.skB.skH .zrow.zop{gap:20px!important}
+html body #tavPg.skB.skH .zrow.zop .zw .zu{height:calc(var(--cw)*1.3)!important}
+html body #tavPg.skB.skH .zrow.zop .zw .zu .za{left:7px!important;right:auto!important;top:auto!important;bottom:7px!important}
+html body #tavPg.skB.skH .zrow.zop .zw .zu .zh{right:7px!important;left:auto!important;top:auto!important;bottom:7px!important}
+html body #tavPg.skB.skH .zrow.zop .zw .zu .zkw{right:-9px!important}
+@media (max-height:500px){
+html body #tavPg.skB.skH .zrow.zop{gap:10px!important}
+html body #tavPg.skB.skH .zrow.zop .zw .zu{height:calc(var(--cw)*1.52)!important}
+html body #tavPg.skB.skH .zrow.zop .zw .zu .za,html body #tavPg.skB.skH .zrow.zop .zw .zu .zh{width:20px!important;height:20px!important;font-size:9.5px!important;bottom:4px!important}
+html body #tavPg.skB.skH .zrow.zop .zw .zu .za{left:4px!important}html body #tavPg.skB.skH .zrow.zop .zw .zu .zh{right:4px!important}
+html body #tavPg.skB.skH .zrow.zop .zw .zu>b{font-size:6.5px!important;letter-spacing:-.02em}
+}
 /*SK162CEND*/
 </style>
 </head>
@@ -10516,7 +10529,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.162.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.162.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -12776,6 +12789,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.162.1',d:'29.11.2026',uk:['Таверна: у вітрині атака й серце всередині картки — більше не налазять на сусідів','Напис «Перемога/Поразка/Нічия» вміщається в печатку'],en:['Tavern: shop attack and health sit inside the card, no more overlap','Victory/Defeat/Draw fits inside the seal']},
 {v:'0.162.0',d:'29.11.2026',uk:['Таверна: пошук гостей тепер за дубовим столом — гості сідають на місця, а корчмар ставить печатку «8/8 · Граємо»','Щит на картках у бою більше не овальний'],en:['Tavern: the search is now a long oak table — guests take their seats and the innkeeper stamps “8/8 · Let’s play”','The shield on battle cards is no longer oval']},
 {v:'0.161.0',d:'29.11.2026',uk:['Таверна: новий вибір героя — три картки корчмарів із силою, ціною й бронею; обраного скріплює печатка «Обрано»'],en:['Tavern: new hero pick — three innkeeper cards with power, cost and armour; your choice gets a “Chosen” wax seal']},
 {v:'0.160.0',d:'29.11.2026',uk:['Таверна: бій тепер окремою сценою — «Терези корчмаря» показують, чий стіл важчий, а крейдяна дошка пише, хто кого б’є','Нові картки героїв: портрет на весь верх на візерунку своєї фракції','Твій герой — сургучна печатка зі стрічками','Кінець раунду: корчмар ставить печатку на рахунок; нові екрани «Господар корчми» і «Рахунок закрито»'],en:['Tavern: the fight is now its own scene — the innkeeper’s scales show whose table is heavier, a chalkboard logs who hit whom','New hero cards: full-width portrait on the faction pattern','Your hero is a wax seal with ribbons','Round end: the innkeeper stamps the tab; new “Master of the tavern” and “Tab closed” screens']},
