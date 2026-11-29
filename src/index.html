@@ -7108,6 +7108,32 @@ html body #tavPg.skB.skH .zrow.zop .zw .zu .za,html body #tavPg.skB.skH .zrow.zo
 html body #tavPg.skB.skH .zrow.zop .zw .zu .za{left:4px!important}html body #tavPg.skB.skH .zrow.zop .zw .zu .zh{right:4px!important}
 html body #tavPg.skB.skH .zrow.zop .zw .zu>b{font-size:6.5px!important;letter-spacing:-.02em}
 }
+/* 0.163.0 hero frame = hero card */
+html body #tavPg.skB .skhcard{--hc:#3567a0;isolation:isolate;width:150px!important;padding:8px 8px 12px!important;border-radius:16px;background:linear-gradient(145deg,#7a4a2a,#3a1c10 45%,#6b3a20)!important;box-shadow:0 0 0 2px #1a0c07,0 0 0 4px #e0896f,0 0 0 6px #1a0c07,0 0 0 8px var(--hc),0 20px 30px -12px #000!important}
+html body #tavPg.skB .skhcard:before{content:"";position:absolute;left:8px;right:8px;top:8px;bottom:12px;border-radius:9px;z-index:-1;background:repeating-conic-gradient(from 0deg at 50% 45%,rgba(255,255,255,.1) 0 6deg,transparent 6deg 18deg),radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--hc) 70%,#fff 30%),var(--hc) 45%,#1a0c07 100%)}
+html body #tavPg.skB .skhcard:after{content:"";position:absolute;left:8px;right:8px;bottom:12px;height:34px;border-radius:0 0 9px 9px;z-index:-1;background:#1d1210}
+html body #tavPg.skB .skhcard .av{width:110px!important;height:110px!important;margin-top:6px;padding:0!important;background:radial-gradient(circle at 50% 40%,#4f86b8,#1f3d66)!important;box-shadow:0 0 0 4px #f3ead8,0 0 0 6px #1a0c07,0 10px 18px rgba(0,0,0,.5)!important}
+html body #tavPg.skB .skhcard .skrib{width:calc(100% + 10px);max-width:none!important;margin:-6px -5px 0!important;text-align:center;background:linear-gradient(#f3ead8,#d9c9ab)!important;clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%)!important}
+html body #tavPg.skB .skhcard em{right:-20px!important;top:-12px!important}
+html body #tavPg.skB .skhcard .skarm{right:-20px!important;top:34px!important}
+html body #tavPg.skB.skF .zkeep>.zhp.skhcard{--hc:#8e2f1f}
+html body #tavPg.skB.skF .zkeep>.zhp.skhcard .av{background:radial-gradient(circle at 50% 40%,#c9594a,#5a1a10)!important}
+html body #tavPg.skB.skF .zkeep>.zhp.skhcard,html body #tavPg.skB.skF .zme-hero .zhp.skhcard{width:150px!important}
+html body #tavPg.skB.skF .zkeep>.zhp.skhcard .av,html body #tavPg.skB.skF .zme-hero .zhp.skhcard .av{width:110px!important;height:110px!important}
+html body #tavPg.skB.skF .zme-hero{top:calc(50% + 40px)!important}
+html body #tavPg.skB.skF .zkeep>.zhp.skhcard{top:calc(50% - 300px)!important;left:46px!important}
+@media (max-height:500px){
+html body #tavPg.skB .skhcard{width:74px!important;padding:4px 4px 6px!important;border-radius:9px;box-shadow:0 0 0 1.5px #1a0c07,0 0 0 3px #e0896f,0 0 0 4.5px #1a0c07,0 0 0 6px var(--hc)!important}
+html body #tavPg.skB .skhcard:before{left:4px;right:4px;top:4px;bottom:6px;border-radius:6px}html body #tavPg.skB .skhcard:after{display:none}
+html body #tavPg.skB .skhcard .av,html body #tavPg.skB.skF .zkeep>.zhp.skhcard .av,html body #tavPg.skB.skF .zme-hero .zhp.skhcard .av{width:56px!important;height:56px!important;margin-top:2px;box-shadow:0 0 0 2px #f3ead8,0 0 0 3.5px #1a0c07!important}
+html body #tavPg.skB.skF .zkeep>.zhp.skhcard,html body #tavPg.skB.skF .zme-hero .zhp.skhcard{width:74px!important}
+html body #tavPg.skB .skhcard .skrib{display:block!important;font-size:7px!important;padding:2px 4px!important;margin-top:-4px!important}
+html body #tavPg.skB .skhcard em{right:-14px!important;top:-8px!important}html body #tavPg.skB .skhcard .skarm{right:-14px!important;top:16px!important}
+html body #tavPg.skB.skF .zkeep>.zhp.skhcard{top:50px!important;left:12px!important}html body #tavPg.skB.skF .zme-hero{top:auto!important;bottom:12px!important}
+}
+/* hand is always visible: bought cards no longer hide under the screen edge */
+html body #tavPg.skB .zhand{bottom:-6px!important}
+@media (max-height:500px){html body #tavPg.skB .zhand{bottom:-30px!important;z-index:9}html body #tavPg.skB .zhand .zc:hover,html body #tavPg.skB .zhand .zc.sel{transform:rotate(0) translateY(-44px)!important}}
 /*SK162CEND*/
 </style>
 </head>
@@ -10529,7 +10555,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.162.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.163.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -12789,6 +12815,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.163.0',d:'29.11.2026',uk:['Таверна: твій герой тепер у рамці-картці, як на екрані вибору','Рука з купленими картами завжди видна, навіть на телефоні'],en:['Tavern: your hero now sits in a card frame, like on the pick screen','The hand with bought cards is always visible, even on phones']},
 {v:'0.162.1',d:'29.11.2026',uk:['Таверна: у вітрині атака й серце всередині картки — більше не налазять на сусідів','Напис «Перемога/Поразка/Нічия» вміщається в печатку'],en:['Tavern: shop attack and health sit inside the card, no more overlap','Victory/Defeat/Draw fits inside the seal']},
 {v:'0.162.0',d:'29.11.2026',uk:['Таверна: пошук гостей тепер за дубовим столом — гості сідають на місця, а корчмар ставить печатку «8/8 · Граємо»','Щит на картках у бою більше не овальний'],en:['Tavern: the search is now a long oak table — guests take their seats and the innkeeper stamps “8/8 · Let’s play”','The shield on battle cards is no longer oval']},
 {v:'0.161.0',d:'29.11.2026',uk:['Таверна: новий вибір героя — три картки корчмарів із силою, ціною й бронею; обраного скріплює печатка «Обрано»'],en:['Tavern: new hero pick — three innkeeper cards with power, cost and armour; your choice gets a “Chosen” wax seal']},
@@ -17800,7 +17827,7 @@ window.addEventListener('resize',()=>{ try{ if(TV && $('tavPg')){ clearTimeout(w
  const _fe=tvFxEl; tvFxEl=function(el,kind,txt){ try{ if(kind==='hit'&&el&&txt&&txt!=='0'){ const u=unitById(el.dataset&&el.dataset.id); if(u) logHit(u.n+' '+txt); } }catch(e){} return _fe.apply(this,arguments); };
  const _fx=tvFx; tvFx=function(u,kind){ try{ if(kind==='death'&&u&&TV&&TV.phase==='fight') logHit(u.n+' '+L('гине','falls')); }catch(e){} return _fx.apply(this,arguments); };
  // ---------- hero seal (me + rival in fight)
- function seals(){ const pg=$('tavPg'); if(!pg) return; pg.querySelectorAll('.zme-hero .zhp,.skF .zkeep>.zhp').forEach(h=>h.classList.add('skseal')); pg.querySelectorAll('.skH .zkeep>.zhp').forEach(h=>h.classList.remove('skseal')); }
+ function seals(){ const pg=$('tavPg'); if(!pg) return; pg.querySelectorAll('.zme-hero .zhp,.skF .zkeep>.zhp').forEach(h=>h.classList.add('skhcard')); pg.querySelectorAll('.skH .zkeep>.zhp').forEach(h=>h.classList.remove('skhcard')); }
  // ---------- round result: receipt + wax seal
  const mo=new MutationObserver(ms=>{ ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType!==1) return;
   if(n.classList&&n.classList.contains('zres')&&!n.dataset.sk){ n.dataset.sk=1; const b=n.querySelector('.zrb'); if(!b) return; const h=b.querySelector('h2'), p=b.querySelector('p');
