@@ -10587,7 +10587,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.167.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.167.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -12847,7 +12847,8 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
-{v:'0.167.0',d:'02.12.2026',uk:['Таверна: троє нових героїв — Шахрай з кубиками (★3, Шулери), Лірник (★2, нейтральний) і Варенична майстриня (★5, Кухня)','Балансний патч: 12 героїв сильніші, 7 найсильніших трохи слабші'],en:['Tavern: three new heroes — Dice hustler (★3, Sharps), Lyre player (★2, neutral) and Dumpling master (★5, Kitchen)','Balance patch: 12 heroes stronger, the 7 strongest a bit weaker']},
+{v:'0.167.1',d:'29.11.2026',uk:['Таверна: три однакові герої завжди складаються в золотого — навіть якщо копії прийшли від Дзеркальника, заклинання «Дзеркало» чи відкриття','Золото понад межу більше не згорає: кубики, продаж, монетка й інші нагороди при повному гаманці переходять на наступний хід','Коли грає радіо, звуки таверни тихіші'],en:['Tavern: three copies of a hero always merge into a golden one — even when they came from the Mirror maker, the Mirror spell or a discover','Gold over the cap is no longer lost: dice, selling, the coin and other rewards on a full purse carry over to the next turn','With the radio on, Tavern sounds are quieter']},
+{v:'0.167.0',d:'29.11.2026',uk:['Таверна: троє нових героїв — Шахрай з кубиками (★3, Шулери), Лірник (★2, нейтральний) і Варенична майстриня (★5, Кухня)','Балансний патч: 12 героїв сильніші, 7 найсильніших трохи слабші'],en:['Tavern: three new heroes — Dice hustler (★3, Sharps), Lyre player (★2, neutral) and Dumpling master (★5, Kitchen)','Balance patch: 12 heroes stronger, the 7 strongest a bit weaker']},
 {v:'0.166.0',d:'29.11.2026',uk:['Таверна: замість терезів — шанс на перемогу, як у нардах. Гра розігрує бій 300 разів після кожного удару й показує відсотки та графік','Золото показує свою справжню межу (зі Скарбничкою — / 11) і золото, яке прийде наступного ходу','Наведи (або затримай палець) на свого героя, здоров’я, броню, золото чи кнопки — з’явиться підказка, що це'],en:['Tavern: the scales became a chance to win, like in nardy — the fight is replayed 300 times after every strike, with percentages and a chart','Gold shows its real cap (with the Piggy bank — / 11) and the gold coming next turn','Hover (or hold a finger) on your hero, health, armour, gold or buttons to see what they mean']},
 {v:'0.165.0',d:'29.11.2026',uk:['Таверна: балансний патч — 22 героям додали атаки чи здоров’я; Власник кальянної, Баронеса, Олігарх, Міксолог і Бандуристка ростять стіл повільніше','Шулери б’ють удвічі на 4–6 (було 5–6)','Точило тепер 2 золота (★2), Весілля — 5 золота','Кальянний дим можна кинути на будь-якого героя','Розвідка тепер справді відкриває вибір, а відкриття більше не зникає, коли спрацьовує інший ефект'],en:['Tavern: balance patch — 22 heroes got more attack or health; Hookah owner, Baroness, Tycoon, Mixologist and Bandura player grow the table slower','Sharps hit double on 4–6 (was 5–6)','Whetstone now costs 2 (★2), Wedding costs 5','Hookah smoke can be dropped on any hero','Scouting really opens the choice now, and a discover no longer vanishes when another effect fires']},
 {v:'0.164.0',d:'29.11.2026',uk:['Таверна: великий балансний патч — у кожної фракції тепер дві легенди ★6, їх дають «Розкопки» з трійки ★5','36 нових героїв і 6 нових заклинань','Боти грають по-справжньому: збирають фракцію, крутять вітрину заради трійок, морозять, ставлять героїв у правильному порядку й користуються силами','Події в корчмі прибрано'],en:['Tavern: a big balance patch — every faction now has two ★6 legends from the ★5 «Excavation»','36 new heroes and 6 new spells','Bots really play now: they build a faction, roll for triples, freeze, order their table and use their powers','Tavern events removed']},
@@ -16948,7 +16949,7 @@ function tvDiscover(tier){ const pg=$('tavPg'); const L=Array.from({length:3},()
 // ---- actions
 function tvBuy(i){ if(TV.phase!=='hire') return; const u=TV.shop[i]; if(!u) return; const cost=tvCost(u); if(TV.gold<cost){ toast(tvT('poor')); return; } if(TV.hand.length>=10){ toast(tvT('hand')); return; }
   TV.shop.splice(i,1); TV.gold-=cost; if(!u.sp&&!u.free) TV.boughtThis=true; delete u.free; TV.hand.push(u); TV.pick=null; tvSnd('buy'); tvTriple(u); tvPaint(); }
-function tvSell(i){ const u=TV.band[i]; if(!u) return; TV.band.splice(i,1); TV.gold=Math.min(10,TV.gold+1); TV.pick=null; tvSnd('sell'); tvPaint(); }
+function tvSell(i){ const u=TV.band[i]; if(!u) return; TV.band.splice(i,1); tvGain(1); TV.pick=null; tvSnd('sell'); tvPaint(); }
 function tvMove(i,j){ if(j<0||j>=TV.band.length) return; const u=TV.band.splice(i,1)[0]; TV.band.splice(j,0,u); if(TV.pick&&TV.pick.src==='band') TV.pick.i=j; tvSnd('roll'); tvPaint(); }
 function tvUp(){ if(TV.tier>=5||TV.gold<TV.upCost) return; TV.gold-=TV.upCost; TV.tier++; TV.upCost=[0,0,7,8,9,99][TV.tier]; tvSnd('up'); tvRoll(); TV.pick=null; tvPaint(tvT('tier',{n:TV.tier}),1); const k=document.querySelector('#tavPg .zkeep .zhp'); if(k){ k.classList.add('fx-up'); } }
 function tvReroll(){ const free=TV.hero&&TV.hero.k==='vlad'&&!TV.powerUsed; if(!free&&TV.gold<1) return; if(free) TV.powerUsed=true; else TV.gold--; TV.frozen=false; TV.pick=null; tvRoll(); tvSnd('dice'); tvPaint(); document.querySelectorAll('#tavPg .zop .zu').forEach((e,i)=>{ e.style.animationDelay=(i*50)+'ms'; e.classList.add('fx-deal'); }); }
@@ -16966,17 +16967,17 @@ function tvPlay(i,at){ if(TV.phase!=='hire') return; const u=TV.hand[i]; if(!u) 
   if(u.k==='liza'){ const o=B.filter(x=>x!==u&&!x.sh); for(let k=0;k<gm&&o.length;k++){ const x=o.splice(Math.floor(Math.random()*o.length),1)[0]; x.sh=true; fx.push([x,'shield','◈']); } fx.push([u,'cry']); }
   tvSnd(fx.some(f=>f[1]==='cry')?'cry':'play'); tvPaint(); const e=tvEl(u); if(e) e.classList.add('fx-land'); tvFxList(fx,150); }
 function tvCast(s){ const B=TV.band, fx=[];
-  if(s.k==='coin'){ TV.gold=Math.min(10,TV.gold+1); tvSnd('gold'); }
+  if(s.k==='coin'){ tvGain(1); tvSnd('gold'); }
   if(s.k==='toast'){ B.forEach(x=>{ x.h++; fx.push([x,'buff','+1♥']); }); }
   if(s.k==='shot' && B.length){ const x=tvRand(B); x.a+=2; x.h+=2; fx.push([x,'buff','+2/+2']); }
   if(s.k==='shieldS' && B.length){ B[0].sh=true; fx.push([B[0],'shield','◈']); }
   if(s.k==='feast'){ B.forEach(x=>{ x.a++; x.h++; fx.push([x,'buff','+1/+1']); }); }
-  if(s.k==='luck'){ const r=1+Math.floor(Math.random()*6); TV.gold=Math.min(10,TV.gold+Math.floor(r/2)); toast('🎲 '+r+' → +'+Math.floor(r/2)); tvSnd('gold'); }
+  if(s.k==='luck'){ const r=1+Math.floor(Math.random()*6); tvGain(Math.floor(r/2)); toast('🎲 '+r+' → +'+Math.floor(r/2)); tvSnd('gold'); }
   if(fx.length) tvSnd('buff'); tvPaint(); tvFxList(fx,90); }
 function tvPower(){ const h=TV.hero; if(!h||TV.phase!=='hire') return; if(h.cost==null){ toast(h.p); return; } if(TV.powerUsed){ toast(tvT('used')); return; } if(TV.gold<h.cost){ toast(tvT('poor')); return; }
   if(h.k==='vlad'){ tvReroll(); return; }
   const fx=[]; if(h.k==='liza'){ if(!TV.band.length){ toast(h.p); return; } const x=tvRand(TV.band); x.a++; x.h+=2; fx.push([x,'buff','+1/+2']); }
-  if(h.k==='cheat'){ const r=1+Math.floor(Math.random()*6); if(r>=4) TV.gold=Math.min(10,TV.gold+2); toast('🎲 '+r+(r>=4?' → +2':'')); tvSnd('dice'); }
+  if(h.k==='cheat'){ const r=1+Math.floor(Math.random()*6); if(r>=4) tvGain(2); toast('🎲 '+r+(r>=4?' → +2':'')); tvSnd('dice'); }
   if(h.k==='khan'){ const x=TV.band[0]; if(!x){ toast(h.p); return; } if(!x.kw.includes('taunt')) x.kw.push('taunt'); x.h+=2; fx.push([x,'shield','⛨+2']); }
   TV.gold-=h.cost; TV.powerUsed=true; tvSnd('cry'); tvPaint(); const pw=document.querySelector('#tavPg .zpow'); if(pw) pw.classList.add('fx-pow'); tvFxList(fx,90); }
 function tvPeek(p,row){ const old=document.querySelector('#tavPg .zpeek'); if(old){ const same=old._p===p; old.remove(); if(same) return; } const box=sH('div','zpeek'); box._p=p; box.appendChild(sH('b',null,p.n+' · ★'+(p.tier||1))); const r=sH('div','r');
@@ -17180,7 +17181,7 @@ window.addEventListener('resize',()=>{ try{ if(TV && $('tavPg')){ clearTimeout(w
 
  // ---- hero powers that changed
  const _pow=tvPower; tvPower=function(){ const h=TV&&TV.hero; if(h&&TV.phase==='hire'&&!TV.powerUsed&&(h.k==='cheat'||h.k==='khan')){ if(TV.gold<h.cost){ toast(tvT('poor')); return; }
-   if(h.k==='cheat'){ const r=1+Math.floor(Math.random()*6), g=r<=2?1:r<=4?2:3; TV.gold=Math.min(10,TV.gold-h.cost+g); TV.powerUsed=true; toast('🎲 '+r+' → +'+g); tvSnd('dice'); setTimeout(()=>tvSnd('gold'),180); tvPaint(); return; }
+   if(h.k==='cheat'){ const r=1+Math.floor(Math.random()*6), g=r<=2?1:r<=4?2:3; TV.gold-=h.cost; tvGain(g); TV.powerUsed=true; toast('🎲 '+r+' → +'+g); tvSnd('dice'); setTimeout(()=>tvSnd('gold'),180); tvPaint(); return; }
    if(h.k==='khan'){ const x=TV.band[0]; if(!x){ toast(h.p); return; } if(!x.kw.includes('taunt')) x.kw.push('taunt'); x.h+=3; TV.gold-=h.cost; TV.powerUsed=true; tvSnd('cry'); tvPaint(); tvFxList([[x,'shield','⛨+3']],90); return; } }
   return _pow.apply(this,arguments); };
 
@@ -17294,7 +17295,7 @@ window.addEventListener('resize',()=>{ try{ if(TV && $('tavPg')){ clearTimeout(w
  const tradersOf=B=>B.filter(x=>x.f==='trade');
  // selling: Reseller gold, the Bazaar bonus, Jewelers
  const _sl=tvSell; tvSell=function(i){ const u=TV&&TV.band[i]; const g0=TV?TV.gold:0; _sl.apply(this,arguments); if(!u||!TV||TV.band.includes(u)) return; const fx=[];
-  if(u.k==='resell'){ TV.gold=Math.min(10,TV.gold+u.g); setTimeout(()=>tvSnd('gold'),120); }
+  if(u.k==='resell'){ tvGain(u.g); setTimeout(()=>tvSnd('gold'),120); }
   tradersOf(TV.band).forEach(x=>{ x.a++; x.h++; fx.push([x,'buff','+1/+1']); });
   TV.band.filter(x=>x.k==='jewel').forEach(j=>{ for(let k=0;k<j.g;k++){ const T=tradersOf(TV.band); if(!T.length) break; const x=tvRand(T); x.a+=2; x.h+=2; fx.push([j,'cry']); fx.push([x,'buff','+2/+2']); } });
   if(fx.length||u.k==='resell'){ tvPaint(); tvFxList(fx,120); } };
@@ -17451,11 +17452,11 @@ window.addEventListener('resize',()=>{ try{ if(TV && $('tavPg')){ clearTimeout(w
    setTimeout(()=>{ o.classList.add('out'); setTimeout(()=>{ o.remove(); tvPaint(); if(TV&&TV._luckDisc){ const tr=TV._luckDisc; TV._luckDisc=0; tvDiscover(tr); } if(TV&&TV._luckFx){ tvFxList(TV._luckFx,110); TV._luckFx=null; } },350); },1500); },900); };
  function luckApply(a,c){ const B=TV.band, fx=[]; let msg; const s=a+c;
   if((a===6&&c===5)||(a===5&&c===6)){ B.forEach(x=>{ x.a++; x.h++; fx.push([x,'buff','+1/+1']); }); msg=tx('sb'); }
-  else if(a===c){ TV.gold=Math.min(10+(TV.gb||0),TV.gold+1); TV._luckDisc=Math.min(5,TV.tier); msg=tx('dbl'); }
-  else if(s<=4){ TV.gold=Math.min(10+(TV.gb||0),TV.gold+1); msg=tx('d2'); }
-  else if(s<=7){ if(B.length){ const x=tvRand(B); x.a++; x.h++; fx.push([x,'buff','+1/+1']); } else TV.gold=Math.min(10,TV.gold+1); msg=tx('d5'); }
+  else if(a===c){ tvGain(1); TV._luckDisc=Math.min(5,TV.tier); msg=tx('dbl'); }
+  else if(s<=4){ tvGain(1); msg=tx('d2'); }
+  else if(s<=7){ if(B.length){ const x=tvRand(B); x.a++; x.h++; fx.push([x,'buff','+1/+1']); } else tvGain(1); msg=tx('d5'); }
   else if(s<=9){ TV.freeRe=(TV.freeRe||0)+1; msg=tx('d8'); }
-  else { if(TV.hand.length<10){ TV.hand.push(tvMkS(tvRand(TV_S.filter(x=>x[0]!=='coin'&&x[4]<=TV.tier)))); msg=tx('d10'); } else { TV.gold=Math.min(10,TV.gold+1); msg=tx('full')+' · '+tx('d2'); } }
+  else { if(TV.hand.length<10){ TV.hand.push(tvMkS(tvRand(TV_S.filter(x=>x[0]!=='coin'&&x[4]<=TV.tier)))); msg=tx('d10'); } else { tvGain(1); msg=tx('full')+' · '+tx('d2'); } }
   const sixes=(a===6)+(c===6); const sh=B.filter(x=>x.f==='sharp'); for(let k=0;k<sixes&&sh.length;k++){ const x=tvRand(sh); x.a++; x.h++; fx.push([x,'buff','🎲+1/+1']); if(k===0) msg+=' · '+tx('six'); }
   TV._luckFx=fx; return msg; }
  // bots get their own luck: a small random growth
@@ -17479,7 +17480,7 @@ window.addEventListener('resize',()=>{ try{ if(TV && $('tavPg')){ clearTimeout(w
    if((f[0]==='buff'||f[0]==='wall'||f[0]==='all')&&!B.length){ toast(h.p); return; }
    if(f[0]==='spell'&&TV.hand.length>=10){ toast(tvT('hand')); return; }
    TV.gold-=f[1]; TV.powerUsed=true;
-   if(f[0]==='gold'){ TV.gold=Math.min(10+(TV.gb||0),TV.gold+2); tvSnd('gold'); }
+   if(f[0]==='gold'){ tvGain(2); tvSnd('gold'); }
    if(f[0]==='buff'){ const x=tvRand(B); x.a+=2; x.h+=2; fx.push([x,'buff','+2/+2']); }
    if(f[0]==='spell'){ TV.hand.push(tvMkS(tvRand(TV_S.filter(x=>x[0]!=='coin'&&x[4]<=TV.tier)))); }
    if(f[0]==='wall'){ const x=B[0]; if(!x.kw.includes('taunt')) x.kw.push('taunt'); x.sh=true; fx.push([x,'shield','⛨◈']); }
@@ -17505,7 +17506,7 @@ window.addEventListener('resize',()=>{ try{ if(TV && $('tavPg')){ clearTimeout(w
 
 /* 0.150.2: sell straight from the hand; side rails for opponents (left) and the timer (right) */
 (function(){ const SX={uk:'Продати з руки · +1',en:'Sell from hand · +1'};
- window.tvSellHand=function(i){ if(!TV||TV.phase!=='hire') return; const u=TV.hand[i]; if(!u) return; TV.hand.splice(i,1); if(!u.sp){ TV.gold=Math.min(10+(TV.gb||0),TV.gold+1); try{ if(TV.pool&&TV.pool[u.k]!=null) TV.pool[u.k]+=(u.g>1?3:1); }catch(e){} }
+ window.tvSellHand=function(i){ if(!TV||TV.phase!=='hire') return; const u=TV.hand[i]; if(!u) return; TV.hand.splice(i,1); if(!u.sp){ tvGain(1); try{ if(TV.pool&&TV.pool[u.k]!=null) TV.pool[u.k]+=(u.g>1?3:1); }catch(e){} }
   TV.pick=null; tvSnd('sell'); try{ const fx=[]; TV.band.filter(x=>x.f==='trade').forEach(x=>{ x.a++; x.h++; fx.push([x,'buff','+1/+1']); }); tvPaint(); tvFxList(fx,110); }catch(e){ tvPaint(); } };
  document.addEventListener('pointerup',e=>{ const pg=document.getElementById('tavPg'); if(!pg||!TV||TV.phase!=='hire') return; const g=document.querySelector('#tavPg .zghost.zc'); const src=document.querySelector('#tavPg .zhand .zc.dragging'); if(!g||!src) return;
   const z=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.dataset&&x.dataset.zone==='shop'); if(!z) return; const i=+src.dataset.i; setTimeout(()=>tvSellHand(i),0); },true);
@@ -17557,7 +17558,7 @@ window.addEventListener('resize',()=>{ try{ if(TV && $('tavPg')){ clearTimeout(w
  function load(){ if(loading) return; loading=true; const c=ctx(); if(!c) return; const names=new Set(['swing','big']); Object.values(MAP).forEach(a=>a.forEach(n=>names.add(n)));
   names.forEach(n=>{ fetch('sfx/tav/'+n+'.mp3').then(r=>r.arrayBuffer()).then(a=>c.decodeAudioData(a)).then(b=>{ B[n]=b; }).catch(()=>{}); }); }
  window.tvPlayS=function(n,v){ try{ if(typeof sfxMute!=='undefined'&&sfxMute) return false; if(!prefs.sound) return false; }catch(e){} const c=ctx(); if(!c||!B[n]) return false; if(c.state==='suspended') c.resume();
-  const s=c.createBufferSource(); s.buffer=B[n]; s.playbackRate.value=.94+Math.random()*.12; const g=c.createGain(); g.gain.value=(v==null?(VOL[n]||.7):v); s.connect(g); g.connect(c.destination); s.start(); return true; };
+  const s=c.createBufferSource(); s.buffer=B[n]; s.playbackRate.value=.94+Math.random()*.12; const g=c.createGain(); g.gain.value=(v==null?(VOL[n]||.7):v)*(window.tvDuck?tvDuck():1); s.connect(g); g.connect(c.destination); s.start(); return true; };
  const _snd=tvSnd; tvSnd=function(kind){ load(); const L=MAP[kind]; if(L){ if(kind==='death'){ if(tvPlayS('death')){ setTimeout(()=>tvPlayS('shatter',.45),90); return; } } else if(tvPlayS(L[Math.floor(Math.random()*L.length)])) return; } return _snd.apply(this,arguments); };
  // play the swing when a hero lunges
  const swObs=new MutationObserver(ms=>{ for(const m of ms){ const t=m.target; if(t.classList&&t.classList.contains('lunge')&&!(m.oldValue||'').includes('lunge')) tvPlayS('swing'); } }); let swOn=null; setInterval(()=>{ const pg=document.getElementById('tavPg'); if(pg!==swOn){ swObs.disconnect(); swOn=pg; if(pg) swObs.observe(pg,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true}); } },500);
@@ -17750,7 +17751,7 @@ window.addEventListener('resize',()=>{ try{ if(TV && $('tavPg')){ clearTimeout(w
 (function(){
  const RX={uk:{ready:'Готово ▶',evT:'Подія в корчмі',evP:'Обери одне — до кінця гри цього не буде знову'},en:{ready:'Ready ▶',evT:'A tavern event',evP:'Pick one'}};
  const tx=k=>RX[lang==='en'?'en':'uk'][k];
- const EV=[['gold','💰','Щедрий гість','+3 золота зараз','+3 gold now',B=>{ TV.gold=Math.min(10+(TV.gb||0)+3,TV.gold+3); }],
+ const EV=[['gold','💰','Щедрий гість','+3 золота зараз','+3 gold now',B=>{ tvGain(3); }],
   ['feast','🍖','Застілля','Усім на столі +1/+1','Whole table +1/+1',B=>B.forEach(x=>{x.a++;x.h++;})],
   ['tier','⭐','Ремонт корчми','Підвищення таверни дешевше на 3','Tavern upgrade 3 cheaper',B=>{ TV.upCost=Math.max(0,TV.upCost-3); }],
   ['spells','📜','Мандрівний чаклун','2 випадкові заклинання в руку','2 random spells to your hand',B=>{ for(let k=0;k<2&&TV.hand.length<10;k++) TV.hand.push(tvMkS(tvRand(TV_S.filter(x=>x[0]!=='coin'&&x[4]<=TV.tier)))); }],
@@ -18020,7 +18021,7 @@ window.addEventListener('resize',()=>{ try{ if(TV && $('tavPg')){ clearTimeout(w
  const _pl=tvPlay; tvPlay=function(i,at,slot){ const u=TV&&TV.hand[i]; _pl.apply(this,arguments); if(!u||u.sp||!TV.band.includes(u)) return; const B=TV.band, j=B.indexOf(u), g=u.g, fx=[];
   if(u.k==='coal'){ const x=B.find(y=>y.f==='hook'&&y!==u)||u; buf(x,2*g,2*g,fx); }
   if(u.k==='rookie') [B[j-1],B[j+1]].forEach(x=>{ if(x) buf(x,g,0,fx,'+'+g+'⚔'); });
-  if(u.k==='pickp'){ TV.gold=Math.min(10+(TV.gb||0),TV.gold+g); tvSnd('gold'); fx.push([u,'cry','+'+g+'🪙']); }
+  if(u.k==='pickp'){ tvGain(g); tvSnd('gold'); fx.push([u,'cry','+'+g+'🪙']); }
   if(u.k==='waiter'){ const x=B.find(y=>y!==u); if(x) buf(x,g,2*g,fx); }
   if(u.k==='gypsy') for(let k=0;k<g&&TV.hand.length<10;k++) TV.hand.push(tvMkS(tvRand(TV_S.filter(x=>x[0]!=='coin'&&x[4]<=TV.tier))));
   if(fx.length||u.k==='gypsy'){ tvPaint(); fx.unshift([u,'cry']); tvFxList(fx,110); } };
@@ -18039,7 +18040,7 @@ window.addEventListener('resize',()=>{ try{ if(TV && $('tavPg')){ clearTimeout(w
   TV.band.filter(x=>x.k==='usurer').forEach(z=>{ TV.band.forEach(x=>buf(x,z.g,z.g,fx)); fx.push([z,'cry']); });
   if(fx.length){ tvPaint(); tvFxList(fx,90); } };
  // gold promised for the next turn (Merchant, Beggar, Tips)
- const _hs=tvHireStart; tvHireStart=function(){ const r=_hs.apply(this,arguments); try{ if(TV&&TV.nextGold&&TV.round>1){ TV.gold=Math.min(10+(TV.gb||0),TV.gold+TV.nextGold); TV.nextGold=0; } }catch(e){} return r; };
+ const _hs=tvHireStart; tvHireStart=function(){ const r=_hs.apply(this,arguments); try{ if(TV&&TV.nextGold&&TV.round>1){ TV.gold+=TV.nextGold; TV.nextGold=0; } }catch(e){} return r; };
 
  // ---------- new spells ----------
  TV_S.push(['barrel','Бочка пива','Beer barrel',3,2,'Героям твоєї найчисленнішої фракції +2/+2','Heroes of your biggest faction +2/+2'],
@@ -18113,8 +18114,8 @@ window.addEventListener('resize',()=>{ try{ if(TV && $('tavPg')){ clearTimeout(w
   // powers that pay off first
   if(h==='cheat'||h==='thief') pw(); if(h==='fort'&&TV.fp&&['gold','free'].includes(TV.fp[0])) pw();
   if(h==='dicer'&&TV.gold>=1){ TV.gold--; TV.powerUsed=true; const a=1+Math.floor(Math.random()*6), c=1+Math.floor(Math.random()*6), s=a+c, cap=10+(TV.gb||0);
-   if((a===6&&c===5)||(a===5&&c===6)) TV.band.forEach(x=>{x.a++;x.h++;}); else if(a===c){ TV.gold=Math.min(cap,TV.gold+1); TV.hand.push(...tvDiscList(Math.min(5,TV.tier)).slice(0,1)); }
-   else if(s<=4) TV.gold=Math.min(cap,TV.gold+1); else if(s<=7){ if(TV.band.length){ const x=tvRand(TV.band); x.a++; x.h++; } } else if(s<=9) TV.freeRe=(TV.freeRe||0)+1; else if(TV.hand.length<10) TV.hand.push(tvMkS(tvRand(TV_S.filter(x=>x[0]!=='coin'&&x[4]<=TV.tier)))); }
+   if((a===6&&c===5)||(a===5&&c===6)) TV.band.forEach(x=>{x.a++;x.h++;}); else if(a===c){ tvGain(1); TV.hand.push(...tvDiscList(Math.min(5,TV.tier)).slice(0,1)); }
+   else if(s<=4) tvGain(1); else if(s<=7){ if(TV.band.length){ const x=tvRand(TV.band); x.a++; x.h++; } } else if(s<=9) TV.freeRe=(TV.freeRe||0)+1; else if(TV.hand.length<10) TV.hand.push(tvMkS(tvRand(TV_S.filter(x=>x[0]!=='coin'&&x[4]<=TV.tier)))); }
   playAll(b);
   // tavern tier: a steady curve, faster when healthy, never broke on a weak board
   const target=r<=1?1:r<=3?2:r<=5?3:r<=7?4:5; const weak=TV.band.length<Math.min(7,r+1);
@@ -18275,7 +18276,7 @@ window.addEventListener('resize',()=>{ try{ if(TV && $('tavPg')){ clearTimeout(w
  const _p=tvPaint; tvPaint=function(){ hide(); const r=_p.apply(this,arguments); try{ const pg=$('tavPg'); if(pg&&TV&&TV.phase==='hire'){
    const mh=pg.querySelector('.zme-hero'); if(mh){ const av=mh.querySelector('.av'); bind(av||mh,'hero'); bind(mh.querySelector('em'),'hp'); bind(mh.querySelector('.skarm'),'arm'); }
    const ks=pg.querySelectorAll('.zkeep .zk'); bind(ks[0],'up'); bind(ks[1],'re'); bind(ks[2],'frz'); bind(pg.querySelector('.zpow'),'pow');
-   const g=pg.querySelector('.zgold'); if(g){ bind(g,'gold'); const gb=TV.gb||0, mx=10+gb; const b=g.querySelector('b'); if(b) b.dataset.max=mx; const pips=g.querySelector('.pips'); if(pips){ while(pips.children.length<mx){ pips.appendChild(sH('i',pips.children.length<TV.gold?'on':'')); } }
+   const g=pg.querySelector('.zgold'); if(g){ bind(g,'gold'); const gb=TV.gb||0, mx=Math.max(10+gb,TV.gold); const b=g.querySelector('b'); if(b) b.dataset.max=mx; const pips=g.querySelector('.pips'); if(pips){ while(pips.children.length<mx){ pips.appendChild(sH('i',pips.children.length<TV.gold?'on':'')); } }
     const ng=TV.nextGold||0; let c=g.querySelector('.zgnext'); if(ng>0){ if(!c){ c=sH('span','zgnext'); g.appendChild(c); } c.textContent='+'+ng+' '+L('наступного ходу','next turn'); } else if(c) c.remove(); } } }catch(e){} return r; };
 })();
 /*SK166JEND*/
@@ -18300,6 +18301,20 @@ window.addEventListener('resize',()=>{ try{ if(TV && $('tavPg')){ clearTimeout(w
  const _eot=tvEot; tvEot=function(B){ const fx=_eot.apply(this,arguments)||[]; try{ B.forEach((u,j)=>{ if(u.k==='lirnyk'&&B[j-1]){ B[j-1].a+=u.g; B[j-1].h+=u.g; fx.push([B[j-1],'buff','+'+u.g+'/+'+u.g]); fx.push([u,'eot']); } }); }catch(e){} return fx; };
 })();
 /*SK167JEND*/
+/*SK1671J*//* 0.167.1 Таверна: трійки з копій, золото понад межу переходить на наступний хід, тиша гри під радіо */
+(function(){
+ // gold above the cap is not lost: it waits for the next turn
+ window.tvGain=function(n){ if(!TV||!(n>0)) return; const cap=10+(TV.gb||0); const now=Math.max(0,Math.min(n,cap-TV.gold)); TV.gold+=now; if(n>now){ TV.nextGold=(TV.nextGold||0)+(n-now); try{ if(TV.phase==='hire'&&$('tavPg')) toast(tvL('Скарбничка повна — +'+(n-now)+' 🪙 наступного ходу','Purse full — +'+(n-now)+' 🪙 next turn')); }catch(e){} } };
+ // three copies (from the Mirror maker, the Mirror spell, a discover, a theft) always merge into a golden hero
+ let busy=false;
+ window.tvTripleScan=function(){ if(busy||!TV) return false; busy=true; let any=false; try{ for(let n=0;n<4;n++){ const c={}; TV.band.concat(TV.hand).forEach(x=>{ if(!x.sp&&x.g===1&&x.k!=='ap'&&!x.tok) (c[x.k]=c[x.k]||[]).push(x); }); const k=Object.keys(c).find(k=>c[k].length>=3); if(!k) break; tvTriple(c[k][2]); any=true; } }catch(e){} busy=false; return any; };
+ const after=f=>function(){ const r=f.apply(this,arguments); try{ if(TV&&TV.phase==='hire'&&tvTripleScan()) tvPaint(); }catch(e){} return r; };
+ tvPower=after(tvPower); tvCast=after(tvCast); tvPlay=after(tvPlay);
+ const _p=tvPaint; tvPaint=function(){ try{ if(TV&&TV.phase==='hire') tvTripleScan(); }catch(e){} return _p.apply(this,arguments); };
+ // the radio is on: the Tavern's own sounds step back
+ window.tvDuck=function(){ try{ return (typeof radOn!=='undefined'&&radOn&&radA&&!radA.paused)?.45:1; }catch(e){ return 1; } };
+})();
+/*SK1671JEND*/
 </script>
 </body>
 </html>
