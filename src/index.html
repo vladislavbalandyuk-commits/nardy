@@ -10809,7 +10809,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.169.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.169.2';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13069,6 +13069,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.169.2',d:'04.12.2026',uk:['Козел: якщо ти зайшов або бив і тебе перебили — карти не скидаєш, а перебиваєш ще раз або кажеш «Пас»'],en:['Kozel: if you led or beat and got beaten, you don\'t throw cards — beat again or Pass']},
 {v:'0.169.1',d:'04.12.2026',uk:['Козел: карти тепер перетягуються з руки на стіл — так заходиш і б\'єш','Очки карти видно в кутку, навіть коли карти в руці перекриваються'],en:['Kozel: drag cards from your hand to the table to lead and beat','Card points now sit in the corner, visible even when cards overlap in hand']},
 {v:'0.169.0',d:'04.12.2026',uk:['Новий режим «Козел» — могилівська карткова гра на 36 карт, на 2, 3 або 4 гравці з ботами','На чотирьох граєте пара на пару, відбій партнерів рахується разом','Власна колода «Корчма · Класик»: карти нахиляються й блищать під курсором'],en:['New mode «Kozel» — a 36-card game from Mohyliv for 2, 3 or 4 players with bots','With four players you play two on two, partners share the pile','Our own «Korchma · Classic» deck: cards tilt and shine under the cursor']},
 {v:'0.168.2',d:'04.12.2026',uk:['Таверна: 5 нових заклинань — Пиріг, Ріг збору, Мішечок кісток, Черпак борщу і Гетьманська булава','Ребаланс заклинань: Ярмарок тепер дає 2 оновлення; Книга рецептів і Скарбничка — 3 золота, Дзеркало — 4, Розвідка — 5, Отруйна настоянка — з ★3'],en:['Tavern: 5 new spells — Pie, War horn, Bag of dice, Borscht ladle and Hetman’s mace','Spell rebalance: the Fair now gives 2 refreshes; Recipe book and Piggy bank cost 3, Mirror 4, Scouting 5, Poison tincture from ★3']},
@@ -18723,7 +18724,7 @@ const TXT={
   howto:'Як грати',round:'Раунд {n}',trump:'Козир',trumpCh:'Козир змінився: {s}',inDeck:'у колоді {n}',to:'до 12',you:'Ти',partner:'партнер',
   cards:'{n} карт',cards1:'{n} карта',cards2:'{n} карти',pile:'відбій {n}',pileT:'Відбій · {n} оч',pileS:'{n} карт · стоп з 41',penS:'штраф {n}',
   lead:'Зайти',beat:'Перебити',disc:'Скинути {n}',stop:'Стоп-гра',hintLead:'Твій хід: перетягни карту на стіл. Кілька однієї масті — спершу торкнись їх.',hintLeadStop:'Можна зупинити гру — у тебе {w}.',
-  hintBeat:'{p} заходить ({c}) — перетягни на стіл, щоб перебити, або скинь {n}.',needN:'Треба {c} — торкнись ще, потім перетягни.',hintRe:'{p} перебив тебе — перетягни, щоб перебити ще раз, або скинь {n}.',hintCant:'Перебити нічим — торкнись {c} і натисни «Скинути».',
+  hintBeat:'{p} заходить ({c}) — перетягни на стіл, щоб перебити, або скинь {n}.',needN:'Треба {c} — торкнись ще, потім перетягни.',hintRe:'{p} перебив тебе — перетягни, щоб перебити ще раз, або пас.',pass:'Пас',hintCantP:'Тебе перебили, а бити нічим — тисни «Пас», карти лишаються в тебе.',hintCant:'Перебити нічим — торкнись {c} і натисни «Скинути».',
   hintWait:'Ходить {p}…',hintPick:'Обери {n} карт',sameSuit:'Заходити можна лише картами однієї масті',noBeat:'Ці карти не б\'ють',
   wentIn:'{p} заходить · {n}',beatL:'{p} перебив',discL:'{p} скинув {n}',wentInMe:'Ти заходиш · {n}',beatLMe:'Ти перебив',discLMe:'Ти скинув {n}',passL:'{p} пас',takes:'{p} забирає {v} оч',
   letter:'письмо',over40:'понад 40 у відбої',stopBy:'{p} зупиняє гру: {w}',
@@ -18731,7 +18732,7 @@ const TXT={
   rEnd:'Раунд {n}',rWin:'очок',rPen:'штраф',rTot:'всього',eggs:'Яйця! 60 на 60 — нічия, роздаємо ще раз.',next:'Наступний раунд',
   mEnd:'Козел — {p}!',mWin:'Перемога! Козлом став {p}.',mLose:'Ти козел цього разу 🐐',mLoseT:'Твоя пара — козли 🐐',mWinT:'Ваша пара виграла!',again:'Ще партію',exit:'До меню',
   sideYou:'Ти',sideUs:'Ми',sideThem:'Вони',pileOf:'Твій відбій',close:'Закрити',empty:'Поки порожньо',
-  rulesTxt:['Колода 36 карт: 6, 7, 8, 9, валет, дама, король, 10, туз — від молодшої до старшої.','Очки: валет 2, дама 3, король 4, десятка 10, туз 11. Всього в колоді 120.','Кожному роздають по 5 карт, нижня карта колоди відкривається — це козир.','Хто ходить, заходить однією або кількома картами однієї масті. Інші по черзі або перебивають усі ці карти, або скидають стільки ж карт сорочкою вгору.','Бити можна старшою картою тієї ж масті або козирем. Якщо тебе перебили, а ти можеш перебити ще раз — іде ще одне коло. Хто скинув, той з кола вже виходить.','Хто останній перебив, забирає всі карти собі у відбій. Масть його останньої карти стає новим козирем. Усі добирають до 5, і він ходить першим.','Стоп-гра: на своєму ході можна зупинити раунд, якщо на руці 5 карт однієї масті («письмо») або у відбої понад 40 очок. Хто зупинив, штрафу не отримує.','Штрафні за раунд: понад 60 очок — 0, 31–60 — +2, до 30 — +4, без жодної карти у відбої — +6. 60 на 60 — «яйця», нічия.','Гра йде до 12 штрафних. На чотирьох граєте парами: ти і гравець навпроти — одна команда, відбій рахується разом.'],
+  rulesTxt:['Колода 36 карт: 6, 7, 8, 9, валет, дама, король, 10, туз — від молодшої до старшої.','Очки: валет 2, дама 3, король 4, десятка 10, туз 11. Всього в колоді 120.','Кожному роздають по 5 карт, нижня карта колоди відкривається — це козир.','Хто ходить, заходить однією або кількома картами однієї масті. Інші по черзі або перебивають усі ці карти, або скидають стільки ж карт сорочкою вгору.','Бити можна старшою картою тієї ж масті або козирем. Якщо тебе перебили, а ти можеш перебити ще раз — іде ще одне коло; якщо ні — кажеш «пас», свої карти не скидаєш. Хто скинув або спасував, той з кола виходить.','Хто останній перебив, забирає всі карти собі у відбій. Масть його останньої карти стає новим козирем. Усі добирають до 5, і він ходить першим.','Стоп-гра: на своєму ході можна зупинити раунд, якщо на руці 5 карт однієї масті («письмо») або у відбої понад 40 очок. Хто зупинив, штрафу не отримує.','Штрафні за раунд: понад 60 очок — 0, 31–60 — +2, до 30 — +4, без жодної карти у відбої — +6. 60 на 60 — «яйця», нічия.','Гра йде до 12 штрафних. На чотирьох граєте парами: ти і гравець навпроти — одна команда, відбій рахується разом.'],
   back:'Назад',confirmExit:'Вийти з партії?',seats:'місця'},
  en:{title:'Kozel',sub:'Card game for 2–4 players',tag:'NEW',intro:'A classic 36-card game from Mohyliv. Win points into your pile — whoever collects 12 penalty points first is the goat.',
   players:'Players',p2:'Head to head',p3:'Every man for himself',p4:'Two on two',with:'Play with',bots:'Bots',friends:'Friends · soon',go:'Deal the cards',
@@ -18739,7 +18740,7 @@ const TXT={
   howto:'How to play',round:'Round {n}',trump:'Trump',trumpCh:'Trump changed: {s}',inDeck:'{n} in deck',to:'to 12',you:'You',partner:'partner',
   cards:'{n} cards',cards1:'{n} card',cards2:'{n} cards',pile:'pile {n}',pileT:'Pile · {n} pts',pileS:'{n} cards · stop at 41',penS:'penalty {n}',
   lead:'Lead',beat:'Beat',disc:'Throw {n}',stop:'Stop game',hintLead:'Your turn: drag a card to the table. Several of one suit — tap them first.',hintLeadStop:'You can stop the game — you have {w}.',
-  hintBeat:'{p} leads {c} — drag to the table to beat, or throw {n}.',needN:'You need {c} — tap more, then drag.',hintRe:'{p} beat you — drag to beat again, or throw {n}.',hintCant:'Nothing beats it — tap {c} and press Throw.',
+  hintBeat:'{p} leads {c} — drag to the table to beat, or throw {n}.',needN:'You need {c} — tap more, then drag.',hintRe:'{p} beat you — drag to beat again, or pass.',pass:'Pass',hintCantP:'You were beaten and have nothing to beat with — press Pass, you keep your cards.',hintCant:'Nothing beats it — tap {c} and press Throw.',
   hintWait:'{p} is playing…',hintPick:'Pick {n} cards',sameSuit:'You can only lead cards of one suit',noBeat:'These cards don\'t beat it',
   wentIn:'{p} leads · {n}',beatL:'{p} beat it',discL:'{p} threw {n}',wentInMe:'You lead · {n}',beatLMe:'You beat it',discLMe:'You threw {n}',passL:'{p} passed',takes:'{p} takes {v} pts',
   letter:'a letter',over40:'over 40 in the pile',stopBy:'{p} stops the game: {w}',
@@ -18747,7 +18748,7 @@ const TXT={
   rEnd:'Round {n}',rWin:'points',rPen:'penalty',rTot:'total',eggs:'Eggs! 60–60 is a draw, dealing again.',next:'Next round',
   mEnd:'The goat — {p}!',mWin:'You win! {p} is the goat.',mLose:'You are the goat this time 🐐',mLoseT:'Your pair are the goats 🐐',mWinT:'Your pair wins!',again:'Play again',exit:'To menu',
   sideYou:'You',sideUs:'Us',sideThem:'Them',pileOf:'Your pile',close:'Close',empty:'Empty for now',
-  rulesTxt:['A 36-card deck: 6, 7, 8, 9, jack, queen, king, 10, ace — lowest to highest.','Points: jack 2, queen 3, king 4, ten 10, ace 11. 120 in the whole deck.','Everyone gets 5 cards; the bottom card of the deck is turned up — that is the trump.','The player on turn leads one or several cards of one suit. The others in turn either beat all of them or throw the same number of cards face down.','Beat with a higher card of the same suit or with a trump. If you were beaten and can beat again, another circle goes. Whoever threw is out of the circle.','The last one to beat takes all the cards into their pile. The suit of their last card becomes the new trump. Everyone draws up to 5 and they lead.','Stop game: on your turn you can end the round with 5 cards of one suit in hand («a letter») or over 40 points in your pile. The stopper gets no penalty.','Penalty per round: over 60 points — 0, 31–60 — +2, 30 or less — +4, no cards in the pile — +6. 60–60 is «eggs», a draw.','Play to 12 penalty points. With four players you play in pairs: you and the player opposite are a team and share the pile.'],
+  rulesTxt:['A 36-card deck: 6, 7, 8, 9, jack, queen, king, 10, ace — lowest to highest.','Points: jack 2, queen 3, king 4, ten 10, ace 11. 120 in the whole deck.','Everyone gets 5 cards; the bottom card of the deck is turned up — that is the trump.','The player on turn leads one or several cards of one suit. The others in turn either beat all of them or throw the same number of cards face down.','Beat with a higher card of the same suit or with a trump. If you were beaten and can beat again, another circle goes; if not, you pass and keep your cards. Whoever threw or passed is out of the circle.','The last one to beat takes all the cards into their pile. The suit of their last card becomes the new trump. Everyone draws up to 5 and they lead.','Stop game: on your turn you can end the round with 5 cards of one suit in hand («a letter») or over 40 points in your pile. The stopper gets no penalty.','Penalty per round: over 60 points — 0, 31–60 — +2, 30 or less — +4, no cards in the pile — +6. 60–60 is «eggs», a draw.','Play to 12 penalty points. With four players you play in pairs: you and the player opposite are a team and share the pile.'],
   back:'Back',confirmExit:'Leave the game?',seats:'seats'}};
 const T=(k,o)=>{ let s=(TXT[isEn()?'en':'uk'][k]); if(s==null) s=k; if(o&&typeof s==='string') s=s.replace(/\{(\w+)\}/g,(m,x)=>o[x]!=null?o[x]:m); return s; };
 const nCards=n=>{ if(isEn()) return T(n===1?'cards1':'cards',{n}); const m=n%10,h=n%100; return T(m===1&&h!==11?'cards1':(m>=2&&m<=4&&(h<12||h>14))?'cards2':'cards',{n}); };
@@ -18822,6 +18823,7 @@ function act(p,kind,cards){ // kind: lead|beat|disc|stop
  takeCards(p,cards); K.pid=(K.pid||0)+1;
  if(kind==='lead'){ K.trick={lead:p,n:cards.length,plays:[{p,cards,kind:'lead',id:K.pid}],top:{p,cards},out:new Set()}; cards.forEach(c=>K.seen.add(c.id)); }
  else if(kind==='beat'){ const t=K.trick; const ord=cover(cards,t.top.cards,K.trump)||cards; t.plays.push({p,cards:ord,kind:'beat',id:K.pid,over:t.top.p}); t.top={p,cards:ord}; cards.forEach(c=>K.seen.add(c.id)); }
+ else if(kind==='pass'){ const t=K.trick; t.plays.push({p,cards:[],kind:'pass',id:K.pid}); t.out.add(p); }
  else { const t=K.trick; t.plays.push({p,cards,kind:'disc',id:K.pid}); t.out.add(p); }
  const q=trickNext(p); if(q<0){ K.turn=-1; K.resolving=true; } else K.turn=q; K.ui.sel.clear(); }
 function resolveTrick(){ const t=K.trick, w=t.top.p; const all=[]; t.plays.forEach(pl=>all.push(...pl.cards)); K.pl[w].pile.push(...all);
@@ -18862,7 +18864,8 @@ function botAnswer(p){ const P=K.pl[p], t=K.trick, tr=K.trump, n=t.n; const top=
    const ev=(1-pr)*(table+own)-pr*own-trumps*(K.deck.length?2.2:.6)-S.reduce((a,c)=>a+RV[c.r]*.15,0); if(!best||ev>best.ev) best={ev,S}; });
  if(best && best.ev>disV-.5) return {kind:'beat',cards:best.S};
  return {kind:'disc',cards:dis}; }
-function botMove(p){ return K.trick?botAnswer(p):botLead(p); }
+const played=p=>!!K.trick&&K.trick.plays.some(x=>x.p===p&&(x.kind==='lead'||x.kind==='beat'));
+function botMove(p){ if(!K.trick) return botLead(p); const m=botAnswer(p); if(m.kind==='disc'&&played(p)) return {kind:'pass',cards:[]}; return m; }
 
 // ---------- view ----------
 let LAY=null;
@@ -18931,9 +18934,9 @@ function paintMe(st){ const L=LAY; const me=el('kzme'+(K.turn===0?' turn':'')); 
   if(!t){ const ok=sel.length>0&&sel.every(c=>c.s===sel[0].s); const s=canStop(0); if(s){ const sb=btn(T('stop'),'stop',true,()=>human('stop')); ac.appendChild(sb); }
    hint.textContent=s?T('hintLeadStop',{w:T(s)}):(sel.length&&!ok?T('sameSuit'):T('hintLead')); }
   else { const n=t.n; const can=covers(P.hand,t.top.cards,K.trump).length>0; const okB=sel.length===n&&!!cover(sel,t.top.cards,K.trump); const okD=sel.length===n;
-   const db=btn(T('disc',{n}),'',okD,()=>human('disc',sel)); ac.appendChild(db);
-   const re=t.lead===0||t.plays.some(x=>x.p===0&&x.kind==='beat');
-   hint.textContent=sel.length===n&&!okB&&can?T('noBeat'):!can?T('hintCant',{n,c:nAcc(n)}):re?T('hintRe',{p:pName(t.top.p),n}):T('hintBeat',{p:pName(t.top.p),n,c:nCards(n)}); } }
+   const pl=played(0); const db=pl?btn(T('pass'),'',true,()=>human('pass')):btn(T('disc',{n}),'',okD,()=>human('disc',sel)); ac.appendChild(db);
+   const re=pl;
+   hint.textContent=sel.length===n&&!okB&&can?T('noBeat'):!can&&pl?T('hintCantP'):!can?T('hintCant',{n,c:nAcc(n)}):re?T('hintRe',{p:pName(t.top.p),n}):T('hintBeat',{p:pName(t.top.p),n,c:nCards(n)}); } }
  else if(K.phase==='play'&&K.turn>0){ hint.textContent=T('hintWait',{p:pName(K.turn)}); hint.classList.add('soft'); }
  else hint.style.display='none';
  if(K.msg){ hint.textContent=K.msg; hint.style.display=''; hint.classList.remove('soft'); }
@@ -18988,7 +18991,7 @@ function runDeal(){ const total=K.n*5; K.busy=true; const tick=()=>{ if(!K||K.ph
 
 // ---------- flow ----------
 function human(kind,cards){ if(!K||K.turn!==0||K.busy) return; if(kind==='beat'&&!cover(cards,K.trick.top.cards,K.trump)) return; doAct(0,kind,cards); }
-function doAct(p,kind,cards){ K.msg=null; act(p,kind,cards||[]); K.animId=K.pid; try{ tvSnd(kind==='beat'?'hit':kind==='disc'?'sell':kind==='stop'?'up':'play'); }catch(e){} paint(); loop(); }
+function doAct(p,kind,cards){ K.msg=null; act(p,kind,cards||[]); K.animId=K.pid; try{ tvSnd(kind==='beat'?'hit':kind==='disc'||kind==='pass'?'sell':kind==='stop'?'up':'play'); }catch(e){} paint(); loop(); }
 function loop(){ clearTimeout(K._t); if(!K) return;
  if(K.phase==='rend'){ paint(); return; }
  if(K.resolving){ K.busy=true; K._t=setTimeout(()=>{ if(!K) return; K.collect=K.trick.top.p; paint(); try{ tvSnd('gold'); }catch(e){} K._t=setTimeout(()=>{ if(!K) return; const before=new Set(K.pl[0].hand.map(c=>c.id)); resolveTrick(); K.collect=null; K.animId=null; K.newIds=new Set(K.pl[0].hand.filter(c=>!before.has(c.id)).map(c=>c.id)); K.busy=false; K.showWin=true;
