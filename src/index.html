@@ -10655,7 +10655,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.168.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.168.2';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -12915,6 +12915,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.168.2',d:'04.12.2026',uk:['Таверна: 5 нових заклинань — Пиріг, Ріг збору, Мішечок кісток, Черпак борщу і Гетьманська булава','Ребаланс заклинань: Ярмарок тепер дає 2 оновлення; Книга рецептів і Скарбничка — 3 золота, Дзеркало — 4, Розвідка — 5, Отруйна настоянка — з ★3'],en:['Tavern: 5 new spells — Pie, War horn, Bag of dice, Borscht ladle and Hetman’s mace','Spell rebalance: the Fair now gives 2 refreshes; Recipe book and Piggy bank cost 3, Mirror 4, Scouting 5, Poison tincture from ★3']},
 {v:'0.168.1',d:'04.12.2026',uk:['Таверна: на вітрині завжди є одне заклинання — і після кожного оновлення'],en:['Tavern: the shelf always has one spell — after every refresh too']},
 {v:'0.168.0',d:'04.12.2026',uk:['Таверна: 19 нових героїв — по 2 у кожну фракцію і 3 нейтральні','Троє нових героїв для гри: Знахарка, Кум і Співачка Ярина','Золоті герої тепер усе роблять удвічі: Писар дає 2 заклинання, Чарівниця кидає тричі, Кравець, Гросмейстер, Паша, Шулер, Майстер диму, Щитоносець, Коваль-велетень, Шахрай з кубиками','Суперники за столом — з ніками й аватарками, обирають сильнішого героя, полюють на трійки й розставляють стіл під тебе','Новий довідник корчми без прокрутки: Як грати, Позначки, Фракції і «Хто перемагає» — статистика героїв','Балансний патч ±1'],en:['Tavern: 19 new heroes — 2 for every faction and 3 neutrals','Three new heroes to play: Herbalist, Godfather and Singer Yaryna','Golden heroes now do everything twice: the Scribe gives 2 spells, the Sorceress casts three times, and more','Opponents at the table have nicknames and avatars, pick stronger heroes, hunt triples and set their table against yours','A new Tavern handbook without scrolling: How to play, Icons, Factions and Who wins — hero statistics','Balance patch ±1']},
 {v:'0.167.1',d:'29.11.2026',uk:['Таверна: три однакові герої завжди складаються в золотого — навіть якщо копії прийшли від Дзеркальника, заклинання «Дзеркало» чи відкриття','Золото понад межу більше не згорає: кубики, продаж, монетка й інші нагороди при повному гаманці переходять на наступний хід','Коли грає радіо, звуки таверни тихіші'],en:['Tavern: three copies of a hero always merge into a golden one — even when they came from the Mirror maker, the Mirror spell or a discover','Gold over the cap is no longer lost: dice, selling, the coin and other rewards on a full purse carry over to the next turn','With the radio on, Tavern sounds are quieter']},
@@ -16941,12 +16942,12 @@ function tvHireTime(){ return Math.min(80, 40+TV.round*5); }
 function tvHireStart(){ TV.until=Date.now()+tvHireTime()*1000; TV._t10=0; TV.powerUsed=false; TV.boughtThis=false; const al=TV.bots.filter(b=>b.hp>0); TV.next=al.length?tvRand(al.filter(b=>b!==TV.prevOpp).length?al.filter(b=>b!==TV.prevOpp):al):null; }
 // ---- view helpers
 const tvTouch=()=>matchMedia('(hover:none)').matches||window.innerWidth<=900;
-function tvUnit(u,cls){ const d=sH('div','zu'+(cls?' '+cls:'')+(u.sh?' sh':'')+(u.kw.includes('taunt')?' tn':'')+(u.g>1?' gd':'')+(u.sp?' sp':'')); d.style.setProperty('--rc',TV_RC[u.t]); d.dataset.id=u.id; d.appendChild(sH('span','zt',u.sp?'✧':'★'+u.t)); const a=sH('span','av'); if(u.sp) a.textContent={coin:'🪙',toast:'🍺',shot:'🥃',shieldS:'🛡',feast:'🍖',luck:'🎲',piggy:'🐷',recruit:'📜',mug:'☕',book:'📖',wedding:'💍',fair:'🎪',mirrorS:'🪞',brawl:'🍻',smoke:'💨',barrel:'🛢',whet:'⚒',bless:'🕯',venomS:'🧪',tip:'💰',scout:'🧭'}[u.k]||'✧'; else try{ avatarInto(a,u.av,u.n); }catch(e){} d.append(a, sH('b',null,u.n+(u.g>1?' ✦':'')));
+function tvUnit(u,cls){ const d=sH('div','zu'+(cls?' '+cls:'')+(u.sh?' sh':'')+(u.kw.includes('taunt')?' tn':'')+(u.g>1?' gd':'')+(u.sp?' sp':'')); d.style.setProperty('--rc',TV_RC[u.t]); d.dataset.id=u.id; d.appendChild(sH('span','zt',u.sp?'✧':'★'+u.t)); const a=sH('span','av'); if(u.sp) a.textContent={coin:'🪙',toast:'🍺',shot:'🥃',shieldS:'🛡',feast:'🍖',luck:'🎲',piggy:'🐷',recruit:'📜',mug:'☕',book:'📖',wedding:'💍',fair:'🎪',mirrorS:'🪞',brawl:'🍻',smoke:'💨',barrel:'🛢',whet:'⚒',bless:'🕯',venomS:'🧪',tip:'💰',scout:'🧭',pie:'🥧',horn:'📯',dicebag:'🎲',ladle:'🥣',mace:'👑'}[u.k]||'✧'; else try{ avatarInto(a,u.av,u.n); }catch(e){} d.append(a, sH('b',null,u.n+(u.g>1?' ✦':'')));
   if(!u.sp){ if(u.f && u.k!=='ap'){ const fa=sH('span','zfa'); fa.innerHTML=tvGem(u.f); d.appendChild(fa); } const kw=sH('span','zkw'); u.kw.filter(k=>k!=='shield').forEach(k=>{ const i=sH('i'); i.innerHTML=tvGem(k); kw.appendChild(i); }); if(u.tr&&TV_TRK[u.tr]){ const i=sH('i'); i.innerHTML=tvGem(TV_TRK[u.tr]); kw.appendChild(i); } if(kw.childNodes.length) d.appendChild(kw);
     d.append(sH('span','za',String(Math.max(0,u.a))), sH('span','zh'+(u.h<=2?' low':''),String(Math.max(0,u.h)))); }
   if(!tvTouch()){ d.addEventListener('mouseenter',()=>{ if(!TV||TV.drag) return; tvCard(u,d); }); d.addEventListener('mouseleave',()=>tvCard(null)); }
   return d; }
-function tvCardEl(u){ const c=sH('div','zcard'); c.style.setProperty('--rc',TV_RC[u.t]); const a=sH('span','av'); if(u.sp) a.textContent={coin:'🪙',toast:'🍺',shot:'🥃',shieldS:'🛡',feast:'🍖',luck:'🎲',piggy:'🐷',recruit:'📜',mug:'☕',book:'📖',wedding:'💍',fair:'🎪',mirrorS:'🪞',brawl:'🍻',smoke:'💨',barrel:'🛢',whet:'⚒',bless:'🕯',venomS:'🧪',tip:'💰',scout:'🧭'}[u.k]||'✧'; else try{ avatarInto(a,u.av,u.n); }catch(e){}
+function tvCardEl(u){ const c=sH('div','zcard'); c.style.setProperty('--rc',TV_RC[u.t]); const a=sH('span','av'); if(u.sp) a.textContent={coin:'🪙',toast:'🍺',shot:'🥃',shieldS:'🛡',feast:'🍖',luck:'🎲',piggy:'🐷',recruit:'📜',mug:'☕',book:'📖',wedding:'💍',fair:'🎪',mirrorS:'🪞',brawl:'🍻',smoke:'💨',barrel:'🛢',whet:'⚒',bless:'🕯',venomS:'🧪',tip:'💰',scout:'🧭',pie:'🥧',horn:'📯',dicebag:'🎲',ladle:'🥣',mace:'👑'}[u.k]||'✧'; else try{ avatarInto(a,u.av,u.n); }catch(e){}
   const tg=sH('div','tags'); tg.append(sH('span',null,u.sp?tvT('spell'):'★'+u.t)); if(u.f&&u.k!=='ap') tg.append(sH('span',null,tvFN(u.f))); c.append(a, sH('h3',null,u.n+(u.g>1?' ✦':'')), tg);
   const tx=tvText(u); if(tx) c.appendChild(sH('p',null,tx)); (u.kw||[]).forEach(k=>c.appendChild(sH('p',null,TV_KW[k]+' '+tvT('kw_'+k)))); if(u.f&&u.k!=='ap') c.appendChild(sH('p','f',TV_F[u.f].d[lang==='en'?'en':'uk']));
   if(!u.sp){ const st=sH('div','st'); st.append(sH('span','a',String(u.a)), sH('span','h',String(u.h))); c.appendChild(st); } return c; }
@@ -16996,7 +16997,7 @@ function tvPaint(msg,big){ const pg=$('tavPg'); if(!pg||!TV) return; pg.querySel
   if(hire) tvTick();
   if(TV.end) tvEnd(); }
 function tvHandCard(u,i,n){ const c=sH('div','zc'+(TV.pick&&TV.pick.src==='hand'&&TV.pick.i===i?' sel':'')+(u.sp?' sp':'')); c.dataset.src='hand'; c.dataset.i=i; c.dataset.id=u.id; c.style.setProperty('--rc',TV_RC[u.t]); const mid=(n-1)/2; c.style.setProperty('--rot',((i-mid)*4)+'deg'); c.style.setProperty('--ty',(Math.abs(i-mid)*6)+'px');
-  c.appendChild(sH('span','zt',u.sp?'✧':'★'+u.t)); const a=sH('span','av'); if(u.sp) a.textContent={coin:'🪙',toast:'🍺',shot:'🥃',shieldS:'🛡',feast:'🍖',luck:'🎲',piggy:'🐷',recruit:'📜',mug:'☕',book:'📖',wedding:'💍',fair:'🎪',mirrorS:'🪞',brawl:'🍻',smoke:'💨',barrel:'🛢',whet:'⚒',bless:'🕯',venomS:'🧪',tip:'💰',scout:'🧭'}[u.k]||'✧'; else try{ avatarInto(a,u.av,u.n); }catch(e){} c.append(a, sH('b',null,u.n+(u.g>1?' ✦':'')));
+  c.appendChild(sH('span','zt',u.sp?'✧':'★'+u.t)); const a=sH('span','av'); if(u.sp) a.textContent={coin:'🪙',toast:'🍺',shot:'🥃',shieldS:'🛡',feast:'🍖',luck:'🎲',piggy:'🐷',recruit:'📜',mug:'☕',book:'📖',wedding:'💍',fair:'🎪',mirrorS:'🪞',brawl:'🍻',smoke:'💨',barrel:'🛢',whet:'⚒',bless:'🕯',venomS:'🧪',tip:'💰',scout:'🧭',pie:'🥧',horn:'📯',dicebag:'🎲',ladle:'🥣',mace:'👑'}[u.k]||'✧'; else try{ avatarInto(a,u.av,u.n); }catch(e){} c.append(a, sH('b',null,u.n+(u.g>1?' ✦':'')));
   if(u.f&&u.k!=='ap') c.appendChild(sH('span','fc',tvFN(u.f))); const kws=(u.kw||[]).map(k=>TV_KW[k]).join(' '); c.appendChild(sH('span','fx',(kws?kws+' ':'')+tvText(u)));
   if(!u.sp) c.append(sH('span','za',String(u.a)), sH('span','zh',String(u.h)));
   if(!tvTouch()){ c.addEventListener('mouseenter',()=>{ if(!TV||TV.drag) return; tvCard(u,c); }); c.addEventListener('mouseleave',()=>tvCard(null)); } return c; }
@@ -17786,7 +17787,7 @@ window.addEventListener('resize',()=>{ try{ if(TV && $('tavPg')){ clearTimeout(w
  const _cast=tvCast; tvCast=function(sp,again){ const B=TV.band; let done=false; const fx=[];
   const tgt=(TV.spTgt&&B.find(u=>u.id===TV.spTgt))||null;
   if(sp.k==='wedding'){ B.forEach(x=>{ x.a+=2; x.h+=2; fx.push([x,'buff','+2/+2']); }); done=true; }
-  if(sp.k==='fair'){ TV.freeRe=(TV.freeRe||0)+1; tvReroll(); done=true; }
+  if(sp.k==='fair'){ TV.freeRe=(TV.freeRe||0)+2; tvReroll(); done=true; }
   if(sp.k==='mirrorS'){ const x=tgt||B[0]; if(x&&TV.hand.length<10) TV.hand.push(tvMk(tvDef(x.k))); done=true; }
   if(sp.k==='brawl'){ B.slice().sort(()=>Math.random()-.5).slice(0,2).forEach(x=>{ x.a+=2; x.h+=1; fx.push([x,'buff','+2/+1']); }); done=true; }
   if(sp.k==='smoke'){ const x=B[0]; if(x){ if(!x.kw.includes('taunt')) x.kw.push('taunt'); x.h+=3; fx.push([x,'shield','⛨+3']); } done=true; }
@@ -18149,7 +18150,7 @@ window.addEventListener('resize',()=>{ try{ if(TV && $('tavPg')){ clearTimeout(w
  // =================== BOTS: they play the real game ===================
  const KEYS=['band','hand','shop','gold','tier','upCost','hero','hp','arm','powerUsed','boughtThis','frozen','freeRe','gb','nextGold','spellsTurn','_tam','fp','rolled','madeGold','posById'];
  const ENG={chef:6,baron:7,owner:6,host:5,king:6,captain:7,kobzar:9,sultan:9,archi:9,borsch:9,merchant:8,troist:8,voevoda:8,ataman:8,hetman:9,band:6,somm:4,jewel:5,bench:5,grand:6,sorc:5,alchem:4,oligarch:6,diva:8,forge:7,smokem:7,granny:6,usurer:6,bandura:4,mixer:4,appr:2,smith:4,shieldb:4,gamb:3,kozak:4,hayduk:3,mayor:5,witch:7,kharak:7,joker:7,cardsh:7,grill:7,bastion:7};
- const SPV={coin:2,toast:3,shot:4,shieldS:4,feast:5,luck:2,piggy:4,recruit:5,mug:3,book:5,wedding:8,fair:2,mirrorS:5,brawl:4,smoke:4,barrel:6,whet:3,bless:6,venomS:7,tip:3,scout:9};
+ const SPV={pie:4,horn:5,dicebag:4,ladle:4,mace:9,coin:2,toast:3,shot:4,shieldS:4,feast:5,luck:2,piggy:4,recruit:5,mug:3,book:5,wedding:8,fair:2,mirrorS:5,brawl:4,smoke:4,barrel:6,whet:3,bless:6,venomS:7,tip:3,scout:9};
  function uval(u,b,ctx){ let v=u.a+u.h*.95+u.t*2.2+(u.g>1?6:0);
   if(u.kw.includes('taunt')) v+=2; if(u.sh) v+=u.a*.6+1; if(u.kw.includes('wind')) v+=u.a*.9; if(u.kw.includes('venom')) v+=7; if(u.rb||u.kw.includes('reborn')) v+=u.a*.5+2;
   if(b.focus&&u.f===b.focus) v+=7+u.t*1.5+(ENG[u.k]||0)*1.2; else if(u.f==='neutral') v+=(ENG[u.k]||0)*.8+1; else v+=(ENG[u.k]||0)*.3;
@@ -18526,6 +18527,30 @@ window.addEventListener('resize',()=>{ try{ if(TV && $('tavPg')){ clearTimeout(w
   return r; };
 })();
 /*SK168BEND*/
+/*SK1682J*//* 0.168.2 Таверна: ребаланс заклинань і 5 нових */
+(function(){
+ const sp=(k,c,t,uk,en)=>{ const d=TV_S.find(x=>x[0]===k); if(d){ if(c!=null) d[3]=c; if(t!=null) d[4]=t; if(uk){ d[5]=uk; d[6]=en; } } };
+ sp('book',3); sp('piggy',3); sp('mirrorS',4); sp('scout',5); sp('venomS',null,3);
+ sp('fair',null,null,'Оновлення вітрини, і ще одне — безкоштовне','A refresh, and one more for free');
+ sp('toast',null,null,'Усім на столі +1 ♥','Your whole table +1 ♥');
+ TV_S.push(['pie','Пиріг','Pie',2,1,'+1/+3 герою, на якого кинеш (або найлівішому)','+1/+3 to the hero you drop it on (or the leftmost)'],
+  ['horn','Ріг збору','War horn',3,3,'Героям з Провокатором +2/+2','Heroes with Taunt +2/+2'],
+  ['dicebag','Мішечок кісток','Bag of dice',2,2,'Кинь кубик: стільки ⚔ герою, на якого кинеш (або випадковому)','Roll a die: that much ⚔ to the hero you drop it on (or a random one)'],
+  ['ladle','Черпак борщу','Borscht ladle',2,2,'Двом найлівішим героям +1/+2','Your two leftmost heroes +1/+2'],
+  ['mace','Гетьманська булава','Hetman’s mace',5,5,'Найсильнішому герою +5/+5 і Щит','Your strongest hero +5/+5 and a Shield']);
+ let dTgt=null,dT=0; document.addEventListener('pointerup',e=>{ try{ const el=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.closest&&x.closest('#tavPg .zrow.zme .zu')); const z=el&&el.closest('#tavPg .zrow.zme .zu'); dTgt=z?z.dataset.id:null; dT=Date.now(); }catch(_){} },true);
+ const buf=(x,a,h,fx,ic)=>{ x.a+=a; x.h+=h; fx.push([x,'buff',ic||('+'+a+'/+'+h)]); };
+ const _cast=tvCast; tvCast=function(s,again){ const B=TV&&TV.band, fx=[];
+  if(s&&B&&['pie','horn','dicebag','ladle','mace'].includes(s.k)){ const tg=(TV.spTgt&&B.find(u=>u.id===TV.spTgt))||(Date.now()-dT<400&&dTgt?B.find(u=>u.id===dTgt):null);
+   if(s.k==='pie'){ const x=tg||B[0]; if(x) buf(x,1,3,fx); }
+   if(s.k==='horn') B.forEach(x=>{ if(x.kw.includes('taunt')) buf(x,2,2,fx); });
+   if(s.k==='dicebag'){ const x=tg||(B.length?tvRand(B):null); if(x){ const r=1+Math.floor(Math.random()*6); buf(x,r,0,fx,'🎲+'+r+'⚔'); tvSnd('dice'); } }
+   if(s.k==='ladle') B.slice(0,2).forEach(x=>buf(x,1,2,fx));
+   if(s.k==='mace'){ const x=B.slice().sort((p,q)=>(q.a+q.h)-(p.a+p.h))[0]; if(x){ buf(x,5,5,fx); if(!x.sh){ x.sh=true; fx.push([x,'shield','◈']); } } }
+   if(fx.length){ tvSnd('buff'); setTimeout(()=>{ if(TV) tvFxList(fx,90); },30); } }
+  return _cast.apply(this,arguments); };
+})();
+/*SK1682JEND*/
 </script>
 </body>
 </html>
