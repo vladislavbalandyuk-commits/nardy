@@ -1,4 +1,5 @@
 window.__NEWS=[
+{v:'0.169.4',d:'04.12.2026',uk:['Козел: козир — масть нижньої відкритої карти колоди, тримається весь раунд і змінюється з новою роздачею'],en:['Kozel: trump is the suit of the face-up bottom card of the deck, it holds for the round and changes with each new deal']},
 {v:'0.169.3',d:'04.12.2026',uk:['Козел: боти більше не зупиняють гру, щойно назбирали 41 — раунд іде до кінця колоди','Зміну козиря тепер добре видно: плашка «Козир змінився» на столі'],en:['Kozel: bots no longer stop the game as soon as they reach 41 — rounds play out','Trump changes are now clearly shown on the table']},
 {v:'0.169.2',d:'04.12.2026',uk:['Козел: якщо ти зайшов або бив і тебе перебили — карти не скидаєш, а перебиваєш ще раз або кажеш «Пас»'],en:['Kozel: if you led or beat and got beaten, you don\'t throw cards — beat again or Pass']},
 {v:'0.169.1',d:'04.12.2026',uk:['Козел: карти тепер перетягуються з руки на стіл — так заходиш і б\'єш','Очки карти видно в кутку, навіть коли карти в руці перекриваються'],en:['Kozel: drag cards from your hand to the table to lead and beat','Card points now sit in the corner, visible even when cards overlap in hand']},
