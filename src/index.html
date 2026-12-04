@@ -7394,6 +7394,45 @@ html body #tavPg .skwhy{position:absolute;right:18px;bottom:16px;z-index:3;paddi
 /*SK169CEND*/
 /*SK170C*/#tavPg .zrow.zshop:has(>:nth-child(8)){zoom:.76}
 /*SK170CEND*/
+/*SK1701C*//* sound panel */
+#sndPop{position:fixed;z-index:450;width:300px;padding:14px 16px 12px;border-radius:18px;background:linear-gradient(180deg,#3b2216,#24140c);border:1.5px solid rgba(243,234,216,.22);box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);color:#f3ead8;font-family:'Onest',system-ui,sans-serif;animation:fade .15s}
+#sndPop .sph{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
+#sndPop .sph.r{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(243,234,216,.2)}
+#sndPop .sph b{font:800 13px 'Unbounded',system-ui;letter-spacing:.02em}
+#sndPop .sptog{width:44px;height:26px;border-radius:999px;border:0;background:rgba(243,234,216,.18);position:relative;cursor:pointer;padding:0;transition:background .2s}
+#sndPop .sptog::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#f3ead8;transition:transform .2s}
+#sndPop .sptog.on{background:#b3261e}#sndPop .sptog.on::after{transform:translateX(18px)}
+#sndPop .spb.mute{opacity:.4;pointer-events:none}
+#sndPop .sprow{display:grid;grid-template-columns:86px 1fr 42px;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+#sndPop .sprow input{width:100%;accent-color:#e0896f;height:22px}
+#sndPop .spn{font:700 12px 'Onest';text-align:right;font-variant-numeric:tabular-nums;opacity:.8}
+#sndPop .spst{width:100%;margin:2px 0 6px;padding:9px 12px;border-radius:12px;border:1.5px solid rgba(243,234,216,.25);background:rgba(0,0,0,.25);color:#f3ead8;font:700 13px 'Onest';text-align:left;cursor:pointer}
+#sndPop .spst:hover{border-color:#e0896f}
+#tavPg>.zsnd{position:absolute;left:112px;top:12px;z-index:9;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(18,16,19,.9);color:#f3efe7;display:grid;place-items:center;cursor:pointer;padding:0}
+#tavPg>.zsnd:hover{border-color:#e0896f}
+@media (max-width:900px),(max-height:500px){#tavPg>.zsnd{top:10px;left:100px;width:38px;height:38px}}
+/* radio: a tavern radiogram */
+html body #radPill.radp.rg{background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 40%),repeating-linear-gradient(88deg,rgba(0,0,0,.06) 0 2px,transparent 2px 7px),linear-gradient(180deg,#5c3422,#341c11)!important;border:1.5px solid #1c0e08!important;box-shadow:inset 0 0 0 2px rgba(243,234,216,.14),inset 0 -10px 18px rgba(0,0,0,.35),0 14px 32px rgba(0,0,0,.55)!important;color:#f3ead8!important;border-radius:20px!important}
+html body #radPill.rg .cv{border-radius:50%!important;background-color:#111!important;box-shadow:0 0 0 3px #120a06,0 0 0 5px rgba(243,234,216,.18),0 4px 10px rgba(0,0,0,.5)!important;position:relative}
+html body #radPill.rg .cv::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:repeating-radial-gradient(circle,#161210 0 1.5px,#221a16 1.5px 3px);z-index:-1;box-shadow:0 0 0 1px #000}
+html body #radPill.rg:not(.paused) .cv{animation:rgSpin 3.2s linear infinite}
+@keyframes rgSpin{to{transform:rotate(360deg)}}
+html body #radPill.rg .tx b{font-family:'Unbounded',system-ui!important;font-weight:800!important;color:#fbf3e3!important;letter-spacing:-.01em}
+html body #radPill.rg .tx small{color:#e0896f!important;font-weight:700!important;opacity:1!important}
+html body #radPill.rg .rdial{position:relative;height:9px;margin-top:4px;border-radius:3px;background:linear-gradient(180deg,#f3e2c0,#d9c39a);box-shadow:inset 0 1px 2px rgba(0,0,0,.45);overflow:hidden;min-width:90px}
+html body #radPill.rg .rdial .sc{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(42,18,11,.55) 0 1px,transparent 1px 6px),repeating-linear-gradient(90deg,rgba(42,18,11,.8) 0 1.5px,transparent 1.5px 30px);background-size:auto,auto;mask:linear-gradient(180deg,#000 0 55%,transparent 55%)}
+html body #radPill.rg .rdial .nd{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#b3261e;box-shadow:0 0 6px rgba(179,38,30,.9);transition:left .5s cubic-bezier(.3,1.4,.5,1)}
+html body #radPill.rg:not(.paused) .rdial{box-shadow:inset 0 1px 2px rgba(0,0,0,.45),0 0 10px rgba(224,137,111,.45)}
+html body #radPill.rg .rpp{background:radial-gradient(circle at 35% 30%,#fff7e8,#e8d6b4 70%)!important;color:#2a120b!important;border:2px solid #1c0e08!important;box-shadow:0 3px 0 #1c0e08,inset 0 -2px 3px rgba(0,0,0,.2)!important}
+html body #radPill.rg .rpp:active{transform:translateY(2px);box-shadow:0 1px 0 #1c0e08!important}
+html body #radPill.rg .rnx,html body #radPill.rg .rvol{border-radius:50%!important;background:radial-gradient(circle at 35% 30%,#5a3626,#2a1710)!important;color:#f3ead8!important;box-shadow:inset 0 0 0 1.5px rgba(243,234,216,.18),0 2px 0 #120a06!important}
+html body #radPill.rg .rnx:hover,html body #radPill.rg .rvol:hover{color:#e0896f!important}
+html body #radPill.rg .rx{color:rgba(243,234,216,.55)!important}
+html body #radPill.rg .rx:hover{color:#f3ead8!important}
+html body #radPill.rg .rvolp{background:linear-gradient(180deg,#3b2216,#24140c)!important;border-color:rgba(243,234,216,.22)!important}
+html body #radPill.rg .rvolp input{accent-color:#e0896f!important}
+#tavPg .zround{translate:14px 0}
+/*SK1701CEND*/
 </style>
 </head>
 <body>
@@ -10814,7 +10853,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.170.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.170.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13074,6 +13113,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.170.1',d:'04.12.2026',uk:['Радіо в новому вигляді — дерев’яна радіола з платівкою, що крутиться, і шкалою станцій','Гучність ефектів і музики окремо: у налаштуваннях і за кнопкою звуку в Таверні та в Козлі','У Таверні й Козлі тепер можна ввімкнути радіо, змінити станцію і притишити звук, не виходячи з гри'],en:['A new look for the radio — a wooden radiogram with a spinning record and a station dial','Separate effects and music volume: in Settings and behind the sound button in the Tavern and Kozel','In the Tavern and Kozel you can now turn on the radio, switch stations and turn the sound down without leaving the game']},
 {v:'0.170.0',d:'04.12.2026',uk:['Таверна: нова фракція «Чари» — усі, хто живе із заклинань, тепер разом і порізані (Писар більше не дає нескінченно крутити)','13 нових нейтралів, 10 нових заклинань і 5 нових героїв: Характерник, Чумак, Гуцул, Пані Ганна, Мельник','Таверну можна підняти до ★6: легенди з’являються на вітрині, а трійка на ★6 дає «Розкопки» ★6','Нові легенди ★6: Луна (бойові клики двічі), Сотник-безсмертник (передсмертя двічі), Годинникар (кінець ходу двічі); золоті — тричі','Усі ★6 фракцій перероблені й підсилені','Балансний патч: за 10 000 тестових ігор кожен герой потрапляє в четвірку 48–52% разів','Більше часу на хід і швидший збір гравців за стіл'],en:['Tavern: a new Magic faction — every spell-fed hero together and toned down (no more endless Scribe loops)','13 new neutrals, 10 new spells and 5 new heroes','The tavern goes up to ★6: legends appear on the shelf, and a triple at ★6 gives a ★6 Excavation','New ★6 legends that make Battlecries, Deathrattles and end-of-turn effects trigger twice (golden: three times)','All faction ★6 heroes reworked','Balance patch: across 10,000 test games every hero makes the top four 48–52% of the time','More time per turn and a quicker table search']},
 {v:'0.169.4',d:'04.12.2026',uk:['Козел: козир — масть нижньої відкритої карти колоди, тримається весь раунд і змінюється з новою роздачею'],en:['Kozel: trump is the suit of the face-up bottom card of the deck, it holds for the round and changes with each new deal']},
 {v:'0.169.3',d:'04.12.2026',uk:['Козел: боти більше не зупиняють гру, щойно назбирали 41 — раунд іде до кінця колоди','Зміну козиря тепер добре видно: плашка «Козир змінився» на столі'],en:['Kozel: bots no longer stop the game as soon as they reach 41 — rounds play out','Trump changes are now clearly shown on the table']},
@@ -18895,7 +18935,7 @@ function paint(){ const pg=$('kzPg'); if(!pg||!K) return; layout(); const L=LAY;
  const fe=el('kzfelt'); Object.assign(fe.style,{left:L.felt[0]+'px',top:L.felt[1]+'px',width:L.felt[2]+'px',height:L.felt[3]+'px'}); st.appendChild(fe);
  // top bar
  const tb=el('kztop'); const bk=sH('button','kzib','‹'); bk.type='button'; bk.title=T('back'); bk.onclick=()=>{ if(K.phase==='setup'||K.phase==='mend'||confirm(T('confirmExit'))) closeKozel(); };
- const hp=sH('button','kzib','?'); hp.type='button'; hp.onclick=rulesBox; tb.append(bk,hp);
+ const hp=sH('button','kzib','?'); hp.type='button'; hp.onclick=rulesBox; tb.append(bk,hp); try{ if(window.sndBtn) tb.append(sndBtn('kzib')); }catch(e){}
  if(K.phase!=='setup'){ const pill=el('kzpill'); pill.append(sH('b',null,T('round',{n:K.round}))); if(K.lastTrump) pill.append(sH('small',null,T('trumpCh',{s:sName(K.trump)}))); else pill.append(sH('small',null,T('trump')+' '+sName(K.trump))); tb.appendChild(pill);
   const sc=el('kzsc'); for(let s=0;s<nSides();s++){ const b=el('s'+(side(0)===s?' me':'')); const ps=sideOf(s); ps.forEach(p=>b.appendChild(avEl(p,24))); b.append(sH('span',null,(K.team?(s===side(0)?T('sideUs'):T('sideThem')):pName(ps[0]))+' · '+K.pen[s])); sc.appendChild(b); } sc.appendChild(el('s to',T('to'))); tb.appendChild(sc); }
  st.appendChild(tb);
@@ -19227,6 +19267,52 @@ window.__kzSim=function(n,rounds){ const keep=K; kzNewMatch(n); K.pl.forEach(p=>
  const _e5=tvEot; tvEot=function(B){ try{ if(!document.getElementById('tavPg')&&TV&&TV.hero&&B===TV.band&&B.length&&!TV.powerUsed&&['kharakt','hutsul','mlynar'].includes(TV.hero.k)&&TV.gold>=(TV.hero.cost||0)){ const tp=window.toast; window.toast=()=>{}; try{ tvPower(); }finally{ window.toast=tp; } } }catch(e){} return _e5.apply(this,arguments); };
 })();
 /*SK170JEND*/
+/*SK1701J*//* 0.170.1: sound volume everywhere (effects / music), a sound panel in the Tavern and in Kozel, the radio as a tavern radiogram */
+(function(){
+ const L=(u,e)=>lang==='en'?e:u;
+ const vol=k=>Math.max(0,Math.min(1,+store.get(k,1)));
+ const isMus=c=>{ try{ return AMB.ctx===c; }catch(e){ return false; } };
+ const lvl=c=>isMus(c)?vol('vMus'):vol('vSfx');
+ const G=new Map(); const oc=AudioNode.prototype.connect;
+ AudioNode.prototype.connect=function(d,...a){ if(typeof AudioDestinationNode!=='undefined'&&d instanceof AudioDestinationNode&&!this.__mg){ const c=d.context; let g=G.get(c); if(!g){ g=c.createGain(); g.__mg=1; oc.call(g,d); g.gain.value=lvl(c); G.set(c,g); } oc.call(this,g,...a); return d; } return oc.call(this,d,...a); };
+ window.sndApply=()=>{ G.forEach((g,c)=>{ try{ g.gain.setTargetAtTime(lvl(c),c.currentTime,.04); }catch(e){ try{ g.gain.value=lvl(c); }catch(_){} } }); };
+ const op=HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play=function(){ try{ if(!this.srcObject&&this!==radA){ if(this.__bv==null) this.__bv=this.volume; this.volume=Math.min(1,this.__bv*vol('vSfx')); } }catch(e){} return op.apply(this,arguments); };
+
+ const ico={snd:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+  off:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'};
+ function slider(key,label,get,set){ const r=uxH('label','sprow'); const t=uxH('span','spl',label); const i=uxH('input'); i.type='range'; i.min='0'; i.max='100'; i.step='5'; const n=uxH('b','spn');
+  const paint=()=>{ const v=Math.round(get()*100); if(document.activeElement!==i) i.value=v; n.textContent=v+'%'; i.style.setProperty('--v',v+'%'); };
+  i.oninput=()=>{ set((+i.value)/100); paint(); }; paint(); r.append(t,i,n); r._p=paint; return r; }
+ window.sndPop=function(btn){ let p=$('sndPop'); if(p){ p.remove(); return; } p=uxH('div','sndpop'); p.id='sndPop';
+  const h=uxH('div','sph'); h.append(uxH('b',null,L('Звук','Sound'))); const sw=uxH('button','sptog'+(prefs.sound?' on':'')); sw.type='button'; sw.setAttribute('aria-label',L('Звук увімкнено','Sound on'));
+  sw.onclick=()=>{ try{ $('togSound').click(); }catch(e){ prefs.sound=!prefs.sound; store.set('sound',prefs.sound); } sw.classList.toggle('on',!!prefs.sound); body.classList.toggle('mute',!prefs.sound); sndApply(); try{ if(btn) btn.innerHTML=prefs.sound?ico.snd:ico.off; }catch(e){} }; h.append(sw); p.appendChild(h);
+  const body=uxH('div','spb'+(prefs.sound?'':' mute'));
+  body.append(slider('vSfx',L('Ефекти','Effects'),()=>vol('vSfx'),v=>{ store.set('vSfx',v); sndApply(); }), slider('vMus',L('Музика','Music'),()=>vol('vMus'),v=>{ store.set('vMus',v); sndApply(); }));
+  p.appendChild(body);
+  const rh=uxH('div','sph r'); rh.append(uxH('b',null,L('Радіо','Radio'))); const rt=uxH('button','sptog'+(radOn?' on':'')); rt.type='button'; rt.setAttribute('aria-label',L('Радіо','Radio'));
+  const rb=uxH('div','spb'); const rs=uxH('button','spst'); rs.type='button'; const rsp=()=>{ rs.textContent='⇄ '+(RADIO.s||RADIO.by); }; rsp(); rs.onclick=e=>{ e.stopPropagation(); p.remove(); try{ openRadWheel(); }catch(_){} };
+  const rv=slider('radVol',L('Гучність','Volume'),()=>radVol(),v=>{ store.set('radVol',v); try{ radApplyVol(); const pl=$('radPill'); pl&&pl._vpaint&&pl._vpaint(); }catch(e){} });
+  rb.append(rs,rv); rb.hidden=!radOn; rt.onclick=()=>{ radSet(!radOn); rt.classList.toggle('on',radOn); rb.hidden=!radOn; if(radOn) try{ radPlay(); }catch(e){} };
+  rh.append(rt); p.append(rh,rb);
+  document.body.appendChild(p);
+  const place=()=>{ if(!btn||!btn.isConnected) return; const r=btn.getBoundingClientRect(), w=p.offsetWidth, hh=p.offsetHeight; let x=r.left, y=r.bottom+8; if(x+w>innerWidth-8) x=innerWidth-8-w; if(y+hh>innerHeight-8) y=Math.max(8,r.top-8-hh); p.style.left=Math.max(8,x)+'px'; p.style.top=y+'px'; }; place();
+  setTimeout(()=>{ const off=e=>{ if(!p.isConnected){ removeEventListener('pointerdown',off,true); return; } if(!p.contains(e.target)&&e.target!==btn&&!(btn&&btn.contains(e.target))){ p.remove(); removeEventListener('pointerdown',off,true); } }; addEventListener('pointerdown',off,true); },0); };
+ window.sndBtn=function(cls){ const b=uxH('button',cls); b.type='button'; b.title=L('Звук і радіо','Sound and radio'); b.setAttribute('aria-label',b.title); b.innerHTML=prefs.sound?ico.snd:ico.off; b.onclick=e=>{ e.stopPropagation(); sndPop(b); }; return b; };
+ // Tavern: a sound button next to «?»
+ const _tp=tvPaint; tvPaint=function(){ const r=_tp.apply(this,arguments); try{ const pg=$('tavPg'); if(pg&&!pg.querySelector(':scope > .zsnd')){ pg.appendChild(sndBtn('zsnd')); } }catch(e){} return r; };
+ // Settings: effects and music volume under the sound switch
+ setTimeout(()=>{ try{ const row=$('togAmb')&&$('togAmb').closest('.set'); if(!row||$('vSfxRow')) return;
+  const mk=(id,key,uk,en)=>{ const d=uxH('div','set'); d.id=id; const s=uxH('span'); s.appendChild(uxH('span',null,L(uk,en))); const i=uxH('input'); i.type='range'; i.min='0'; i.max='100'; i.step='5'; i.value=Math.round(vol(key)*100); i.setAttribute('aria-label',L(uk,en)); i.oninput=()=>{ store.set(key,(+i.value)/100); sndApply(); }; d.append(s,i); return d; };
+  row.after(mk('vSfxRow','vSfx','Гучність ефектів','Effects volume'), mk('vMusRow','vMus','Гучність музики','Music volume')); }catch(e){} },0);
+
+ // ---------- radio: a tavern radiogram ----------
+ const _rp=radPaint; radPaint=function(){ const r=_rp.apply(this,arguments); try{ const el=$('radPill'); if(!el) return r; el.classList.add('rg');
+   if(!el.querySelector('.rdial')){ const tx=el.querySelector('.tx'); const d=uxH('div','rdial'); d.innerHTML='<i class="sc"></i><i class="nd"></i>'; tx&&tx.appendChild(d); }
+   const n=RAD_ST.length, i=Math.max(0,RAD_ST.indexOf(RADIO)); const nd=el.querySelector('.rdial .nd'); if(nd) nd.style.left=(6+88*(n>1?i/(n-1):.5))+'%';
+   el.classList.toggle('live',!!RADIO.live); }catch(e){} return r; };
+ try{ if($('radPill')) radPaint(); }catch(e){}
+})();
+/*SK1701JEND*/
 </script>
 </body>
 </html>
