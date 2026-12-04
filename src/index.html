@@ -7234,6 +7234,7 @@ html body #tavPg .skwhy{position:absolute;right:18px;bottom:16px;z-index:3;paddi
  html body #tavPg .skg-grid{grid-template-columns:repeat(3,1fr)} html body #tavPg .skg-grid.fac{grid-template-columns:repeat(2,1fr)}
  html body #tavPg .skg-heroes{grid-template-columns:1fr 1fr;grid-template-rows:repeat(9,1fr)}}
 /*SK168CEND*/
+/*SK1681C*/html body #tavPg .zrow.zop:has(>.zw:nth-child(7)){gap:8px}html body #tavPg .zrow.zop:has(>.zw:nth-child(7))>.zw{zoom:.86}/*SK1681CEND*/
 </style>
 </head>
 <body>
@@ -10654,7 +10655,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.168.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.168.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -12914,6 +12915,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.168.1',d:'04.12.2026',uk:['Таверна: на вітрині завжди є одне заклинання — і після кожного оновлення'],en:['Tavern: the shelf always has one spell — after every refresh too']},
 {v:'0.168.0',d:'04.12.2026',uk:['Таверна: 19 нових героїв — по 2 у кожну фракцію і 3 нейтральні','Троє нових героїв для гри: Знахарка, Кум і Співачка Ярина','Золоті герої тепер усе роблять удвічі: Писар дає 2 заклинання, Чарівниця кидає тричі, Кравець, Гросмейстер, Паша, Шулер, Майстер диму, Щитоносець, Коваль-велетень, Шахрай з кубиками','Суперники за столом — з ніками й аватарками, обирають сильнішого героя, полюють на трійки й розставляють стіл під тебе','Новий довідник корчми без прокрутки: Як грати, Позначки, Фракції і «Хто перемагає» — статистика героїв','Балансний патч ±1'],en:['Tavern: 19 new heroes — 2 for every faction and 3 neutrals','Three new heroes to play: Herbalist, Godfather and Singer Yaryna','Golden heroes now do everything twice: the Scribe gives 2 spells, the Sorceress casts three times, and more','Opponents at the table have nicknames and avatars, pick stronger heroes, hunt triples and set their table against yours','A new Tavern handbook without scrolling: How to play, Icons, Factions and Who wins — hero statistics','Balance patch ±1']},
 {v:'0.167.1',d:'29.11.2026',uk:['Таверна: три однакові герої завжди складаються в золотого — навіть якщо копії прийшли від Дзеркальника, заклинання «Дзеркало» чи відкриття','Золото понад межу більше не згорає: кубики, продаж, монетка й інші нагороди при повному гаманці переходять на наступний хід','Коли грає радіо, звуки таверни тихіші'],en:['Tavern: three copies of a hero always merge into a golden one — even when they came from the Mirror maker, the Mirror spell or a discover','Gold over the cap is no longer lost: dice, selling, the coin and other rewards on a full purse carry over to the next turn','With the radio on, Tavern sounds are quieter']},
 {v:'0.167.0',d:'29.11.2026',uk:['Таверна: троє нових героїв — Шахрай з кубиками (★3, Шулери), Лірник (★2, нейтральний) і Варенична майстриня (★5, Кухня)','Балансний патч: 12 героїв сильніші, 7 найсильніших трохи слабші'],en:['Tavern: three new heroes — Dice hustler (★3, Sharps), Lyre player (★2, neutral) and Dumpling master (★5, Kitchen)','Balance patch: 12 heroes stronger, the 7 strongest a bit weaker']},
@@ -17237,7 +17239,7 @@ window.addEventListener('resize',()=>{ try{ if(TV && $('tavPg')){ clearTimeout(w
  window.tvPoolLeft=k=>TV&&TV.pool?TV.pool[k]:null;
  tvRoll=function(){ if(TV.pool) (TV.shop||[]).forEach(tvBack); const n=[0,3,4,4,5,6][TV.tier]||6; TV.shop=Array.from({length:n},()=>tvMk(tvTake(d=>d[3]<=TV.tier)));
   if(TV.hero && TV.hero.k==='somm' && TV.round%2===0 && TV.tier<5){ tvBack(TV.shop[0]); TV.shop[0]=tvMk(tvTake(d=>d[3]===TV.tier+1)); }
-  const S=TV_S.filter(s=>s[4]<=TV.tier); if(Math.random()<.35) TV.shop.push(tvMkS(tvRand(S))); TV._deal=1; };
+  const S=TV_S.filter(s=>s[4]<=TV.tier); TV.shop.push(tvMkS(tvRand(S))); TV._deal=1; }; // 0.168.1: one spell on the shelf, always
  const _sell=tvSell; tvSell=function(i){ const u=TV&&TV.band[i]; _sell(i); if(u&&TV&&!TV.band.includes(u)) tvBack(u); };
  tvDiscover=function(tier){ const pg=$('tavPg'); const Ls=[]; for(let k=0;k<3;k++){ const taken=Ls.map(x=>x.k); const d=tvTake(d=>d[3]===tier&&!taken.includes(d[0])); if(d) Ls.push(tvMk(d)); } const o=sH('div','zpick zdisc'); o.appendChild(sH('h2',null,tvT('discover'))); const row=sH('div','zpr');
   Ls.forEach(u=>{ const c=tvCardEl(u); c.classList.add('in','pk'); c.onclick=()=>{ o.remove(); Ls.forEach(x=>{ if(x!==u) tvBack(x); }); if(TV.hand.length<10) TV.hand.push(u); else tvBack(u); tvSnd('triple'); tvPaint(); setTimeout(()=>tvFxEl(document.querySelector('#tavPg .zhand [data-id="'+u.id+'"]'),'cry'),60); }; row.appendChild(c); }); o.appendChild(row); pg.appendChild(o); };
