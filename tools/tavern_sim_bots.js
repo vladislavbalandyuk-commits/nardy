@@ -2,7 +2,7 @@
 const {chromium}=require('playwright'); const LOBBIES=+process.env.N||300;
 (async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'}); const p=await b.newPage();
 p.on('pageerror',e=>console.log('ERR',e.message));
-await p.goto('http://localhost:8765/?skip=1'); await p.waitForTimeout(2500); await p.evaluate(([a,n])=>{ if(n){ const t=TV_H.find(h=>h[0]==='thief'); t[5]=2; } window.ARM=a; window.toast=()=>{}; window.tvFxList=()=>{}; window.tvDiscover=t=>{ const L=tvDiscList(t); if(L.length){ const u=L.sort((p,q)=>(q.a+q.h+q.t*3)-(p.a+p.h+p.t*3))[0]; if(TV.hand.length<10) TV.hand.push(u); } };},[JSON.parse(process.env.ARM||'{}'),!!process.env.NERF]);
+await p.goto('http://localhost:8765/?skip=1'); await p.waitForTimeout(2500); await p.evaluate(([a,n])=>{ if(n){ const t=TV_H.find(h=>h[0]==='thief'); t[5]=2; } window.ARM=(a&&Object.keys(a).length)?a:window.TV_ARM; window.toast=()=>{}; window.tvFxList=()=>{}; window.tvDiscover=t=>{ const L=tvDiscList(t); if(L.length){ const u=L.sort((p,q)=>(q.a+q.h+q.t*3)-(p.a+p.h+p.t*3))[0]; if(TV.hand.length<10) TV.hand.push(u); } };},[JSON.parse(process.env.ARM||'{}'),!!process.env.NERF]);
 const out=await p.evaluate((LOBBIES)=>{
  window.tvSnd=()=>{}; const noop=()=>{};
  const pick=O=>{ const tn=O.filter(u=>u.kw.includes('taunt')); return tvRand(tn.length?tn:O); };
@@ -13,9 +13,9 @@ const out=await p.evaluate((LOBBIES)=>{
     if(u.k==='trick'&&O.length){ for(let k=0;k<u.g;k++){ const x=tvRand(O); x.a=Math.max(0,x.a-3); } }
     if(u.k==='khan') S.forEach(x=>{ if(x!==u&&x.f==='guard') x.h+=2*u.g; });
     if(u.k==='captain') S.forEach(x=>{ if(x.f==='guard'){ x.a+=2*u.g; x.h+=2*u.g; } });
-    if(u.k==='grand'){ const o=S.filter(x=>x!==u&&!x.kw.includes('wind')).sort((p,q)=>q.a-p.a)[0]; if(o) o.kw.push('wind'); }
-    if(u.k==='pasha'&&S[0]&&!S[0].kw.includes('wind')) S[0].kw.push('wind');
-    if(u.f==='music'&&S[i+1]){ S[i+1].a+=1+nbnd; S[i+1].h+=1+nbnd; } if(u.k==='piper'&&S[i+1]) S[i+1].h+=u.g; if(u.k==='accord') [S[i-1],S[i+1]].forEach(x=>{ if(x) x.a+=2*u.g; }); if(u.k==='shash'&&O.length) for(let k=0;k<u.g;k++){ const x=tvRand(O); x.h=Math.max(1,x.h-2); } if(u.k==='hetman') S.forEach(x=>{ if(x!==u){ x.a+=3*u.g; x.h+=3*u.g; } }); if(u.k==='witch') O.forEach(x=>{ x.a=Math.max(0,x.a-2*u.g); }); if(u.k==='priest') for(let k=0;k<u.g;k++){ const x=S.find(y=>y!==u&&!y.rb); if(x){ x.rb=true; if(!x.kw.includes('reborn')) x.kw.push('reborn'); } } }); TVX_START(S,O,[]); }
+    if(u.k==='grand') S.filter(x=>x!==u&&!x.kw.includes('wind')).sort((p,q)=>q.a-p.a).slice(0,u.g).forEach(o=>o.kw.push('wind'));
+    if(u.k==='pasha') S.filter(x=>!x.kw.includes('wind')).slice(0,u.g).forEach(o=>o.kw.push('wind'));
+    if(u.f==='music'&&S[i+1]){ S[i+1].a+=1+nbnd; S[i+1].h+=1+nbnd; } if(u.k==='piper'&&S[i+1]) S[i+1].h+=u.g; if(u.k==='accord') [S[i-1],S[i+1]].forEach(x=>{ if(x) x.a+=2*u.g; }); if(u.k==='shash'&&O.length) for(let k=0;k<u.g;k++){ const x=tvRand(O); x.h=Math.max(1,x.h-2); } if(u.k==='hetman') S.forEach(x=>{ if(x!==u){ x.a+=3*u.g; x.h+=3*u.g; } }); if(u.k==='witch') O.forEach(x=>{ x.a=Math.max(0,x.a-2*u.g); }); if(u.k==='priest') for(let k=0;k<u.g;k++){ const x=S.find(y=>y!==u&&!y.rb); if(x){ x.rb=true; if(!x.kw.includes('reborn')) x.kw.push('reborn'); } } }); TVX_START(S,O,[],window.__FH?(S===A?__FH[0]:__FH[1]):null); }
   let turn=A.length>B.length?0:B.length>A.length?1:Math.random()<.5?0:1; const ptr=[0,0]; let guard=0;
   const hitTo=(u,d,v)=>{ if(d<=0) return 0; if(u.sh){ u.sh=false; return 'b'; } u.h-=d; if(v&&u.h>0) u.h=0; return d; };
   const settle=S0=>{ for(const side of sides){ for(let j=side.length-1;j>=0;j--){ const u=side[j]; if(u.h>0) continue; side.splice(j,1); if(side===S0&&j<ptr[S0===A?0:1]) ptr[S0===A?0:1]--;
@@ -57,7 +57,7 @@ const out=await p.evaluate((LOBBIES)=>{
     tvEot(TV.band); pl.band=TV.band; pl.tier=TV.tier; pl.up=TV.upCost; pl.frozen=!!TV.frozen;
     const SK=['band','hand','shop','pool','bots','round','gold','tier','upCost','hp','phase','pick','hero','log','until','freeRe']; pl.st={}; Object.keys(TV).forEach(k=>{ if(!SK.includes(k)) pl.st[k]=TV[k]; }); if(pl.frozen) pl.shop=TV.shop; else { pl.shop=[]; TV.shop.forEach(u=>{ if(!u.sp&&TV.pool[u.k]!=null) TV.pool[u.k]++; }); } TV.hand.forEach(u=>{ if(!u.sp&&TV.pool[u.k]!=null) TV.pool[u.k]++; }); TV.shop=[]; TV.hand=[]; pl.freeRe=TV.freeRe||0; }
    const al=P.filter(x=>x.alive).sort(()=>Math.random()-.5); const cap=R<=3?5:R<=7?10:15;
-   for(let i=0;i<al.length;i+=2){ const x=al[i], y=al[i+1]||P.filter(q=>!q.alive)[0]; if(!y) continue; const [r,surv]=fight(x.band,y.band); const tsum=surv.reduce((s,u)=>s+u.t,0);
+   for(let i=0;i<al.length;i+=2){ const x=al[i], y=al[i+1]||P.filter(q=>!q.alive)[0]; if(!y) continue; window.__FH=[x.h[0],y.h[0]]; const [r,surv]=fight(x.band,y.band); const tsum=surv.reduce((s,u)=>s+u.t,0);
     x.lastWin=r===1; y.lastWin=r===-1; if(r===1&&y.alive){ y.hp-=Math.min(cap,x.tier+tsum); } if(r===-1){ x.hp-=Math.min(cap,y.tier+tsum); }
     x.band.forEach(u=>{ const k=u.k; unitStat[k]=unitStat[k]||{w:0,n:0}; unitStat[k].n++; if(r===1) unitStat[k].w++; });
     if(y.alive) y.band.forEach(u=>{ const k=u.k; unitStat[k]=unitStat[k]||{w:0,n:0}; unitStat[k].n++; if(r===-1) unitStat[k].w++; }); }
