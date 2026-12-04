@@ -7396,6 +7396,7 @@ html body #tavPg .skwhy{position:absolute;right:18px;bottom:16px;z-index:3;paddi
 #kzPg .kzbanner .kzc.rv{position:relative;width:64px;margin:6px 0 2px}
 #kzPg .kztrick .grp.top .kzc{filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
 #kzPg .kzcnt.stop{background:#b3261e;color:#fbf3e3}
+#kzPg .kzhidn{width:100%;text-align:center;margin:8px 0 0;font-size:13px;color:#5a3a2a}
 /*SK169CEND*/
 /*SK170C*/#tavPg .zrow.zshop:has(>:nth-child(8)){zoom:.76}
 /*SK170CEND*/
@@ -10858,7 +10859,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.170.4';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.170.5';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13118,6 +13119,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.170.5',d:'04.12.2026',uk:['Козел: очки суперників сховані до кінця раунду — біля них видно лише кількість карт у відбої, а у твоєму відбої скинуті сорочкою вгору карти позначені «+?»'],en:['Kozel: opponents’ points stay hidden until the round ends — you only see how many cards they took, and face-down cards in your pile show as «+?»']},
 {v:'0.170.4',d:'04.12.2026',uk:['Козел: після «стоп» гра не закінчується — колоду закрито, усі догравають карти з руки','Козел: карти з колоди добирають по одній по черзі, тож на руках завжди порівну','Козел: новий раунд починає той, хто забрав останню взятку'],en:['Kozel: «stop» no longer ends the round — the deck closes and everyone plays out their hand','Kozel: cards are drawn one at a time in turn, so hands stay even','Kozel: the next round starts with whoever took the last trick']},
 {v:'0.170.3',d:'04.12.2026',uk:['Козел: у взятці кожен кладе однаково карт — пасуєш, коли вже поклав стільки ж, скільки той, хто перебив; якщо менше — перебиваєш або скидаєш'],en:['Kozel: everyone puts the same number of cards into a trick — you pass once you have played as many times as the one who beat you; otherwise you beat or throw']},
 {v:'0.170.2',d:'04.12.2026',uk:['Козел: стоп-гра — коли на руці понад 40 очок або 5 карт однієї масті; зупинити можна на будь-якому своєму ході','Козел: козир — передостання відкрита карта колоди; хто забирає нижню, показує її, і вона стає козирем','Козел: карти тепер летять з колоди під час роздачі, а перебиття кладеться прямо на карту'],en:['Kozel: stop game with over 40 points or five cards of one suit in hand, on any of your turns','Kozel: trump is the face-up second-to-last card; whoever draws the hidden bottom card shows it and it becomes trump','Kozel: cards fly from the deck when dealing, and beats land right on top of the cards they beat']},
@@ -18780,7 +18782,7 @@ const TXT={
   players:'Скільки гравців',p2:'Один на один',p3:'Кожен сам за себе',p4:'Пара на пару',with:'З ким граємо',bots:'З ботами',friends:'З друзями · скоро',go:'Роздати карти',
   rules:'Коротко про правила',order:'Старшинство',points:'Очки',pen:'Штрафні за раунд',penRows:[['понад 60 очок','0'],['31–60','+2'],['до 30','+4'],['без відбою','+6']],to12:'Гра до 12 штрафних. 60 на 60 — «яйця», нічия.',
   howto:'Як грати',round:'Раунд {n}',trump:'Козир',trumpCh:'Козир змінився: {s}',inDeck:'у колоді {n}',to:'до 12',you:'Ти',partner:'партнер',
-  cards:'{n} карт',cards1:'{n} карта',cards2:'{n} карти',pile:'відбій {n}',pileT:'Відбій · {n} оч',pileS:'{n} карт',penS:'штраф {n}',
+  cards:'{n} карт',cards1:'{n} карта',cards2:'{n} карти',pile:'відбій {n}',pileN:'відбій: {n}',hidN:'сорочкою вгору — дізнаєшся в кінці раунду',pileT:'Відбій · {n} оч',pileS:'{n} карт',penS:'штраф {n}',
   lead:'Зайти',beat:'Перебити',disc:'Скинути {n}',stop:'Стоп-гра',hintLead:'Твій хід: перетягни карту на стіл. Кілька однієї масті — спершу торкнись їх.',hintLeadStop:'Можна зупинити гру — у тебе {w}.',
   hintBeat:'{p} заходить ({c}) — перетягни на стіл, щоб перебити, або скинь {n}.',needN:'Треба {c} — торкнись ще, потім перетягни.',hintRe:'{p} перебив тебе — перетягни, щоб перебити ще раз, або пас.',pass:'Пас',hintCantP:'Тебе перебили, а бити нічим — тисни «Пас», карти лишаються в тебе.',hintCant:'Перебити нічим — торкнись {c} і натисни «Скинути».',
   hintWait:'Ходить {p}…',hintPick:'Обери {n} карт',sameSuit:'Заходити можна лише картами однієї масті',noBeat:'Ці карти не б\'ють',
@@ -18796,7 +18798,7 @@ const TXT={
   players:'Players',p2:'Head to head',p3:'Every man for himself',p4:'Two on two',with:'Play with',bots:'Bots',friends:'Friends · soon',go:'Deal the cards',
   rules:'Rules in short',order:'Card order',points:'Points',pen:'Penalty per round',penRows:[['over 60 points','0'],['31–60','+2'],['30 or less','+4'],['no pile at all','+6']],to12:'Play to 12 penalty points. 60–60 is «eggs», a draw.',
   howto:'How to play',round:'Round {n}',trump:'Trump',trumpCh:'Trump changed: {s}',inDeck:'{n} in deck',to:'to 12',you:'You',partner:'partner',
-  cards:'{n} cards',cards1:'{n} card',cards2:'{n} cards',pile:'pile {n}',pileT:'Pile · {n} pts',pileS:'{n} cards',penS:'penalty {n}',
+  cards:'{n} cards',cards1:'{n} card',cards2:'{n} cards',pile:'pile {n}',pileN:'pile: {n}',hidN:'face down — you’ll see them at the end of the round',pileT:'Pile · {n} pts',pileS:'{n} cards',penS:'penalty {n}',
   lead:'Lead',beat:'Beat',disc:'Throw {n}',stop:'Stop game',hintLead:'Your turn: drag a card to the table. Several of one suit — tap them first.',hintLeadStop:'You can stop the game — you have {w}.',
   hintBeat:'{p} leads {c} — drag to the table to beat, or throw {n}.',needN:'You need {c} — tap more, then drag.',hintRe:'{p} beat you — drag to beat again, or pass.',pass:'Pass',hintCantP:'You were beaten and have nothing to beat with — press Pass, you keep your cards.',hintCant:'Nothing beats it — tap {c} and press Throw.',
   hintWait:'{p} is playing…',hintPick:'Pick {n} cards',sameSuit:'You can only lead cards of one suit',noBeat:'These cards don\'t beat it',
@@ -18882,7 +18884,7 @@ function act(p,kind,cards){ // kind: lead|beat|disc|stop
  if(kind==='lead'){ K.trick={lead:p,n:cards.length,plays:[{p,cards,kind:'lead',id:K.pid}],top:{p,cards},out:new Set()}; cards.forEach(c=>K.seen.add(c.id)); }
  else if(kind==='beat'){ const t=K.trick; const ord=cover(cards,t.top.cards,K.trump)||cards; t.plays.push({p,cards:ord,kind:'beat',id:K.pid,over:t.top.p}); t.top={p,cards:ord}; cards.forEach(c=>K.seen.add(c.id)); }
  else if(kind==='pass'){ const t=K.trick; t.plays.push({p,cards:[],kind:'pass',id:K.pid}); t.out.add(p); }
- else { const t=K.trick; t.plays.push({p,cards,kind:'disc',id:K.pid}); t.out.add(p); }
+ else { const t=K.trick; cards.forEach(c=>{ c.fd=1; c.by=p; }); t.plays.push({p,cards,kind:'disc',id:K.pid}); t.out.add(p); }
  const q=trickNext(p); if(q<0){ K.turn=-1; K.resolving=true; } else K.turn=q; K.ui.sel.clear(); }
 function resolveTrick(){ const t=K.trick, w=t.top.p; const all=[]; t.plays.forEach(pl=>all.push(...pl.cards)); K.pl[w].pile.push(...all);
  K.lastTrump=null; K.trickN++;
@@ -18964,7 +18966,7 @@ function paint(){ const pg=$('kzPg'); if(!pg||!K) return; layout(); const L=LAY;
  if(K.phase==='rend') paintRoundEnd(st);
 }
 function paintOpp(st,p){ const L=LAY, P=K.pl[p], [x,y]=seatPos(p); const o=el('kzopp'+(K.turn===p?' turn':'')+(K.team&&side(p)===side(0)?' mate':'')); o.style.left=x+'px'; o.style.top=y+'px';
- const who=el('who'); who.appendChild(avEl(p,40)); const tx=el('tx'); tx.append(sH('b',null,P.name)); const hn=K.phase==='deal'?Math.min(P.hand.length,dealCount(p)):P.hand.length; let sub=nCards(hn)+' · '+T('pile',{n:sidePtsP(p)}); if(K.team&&side(p)===side(0)) sub=T('partner')+' · '+nCards(hn);
+ const who=el('who'); who.appendChild(avEl(p,40)); const tx=el('tx'); tx.append(sH('b',null,P.name)); const hn=K.phase==='deal'?Math.min(P.hand.length,dealCount(p)):P.hand.length; let sub=nCards(hn)+' · '+T('pileN',{n:nCards(K.pl[p].pile.length)}); if(K.team&&side(p)===side(0)) sub=T('partner')+' · '+nCards(hn);
  const t=K.trick; if(t&&t.out.has(p)) sub=t.plays.find(x=>x.p===p&&x.kind==='pass')?T('passL',{p:''}).trim():T('discL',{p:'',n:''}).trim(); tx.append(sH('small',null,sub)); who.appendChild(tx); o.appendChild(who);
  const fan=el('fan'); const shown=K.phase==='deal'?Math.min(P.hand.length,dealCount(p)):P.hand.length; for(let i=0;i<shown;i++){ const c=cardEl(null); const a=(i-(shown-1)/2)*7; c.style.left=(52+(i-(shown-1)/2)*16)+'px'; c.style.transform=`rotate(${a}deg)`; fan.appendChild(c); } o.appendChild(fan); st.appendChild(o); }
 const sidePtsP=p=>K.pl[p].pile.reduce((a,c)=>a+pts(c),0);
@@ -18988,7 +18990,7 @@ function dealCount(p){ // cards visible during deal animation
 function paintDealFx(st){ const L=LAY; if(K.dealShown>=K.n*5){ const b=el('kzbanner'+(red(K.trump)?' r':'')); b.append(sH('small',null,T('dealing').replace('…','')), sH('b',null,T('trumpIs',{s:sName(K.trump)}))); st.appendChild(b); } }
 function paintMe(st){ const L=LAY; const me=el('kzme'+(K.turn===0?' turn':'')); me.style.left=L.meBox[0]+'px'; me.style.top=L.meBox[1]+'px'; me.appendChild(avEl(0,L.port?52:60)); const bx=el('box'); bx.append(sH('b',null,K.pl[0].name)); bx.append(sH('small',null,nCards(K.pl[0].hand.length)+' · '+T('penS',{n:K.pen[side(0)]}))); me.appendChild(bx); st.appendChild(me);
  const pl=el('kzpile'); pl.style.left=L.pile[0]+'px'; pl.style.top=L.pile[1]+'px'; const sk=el('stack'); const n=Math.min(4,Math.ceil(K.pl[0].pile.length/3)); for(let i=0;i<n;i++){ const c=cardEl(null); c.style.left=(i*3)+'px'; c.style.top=(-i*2)+'px'; c.style.transform=`rotate(${i*4-4}deg)`; sk.appendChild(c); } if(!n) sk.classList.add('empty');
- const tx=el('t'); const sp=sidePts(side(0)); tx.append(sH('b',null,T('pileT',{n:sp}))); tx.append(sH('small',null,T('pileS',{n:sideCnt(side(0))}))); pl.append(sk,tx); pl.onclick=pileBox; st.appendChild(pl);
+ const tx=el('t'); const mine=sideOf(side(0)).flatMap(q=>K.pl[q].pile); const sp=mine.filter(c=>!c.fd||c.by===0).reduce((a,c)=>a+pts(c),0), hid=mine.some(c=>c.fd&&c.by!==0); tx.append(sH('b',null,T('pileT',{n:sp+(hid?' +?':'')}))); tx.append(sH('small',null,T('pileS',{n:sideCnt(side(0))}))); pl.append(sk,tx); pl.onclick=pileBox; st.appendChild(pl);
  // actions + hint
  const ac=el('kzacts'); ac.style.left=L.acts[0]+'px'; ac.style.top=L.acts[1]+'px'; const hint=el('kzhint'); hint.style.left=L.hint[0]+'px'; hint.style.top=L.hint[1]+'px';
  const sel=selCards(); const P=K.pl[0];
@@ -19080,8 +19082,9 @@ function paintRoundEnd(st){ const R=K.rres; const ov=el('kzmodal'); const bx=el(
  bx.appendChild(ac); ov.appendChild(bx); st.appendChild(ov); }
 function modal(title,body){ const pg=$('kzPg'); if(!pg) return; const ov=sH('div','kzmodal top'); const bx=el('box wide'); bx.append(sH('h2',null,title)); bx.appendChild(body); const c=sH('button','kzbtn',T('close')); c.type='button'; c.onclick=()=>ov.remove(); const ac=el('acts'); ac.appendChild(c); bx.appendChild(ac); ov.appendChild(bx); ov.onclick=e=>{ if(e.target===ov) ov.remove(); }; pg.appendChild(ov); }
 function rulesBox(){ const ol=sH('ol','kzrules'); T('rulesTxt').forEach(x=>ol.appendChild(sH('li',null,x))); modal(T('howto'),ol); }
-function pileBox(){ if(!K||K.phase==='setup') return; const P=K.team?[0,2]:[0]; const w=el('kzpilev'); let any=false; P.forEach(p=>K.pl[p].pile.slice().sort((a,b)=>pts(b)-pts(a)||RV[b.r]-RV[a.r]).forEach(c=>{ any=true; w.appendChild(cardEl(c,'mini')); })); if(!any) w.appendChild(sH('p',null,T('empty')));
- modal(T('pileOf')+' · '+sidePts(side(0)),w); }
+function pileBox(){ if(!K||K.phase==='setup') return; const P=K.team?[0,2]:[0]; const w=el('kzpilev'); let any=false; const show=c=>!c.fd||c.by===0||K.phase==='rend'; let known=0, hid=0; P.forEach(p=>K.pl[p].pile.slice().sort((a,b)=>(show(b)-show(a))||pts(b)-pts(a)||RV[b.r]-RV[a.r]).forEach(c=>{ any=true; if(show(c)){ known+=pts(c); w.appendChild(cardEl(c,'mini')); } else { hid++; const e=cardEl(null,'mini'); w.appendChild(e); } })); if(!any) w.appendChild(sH('p',null,T('empty')));
+ if(hid) w.appendChild(sH('p','kzhidn',hid+' · '+T('hidN')));
+ modal(T('pileOf')+' · '+known+(hid?' +?':''),w); }
 
 // ---------- open / close ----------
 window.openKozel=function(){ try{ $('shopPg')&&closeShopPg(); }catch(e){} try{ if($('tavPg')) closeTavern(); }catch(e){}
