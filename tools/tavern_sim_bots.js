@@ -20,6 +20,7 @@ const out=await p.evaluate((LOBBIES)=>{
   const hitTo=(u,d,v)=>{ if(d<=0) return 0; if(u.sh){ u.sh=false; return 'b'; } u.h-=d; if(v&&u.h>0) u.h=0; return d; };
   const settle=S0=>{ for(const side of sides){ for(let j=side.length-1;j>=0;j--){ const u=side[j]; if(u.h>0) continue; side.splice(j,1); if(side===S0&&j<ptr[S0===A?0:1]) ptr[S0===A?0:1]--;
      if(u.rb) side.splice(j,0,{...tvCl(u),h:1,rb:false,sh:false,kw:u.kw.filter(k=>k!=='reborn')});
+     if(window.tvDieMul){ const _m=tvDieMul(u,side); if(_m>1) u.g=(u.g||1)*_m; }
      if(u.k==='mayor') for(let k=0;k<2*u.g;k++) if(side.length<7) side.splice(j,0,{...tvMk(tvDef('ap')),a:2,h:2});
      if(u.k==='bro') for(let k=0;k<u.g;k++) if(side.length<7) side.splice(j,0,tvMk(tvDef('ap')));
      if(u.k==='yard'){ const r=side.filter(x=>x.h>0); if(r.length) r[r.length-1].a+=2*u.g; }
@@ -38,12 +39,12 @@ const out=await p.evaluate((LOBBIES)=>{
     if(att.k==='cheat'&&att.h>0&&k===times-1&&times<3&&Math.random()<1/3) times++; settle(S); }
    if(S.includes(att)) ptr[turn]++; turn=1-turn; }
   return A.length&&!B.length?[1,A]:B.length&&!A.length?[-1,B]:[0,[]]; }
- const ALLF=['yard','hook','guard','sharp','master','trade','music','cook']; const FACS=ALLF;
- const res={}; TV_H.forEach(h=>res[h[0]]={place:0,n:0,top4:0,win:0,hp:0}); const unitStat={};
+ const ALLF=['yard','hook','guard','sharp','master','trade','music','cook','magic']; const FACS=ALLF;
+ const res={}; TV_H.forEach(h=>res[h[0]]={place:0,n:0,top4:0,win:0,hp:0}); const unitStat={}; const facStat={};
  const realPaint=tvPaint; tvPaint=noop; window.tvFxList=noop;
  for(let L=0;L<LOBBIES;L++){
   window.__tvNoSearch=1; TV={round:1,gold:3,tier:1,upCost:6,frozen:false,hp:30,band:[],hand:[],shop:[],phase:'hire',pick:null,speed:1,powerUsed:false,boughtThis:false,bots:[]};
-  const act=ALLF.slice().sort(()=>Math.random()-.5).slice(0,5); TV.pool={}; TV.fac=act; TV_U.forEach(d=>{ if(d[0]!=='ap'&&(act.includes(d[6])||d[6]==='neutral')) TV.pool[d[0]]=[0,16,15,13,11,9,2][d[3]]; });
+  const act=ALLF.slice().sort(()=>Math.random()-.5).slice(0,5); TV.pool={}; TV.fac=act; TV_U.forEach(d=>{ if(d[0]!=='ap'&&(act.includes(d[6])||d[6]==='neutral')) TV.pool[d[0]]=[0,16,15,13,11,9,6][d[3]]; });
   const strat=act.concat(['rand','rand',tvRand(act)]).sort(()=>Math.random()-.5);
   const HS=TV_H.slice(); for(let i=HS.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [HS[i],HS[j]]=[HS[j],HS[i]]; } const P=strat.map((s,i)=>({s,h:HS[i],hp:30+(window.ARM&&ARM[HS[i][0]]||0),band:[],tier:1,up:6,shop:[],alive:true,freeRe:0,st:{},lastWin:false}));
   const dead=[];
@@ -63,11 +64,11 @@ const out=await p.evaluate((LOBBIES)=>{
     if(y.alive) y.band.forEach(u=>{ const k=u.k; unitStat[k]=unitStat[k]||{w:0,n:0}; unitStat[k].n++; if(r===-1) unitStat[k].w++; }); }
    const nd=P.filter(x=>x.alive&&x.hp<=0); nd.forEach(x=>{ x.alive=false; x.band.forEach(u=>{ if(TV.pool[u.k]!=null) TV.pool[u.k]+=(u.g>1?3:1); }); }); dead.push(...nd.sort((a,b)=>b.hp-a.hp).reverse()); }
   const order=P.filter(x=>x.alive).concat(dead.slice().reverse());
-  order.forEach((x,i)=>{ const r=res[x.h[0]]; r.place+=i+1; r.n++; if(i<4) r.top4++; if(i===0) r.win++; }); }
+  order.forEach((x,i)=>{ const r=res[x.h[0]]; r.place+=i+1; r.n++; if(i<4) r.top4++; if(i===0) r.win++; const fk=x.s==='rand'?'rand':x.s; const q=facStat[fk]=facStat[fk]||{place:0,n:0,top4:0,win:0}; q.place+=i+1; q.n++; if(i<4) q.top4++; if(i===0) q.win++; }); }
  tvPaint=realPaint;
  const F={}; for(const k in res){ const r=res[k]; F[k]={avgPlace:+(r.place/r.n).toFixed(2), top4:+(r.top4/r.n*100).toFixed(1), win:+(r.win/r.n*100).toFixed(1), n:r.n}; }
  const U={}; Object.keys(unitStat).forEach(k=>{ const s=unitStat[k]; const d=TV_U.find(x=>x[0]===k); U[k]={t:d?d[3]:0,f:d?d[6]:'',wr:+(s.w/s.n*100).toFixed(1),n:s.n}; });
- return {F,U};
+ const FS={}; for(const k in facStat){ const r=facStat[k]; FS[k]={avgPlace:+(r.place/r.n).toFixed(2), top4:+(r.top4/r.n*100).toFixed(1), win:+(r.win/r.n*100).toFixed(1), n:r.n}; } return {F,U,FS};
 },LOBBIES);
-Object.entries(out.F).sort((a,b)=>a[1].avgPlace-b[1].avgPlace).forEach(([k,v])=>console.log(k.padEnd(8),v.avgPlace,'top4 '+v.top4+'%','win '+v.win+'%','n='+v.n)); if(process.env.U){ const U=Object.entries(out.U).sort((a,b)=>a[1].t-b[1].t||b[1].wr-a[1].wr); U.forEach(([k,v])=>console.log('U',v.t,v.f.padEnd(7),k.padEnd(9),v.wr+'%','n='+v.n)); }
+console.log('--- factions'); Object.entries(out.FS).sort((a,b)=>a[1].avgPlace-b[1].avgPlace).forEach(([k,v])=>console.log(k.padEnd(8),v.avgPlace,'top4 '+v.top4+'%','win '+v.win+'%','n='+v.n)); console.log('--- heroes'); if(process.env.J) require('fs').writeFileSync(process.env.J,JSON.stringify(out)); Object.entries(out.F).sort((a,b)=>a[1].avgPlace-b[1].avgPlace).forEach(([k,v])=>console.log(k.padEnd(8),v.avgPlace,'top4 '+v.top4+'%','win '+v.win+'%','n='+v.n)); if(process.env.U){ const U=Object.entries(out.U).sort((a,b)=>a[1].t-b[1].t||b[1].wr-a[1].wr); U.forEach(([k,v])=>console.log('U',v.t,v.f.padEnd(7),k.padEnd(9),v.wr+'%','n='+v.n)); }
 await b.close();})();
