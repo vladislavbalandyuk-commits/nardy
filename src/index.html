@@ -7383,6 +7383,11 @@ html body #tavPg .skwhy{position:absolute;right:18px;bottom:16px;z-index:3;paddi
 #kzPg .kzrules li{margin:0 0 8px}
 #kzPg .kzpilev{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
 #kzPg .kzpilev .kzc.mini{width:58px}
+#kzPg .kzghost{position:fixed;z-index:60;pointer-events:none;height:0}
+#kzPg .kzghost .kzc{top:0;filter:drop-shadow(0 18px 22px rgba(0,0,0,.6));scale:1.06}
+#kzPg .kzhand .kzc.lifted{opacity:.25}
+#kzPg .kzfelt{transition:box-shadow .2s}
+#kzPg .kzfelt.drop{box-shadow:0 0 0 14px #4a2a1a,0 0 0 18px #e0896f,0 0 50px rgba(224,137,111,.5),inset 0 0 80px rgba(0,0,0,.35)}
 /*SK169CEND*/
 </style>
 </head>
@@ -10804,7 +10809,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.169.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.169.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13064,6 +13069,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.169.1',d:'04.12.2026',uk:['Козел: карти тепер перетягуються з руки на стіл — так заходиш і б\'єш','Очки карти видно в кутку, навіть коли карти в руці перекриваються'],en:['Kozel: drag cards from your hand to the table to lead and beat','Card points now sit in the corner, visible even when cards overlap in hand']},
 {v:'0.169.0',d:'04.12.2026',uk:['Новий режим «Козел» — могилівська карткова гра на 36 карт, на 2, 3 або 4 гравці з ботами','На чотирьох граєте пара на пару, відбій партнерів рахується разом','Власна колода «Корчма · Класик»: карти нахиляються й блищать під курсором'],en:['New mode «Kozel» — a 36-card game from Mohyliv for 2, 3 or 4 players with bots','With four players you play two on two, partners share the pile','Our own «Korchma · Classic» deck: cards tilt and shine under the cursor']},
 {v:'0.168.2',d:'04.12.2026',uk:['Таверна: 5 нових заклинань — Пиріг, Ріг збору, Мішечок кісток, Черпак борщу і Гетьманська булава','Ребаланс заклинань: Ярмарок тепер дає 2 оновлення; Книга рецептів і Скарбничка — 3 золота, Дзеркало — 4, Розвідка — 5, Отруйна настоянка — з ★3'],en:['Tavern: 5 new spells — Pie, War horn, Bag of dice, Borscht ladle and Hetman’s mace','Spell rebalance: the Fair now gives 2 refreshes; Recipe book and Piggy bank cost 3, Mirror 4, Scouting 5, Poison tincture from ★3']},
 {v:'0.168.1',d:'04.12.2026',uk:['Таверна: на вітрині завжди є одне заклинання — і після кожного оновлення'],en:['Tavern: the shelf always has one spell — after every refresh too']},
@@ -18716,8 +18722,8 @@ const TXT={
   rules:'Коротко про правила',order:'Старшинство',points:'Очки',pen:'Штрафні за раунд',penRows:[['понад 60 очок','0'],['31–60','+2'],['до 30','+4'],['без відбою','+6']],to12:'Гра до 12 штрафних. 60 на 60 — «яйця», нічия.',
   howto:'Як грати',round:'Раунд {n}',trump:'Козир',trumpCh:'Козир змінився: {s}',inDeck:'у колоді {n}',to:'до 12',you:'Ти',partner:'партнер',
   cards:'{n} карт',cards1:'{n} карта',cards2:'{n} карти',pile:'відбій {n}',pileT:'Відбій · {n} оч',pileS:'{n} карт · стоп з 41',penS:'штраф {n}',
-  lead:'Зайти',beat:'Перебити',disc:'Скинути {n}',stop:'Стоп-гра',hintLead:'Твій хід: обери одну або кілька карт однієї масті й заходь.',hintLeadStop:'Можна зупинити гру — у тебе {w}.',
-  hintBeat:'{p} заходить ({c}) — переб\'єш усі або скинеш {n}.',hintRe:'{p} перебив тебе — переб\'єш ще раз або скинеш {n}?',hintCant:'Перебити нічим — обери {c}, щоб скинути.',
+  lead:'Зайти',beat:'Перебити',disc:'Скинути {n}',stop:'Стоп-гра',hintLead:'Твій хід: перетягни карту на стіл. Кілька однієї масті — спершу торкнись їх.',hintLeadStop:'Можна зупинити гру — у тебе {w}.',
+  hintBeat:'{p} заходить ({c}) — перетягни на стіл, щоб перебити, або скинь {n}.',needN:'Треба {c} — торкнись ще, потім перетягни.',hintRe:'{p} перебив тебе — перетягни, щоб перебити ще раз, або скинь {n}.',hintCant:'Перебити нічим — торкнись {c} і натисни «Скинути».',
   hintWait:'Ходить {p}…',hintPick:'Обери {n} карт',sameSuit:'Заходити можна лише картами однієї масті',noBeat:'Ці карти не б\'ють',
   wentIn:'{p} заходить · {n}',beatL:'{p} перебив',discL:'{p} скинув {n}',wentInMe:'Ти заходиш · {n}',beatLMe:'Ти перебив',discLMe:'Ти скинув {n}',passL:'{p} пас',takes:'{p} забирає {v} оч',
   letter:'письмо',over40:'понад 40 у відбої',stopBy:'{p} зупиняє гру: {w}',
@@ -18732,8 +18738,8 @@ const TXT={
   rules:'Rules in short',order:'Card order',points:'Points',pen:'Penalty per round',penRows:[['over 60 points','0'],['31–60','+2'],['30 or less','+4'],['no pile at all','+6']],to12:'Play to 12 penalty points. 60–60 is «eggs», a draw.',
   howto:'How to play',round:'Round {n}',trump:'Trump',trumpCh:'Trump changed: {s}',inDeck:'{n} in deck',to:'to 12',you:'You',partner:'partner',
   cards:'{n} cards',cards1:'{n} card',cards2:'{n} cards',pile:'pile {n}',pileT:'Pile · {n} pts',pileS:'{n} cards · stop at 41',penS:'penalty {n}',
-  lead:'Lead',beat:'Beat',disc:'Throw {n}',stop:'Stop game',hintLead:'Your turn: pick one or more cards of one suit and lead.',hintLeadStop:'You can stop the game — you have {w}.',
-  hintBeat:'{p} leads {c} — beat them all or throw {n}.',hintRe:'{p} beat you — beat again or throw {n}?',hintCant:'Nothing beats it — pick {c} to throw.',
+  lead:'Lead',beat:'Beat',disc:'Throw {n}',stop:'Stop game',hintLead:'Your turn: drag a card to the table. Several of one suit — tap them first.',hintLeadStop:'You can stop the game — you have {w}.',
+  hintBeat:'{p} leads {c} — drag to the table to beat, or throw {n}.',needN:'You need {c} — tap more, then drag.',hintRe:'{p} beat you — drag to beat again, or throw {n}.',hintCant:'Nothing beats it — tap {c} and press Throw.',
   hintWait:'{p} is playing…',hintPick:'Pick {n} cards',sameSuit:'You can only lead cards of one suit',noBeat:'These cards don\'t beat it',
   wentIn:'{p} leads · {n}',beatL:'{p} beat it',discL:'{p} threw {n}',wentInMe:'You lead · {n}',beatLMe:'You beat it',discLMe:'You threw {n}',passL:'{p} passed',takes:'{p} takes {v} pts',
   letter:'a letter',over40:'over 40 in the pile',stopBy:'{p} stops the game: {w}',
@@ -18769,12 +18775,11 @@ function cardSVG(r,s){ const L=isEn()?'en':'uk', key=L+r+s; if(CACHE[key]) retur
   `<rect x="11" y="11" width="178" height="268" rx="9" fill="none" stroke="${col}" stroke-opacity=".35" stroke-width="1.5"/>`;
  [[11,11,0],[189,11,90],[189,279,180],[11,279,270]].forEach(([x,y,a])=>{ o+=`<path transform="translate(${x} ${y}) rotate(${a})" d="M0 22 Q0 0 22 0 M6 22 Q6 6 22 6" fill="none" stroke="${col}" stroke-opacity=".5" stroke-width="1.4"/>`; });
  const lb=LBL[r]||r;
- [['',0],['rotate(180 100 145)',1]].forEach(([t])=>{ o+=`<g transform="${t}"><text x="27" y="44" text-anchor="middle" font-family="Unbounded,system-ui" font-weight="800" font-size="${lb.length>1?21:26}" fill="${col}">${lb}</text>${gl(s,27,62,.62,col)}</g>`; });
+ const pp=PTS[r]; [['',0],['rotate(180 100 145)',1]].forEach(([t])=>{ o+=`<g transform="${t}"><text x="27" y="44" text-anchor="middle" font-family="Unbounded,system-ui" font-weight="800" font-size="${lb.length>1?21:26}" fill="${col}">${lb}</text>${gl(s,27,62,.62,col)}${pp?`<circle cx="27" cy="90" r="12" fill="${col}"/><text x="27" y="94.5" text-anchor="middle" font-family="Unbounded,system-ui" font-weight="800" font-size="${pp>9?10.5:12}" fill="#fbf3e3">${pp}</text>`:''}</g>`; });
  if(FACE[r]) o+=face(r,id,46,54,108,150,14,ink,3)+`<g transform="translate(100 224)"><rect x="-44" y="-12" width="88" height="24" rx="12" fill="${ink}"/><text y="5" text-anchor="middle" font-family="Unbounded,system-ui" font-weight="800" font-size="10.5" letter-spacing="1.5" fill="#f3ead8">${NAME[r]}</text></g>`+gl(s,100,252,.7,col);
  else if(r==='A') o+=`<circle cx="100" cy="145" r="54" fill="${col}" fill-opacity=".07"/><circle cx="100" cy="145" r="54" fill="none" stroke="${col}" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="2 5"/><circle cx="100" cy="145" r="44" fill="none" stroke="${col}" stroke-opacity=".25"/>`+gl(s,100,145,2.3,col)+`<text x="100" y="236" text-anchor="middle" font-family="Unbounded,system-ui" font-weight="800" font-size="10.5" letter-spacing="3" fill="${col}" fill-opacity=".7">${L==='en'?'ACE':'ТУЗ'}</text>`;
  else o+=PIPS[r].map(([x,y])=>gl(s,100+x*34,145+y*68,.82,col,y>0)).join('');
- const p=PTS[r]; if(p) o+=`<g transform="translate(100 272)"><circle r="12" fill="${col}"/><text y="4" text-anchor="middle" font-family="Unbounded,system-ui" font-weight="800" font-size="${p>9?10:11}" fill="#fbf3e3">${p}</text></g>`;
- return CACHE[key]=o+'</svg>'; }
+  return CACHE[key]=o+'</svg>'; }
 function backSVG(){ if(CACHE.back) return CACHE.back; const ink='#2a120b'; let o=`<svg viewBox="0 0 200 290" aria-hidden="true"><rect x="2" y="2" width="196" height="286" rx="14" fill="#7d241c" stroke="${ink}" stroke-width="4"/><rect x="12" y="12" width="176" height="266" rx="9" fill="none" stroke="#f3ead8" stroke-opacity=".7" stroke-width="2"/>`;
  for(let y=26;y<270;y+=18) for(let x=22;x<184;x+=18) o+=`<path d="M${x} ${y-6} L${x+6} ${y} L${x} ${y+6} L${x-6} ${y}Z" fill="#f3ead8" fill-opacity="${((x+y)/18)%2?.08:.16}"/>`;
  return CACHE.back=o+`<circle cx="100" cy="145" r="38" fill="#f3ead8" stroke="${ink}" stroke-width="3"/><text x="100" y="157" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="900" font-size="36" fill="${ink}">K</text></svg>`; }
@@ -18923,10 +18928,10 @@ function paintMe(st){ const L=LAY; const me=el('kzme'+(K.turn===0?' turn':'')); 
  const ac=el('kzacts'); ac.style.left=L.acts[0]+'px'; ac.style.top=L.acts[1]+'px'; const hint=el('kzhint'); hint.style.left=L.hint[0]+'px'; hint.style.top=L.hint[1]+'px';
  const sel=selCards(); const P=K.pl[0];
  if(K.phase==='play'&&K.turn===0&&!K.busy){ const t=K.trick;
-  if(!t){ const ok=sel.length>0&&sel.every(c=>c.s===sel[0].s); const b=btn(T('lead'),'go',ok,()=>human('lead',sel)); const s=canStop(0); if(s){ const sb=btn(T('stop'),'stop',true,()=>human('stop')); ac.appendChild(sb); } ac.appendChild(b);
+  if(!t){ const ok=sel.length>0&&sel.every(c=>c.s===sel[0].s); const s=canStop(0); if(s){ const sb=btn(T('stop'),'stop',true,()=>human('stop')); ac.appendChild(sb); }
    hint.textContent=s?T('hintLeadStop',{w:T(s)}):(sel.length&&!ok?T('sameSuit'):T('hintLead')); }
   else { const n=t.n; const can=covers(P.hand,t.top.cards,K.trump).length>0; const okB=sel.length===n&&!!cover(sel,t.top.cards,K.trump); const okD=sel.length===n;
-   const db=btn(T('disc',{n}),'',okD,()=>human('disc',sel)); ac.appendChild(db); if(can) ac.appendChild(btn(T('beat'),'go',okB,()=>human('beat',sel)));
+   const db=btn(T('disc',{n}),'',okD,()=>human('disc',sel)); ac.appendChild(db);
    const re=t.lead===0||t.plays.some(x=>x.p===0&&x.kind==='beat');
    hint.textContent=sel.length===n&&!okB&&can?T('noBeat'):!can?T('hintCant',{n,c:nAcc(n)}):re?T('hintRe',{p:pName(t.top.p),n}):T('hintBeat',{p:pName(t.top.p),n,c:nCards(n)}); } }
  else if(K.phase==='play'&&K.turn>0){ hint.textContent=T('hintWait',{p:pName(K.turn)}); hint.classList.add('soft'); }
@@ -18940,9 +18945,29 @@ function paintHand(st){ const L=LAY, h=K.pl[0].hand; const hd=el('kzhand'); hd.s
  const legal=legalIds();
  for(let i=0;i<shown;i++){ const c=h[i]; const e=cardEl(c,'hc'); e.style.width=cw+'px'; const off=i-(shown-1)/2; e.style.left=(off*gap-cw/2)+'px'; e.style.setProperty('--r',(off*4)+'deg'); e.style.setProperty('--y',(Math.abs(off)*off*0+Math.abs(off)*Math.abs(off)*3)+'px');
   if(K.ui.sel.has(c.id)) e.classList.add('sel'); if(legal&&legal.has(c.id)) e.classList.add('can'); if(K.newIds&&K.newIds.has(c.id)) e.classList.add('drawn');
-  e.onclick=()=>{ if(K.phase!=='play'||K.turn!==0||K.busy) return; if(K.ui.sel.has(c.id)) K.ui.sel.delete(c.id); else { const t=K.trick; if(t&&K.ui.sel.size>=t.n){ const f=[...K.ui.sel][0]; K.ui.sel.delete(f); } if(!t){ const s=selCards(); if(s.length&&s[0].s!==c.s) K.ui.sel.clear(); } K.ui.sel.add(c.id); } try{ tvSnd('tick'); }catch(e){} paint(); };
+  dragable(e,c);
   tilt(e); hd.appendChild(e); }
  st.appendChild(hd); }
+
+function toggleSel(c){ const t=K.trick; if(K.ui.sel.has(c.id)) K.ui.sel.delete(c.id); else { if(t&&K.ui.sel.size>=t.n){ const f=[...K.ui.sel][0]; K.ui.sel.delete(f); } if(!t){ const s=selCards(); if(s.length&&s[0].s!==c.s) K.ui.sel.clear(); } K.ui.sel.add(c.id); } }
+function dropPlay(cards){ const t=K.trick;
+ if(!t){ if(!cards.every(c=>c.s===cards[0].s)){ K.msg=T('sameSuit'); paint(); return; } human('lead',cards); return; }
+ if(cards.length<t.n){ cards.forEach(c=>K.ui.sel.add(c.id)); K.msg=T('needN',{c:nAcc(t.n)}); paint(); return; }
+ if(!cover(cards,t.top.cards,K.trump)){ K.msg=T('noBeat'); paint(); return; }
+ human('beat',cards); }
+function dragable(e,c){ e.style.touchAction='none';
+ e.addEventListener('pointerdown',ev=>{ if(!K||K.phase!=='play'||K.turn!==0||K.busy) return; if(ev.button>0) return; ev.preventDefault();
+  const pg=$('kzPg'), x0=ev.clientX, y0=ev.clientY; let ghost=null, group=null; const felt=pg.querySelector('.kzfelt');
+  const over=(x,y)=>{ const r=felt.getBoundingClientRect(); return x>r.left&&x<r.right&&y>r.top&&y<r.bottom-20; };
+  const mv=m=>{ const dx=m.clientX-x0, dy=m.clientY-y0; if(!ghost){ if(Math.hypot(dx,dy)<8) return;
+     group=K.ui.sel.has(c.id)?selCards():[c]; if(!K.ui.sel.has(c.id)) K.ui.sel.clear();
+     ghost=sH('div','kzghost'); const cw=LAY.hand[2]*LAY.sc; group.forEach((g,i)=>{ const ce=cardEl(g); ce.style.width=cw+'px'; ce.style.left=(i*cw*.45)+'px'; ce.style.transform=`rotate(${(i-(group.length-1)/2)*5}deg)`; ghost.appendChild(ce); });
+     ghost.dataset.w=cw; pg.appendChild(ghost); pg.querySelectorAll('.kzhand .kzc').forEach(h=>{ if(group.some(g=>g.id===h.dataset.id)) h.classList.add('lifted'); }); try{ tvSnd('tick'); }catch(_){} }
+   const cw=+ghost.dataset.w; ghost.style.left=(m.clientX-cw/2)+'px'; ghost.style.top=(m.clientY-cw*.72)+'px'; felt.classList.toggle('drop',over(m.clientX,m.clientY)); };
+  const up=u=>{ window.removeEventListener('pointermove',mv); window.removeEventListener('pointerup',up); window.removeEventListener('pointercancel',up);
+   if(!ghost){ toggleSel(c); K.msg=null; try{ tvSnd('tick'); }catch(_){} paint(); return; }
+   ghost.remove(); felt.classList.remove('drop'); if(u.type!=='pointercancel'&&over(u.clientX,u.clientY)) dropPlay(group); else paint(); };
+  window.addEventListener('pointermove',mv); window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up); }); }
 function legalIds(){ if(K.phase!=='play'||K.turn!==0) return null; const t=K.trick; if(!t) return null; const cs=covers(K.pl[0].hand,t.top.cards,K.trump); if(!cs.length) return null; const s=new Set(); cs.forEach(S=>S.forEach(c=>s.add(c.id))); return s; }
 function tilt(c){ if(matchMedia('(hover:none)').matches) return; c.addEventListener('mousemove',e=>{ const r=c.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height; c.style.setProperty('--ry',((x-.5)*18)+'deg'); c.style.setProperty('--rx',((.5-y)*18)+'deg'); c.style.setProperty('--mx',x*100+'%'); c.style.setProperty('--my',y*100+'%'); c.classList.add('hov'); });
  c.addEventListener('mouseleave',()=>{ c.classList.remove('hov'); c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); }); }
