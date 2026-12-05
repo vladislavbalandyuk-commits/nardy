@@ -7701,7 +7701,80 @@ body.dark #evPg .h1lk{color:var(--k-ac)!important}
 #achPg .lvn{color:var(--k-tx)!important}
 #achPg .acs{display:flex;justify-content:flex-start;padding:0!important;margin:0!important}#achPg .acrw{margin:0!important}
 @media (max-width:640px){ #achPg .gpChips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:6px 14px} #achPg .gpChip{flex:none} }
+#shopPg .shmodes{display:none!important}
+#shopPg .gpShopG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:1180px;margin:16px auto 4px;padding:0 20px}
+#shopPg .gpSG{position:relative;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:18px;border:1px solid var(--k-ln);background:var(--k-s1);color:var(--k-tx);text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+#shopPg .gpSG:hover{border-color:var(--k-ln2);transform:translateY(-1px)}
+#shopPg .gpSG .ic{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--k-s2);border:1px solid var(--k-ln)}
+#shopPg .gpSG .ic svg{width:32px;height:32px}
+#shopPg .gpSG .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+#shopPg .gpSG b{font:800 16px 'Unbounded',system-ui,sans-serif;letter-spacing:-.02em}
+#shopPg .gpSG small{font-size:12.5px;color:var(--k-mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#shopPg .gpSG.on{border-color:rgba(224,137,111,.7);background:linear-gradient(180deg,rgba(224,137,111,.12),rgba(224,137,111,.03)),var(--k-s1)}
+#shopPg .gpSG.on .ic{background:rgba(224,137,111,.16);border-color:rgba(224,137,111,.45)}
+#shopPg .gpSG.on::after{content:'';position:absolute;left:18px;right:18px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--k-ac)}
+@media (max-width:640px){ #shopPg .gpShopG{gap:6px;padding:0 12px;margin-top:10px} #shopPg .gpSG{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 6px;border-radius:14px} #shopPg .gpSG .ic{width:42px;height:42px} #shopPg .gpSG .ic svg{width:28px;height:28px} #shopPg .gpSG b{font-size:13px} #shopPg .gpSG small{display:none} }
+#shopPg.sgOther .s2,#shopPg.sgOther .nsw,#shopPg.sgOther .nsmid{display:none!important}
+#shopPg .gpShopBody{max-width:1180px;margin:18px auto 40px;padding:0 20px;color:var(--k-tx)}
+#shopPg .gpShopBody .mhnote{color:var(--k-mu);font-size:13px;margin:0 0 6px}
+#shopPg .gpShopBody .mhh{font:800 18px 'Unbounded',system-ui;margin:22px 0 12px}
+#shopPg .gpShopBody .mhshop{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+#shopPg .gpShopBody .mhit{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:18px;background:var(--k-s1);border:1px solid var(--k-ln);border-top:3px solid var(--rc,#888)}
+#shopPg .gpShopBody .mhit.on{border-color:rgba(224,137,111,.7)}
+#shopPg .gpShopBody .mhth{height:120px;border-radius:12px;background:var(--k-s2);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+#shopPg .gpShopBody .rar{font-size:11px;font-weight:700;color:var(--rc,#aaa);text-transform:uppercase;letter-spacing:.04em}
+#shopPg .gpShopBody .mhit b{font-size:14px}
+#shopPg .gpShopBody .mhbuy{margin-top:auto;height:38px;border-radius:10px;border:0;background:var(--k-tx);color:#15110e;font:700 14px 'Onest',system-ui;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+#shopPg .gpShopBody .mhbuy:disabled{background:var(--k-s2);color:var(--k-mu)}
+@media (max-width:640px){ #shopPg .gpShopBody{padding:0 12px} #shopPg .gpShopBody .mhshop{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} }
+
+#shopPg .gpShopBody .mhth{height:130px;border-radius:12px;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+#shopPg .gpShopBody .mhth .cd{width:62px;margin:0 -10px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+#shopPg .gpShopBody .mhth .cd svg{display:block;width:100%}
+#shopPg .gpShopBody .mhth .cd:nth-child(1){transform:rotate(-10deg) translateY(6px)}
+#shopPg .gpShopBody .mhth .cd:nth-child(3){transform:rotate(10deg) translateY(6px)}
+#shopPg .gpShopBody .mhth .felt{width:84%;height:72%;border-radius:50%/42%;box-shadow:0 0 0 7px #4a2a1a,0 6px 14px rgba(0,0,0,.5)}
+#shopPg .gpShopBody .mhth .av{width:110px;height:110px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #f3ead8}
+#shopPg .gpShopBody .mhth .av svg{width:100%;height:100%;display:block}
+#shopPg .gpShopBody .mhth .emos{font-size:26px;letter-spacing:4px;text-align:center;line-height:1.5;padding:0 8px}
+#shopPg .gpShopBody .mhth{height:110px}
+#shopPg .gpShopBody .mhth .cd{width:50px}
+#shopPg .gpShopBody .mhth .felt{box-shadow:0 0 0 7px #2a1f19,0 6px 14px rgba(0,0,0,.5)}
 /*SK174CEND*/
+/*SK175C*/body.dark #setOv.setpage{background:radial-gradient(90% 45% at 50% -8%,rgba(224,137,111,.09),transparent 62%),var(--k-bg)!important}
+body.dark #setOv .sptop{background:rgba(17,13,11,.86)!important;border-color:var(--k-ln)!important}
+#setOv .spnav a{display:flex;align-items:center;gap:12px;color:var(--k-mu)}
+#setOv .spnav a .ni{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;background:var(--k-s1);border:1px solid var(--k-ln)}
+#setOv .spnav a .ni svg{width:20px;height:20px}
+#setOv .spnav a.on,#setOv .spnav a:hover{color:var(--k-tx);background:rgba(243,239,231,.06)}
+#setOv .spnav a.on .ni{border-color:rgba(224,137,111,.5);background:rgba(224,137,111,.12)}
+#setOv .gpSetHero{display:flex;align-items:center;gap:16px;padding:20px;border-radius:24px;background:linear-gradient(120deg,rgba(224,137,111,.14),rgba(224,137,111,.02) 60%),var(--k-s1);border:1px solid var(--k-ln);margin-bottom:12px}
+#setOv .gpSetHero .av{width:64px;height:64px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 3px rgba(224,137,111,.5)}
+#setOv .gpSetHero .av svg,#setOv .gpSetHero .av img{width:100%;height:100%;display:block}
+#setOv .gpSetHero .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+#setOv .gpSetHero b{font:800 20px 'Unbounded',system-ui;letter-spacing:-.02em;color:var(--k-tx)}
+#setOv .gpSetHero small{color:var(--k-mu);font-size:13px}
+#setOv .gpSetPb{height:40px;padding:0 18px;border-radius:12px;border:0;background:var(--k-tx);color:#15110e;font:700 14px 'Onest',system-ui;cursor:pointer}
+#setOv .gpQuick{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:26px}
+#setOv .gpQt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border-radius:18px;background:var(--k-s1);border:1px solid var(--k-ln);color:var(--k-tx);cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+#setOv .gpQt svg{width:30px;height:30px;opacity:.55;filter:grayscale(.8)}
+#setOv .gpQt b{font-size:14px}#setOv .gpQt small{font-size:12px;color:var(--k-mu)}
+#setOv .gpQt.on{border-color:rgba(224,137,111,.6);background:linear-gradient(180deg,rgba(224,137,111,.12),transparent 70%),var(--k-s1)}
+#setOv .gpQt.on svg{opacity:1;filter:none}#setOv .gpQt.on small{color:var(--k-ac)}
+#setOv .spsec h2{display:flex;align-items:center;gap:12px;font:800 18px 'Unbounded',system-ui!important;color:var(--k-tx)!important;text-transform:none!important;letter-spacing:-.02em!important;margin:6px 2px 12px!important}
+#setOv .spsec h2 .ssi{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--k-s1);border:1px solid var(--k-ln2);flex:none}
+#setOv .spsec h2 .ssi svg{width:24px;height:24px}
+#setOv .spsec{margin-bottom:22px}
+body.dark #setOv .spcard{background:var(--k-s1)!important;border:1px solid var(--k-ln)!important;border-radius:20px!important}
+body.dark #setOv .set{border-color:var(--k-ln)!important}
+body.dark #setOv .set small{color:var(--k-mu)!important}
+body.dark #setOv .tog{background:rgba(243,239,231,.14)}
+body.dark #setOv .tog.on{background:var(--k-ac)!important}
+body.dark #setOv input[type=range]{accent-color:var(--k-ac)}
+body.dark #setOv .gsetb{background:var(--k-s2)!important;border:1px solid var(--k-ln2)!important;color:var(--k-tx)!important;border-radius:10px!important}
+body.dark #setOv .seg button.on,body.dark #setOv .seg button[aria-pressed="true"]{background:var(--k-tx)!important;color:#15110e!important}
+@media (max-width:700px){ #setOv .spnav a .ni{width:24px;height:24px} #setOv .spnav a .ni svg{width:16px;height:16px} #setOv .gpSetHero{padding:16px;gap:12px} #setOv .gpSetHero .av{width:52px;height:52px} #setOv .gpSetHero b{font-size:17px} #setOv .gpSetPb{display:none} #setOv .gpQuick{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} }
+/*SK175CEND*/
 </style>
 </head>
 <body>
@@ -11122,7 +11195,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.174.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.175.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13384,6 +13457,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.175.0',d:'05.12.2026',uk:['Крамниця і колекція: великі вкладки ігор з власними іконками — кубики, віяло карт, кухоль. Колоди, столи й скіни героїв тепер прямо тут','Нові налаштування: профіль зверху, швидкі перемикачі (звук, радіо, тема, вібрація), окремі розділи Нарди / Козел / Таверна, іконки в меню'],en:['Shop and collection: big game tabs with their own icons — dice, a fan of cards, a tankard. Decks, tables and hero skins are right here now','New settings: your profile on top, quick switches (sound, radio, theme, vibration), separate Nardy / Kozel / Tavern sections, icons in the menu'],ru:['Магазин и коллекция: большие вкладки игр со своими иконками. Колоды, столы и скины героев теперь прямо здесь','Новые настройки: профиль сверху, быстрые переключатели, отдельные разделы Нарды / Козёл / Таверна, иконки в меню']},
 {v:'0.174.0',d:'05.12.2026',uk:['Одна палітра на всьому сайті: теплий темний фон, кремові кнопки, один мідний акцент','Бокове меню і нижня панель тепер на всіх сторінках, а не лише на головній','Нові досягнення: фільтр Усі / Нарди / Козел / Таверна, медалі плитками, кільце рівня','Події: завдання дня з Козла й Таверни в одному місці, новий вигляд турніру','Крамниця: зрозумілий перемикач «Товари для гри»; хаби Козла й Таверни в тому ж стилі'],en:['One palette across the site: warm dark background, cream buttons, one copper accent','The sidebar and bottom bar now stay on every page, not just home','New achievements: All / Nardy / Kozel / Tavern filter, medal tiles, a level ring','Events: today’s Kozel and Tavern quests in one place, a new tournament card','Shop: a clear «Items for» switch; Kozel and Tavern hubs in the same style'],ru:['Одна палитра на всём сайте: тёплый тёмный фон, кремовые кнопки, один медный акцент','Боковое меню и нижняя панель теперь на всех страницах','Новые достижения: фильтр Все / Нарды / Козёл / Таверна, медали плитками, кольцо уровня','События: задания дня из Козла и Таверны в одном месте','Магазин: понятный переключатель «Товары для игры»; хабы в том же стиле']},
 {v:'0.173.1',d:'05.12.2026',uk:['Козел: хто вже скинув у взятці, до її кінця тільки скидає — перебивати не можна'],en:['Kozel: once you’ve thrown in a trick, you only throw until it ends — no beating'],ru:['Козёл: кто уже сбросил во взятке, до её конца только сбрасывает — бить нельзя']},
 {v:'0.173.0',d:'05.12.2026',uk:['Новий головний екран: «У що граємо сьогодні?» — три великі картки: Нарди, Козел, Таверна','На комп’ютері — бокове меню і завдання дня справа, на телефоні — нижня панель','Козел: стоп-гра рахує лише десятки й тузи — і кладуться на стіл тільки вони'],en:['New home: «What are we playing today?» — three big cards: Nardy, Kozel, Tavern','Computers get a sidebar and today’s quests on the right, phones a bottom bar','Kozel: a stop game counts only tens and aces — and only they go on the table'],ru:['Новый главный экран: «Во что играем сегодня?» — три большие карточки: Нарды, Козёл, Таверна','На компьютере — боковое меню и задания дня справа, на телефоне — нижняя панель','Козёл: стоп-игра считает только десятки и тузы — и на стол кладутся только они']},
@@ -19796,7 +19870,7 @@ window.__kzSim=function(n,rounds){ const keep=K; kzNewMatch(n); K.pl.forEach(p=>
  const _sr=shRender; shRender=function(){ const r=_sr.apply(this,arguments); try{ const pg=$('shopPg'); if(pg&&!pg.querySelector('.shmodes')){ const row=el('div','shmodes'); [['nardy',L('Нарди','Nardy')],['tav',L('Таверна','Tavern')],['kz',L('Козел','Kozel')]].forEach(([k,l])=>{ const b=el('button',k==='nardy'?'on':'',l); b.type='button'; if(k!=='nardy') b.onclick=()=>{ closeShopPg(); openHub(k,'shop'); }; row.appendChild(b); }); const bar=pg.querySelector('.shbar'); if(bar) bar.after(row); else pg.prepend(row); } }catch(e){} return r; };
  // quieter tavern background: softer fire, almost no crowd
  try{ CP_AMB[120]=[['fire',.22],['cafe',.06]]; CP_AMB[121]=[['hall',.14],['fire',.1]]; CP_AMB[122]=[['hall',.18]]; }catch(e){}
- window.__q171={qState:m=>qState(m),QD,AD,aState:m=>aState(m),claim:(m,k,i,n)=>claim(m,k,i,n)};
+ window.__q171={qState:m=>qState(m),QD,AD,aState:m=>aState(m),claim:(m,k,i,n)=>claim(m,k,i,n),shopIn:(b,m)=>hubShop(b,m)};
 })();
 /*SK171JEND*/
 /*SK171T*//* 0.171.0 Tavern: new units, spells and a hero */
@@ -19941,10 +20015,85 @@ function evQuests(){ const pg=$('evPg'); if(!pg||pg.getBoundingClientRect().widt
   sec.appendChild(g); const lead=main.querySelector('.h1lead'); if(lead) lead.after(sec); else main.prepend(sec); }
 setInterval(()=>{ try{ evQuests(); }catch(e){} },400);
 
-// ---------- shop: a clear «goods for» switch ----------
-setInterval(()=>{ try{ const pg=$('shopPg'); const row=pg&&pg.querySelector('.shmodes'); if(!row) return; const bar=pg.querySelector('.nsbar'); if(bar&&row.previousElementSibling!==bar) bar.after(row); if(row.dataset.gp) return; row.dataset.gp=1; row.prepend(E('span','gpFor',L('Товари для гри:','Items for:','Товары для игры:'))); }catch(e){} },300);
+// ---------- shop: game tabs with their own icons ----------
+const GI={
+ nardy:'<g transform="rotate(-12 8.5 12.5)"><rect x="2.6" y="6.6" width="11.6" height="11.6" rx="2.8" fill="url(#hsg)"/><circle cx="5.9" cy="9.9" r="1.25" fill="#f3efe7"/><circle cx="8.4" cy="12.4" r="1.25" fill="#f3efe7"/><circle cx="10.9" cy="14.9" r="1.25" fill="#f3efe7"/></g><g transform="rotate(10 16.5 11)"><rect x="10.9" y="5.2" width="11" height="11" rx="2.7" fill="#f3efe7"/><circle cx="13.9" cy="8.2" r="1.15" fill="#2a1a14"/><circle cx="18.9" cy="8.2" r="1.15" fill="#2a1a14"/><circle cx="13.9" cy="13.2" r="1.15" fill="#2a1a14"/><circle cx="18.9" cy="13.2" r="1.15" fill="#2a1a14"/></g>',
+ kz:'<rect x="4" y="4.5" width="10.5" height="15" rx="2.2" fill="url(#hsg)" transform="rotate(-14 9.2 12)"/><rect x="9.3" y="4" width="10.5" height="15" rx="2.2" fill="#f3efe7" transform="rotate(9 14.5 11.5)"/><path d="M14.7 8.2l2.4 3.6-2.4 3.6-2.4-3.6z" fill="#d0694f" transform="rotate(9 14.5 11.5)"/>',
+ tav:'<path d="M5 7.6h10.4v10.6a2.6 2.6 0 0 1-2.6 2.6H7.6A2.6 2.6 0 0 1 5 18.2z" fill="url(#hsg)"/><path d="M15.4 10h1.9a2.6 2.6 0 0 1 2.6 2.6v1.3a2.6 2.6 0 0 1-2.6 2.6h-1.9" fill="none" stroke="#f3efe7" stroke-width="1.9"/><path d="M4.4 8.2c-.6-2.4 1.3-4.3 3.4-3.6.8-1.6 3.4-1.9 4.6-.3 1.9-.6 3.8.9 3.4 3.1-.2 1-1 1.6-1.9 1.6H6.2c-.9 0-1.6-.3-1.8-.8z" fill="#f3efe7"/><path d="M8.2 11.6v6M11.6 11.6v6" stroke="#2a1a14" stroke-width="1.2" stroke-linecap="round" opacity=".45"/>'};
+window.__gpGI=GI;
+window.gpShopGame=(k,v)=>{ try{ uiBack&&0; }catch(e){} try{ mnCloseAll(); }catch(e){} window._sgWant=k; window._gpShopK=v==='me'?'col':'shop'; openShopPg(v||'show'); };
+const GSUB={nardy:()=>L('Дошки, шашки, кубики','Boards, checkers, dice','Доски, шашки, кубики'),kz:()=>L('Колоди і столи','Decks and tables','Колоды и столы'),tav:()=>L('Скіни героїв, емоджі','Hero skins, emoji','Скины героев, эмодзи')};
+let SG='nardy', SGpg=null;
+function sgBody(pg){ let w=pg.querySelector('.gpShopBody'); if(SG==='nardy'){ if(w) w.remove(); pg.classList.remove('sgOther'); return; }
+  pg.classList.add('sgOther'); if(!w){ w=E('div','gpShopBody'); w.addEventListener('click',e=>{ if(e.target.closest('button')) setTimeout(()=>{ try{ sgRender(pg); }catch(_){} },700); }); const g=pg.querySelector('.gpShopG'); if(g) g.after(w); else pg.appendChild(w); } sgRender(pg); }
+function sgRender(pg){ const w=pg.querySelector('.gpShopBody'); if(!w||!window.__q171||!__q171.shopIn) return; w.innerHTML=''; w.dataset.m=SG; __q171.shopIn(w,SG); }
+setInterval(()=>{ try{ const pg=$('shopPg'); if(!pg) { SGpg=null; return; } if(SGpg!==pg){ SGpg=pg; SG=window._sgWant||'nardy'; window._sgWant=null; }
+  let g=pg.querySelector('.gpShopG'); const key=SG+lang;
+  if(!g||g._k!==key){ if(g) g.remove(); g=E('div','gpShopG'); g._k=key; g.setAttribute('role','tablist');
+    ['nardy','kz','tav'].forEach(k=>{ const b=E('button','gpSG'+(k===SG?' on':'')); b.type='button'; b.setAttribute('role','tab'); b.setAttribute('aria-selected',k===SG?'true':'false');
+      const ic=E('span','ic'); ic.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+GI[k]+'</svg>'; const tx=E('span','tx'); tx.append(E('b',null,GN[k]()), E('small',null,GSUB[k]())); b.append(ic,tx);
+      b.onclick=()=>{ if(SG===k) return; try{ vib('tap'); }catch(e){} SG=k; const old=pg.querySelector('.gpShopBody'); if(old) old.remove(); pg.querySelector('.gpShopG')._k=''; }; g.appendChild(b); });
+    const bar=pg.querySelector('.nsbar'); if(bar) bar.after(g); else pg.prepend(g); }
+  else { const bar=pg.querySelector('.nsbar'); if(bar&&g.previousElementSibling!==bar) bar.after(g); }
+  if(SG!=='nardy'&&!pg.querySelector('.gpShopBody')) sgBody(pg); else if(SG==='nardy') sgBody(pg);
+  }catch(e){} },200);
 })();
 /*SK174JEND*/
+/*SK175J*/(function(){
+// ================= 0.175: settings — profile on top, quick switches, a section per game =================
+const L=(u,e,r)=>lang==='en'?e:lang==='ru'?(r||u):u;
+const E=(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; };
+const ICO={
+ sound:'<path d="M4 9.5h3.2L12 5.2v13.6L7.2 14.5H4z" fill="url(#hsg)"/><path d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="#f3efe7" stroke-width="1.9" stroke-linecap="round"/>',
+ look:'<circle cx="12" cy="12" r="8.4" fill="url(#hsg)"/><path d="M12 3.6a8.4 8.4 0 0 1 0 16.8z" fill="#f3efe7"/><circle cx="12" cy="12" r="3" fill="#2a1a14"/>',
+ ntf:'<path d="M12 3.2a6 6 0 0 1 6 6v3.3l1.6 2.6c.4.7-.1 1.6-.9 1.6H5.3c-.8 0-1.3-.9-.9-1.6L6 12.5V9.2a6 6 0 0 1 6-6Z" fill="url(#hsg)"/><path d="M9.6 18.6a2.5 2.5 0 0 0 4.8 0Z" fill="#f3efe7"/>',
+ help:'<circle cx="12" cy="12" r="8.6" fill="url(#hsg)"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6" fill="none" stroke="#f3efe7" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.2" fill="#f3efe7"/>',
+ acc:'<circle cx="12" cy="8.6" r="4" fill="url(#hsg)"/><path d="M4.6 20c.6-4 3.6-6.4 7.4-6.4s6.8 2.4 7.4 6.4z" fill="#f3efe7"/>',
+ moon:'<path d="M19 14.6A7.6 7.6 0 0 1 9.4 5a7.6 7.6 0 1 0 9.6 9.6Z" fill="url(#hsg)"/>',
+ radio:'<rect x="3.5" y="8" width="17" height="11.5" rx="3" fill="url(#hsg)"/><circle cx="15.6" cy="13.7" r="2.9" fill="#f3efe7"/><path d="M6.8 12h4.4M6.8 15.2h4.4" stroke="#f3efe7" stroke-width="1.6" stroke-linecap="round"/><path d="M7 8 16.5 4.4" stroke="#f3efe7" stroke-width="1.6" stroke-linecap="round"/>',
+ vib:'<rect x="7.5" y="3.5" width="9" height="17" rx="2.6" fill="url(#hsg)"/><path d="M4.2 8.5v7M19.8 8.5v7" stroke="#f3efe7" stroke-width="1.9" stroke-linecap="round"/>'};
+const ic=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICO[k]||'')+'</svg>';
+const gic=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+((window.__gpGI||{})[k]||'')+'</svg>';
+function secHead(sec,k,isGame){ const h=sec.querySelector('h2'); if(!h||h.querySelector('.ssi')) return; const s=E('span','ssi'); s.innerHTML=isGame?gic(k):ic(k); h.prepend(s); }
+function gameSec(id,k,title,rows){ const sec=E('section','spsec gpGameSec'); sec.id=id; const h=E('h2',null,title); sec.appendChild(h); const card=E('div','spcard');
+  rows.forEach(([t,d,btn,fn])=>{ const r=E('div','set'); const sp=E('span'); sp.append(E('span',null,t), E('small',null,d)); const b=E('button','ghost gsetb',btn); b.type='button'; b.onclick=fn; r.append(sp,b); card.appendChild(r); });
+  sec.appendChild(card); secHead(sec,k,true); return sec; }
+function closeSet(){ try{ $('btnSetClose').click(); }catch(e){} }
+function build(){ const ov=$('setOv'); if(!ov||ov.classList.contains('hidden')) return; const main=ov.querySelector('.spmain'), nav=$('setNav'); if(!main||!nav) return;
+  if(!main.querySelector('.gpSetHero')){
+    const hero=E('div','gpSetHero'); const av=E('span','av'); try{ avatarInto(av, selfAv(), (profile&&profile.name)||'?'); }catch(e){} const tx=E('div','tx'); let nm=''; try{ nm=(profile&&profile.name)||''; }catch(e){} tx.append(E('b',null,nm||L('Гість','Guest','Гость')), E('small',null,L('Монети, рівень і скіни — спільні для всіх ігор','Coins, level and skins are shared by all games','Монеты, уровень и скины — общие для всех игр'))); hero.append(av,tx);
+    const pb=E('button','gpSetPb',L('Профіль','Profile','Профиль')); pb.type='button'; pb.onclick=()=>{ closeSet(); setTimeout(()=>hsClick('#btnMe'),80); }; hero.appendChild(pb);
+    const q=E('div','gpQuick');
+    [['sound','togSound',L('Звук','Sound','Звук')],['radio','togRadio',L('Радіо','Radio','Радио')],['moon','togDark',L('Темна тема','Dark theme','Тёмная тема')],['vib','togVib',L('Вібрація','Vibration','Вибрация')]].forEach(([k,id,t])=>{ const tg=$(id); if(!tg) return; const row=tg.closest('.set'); if(row&&row.hidden) return; const b=E('button','gpQt'); b.type='button'; b.dataset.id=id; b.innerHTML=ic(k); b.append(E('b',null,t), E('small')); b.onclick=()=>{ tg.click(); setTimeout(paintQ,60); }; q.appendChild(b); });
+    main.prepend(hero, q);
+    // per-game sections
+    const gs1=$('ss_game'); if(gs1){ const h=gs1.querySelector('h2'); if(h){ h.removeAttribute('data-t'); h.textContent=L('Нарди','Nardy','Нарды'); } secHead(gs1,'nardy',true); }
+    const kz=gameSec('ss_kz','kz',L('Козел','Kozel','Козёл'),[
+      [L('Колода і стіл','Deck and table','Колода и стол'),L('Обери вигляд карт і сукна','Pick the cards and the felt','Выбери вид карт и сукна'),L('Змінити','Change','Сменить'),()=>{ closeSet(); window.gpShopGame&&gpShopGame('kz','me'); }],
+      [L('Правила','Rules','Правила'),L('Стоп-гра, письмо, кола і пари','Stop game, letter, circles and pairs','Стоп-игра, письмо, круги и пары'),L('Відкрити','Open','Открыть'),()=>{ closeSet(); openHub('kz','how'); }]]);
+    const tv=gameSec('ss_tav','tav',L('Таверна','Tavern','Таверна'),[
+      [L('Скіни героїв','Hero skins','Скины героев'),L('Легендарні образи для твоїх героїв','Legendary looks for your heroes','Легендарные образы для героев'),L('Змінити','Change','Сменить'),()=>{ closeSet(); window.gpShopGame&&gpShopGame('tav','me'); }],
+      [L('Як грати','How to play','Как играть'),L('Найм, бій, трійки і зірки таверни','Hiring, fights, triples and tavern stars','Найм, бой, тройки и звёзды таверны'),L('Відкрити','Open','Открыть'),()=>{ closeSet(); openHub('tav','how'); }]]);
+    if(gs1) gs1.after(kz, tv); else main.appendChild(kz), main.appendChild(tv);
+    [['ss_sound','sound'],['ss_look','look'],['ss_ntf','ntf'],['ss_help','help'],['ss_acc','acc']].forEach(([id,k])=>{ const s=$(id); if(s) secHead(s,k,false); });
+    // nav: icons + game links, sound and look first
+    const links=[...nav.querySelectorAll('a')]; const byH=h=>links.find(a=>a.getAttribute('href')==='#'+h);
+    const g=byH('ss_game'); if(g){ g.removeAttribute('data-t'); g.textContent=L('Нарди','Nardy','Нарды'); }
+    const mk=(h,t)=>{ const a=E('a',null,t); a.href='#'+h; return a; };
+    const akz=mk('ss_kz',L('Козел','Kozel','Козёл')), atv=mk('ss_tav',L('Таверна','Tavern','Таверна')); if(g) g.after(akz,atv);
+    const ord=['ss_sound','ss_look','ss_game','ss_kz','ss_tav','ss_ntf','ss_help','ss_acc']; const all=[...nav.querySelectorAll('a')];
+    ord.forEach(h=>{ const a=all.find(x=>x.getAttribute('href')==='#'+h); if(a) nav.appendChild(a); });
+    nav.querySelectorAll('a').forEach(a=>{ const h=a.getAttribute('href').slice(1); const k={ss_sound:'sound',ss_look:'look',ss_ntf:'ntf',ss_help:'help',ss_acc:'acc'}[h]; const gk={ss_game:'nardy',ss_kz:'kz',ss_tav:'tav'}[h]; if(a.querySelector('svg')) return; const s=E('span','ni'); s.innerHTML=gk?gic(gk):ic(k); a.prepend(s); });
+    // the sections themselves follow the same order
+    ['ss_sound','ss_look','ss_game','ss_kz','ss_tav','ss_ntf','ss_help','ss_acc'].forEach(id=>{ const s=$(id); if(s) main.appendChild(s); });
+    // anchor clicks scroll inside the page
+    nav.querySelectorAll('a').forEach(a=>{ if(a._gp) return; a._gp=1; a.addEventListener('click',e=>{ const s=$(a.getAttribute('href').slice(1)); if(!s) return; e.preventDefault(); const sc=ov.querySelector('.modal'); sc.scrollTo({top:s.offsetTop-90,behavior:'smooth'}); }); });
+  }
+  paintQ(); }
+function paintQ(){ document.querySelectorAll('#setOv .gpQt').forEach(b=>{ const t=$(b.dataset.id); const on=!!(t&&t.classList.contains('on')); b.classList.toggle('on',on); b.querySelector('small').textContent=on?L('Увімкнено','On','Вкл.'):L('Вимкнено','Off','Выкл.'); }); }
+setInterval(()=>{ try{ build(); }catch(e){} },300);
+})();
+/*SK175JEND*/
 </script>
 </body>
 </html>
