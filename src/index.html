@@ -7516,7 +7516,88 @@ html body #radPill.rg .rvolp input{accent-color:#e0896f!important}
 #shopPg .shmodes button{padding:9px 18px;border-radius:999px;border:1.5px solid var(--line,rgba(255,255,255,.2));background:transparent;color:inherit;font:700 14px 'Onest';cursor:pointer}
 #shopPg .shmodes button.on{background:var(--ink,#f3ead8);color:var(--bg,#2a120b)}
 /*SK171CEND*/
-/*SK172C*/.bri{font-style:normal;color:#d9634c}#boot b .bri{color:#d9634c}.bmark{width:40px;height:40px}/*SK172CEND*/</style>
+/*SK172C*/.bri{font-style:normal;color:#d9634c}#boot b .bri{color:#d9634c}.bmark{width:40px;height:40px}/*SK172CEND*//*SK173C*/#hsHome .hsCorner{display:none!important}
+#hsHome .gpPick{position:absolute;inset:0;z-index:2;display:none;overflow:auto;padding:88px 28px 40px;color:#f3efe7}
+body.gpv-pick #hsHome .gpPick{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr;column-gap:24px;align-content:start}
+body.gpv-pick #hsHome .hsStage{display:none}
+body.gpv-nardy #hsHome .hs-tav,body.gpv-nardy #hsHome .hs-koz{display:none!important}
+#hsHome .gpHd{grid-column:1;margin:8px 0 22px}
+#hsHome .gpHd h1{font:800 34px/1.1 'Unbounded',system-ui,sans-serif;letter-spacing:-.03em;margin:0}
+#hsHome .gpHd p{margin:10px 0 0;color:#b9b0a5;font-size:15px}
+#hsHome .gpCards{grid-column:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-self:start}
+#hsHome .gpCard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;min-height:440px;padding:22px;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.12);color:#f3efe7;text-align:left;cursor:pointer;background:#15110e;transition:transform .18s,border-color .18s,box-shadow .18s;isolation:isolate}
+#hsHome .gpCard .ph{position:absolute;inset:0;z-index:-1;background:var(--img) center/cover no-repeat;transition:transform .5s}
+#hsHome .gpCard::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,8,7,0) 30%,rgba(10,8,7,.55) 60%,var(--gpc) 100%)}
+#hsHome .gp-nardy{--gpc:#10261c}#hsHome .gp-kz{--gpc:#3a1610}#hsHome .gp-tav{--gpc:#1e1934}
+#hsHome .gpCard:hover{transform:translateY(-4px);border-color:rgba(243,239,231,.4);box-shadow:0 26px 60px rgba(0,0,0,.5)}
+#hsHome .gpCard:hover .ph{transform:scale(1.04)}
+#hsHome .gpCard .tx{display:flex;flex-direction:column;gap:6px}
+#hsHome .gpCard b{font:800 30px/1.05 'Unbounded',system-ui,sans-serif;letter-spacing:-.03em}
+#hsHome .gpCard small{font-size:14px;color:#d9d1c6;line-height:1.35}
+#hsHome .gpGo{display:inline-flex;align-items:center;justify-content:center;height:48px;border-radius:14px;background:#f3efe7;color:#15110e;font-weight:700;font-size:16px}
+#hsHome .gp-kz .gpGo{background:#e0705a;color:#fff}
+#hsHome .gp-tav .gpGo{background:#8f84e8;color:#15110e}
+#hsHome .gpTag{position:absolute;top:16px;right:16px;padding:5px 11px;border-radius:99px;background:rgba(15,12,10,.72);border:1px solid rgba(255,255,255,.18);font-size:12px;font-weight:700;text-transform:lowercase}
+#hsHome .gpSide{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:10px;padding-top:8px}
+#hsHome .gpSide h3{margin:0 0 2px;font:700 13px 'Onest',system-ui,sans-serif;color:#b9b0a5;letter-spacing:.02em}
+#hsHome .gpQ{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#f3efe7;text-align:left;cursor:pointer}
+#hsHome .gpQ:hover{background:rgba(255,255,255,.08)}
+#hsHome .gpQ .qt{display:flex;flex-direction:column;gap:2px}#hsHome .gpQ em{font-style:normal;font-size:11px;color:#e0896f;font-weight:700}#hsHome .gpQ b{font-size:14px;font-weight:600}
+#hsHome .gpQ .bar{height:5px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}#hsHome .gpQ .bar i{display:block;height:100%;background:#e0705a;border-radius:5px}
+#hsHome .gpQ.ok .bar i{background:#5DCAA5}#hsHome .gpQ small{font-size:12px;color:#9d958b}
+#hsHome .gpAll{height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#f3efe7;font-weight:600;cursor:pointer}
+#hsHome .gpTip{margin-top:6px;padding:12px 14px;border-radius:16px;background:rgba(93,202,165,.08);border:1px solid rgba(93,202,165,.2);display:flex;flex-direction:column;gap:4px;font-size:13px;color:#cfe9df}#hsHome .gpTip b{color:#9FE1CB}
+#hsHome .gpBack{position:absolute;top:84px;left:24px;z-index:3;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 12px;border-radius:12px;background:rgba(15,12,10,.6);border:1px solid rgba(255,255,255,.14);color:#f3efe7;font-weight:600;cursor:pointer}
+#hsHome .gpBack span{font-size:22px;line-height:1}
+body:not(.gpv-nardy) #hsHome .gpBack{display:none}
+/* navigation */
+#gpNav{display:none}
+body.gpNavOn #gpNav{display:flex}
+#gpNav .gpN{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#a39b91;cursor:pointer;font:600 14px 'Onest',system-ui,sans-serif}
+#gpNav .gpN .hsi{width:22px;height:22px;flex:none;opacity:.75}
+#gpNav .gpN.on{color:#f3efe7}#gpNav .gpN.on .hsi{opacity:1}
+@media (min-width:1024px){
+ #gpNav{position:fixed;z-index:12;left:0;top:0;bottom:0;width:228px;flex-direction:column;gap:2px;padding:22px 14px 18px;background:rgba(17,14,12,.94);border-right:1px solid rgba(255,255,255,.07)}
+ #gpNav .gpLogo{display:flex;align-items:center;gap:10px;padding:0 8px 22px;font:800 15px 'Unbounded',system-ui,sans-serif;color:#f3efe7;white-space:nowrap}#gpNav .gpLogo svg{width:34px;height:34px}
+ #gpNav .gpN{height:44px;padding:0 12px;border-radius:12px}
+ #gpNav .gpN:hover{background:rgba(255,255,255,.05);color:#f3efe7}
+ #gpNav .gpN.on{background:rgba(255,255,255,.08)}
+ #gpNav .gpFlex{flex:1}
+ body.gpNavOn #hsHome .hsTop,body.gpNavOn #hsHome .hsStage,body.gpNavOn #hsHome .gpPick{left:228px}
+ body.gpNavOn #hsHome .hsTop{width:auto}
+ body.gpNavOn #hsHome .hsLogo{visibility:hidden}
+ body.gpNavOn #hsHome .gpBack{left:24px}
+}
+@media (min-width:1024px) and (max-width:1279px){ body.gpv-pick #hsHome .gpPick{grid-template-columns:minmax(0,1fr)} #hsHome .gpSide{display:none} }
+@media (max-width:1023px){
+ #gpNav{position:fixed;z-index:12;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));padding:0 6px env(safe-area-inset-bottom);justify-content:space-around;align-items:stretch;background:rgba(17,14,12,.96);border-top:1px solid rgba(255,255,255,.08)}
+ #gpNav .gpLogo,#gpNav .desk,#gpNav .gpFlex{display:none!important}
+ #gpNav .gpN{flex:1;flex-direction:column;justify-content:center;gap:4px;font-size:11px;padding:0;min-width:0}
+ #gpNav .gpN span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ body.gpNavOn #hsHome .hsStage{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ body.gpv-pick #hsHome .gpPick{display:block;padding:76px 14px calc(88px + env(safe-area-inset-bottom))}
+ #hsHome .gpSide{display:none}
+ #hsHome .gpHd{margin:4px 2px 16px}#hsHome .gpHd h1{font-size:24px}#hsHome .gpHd p{font-size:13px}
+ #hsHome .gpCards{grid-template-columns:1fr;gap:12px}
+ #hsHome .gpCard{min-height:150px;padding:16px 18px;border-radius:22px;flex-direction:row;align-items:flex-end;justify-content:space-between}
+ #hsHome .gpCard::after{background:linear-gradient(90deg,var(--gpc) 0%,rgba(10,8,7,.75) 45%,rgba(10,8,7,.1) 100%)}
+ #hsHome .gpCard .ph{left:35%}
+ #hsHome .gpCard b{font-size:24px}#hsHome .gpCard small{font-size:12.5px;max-width:200px}
+ #hsHome .gpGo{height:40px;padding:0 16px;font-size:14px;border-radius:12px;flex:none}
+ #hsHome .gpTag{top:12px;right:12px}
+ #hsHome .gpBack{top:66px;left:12px;height:36px}
+ body.gpv-nardy #hsHome .hsStage{padding-top:112px}
+}
+@media (min-width:1024px){ body.gpv-nardy #hsHome .hsStage{padding-top:130px} }
+@media (min-width:1024px) and (max-height:760px){ #hsHome .gpCard{min-height:340px} }
+body.gpNavOn #hsHome .hsTab{display:none!important}
+#hsHome .gpQ{height:auto!important;min-height:0!important;line-height:1.3;justify-content:flex-start}
+#hsHome .gpQ .bar{flex:none}
+#hsHome .gpQ>*{margin:0!important}#hsHome .gpQ{gap:6px}
+@media (max-width:1023px){ body.gpv-nardy #hsHome .gpBack{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;height:38px;z-index:5;background:rgba(15,12,10,.85)} body.gpv-nardy #hsHome .hsLogo{visibility:hidden} body.gpv-nardy #hsHome .hsStage{padding-top:80px} }
+@media (max-width:1023px){ body.gpv-nardy #hsHome .gpBack{width:38px;padding:0;justify-content:center;font-size:0;gap:0} body.gpv-nardy #hsHome .gpBack span{font-size:24px} }
+/*SK173CEND*/
+</style>
 </head>
 <body>
 <div id="boot" aria-hidden="true"><div><svg viewBox="0 0 64 64" style="width:46px;height:46px"><g transform="translate(0 0) scale(1)"><g transform="rotate(13 44 30)"><rect x="28" y="7" width="31" height="44" rx="6" fill="#d9634c"/><path d="M46 17 L52 28 L46 39 L40 28 Z" fill="#f6ede0"/><path d="M33 11 L35 14 L33 17 L31 14 Z" fill="#f6ede0"/></g><g transform="rotate(-11 20 37)"><rect x="4" y="21" width="32" height="32" rx="8" fill="#f3efe7" stroke="#14110e" stroke-width="3"/><g fill="#14110e"><circle cx="12" cy="29" r="3"/><circle cx="28" cy="29" r="3"/><circle cx="20" cy="37" r="3"/><circle cx="12" cy="45" r="3"/><circle cx="28" cy="45" r="3"/></g></g></g></svg><b style="white-space:nowrap">Кубик <span style="color:#d9634c">і</span> Козир</b><i></i></div></div>
@@ -10936,7 +11017,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.172.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.173.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13198,6 +13279,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.173.0',d:'05.12.2026',uk:['Новий головний екран: «У що граємо сьогодні?» — три великі картки: Нарди, Козел, Таверна','На комп’ютері — бокове меню і завдання дня справа, на телефоні — нижня панель','Козел: стоп-гра рахує лише десятки й тузи — і кладуться на стіл тільки вони'],en:['New home: «What are we playing today?» — three big cards: Nardy, Kozel, Tavern','Computers get a sidebar and today’s quests on the right, phones a bottom bar','Kozel: a stop game counts only tens and aces — and only they go on the table'],ru:['Новый главный экран: «Во что играем сегодня?» — три большие карточки: Нарды, Козёл, Таверна','На компьютере — боковое меню и задания дня справа, на телефоне — нижняя панель','Козёл: стоп-игра считает только десятки и тузы — и на стол кладутся только они']},
 {v:'0.172.1',d:'05.12.2026',uk:['Козел: взятка йде повними колами — посеред кола кожен б’є або скидає, «пас» лише в того, хто заходив. Карт у всіх завжди порівну'],en:['Kozel: a trick goes in full circles — mid-circle everyone beats or throws, only the leader can pass. Everyone always holds the same number of cards'],ru:['Козёл: взятка идёт полными кругами — посреди круга каждый бьёт или сбрасывает, «пас» только у заходившего. Карт у всех всегда поровну']},
 {v:'0.172.0',d:'05.12.2026',uk:['Нова назва — Кубик і Козир: тут уже не лише нарди, а й Козел і Таверна','Новий логотип: кубик і карта-козир, нова іконка застосунку й картка для посилань'],en:['New name: Kubyk & Kozyr — it’s more than backgammon now, with Kozel and the Tavern','New logo: a die and a trump card, plus a new app icon and link preview'],ru:['Новое название — Кубик і Козир: здесь уже не только нарды, но и Козёл с Таверной','Новый логотип: кубик и карта-козырь, новая иконка приложения и превью ссылок']},
 {v:'0.171.0',d:'05.12.2026',uk:['Таверна й Козел тепер мають власне меню: «Грати», завдання, досягнення, магазин і правила','Козел: 6 нових колод (Гуцульська кахля, Шрифт, Нічне небо, Чайка, Княжа, Золота корчма) і 5 столів','Таверна: скіни-легенди для 8 героїв, а в обох режимах — емоджі; суперники теж іноді відповідають','По три щоденних завдання й по вісім досягнень для Таверни і Козла, за них — монети; за партію в Козла теж платимо','Таверна: 4 нові герої, 3 заклинання, новий персонаж Лірник і балансний патч; тихіший фон'],en:['The Tavern and Kozel now have their own menus: Play, quests, achievements, shop and rules','Kozel: 6 new decks and 5 tables','Tavern: legend skins for 8 heroes, and emoji in both modes — rivals sometimes answer too','Three daily quests and eight achievements for both the Tavern and Kozel, paid in coins; a game of Kozel pays too','Tavern: 4 new heroes, 3 spells, a new character the Lyre player and a balance patch; a quieter background']},
@@ -18873,12 +18955,12 @@ const TXT={
   hintBeat:'{p} заходить ({c}) — перетягни на стіл, щоб перебити, або скинь {n}.',needN:'Треба {c} — торкнись ще, потім перетягни.',hintRe:'{p} перебив тебе — перетягни, щоб перебити ще раз, або пас.',pass:'Пас',hintCantP:'Коло повернулось до тебе, а бити нічим — тисни «Пас», взятку забирає той, хто перебив.',hintCant:'Перебити нічим — торкнись {c} і натисни «Скинути».',
   hintWait:'Ходить {p}…',hintPick:'Обери {n} карт',sameSuit:'Заходити можна лише картами однієї масті',noBeat:'Ці карти не б\'ють',
   wentIn:'{p} заходить · {n}',beatL:'{p} перебив',discL:'{p} скинув {n}',wentInMe:'Ти заходиш · {n}',beatLMe:'Ти перебив',discLMe:'Ти скинув {n}',passL:'{p} пас',takes:'{p} забирає {v} оч',
-  letter:'письмо',over40:'понад 40 очок на руці',stopBy:'{p}: стоп-гра! {c} з очками — перебий усі або скинь {n}.',letterBy:'{p}: письмо! 5 карт однієї масті — перебий усі або скинь 5.',stopL:'Стоп-гра · {p}',letterL:'Письмо · {p}',letterB:'Письмо',closed:'',closedD:'',
+  letter:'письмо',over40:'понад 40 очок десятками й тузами',stopBy:'{p}: стоп-гра! {c}: десятки й тузи — перебий усі або скинь {n}.',letterBy:'{p}: письмо! 5 карт однієї масті — перебий усі або скинь 5.',stopL:'Стоп-гра · {p}',letterL:'Письмо · {p}',letterB:'Письмо',closed:'',closedD:'',
   dealing:'Роздача…',trumpIs:'Козир — {s}',trNew:'Козир змінився',reveal:'{p} відкриває нижню карту',trSame:'козир лишається:',
   rEnd:'Раунд {n}',rWin:'очок',rPen:'штраф',rTot:'всього',eggs:'Яйця! 60 на 60 — нічия, роздаємо ще раз.',next:'Наступний раунд',
   mEnd:'Козел — {p}!',mWin:'Перемога! Козлом став {p}.',mLose:'Ти козел цього разу 🐐',mLoseT:'Твоя пара — козли 🐐',mWinT:'Ваша пара виграла!',again:'Ще партію',exit:'До меню',
   sideYou:'Ти',sideUs:'Ми',sideThem:'Вони',pileOf:'Твій відбій',close:'Закрити',empty:'Поки порожньо',
-  rulesTxt:['Колода 36 карт: 6, 7, 8, 9, валет, дама, король, 10, туз — від молодшої до старшої.','Очки: валет 2, дама 3, король 4, десятка 10, туз 11. Всього в колоді 120.','Кожному роздають по 5 карт. Передостання карта колоди лежить відкрито — це козир. Нижня схована: хто її забере, той її покаже, і її масть стає новим козирем.','Хто ходить, заходить однією або кількома картами однієї масті. Інші по черзі або перебивають усі ці карти, або скидають стільки ж карт сорочкою вгору.','Бити можна старшою картою тієї ж масті або козирем. Взятка йде колами: посеред кола кожен по черзі або перебиває, або скидає стільки ж карт — пасувати не можна. Коли коло повертається до того, хто заходив, він або перебиває ще раз — і тоді йде нове коло, де всі знову б’ють або скидають, — або каже «пас», і взятку забирає той, хто перебив останнім. Тому карт у всіх завжди порівну.','Хто останній перебив, забирає всі карти собі у відбій. Усі добирають до 5, і він ходить першим.','Стоп-гра: якщо на руці понад 40 очок, ходиш поза чергою, навіть коли суперник уже виклав карти (вони повертаються йому): кладеш усі карти з очками, будь-яких мастей. Їх треба перебити всі (наприклад, козирями) або скинути стільки ж. Сильніше за стоп-гру — письмо: 5 карт однієї масті, його можна поставити навіть поверх стоп-гри. Далі гра йде як звичайно.','Штрафні за раунд: понад 60 очок — 0, 31–60 — +2, до 30 — +4, без жодної карти у відбої — +6. 60 на 60 — «яйця», нічия.','Гра йде до 12 штрафних. На чотирьох граєте парами: ти і гравець навпроти — одна команда, відбій рахується разом.'],
+  rulesTxt:['Колода 36 карт: 6, 7, 8, 9, валет, дама, король, 10, туз — від молодшої до старшої.','Очки: валет 2, дама 3, король 4, десятка 10, туз 11. Всього в колоді 120.','Кожному роздають по 5 карт. Передостання карта колоди лежить відкрито — це козир. Нижня схована: хто її забере, той її покаже, і її масть стає новим козирем.','Хто ходить, заходить однією або кількома картами однієї масті. Інші по черзі або перебивають усі ці карти, або скидають стільки ж карт сорочкою вгору.','Бити можна старшою картою тієї ж масті або козирем. Взятка йде колами: посеред кола кожен по черзі або перебиває, або скидає стільки ж карт — пасувати не можна. Коли коло повертається до того, хто заходив, він або перебиває ще раз — і тоді йде нове коло, де всі знову б’ють або скидають, — або каже «пас», і взятку забирає той, хто перебив останнім. Тому карт у всіх завжди порівну.','Хто останній перебив, забирає всі карти собі у відбій. Усі добирають до 5, і він ходить першим.','Стоп-гра: якщо десятки й тузи на руці дають понад 40 очок (наприклад, три десятки й туз), ходиш поза чергою, навіть коли суперник уже виклав карти (вони повертаються йому): кладеш усі десятки й тузи, будь-яких мастей. Валети, дами й королі не рахуються і лишаються в руці. Їх треба перебити всі (наприклад, козирями) або скинути стільки ж. Сильніше за стоп-гру — письмо: 5 карт однієї масті, його можна поставити навіть поверх стоп-гри. Далі гра йде як звичайно.','Штрафні за раунд: понад 60 очок — 0, 31–60 — +2, до 30 — +4, без жодної карти у відбої — +6. 60 на 60 — «яйця», нічия.','Гра йде до 12 штрафних. На чотирьох граєте парами: ти і гравець навпроти — одна команда, відбій рахується разом.'],
   back:'Назад',confirmExit:'Вийти з партії?',seats:'місця'},
  en:{title:'Kozel',sub:'Card game for 2–4 players',tag:'NEW',intro:'A classic 36-card game from Mohyliv. Win points into your pile — whoever collects 12 penalty points first is the goat.',
   players:'Players',p2:'Head to head',p3:'Every man for himself',p4:'Two on two',with:'Play with',bots:'Bots',friends:'Friends · soon',go:'Deal the cards',
@@ -18889,12 +18971,12 @@ const TXT={
   hintBeat:'{p} leads {c} — drag to the table to beat, or throw {n}.',needN:'You need {c} — tap more, then drag.',hintRe:'{p} beat you — drag to beat again, or pass.',pass:'Pass',hintCantP:'The circle is back to you and you have nothing to beat with — press Pass, the last one to beat takes the trick.',hintCant:'Nothing beats it — tap {c} and press Throw.',
   hintWait:'{p} is playing…',hintPick:'Pick {n} cards',sameSuit:'You can only lead cards of one suit',noBeat:'These cards don\'t beat it',
   wentIn:'{p} leads · {n}',beatL:'{p} beat it',discL:'{p} threw {n}',wentInMe:'You lead · {n}',beatLMe:'You beat it',discLMe:'You threw {n}',passL:'{p} passed',takes:'{p} takes {v} pts',
-  letter:'a letter',over40:'over 40 points in hand',stopBy:'{p}: stop game! {c} with points — beat them all or throw {n}.',letterBy:'{p}: a letter! 5 cards of one suit — beat them all or throw 5.',stopL:'Stop game · {p}',letterL:'Letter · {p}',letterB:'Letter',closed:'',closedD:'',
+  letter:'a letter',over40:'over 40 points in tens and aces',stopBy:'{p}: stop game! {c}: tens and aces — beat them all or throw {n}.',letterBy:'{p}: a letter! 5 cards of one suit — beat them all or throw 5.',stopL:'Stop game · {p}',letterL:'Letter · {p}',letterB:'Letter',closed:'',closedD:'',
   dealing:'Dealing…',trumpIs:'Trump — {s}',trNew:'Trump changed',reveal:'{p} shows the bottom card',trSame:'trump stays:',
   rEnd:'Round {n}',rWin:'points',rPen:'penalty',rTot:'total',eggs:'Eggs! 60–60 is a draw, dealing again.',next:'Next round',
   mEnd:'The goat — {p}!',mWin:'You win! {p} is the goat.',mLose:'You are the goat this time 🐐',mLoseT:'Your pair are the goats 🐐',mWinT:'Your pair wins!',again:'Play again',exit:'To menu',
   sideYou:'You',sideUs:'Us',sideThem:'Them',pileOf:'Your pile',close:'Close',empty:'Empty for now',
-  rulesTxt:['A 36-card deck: 6, 7, 8, 9, jack, queen, king, 10, ace — lowest to highest.','Points: jack 2, queen 3, king 4, ten 10, ace 11. 120 in the whole deck.','Everyone gets 5 cards. The second-to-last card of the deck lies face up — that is the trump. The bottom card is hidden: whoever draws it shows it, and its suit becomes the new trump.','The player on turn leads one or several cards of one suit. The others in turn either beat all of them or throw the same number of cards face down.','Beat with a higher card of the same suit or with a trump. A trick goes in circles: mid-circle everyone in turn either beats or throws the same number of cards — no passing. When the circle is back at the leader, they either beat again — then a new circle goes and everyone beats or throws again — or pass, and the last one to beat takes the trick. So everyone always holds the same number of cards.','The last one to beat takes all the cards into their pile. Everyone draws up to 5 and they lead.','Stop game: with over 40 points in hand you play out of turn, even after an opponent has laid cards (they go back to their hand): you put down all your scoring cards, any suits. They must all be beaten (with trumps, say) or the same number thrown. Stronger than a stop game is a letter: 5 cards of one suit, which can go even over a stop game. Then play goes on as usual.','Penalty per round: over 60 points — 0, 31–60 — +2, 30 or less — +4, no cards in the pile — +6. 60–60 is «eggs», a draw.','Play to 12 penalty points. With four players you play in pairs: you and the player opposite are a team and share the pile.'],
+  rulesTxt:['A 36-card deck: 6, 7, 8, 9, jack, queen, king, 10, ace — lowest to highest.','Points: jack 2, queen 3, king 4, ten 10, ace 11. 120 in the whole deck.','Everyone gets 5 cards. The second-to-last card of the deck lies face up — that is the trump. The bottom card is hidden: whoever draws it shows it, and its suit becomes the new trump.','The player on turn leads one or several cards of one suit. The others in turn either beat all of them or throw the same number of cards face down.','Beat with a higher card of the same suit or with a trump. A trick goes in circles: mid-circle everyone in turn either beats or throws the same number of cards — no passing. When the circle is back at the leader, they either beat again — then a new circle goes and everyone beats or throws again — or pass, and the last one to beat takes the trick. So everyone always holds the same number of cards.','The last one to beat takes all the cards into their pile. Everyone draws up to 5 and they lead.','Stop game: if the tens and aces in your hand make over 40 points (say, three tens and an ace), you play out of turn, even after an opponent has laid cards (they go back to their hand): you put down all your tens and aces, any suits. Jacks, queens and kings don’t count and stay in your hand. They must all be beaten (with trumps, say) or the same number thrown. Stronger than a stop game is a letter: 5 cards of one suit, which can go even over a stop game. Then play goes on as usual.','Penalty per round: over 60 points — 0, 31–60 — +2, 30 or less — +4, no cards in the pile — +6. 60–60 is «eggs», a draw.','Play to 12 penalty points. With four players you play in pairs: you and the player opposite are a team and share the pile.'],
   back:'Back',confirmExit:'Leave the game?',seats:'seats'}};
 const T=(k,o)=>{ let s=(TXT[isEn()?'en':'uk'][k]); if(s==null) s=k; if(o&&typeof s==='string') s=s.replace(/\{(\w+)\}/g,(m,x)=>o[x]!=null?o[x]:m); return s; };
 const nCards=n=>{ if(isEn()) return T(n===1?'cards1':'cards',{n}); const m=n%10,h=n%100; return T(m===1&&h!==11?'cards1':(m>=2&&m<=4&&(h<12||h>14))?'cards2':'cards',{n}); };
@@ -18988,8 +19070,9 @@ const sidePts=s=>sideOf(s).reduce((a,p)=>a+K.pl[p].pile.reduce((x,c)=>x+pts(c),0
 const sideCnt=s=>sideOf(s).reduce((a,p)=>a+K.pl[p].pile.length,0);
 const isLetter=h=>h.length===5&&h.every(c=>c.s===h[0].s);
 function canStop(p){ if(window.__kzNoStop||!K||K.phase!=='play'||K.resolving) return null; const P=K.pl[p], t=K.trick; if(t&&t.special==='letter') return null; if(t&&t.top.p===p&&t.special) return null;
- if(isLetter(P.hand)) return 'letter'; if(t&&t.special==='over40') return null; if(P.hand.reduce((a,c)=>a+pts(c),0)>40) return 'over40'; return null; }
-const stopCards=(p,why)=>{ const H=K.pl[p].hand; return why==='letter'?H.slice():H.filter(c=>pts(c)>0); };
+ if(isLetter(P.hand)) return 'letter'; if(t&&t.special==='over40') return null; if(P.hand.filter(isBig).reduce((a,c)=>a+pts(c),0)>40) return 'over40'; return null; }
+const isBig=c=>c.r==='10'||c.r==='A';
+const stopCards=(p,why)=>{ const H=K.pl[p].hand; return why==='letter'?H.slice():H.filter(isBig); };
 function newDeck(){ const d=[]; SUITS.forEach(s=>RANKS.forEach(r=>d.push({r,s,id:r+s}))); for(let i=d.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [d[i],d[j]]=[d[j],d[i]]; } return d; }
 const nxt=p=>(p+1)%K.n;
 function sortHand(h){ const tr=K.trump, so={s:0,h:1,c:2,d:3}; h.sort((a,b)=>((a.s===tr)-(b.s===tr))||(so[a.s]-so[b.s])||(RV[a.r]-RV[b.r])); }
@@ -19605,6 +19688,7 @@ window.__kzSim=function(n,rounds){ const keep=K; kzNewMatch(n); K.pl.forEach(p=>
  const _sr=shRender; shRender=function(){ const r=_sr.apply(this,arguments); try{ const pg=$('shopPg'); if(pg&&!pg.querySelector('.shmodes')){ const row=el('div','shmodes'); [['nardy',L('Нарди','Nardy')],['tav',L('Таверна','Tavern')],['kz',L('Козел','Kozel')]].forEach(([k,l])=>{ const b=el('button',k==='nardy'?'on':'',l); b.type='button'; if(k!=='nardy') b.onclick=()=>{ closeShopPg(); openHub(k,'shop'); }; row.appendChild(b); }); const bar=pg.querySelector('.shbar'); if(bar) bar.after(row); else pg.prepend(row); } }catch(e){} return r; };
  // quieter tavern background: softer fire, almost no crowd
  try{ CP_AMB[120]=[['fire',.22],['cafe',.06]]; CP_AMB[121]=[['hall',.14],['fire',.1]]; CP_AMB[122]=[['hall',.18]]; }catch(e){}
+ window.__q171={qState:m=>qState(m),QD,claim:(m,k,i,n)=>claim(m,k,i,n)};
 })();
 /*SK171JEND*/
 /*SK171T*//* 0.171.0 Tavern: new units, spells and a hero */
@@ -19636,6 +19720,71 @@ window.__kzSim=function(n,rounds){ const keep=K; kzNewMatch(n); K.pl.forEach(p=>
  const _hs=tvHireStart; tvHireStart=function(){ const r=_hs.apply(this,arguments); try{ if(TV&&TV.hero&&TV.hero.k==='lirnyk'&&TV.round%3===0&&TV.hand.length<10){ TV.hand.push(tvMkS(tvRand(TV_S.filter(x=>x[0]!=='coin'&&x[4]<=TV.tier)))); if(document.getElementById('tavPg')) tvPaint(); } }catch(e){} return r; };
 })();
 /*SK171TEND*/
+/*SK173J*/(function(){
+// ================= 0.173: game picker + app navigation =================
+// Home opens on «What are we playing?» with three big game cards. Nardy keeps its console (online, adventures,
+// arena, tournament) one step deeper; Kozel and Tavern open their hubs. Computers get a left sidebar and a
+// right column with today's quests, phones a bottom tab bar. Everything calls the existing page openers.
+const L=(u,e,r)=>lang==='en'?e:lang==='ru'?(r||u):u;
+const E=(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; };
+window.GP={view:'pick'};
+function gpSet(v){ GP.view=v; document.body.classList.toggle('gpv-pick',v==='pick'); document.body.classList.toggle('gpv-nardy',v==='nardy'); const h=$('hsHome'); if(h){ const st=h.querySelector('.hsStage'); if(st) st.scrollTop=0; if(v==='nardy') setTimeout(()=>{ try{ const pl=h.querySelector('.hs-play'); if(pl) pl.scrollIntoView({inline:'center',block:'nearest'}); }catch(e){} },40); } gpNavMark(); }
+window.gpSet=gpSet;
+const GAMES=[
+ {k:'nardy',img:'tb/gpnardy.webp',t:()=>L('Нарди','Nardy','Нарды'),s:()=>L('Онлайн, пригоди, арена, турнір','Online, adventures, arena, tournament','Онлайн, приключения, арена, турнир'),go:()=>gpSet('nardy')},
+ {k:'kz',img:'tb/kozel.webp',t:()=>L('Козел','Kozel','Козёл'),s:()=>L('Карти на 2–4 гравці · пари','Cards for 2–4 players · pairs','Карты на 2–4 игрока · пары'),tag:()=>L('нове','new','новое'),go:()=>openHub('kz')},
+ {k:'tav',img:'tb/tavern.webp',t:()=>L('Таверна','Tavern','Таверна'),s:()=>L('8 гравців · герої й бійці','8 players · heroes and fighters','8 игроков · герои и бойцы'),tag:()=>L('бета','beta','бета'),go:()=>openHub('tav')}];
+function gpBuild(home){
+  if(home.querySelector('.gpPick')) return;
+  const pk=E('div','gpPick'); const hd=E('div','gpHd'); hd.append(E('h1',null,L('У що граємо сьогодні?','What are we playing today?','Во что играем сегодня?')), E('p',null,L('Три гри за одним столом. Монети, скіни й рівень — спільні.','Three games at one table. Coins, skins and level are shared.','Три игры за одним столом. Монеты, скины и уровень — общие.'))); pk.appendChild(hd);
+  const row=E('div','gpCards');
+  GAMES.forEach(g=>{ const c=E('button','gpCard gp-'+g.k); c.type='button'; c.style.setProperty('--img','url("'+g.img+'")');
+    const ph=E('span','ph'); const tx=E('span','tx'); tx.append(E('b',null,g.t()), E('small','gpSub',g.s())); const go=E('span','gpGo',L('Грати','Play','Играть'));
+    c.append(ph, tx, go); if(g.tag) c.appendChild(E('span','gpTag',g.tag())); c.onclick=()=>{ try{ vib('tap'); }catch(e){} g.go(); }; row.appendChild(c); });
+  pk.appendChild(row);
+  const side=E('aside','gpSide'); pk.appendChild(side);
+  home.appendChild(pk);
+  const st=home.querySelector('.hsStage'); if(st && !st.querySelector('.gpBack')){ const b=E('button','gpBack'); b.type='button'; b.innerHTML='<span aria-hidden="true">‹</span>'+L('Усі ігри','All games','Все игры'); b.onclick=()=>gpSet('pick'); st.prepend(b); }
+}
+// right column on computers: today's quests across games
+function gpSide(){ const side=document.querySelector('#hsHome .gpSide'); if(!side || side.offsetParent===null) return; const Q=window.__q171; let html='';
+  const items=[]; if(Q){ [['kz',L('Козел','Kozel','Козёл')],['tav',L('Таверна','Tavern','Таверна')]].forEach(([m,nm])=>{ try{ const q=Q.qState(m); q.ks.forEach(k=>{ const d=Q.QD[m][k]; const p=Math.min(q.p[k]||0,d[0]); items.push({m,nm,t:L(d[1],d[2]),p,n:d[0],c:!!q.c[k]}); }); }catch(e){} }); }
+  const key=JSON.stringify(items)+lang; if(side._k===key) return; side._k=key; side.innerHTML='';
+  side.appendChild(E('h3',null,L('Завдання дня','Today’s quests','Задания дня')));
+  items.filter(x=>!x.c).slice(0,5).forEach(x=>{ const r=E('button','gpQ'+(x.p>=x.n?' ok':'')); r.type='button'; r.onclick=()=>openHub(x.m,'quests'); const top=E('span','qt'); top.append(E('em',null,x.nm), E('b',null,x.t)); const bar=E('span','bar'); const f=E('i'); f.style.width=Math.round(x.p/x.n*100)+'%'; bar.appendChild(f); r.append(top, bar, E('small',null,x.p>=x.n?L('Можна забрати 150','Claim 150','Можно забрать 150'):x.p+' / '+x.n)); side.appendChild(r); });
+  const all=E('button','gpAll',L('Завдання нардів','Nardy tasks','Задания нард')); all.type='button'; all.onclick=()=>mnGo('ev'); side.appendChild(all);
+  const tip=E('div','gpTip'); tip.append(E('b',null,L('Порада','Tip','Совет')), E('span',null,L('У Козлі на чотирьох граєш у парі з тим, хто навпроти.','In four-player Kozel you play in a pair with the one opposite.','В Козле на четверых играешь в паре с тем, кто напротив.'))); side.appendChild(tip); }
+// navigation
+const NAV=[
+ {k:'play',ic:'dice',t:()=>L('Грати','Play','Играть'),go:()=>{ try{ uiHome(); }catch(e){} gpSet('pick'); }},
+ {k:'ev',ic:'tasks',t:()=>L('Завдання','Tasks','Задания'),go:()=>mnGo('ev')},
+ {k:'ach',ic:'trophy',t:()=>L('Досягнення','Achievements','Достижения'),go:()=>openAch()},
+ {k:'shop',ic:'shop',t:()=>L('Крамниця','Shop','Магазин'),go:()=>openShopPg('show')},
+ {k:'col',ic:'col',t:()=>L('Колекція','Collection','Коллекция'),go:()=>openShopPg('me'),desk:1},
+ {k:'rank',ic:'swords',t:()=>L('Рейтинг','Ranking','Рейтинг'),go:()=>openRankPage(),desk:1},
+ {k:'fr',ic:'friends',t:()=>L('Друзі','Friends','Друзья'),go:()=>mnGo('fr')}];
+function uiHome(){ let g=0; while(g++<6 && document.querySelector('#mhPg,#achPg,#shopPg,#evPg,#rankPg,#learnPg,#hsAdvPg')){ if(!uiBack()) break; } }
+function gpNav(){ if($('gpNav')) return; const n=E('nav','gpNav'); n.id='gpNav'; n.setAttribute('aria-label',L('Головне меню','Main menu','Главное меню'));
+  const lg=E('div','gpLogo'); lg.innerHTML=M_BRAND+'<span>'+brandHTML()+'</span>'; n.appendChild(lg);
+  NAV.forEach(it=>{ const b=E('button','gpN'+(it.desk?' desk':'')); b.type='button'; b.dataset.k=it.k; b.innerHTML=hsI(it.ic)+'<span>'+it.t()+'</span>'; b.onclick=()=>{ try{ vib('tap'); }catch(e){} if(it.k!=='play') uiHome(); it.go(); setTimeout(gpNavMark,60); }; n.appendChild(b); });
+  n.appendChild(E('div','gpFlex'));
+  const s=E('button','gpN desk'); s.type='button'; s.innerHTML=hsI('gear')+'<span>'+L('Налаштування','Settings','Настройки')+'</span>'; s.onclick=()=>hsClick('#btnSet'); n.appendChild(s);
+  document.body.appendChild(n); }
+function gpNavMark(){ const n=$('gpNav'); if(!n) return; let cur='play'; if($('achPg')) cur='ach'; else if($('shopPg')) cur='shop'; else if($('rankPg')) cur='rank'; else { try{ const m=mnCur(); if(m==='ev'||m==='fr') cur=m; }catch(e){} }
+  n.querySelectorAll('.gpN').forEach(b=>b.classList.toggle('on',b.dataset.k===cur)); }
+// the picker's card subtitles follow the live online count
+function gpPaint(){ const home=$('hsHome'); if(!home) return; gpBuild(home); gpNav();
+  const tg=(home.querySelector('.hs-play .tag')||{}).textContent||''; const n=(tg.match(/\d+/)||[''])[0]; const s=home.querySelector('.gp-nardy .gpSub'); if(s){ const want=n?('● '+n+' '+L('онлайн','online','онлайн')+' · '+L('пригоди, арена, турнір','adventures, arena, tournament','приключения, арена, турнир')):GAMES[0].s(); if(s.textContent!==want) s.textContent=want; }
+  gpSide(); }
+function gpTick(){ try{ const home=$('hsHome'); const on=!!home && document.body.classList.contains('hsOn'); if(home){ gpPaint(); if(!document.body.classList.contains('gpv-pick') && !document.body.classList.contains('gpv-nardy')) gpSet(GP.view); } document.body.classList.toggle('gpNavOn', on); gpNavMark(); }catch(e){} }
+setInterval(gpTick,300); new MutationObserver(()=>{ clearTimeout(window._gpMo); window._gpMo=setTimeout(gpTick,30); }).observe(document.body,{childList:true});
+// Escape / Telegram back from the Nardy console goes to the picker first
+const _top=uiTop; uiTop=function(){ const t=_top.apply(this,arguments); if(t) return t; if(GP.view==='nardy' && document.body.classList.contains('hsOn')) return {fn:()=>gpSet('pick')}; return null; };
+// a game from a link, a finished game or the nardy quick buttons keep their own flow; leaving a nardy game returns to the nardy console
+gpSet('pick');
+gpTick();
+})();
+/*SK173JEND*/
 </script>
 </body>
 </html>
