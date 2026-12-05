@@ -7597,6 +7597,111 @@ body.gpNavOn #hsHome .hsTab{display:none!important}
 @media (max-width:1023px){ body.gpv-nardy #hsHome .gpBack{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;height:38px;z-index:5;background:rgba(15,12,10,.85)} body.gpv-nardy #hsHome .hsLogo{visibility:hidden} body.gpv-nardy #hsHome .hsStage{padding-top:80px} }
 @media (max-width:1023px){ body.gpv-nardy #hsHome .gpBack{width:38px;padding:0;justify-content:center;font-size:0;gap:0} body.gpv-nardy #hsHome .gpBack span{font-size:24px} }
 /*SK173CEND*/
+/*SK174C*//* ---- one palette: warm dark, cream text, one copper accent ---- */
+:root{--k-bg:#110d0b;--k-s1:#1a1512;--k-s2:#221c18;--k-ln:rgba(243,239,231,.09);--k-ln2:rgba(243,239,231,.16);--k-tx:#f3efe7;--k-mu:#a39b91;--k-ac:#e0896f;--k-ok:#5DCAA5}
+body.dark #achPg,body.dark #shopPg,body.dark #rankPg,body.dark #evPg,body.dark #learnPg{background:radial-gradient(90% 45% at 50% -8%,rgba(224,137,111,.09),transparent 62%),var(--k-bg)!important;color:var(--k-tx)}
+body.dark #mhPg{background:radial-gradient(90% 45% at 50% -8%,rgba(224,137,111,.10),transparent 62%),var(--k-bg)}
+body.dark .sptop,body.dark #evPg .h1top,body.dark #shopPg .nsbar{background:rgba(17,13,11,.86)!important;border-color:var(--k-ln)!important}
+/* picker cards: same dark fade, same cream button */
+#hsHome .gp-nardy,#hsHome .gp-kz,#hsHome .gp-tav{--gpc:#0e0b09}
+#hsHome .gpCard::after{background:linear-gradient(180deg,rgba(14,11,9,0) 32%,rgba(14,11,9,.62) 60%,#0e0b09 100%)}
+#hsHome .gp-kz .gpGo,#hsHome .gp-tav .gpGo,#hsHome .gpGo{background:var(--k-tx);color:#15110e}
+#hsHome .gpCard:hover .gpGo{background:#fff}
+#hsHome .gpTag{background:rgba(14,11,9,.75);color:var(--k-ac);border-color:rgba(224,137,111,.35)}
+#hsHome .gpQ em{color:var(--k-ac)}#hsHome .gpQ .bar i{background:var(--k-ac)}
+#hsHome .gpTip{background:var(--k-s1);border-color:var(--k-ln);color:#d9d1c6}#hsHome .gpTip b{color:var(--k-tx)}
+@media (max-width:1023px){ #hsHome .gpCard::after{background:linear-gradient(90deg,#0e0b09 0%,rgba(14,11,9,.8) 45%,rgba(14,11,9,.1) 100%)} }
+/* nav on every app page */
+#gpNav{z-index:45}
+@media (min-width:1024px){
+ body.gpNavOn.gpPage #achPg,body.gpNavOn.gpPage #evPg,body.gpNavOn.gpPage #shopPg,body.gpNavOn.gpPage #rankPg,body.gpNavOn.gpPage #mhPg{left:228px!important}
+ body.gpNavOn.gpPage #evPg .h1brand{display:none}
+}
+@media (max-width:1023px){
+ body.gpNavOn.gpPage #achPg,body.gpNavOn.gpPage #evPg,body.gpNavOn.gpPage #shopPg,body.gpNavOn.gpPage #rankPg,body.gpNavOn.gpPage #mhPg{bottom:calc(64px + env(safe-area-inset-bottom))!important}
+}
+/* ---- achievements ---- */
+#achPg .lnw{max-width:1080px;gap:16px}
+#achPg .lv57{background:var(--k-s1);border:1px solid var(--k-ln);border-radius:22px;padding:20px}
+#achPg .lvn{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--k-ac) calc(var(--lvp,0)*1%),rgba(243,239,231,.1) 0);font:800 20px 'Unbounded',system-ui;color:var(--k-tx);position:relative;border:0}
+#achPg .lvn{isolation:isolate}#achPg .lvn::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--k-s1);z-index:-1}
+#achPg .lvbar{background:rgba(243,239,231,.08)}#achPg .lvbar i{background:var(--k-ac)}
+#achPg .lvm{background:var(--k-s2);border:1px solid var(--k-ln)}
+#achPg .lv57 > small{color:var(--k-mu)}
+#achPg .lvms{gap:8px}
+#achPg .achd{display:none}
+#achPg .gpChips{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:72px;z-index:4;padding:6px 0;background:linear-gradient(var(--k-bg) 70%,transparent)}
+#achPg .gpChip{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--k-ln2);background:var(--k-s1);color:var(--k-tx);font:600 14px 'Onest',system-ui;cursor:pointer}
+#achPg .gpChip em{font-style:normal;font-size:12px;color:var(--k-mu)}
+#achPg .gpChip.on{background:var(--k-tx);color:#15110e;border-color:var(--k-tx)}#achPg .gpChip.on em{color:#5c544b}
+#achPg .lnw[data-af="nardy"] [data-g]:not([data-g="nardy"]),#achPg .lnw[data-af="kz"] [data-g]:not([data-g="kz"]),#achPg .lnw[data-af="tav"] [data-g]:not([data-g="tav"]){display:none!important}
+#achPg .acg h3{color:var(--k-mu)!important;font:700 13px 'Onest',system-ui!important;margin:8px 2px 12px}
+#achPg .acg h3 span{color:var(--k-mu)}
+#achPg .acgrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important;gap:12px}
+#achPg .acc{flex-direction:column;align-items:flex-start;gap:10px;padding:18px;border-radius:20px;background:var(--k-s1);border:1px solid var(--k-ln);min-height:200px;position:relative}
+#achPg .acic{width:56px;height:56px;border-radius:50%;font-size:26px;background:var(--k-s2);border:1px solid var(--k-ln2);filter:grayscale(1);opacity:.55;color:var(--k-mu)}
+#achPg .acic svg{width:28px;height:28px}
+#achPg .acm{display:flex;flex-direction:column;gap:4px;width:100%;flex:1}
+#achPg .acm b{font-size:15px}#achPg .acm small{color:var(--k-mu);font-size:13px;line-height:1.35}
+#achPg .acpr{margin-top:auto;display:flex;align-items:center;gap:8px;width:100%}
+#achPg .acbar{flex:1;height:6px;border-radius:6px;background:rgba(243,239,231,.08);overflow:hidden}#achPg .acbar i{display:block;height:100%;background:var(--k-ac);border-radius:6px}
+#achPg .acpr em{font-style:normal;font-size:12px;color:var(--k-mu)}
+#achPg .acs{width:100%}
+#achPg .acrw{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:99px;background:var(--k-s2);border:1px solid var(--k-ln);font-size:13px;font-weight:600;color:var(--k-tx)}
+#achPg .acc.ready{border-color:rgba(224,137,111,.6);background:linear-gradient(180deg,rgba(224,137,111,.10),transparent 60%),var(--k-s1)}
+#achPg .acc.ready .acic,#achPg .acc.got .acic{filter:none;opacity:1;border-color:rgba(224,137,111,.5);background:rgba(224,137,111,.12);color:var(--k-ac)}
+#achPg .acc.got{opacity:1}#achPg .acc.got::after{content:'✓';position:absolute;top:16px;right:16px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--k-ok);color:#0e0b09;font-size:13px;font-weight:800}
+#achPg .acc.got .acrw{color:var(--k-mu)}
+.gpClaim{height:36px;padding:0 16px;border-radius:10px;border:0;background:var(--k-tx);color:#15110e;font:700 13px 'Onest',system-ui;cursor:pointer}
+.gpClaim:disabled{opacity:.5}
+@media (max-width:640px){ #achPg .acgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px} #achPg .acc{min-height:180px;padding:14px;border-radius:16px} #achPg .acic{width:46px;height:46px;font-size:22px} #achPg .gpChips{top:60px} #achPg .gpChip{height:38px;padding:0 12px;font-size:13px} }
+/* ---- events ---- */
+body.dark #evPg .h1c{background:var(--k-s1)!important;border:1px solid var(--k-ln)!important;border-radius:22px!important;box-shadow:none!important}
+body.dark #evPg .h1lead{color:var(--k-mu)}
+body.dark #evPg .h1ev{position:relative;overflow:hidden;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end}
+body.dark #evPg .h1ev .h1evph{position:absolute;inset:0;height:auto!important;z-index:0}
+body.dark #evPg .h1ev::after{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(14,11,9,.1) 20%,rgba(14,11,9,.85) 70%,#0e0b09)}
+body.dark #evPg .h1ev .h1evbd{position:relative;z-index:1}
+body.dark #evPg .h1ev h3{font-size:26px}
+body.dark #evPg .h1evtag{background:rgba(224,137,111,.16)!important;color:var(--k-ac)!important;border:1px solid rgba(224,137,111,.4)}
+body.dark #evPg .h1pri{background:var(--k-tx)!important;color:#15110e!important;border-radius:12px!important;max-width:260px}
+body.dark #evPg .h1sec{background:var(--k-s2)!important;border:1px solid var(--k-ln2)!important;color:var(--k-tx)!important;border-radius:12px!important}
+body.dark #evPg .h1ic,body.dark #evPg .ico{background:rgba(224,137,111,.12)!important;color:var(--k-ac)!important}
+body.dark #evPg .h1lk{color:var(--k-ac)!important}
+#evPg .gpEvQ{padding:20px!important;display:flex;flex-direction:column;gap:14px}
+#evPg .gpEvQh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+#evPg .gpEvQh h3{margin:0;font:800 18px 'Unbounded',system-ui}#evPg .gpEvQh small{color:var(--k-mu)}
+#evPg .gpEvQg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+#evPg .gpEvQi{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--k-s2);border:1px solid var(--k-ln);cursor:pointer}
+#evPg .gpEvQi:hover{border-color:var(--k-ln2)}
+#evPg .gpEvQi .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+#evPg .gpEvQi em{font-style:normal;font-size:11px;font-weight:700;color:var(--k-ac)}#evPg .gpEvQi b{font-size:14px;font-weight:600;line-height:1.3}
+#evPg .gpEvQi .bar{height:5px;border-radius:5px;background:rgba(243,239,231,.08);overflow:hidden;margin-top:4px}#evPg .gpEvQi .bar i{display:block;height:100%;background:var(--k-ac)}
+#evPg .gpEvQi .st{font-size:12px;color:var(--k-mu);white-space:nowrap}
+#evPg .gpEvQi.ok{border-color:rgba(224,137,111,.55)}#evPg .gpEvQi.got{opacity:.55}#evPg .gpEvQi.got .bar i{background:var(--k-ok)}
+/* ---- shop: «items for» switch ---- */
+#shopPg .shmodes{display:flex!important;align-items:center;gap:6px;justify-content:flex-start;max-width:1180px;margin:14px auto 0;padding:0 20px!important;background:none!important;position:static!important}
+#shopPg .shmodes .gpFor{font-size:13px;color:var(--k-mu);margin-right:6px}
+#shopPg .shmodes button{height:38px;padding:0 16px!important;border-radius:10px!important;border:1px solid var(--k-ln2)!important;background:var(--k-s1)!important;color:var(--k-tx)!important;font:600 14px 'Onest',system-ui!important;cursor:pointer;margin:0!important}
+#shopPg .shmodes button.on{background:var(--k-tx)!important;color:#15110e!important;border-color:var(--k-tx)!important}
+/* ---- game hubs ---- */
+#mhPg .mhtop{background:rgba(17,13,11,.86);border-bottom:1px solid var(--k-ln)}
+#mhPg .mhhero{border:1px solid var(--k-ln);box-shadow:none}
+#mhPg .mhplay{background:var(--k-tx);color:#15110e;border:0;box-shadow:none;border-radius:14px;padding:16px 40px}
+#mhPg .mhplay:hover{background:#fff}#mhPg .mhplay:active{transform:scale(.98);box-shadow:none}
+#mhPg .mhtabs{gap:6px}
+#mhPg .mhtabs button{border-radius:12px;border:1px solid var(--k-ln2);background:var(--k-s1);color:var(--k-tx);padding:10px 16px}
+#mhPg .mhtabs button.on{background:var(--k-tx);color:#15110e;border-color:var(--k-tx)}
+#mhPg .mhtabs button i,#mhPg .mhtabs button em{background:var(--k-ac)!important;color:#15110e!important}
+#mhPg .mhq,#mhPg .mha{background:var(--k-s1)!important;border:1px solid var(--k-ln)!important;border-radius:18px!important}
+#mhPg .mhq.ok,#mhPg .mha.ok{border-color:rgba(224,137,111,.55)!important}
+#mhPg .mhq .bar i,#mhPg .mha .bar i{background:var(--k-ac)!important}
+#mhPg .mhclaim{background:var(--k-tx)!important;color:#15110e!important;border:0!important;border-radius:10px!important}
+#mhPg .mhclaim:disabled{background:var(--k-s2)!important;color:var(--k-mu)!important}
+#achPg .lvn{color:var(--k-tx)!important}
+#achPg .acs{display:flex;justify-content:flex-start;padding:0!important;margin:0!important}#achPg .acrw{margin:0!important}
+@media (max-width:640px){ #achPg .gpChips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:6px 14px} #achPg .gpChip{flex:none} }
+/*SK174CEND*/
 </style>
 </head>
 <body>
@@ -11017,7 +11122,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.173.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.174.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13279,6 +13384,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.174.0',d:'05.12.2026',uk:['Одна палітра на всьому сайті: теплий темний фон, кремові кнопки, один мідний акцент','Бокове меню і нижня панель тепер на всіх сторінках, а не лише на головній','Нові досягнення: фільтр Усі / Нарди / Козел / Таверна, медалі плитками, кільце рівня','Події: завдання дня з Козла й Таверни в одному місці, новий вигляд турніру','Крамниця: зрозумілий перемикач «Товари для гри»; хаби Козла й Таверни в тому ж стилі'],en:['One palette across the site: warm dark background, cream buttons, one copper accent','The sidebar and bottom bar now stay on every page, not just home','New achievements: All / Nardy / Kozel / Tavern filter, medal tiles, a level ring','Events: today’s Kozel and Tavern quests in one place, a new tournament card','Shop: a clear «Items for» switch; Kozel and Tavern hubs in the same style'],ru:['Одна палитра на всём сайте: тёплый тёмный фон, кремовые кнопки, один медный акцент','Боковое меню и нижняя панель теперь на всех страницах','Новые достижения: фильтр Все / Нарды / Козёл / Таверна, медали плитками, кольцо уровня','События: задания дня из Козла и Таверны в одном месте','Магазин: понятный переключатель «Товары для игры»; хабы в том же стиле']},
 {v:'0.173.1',d:'05.12.2026',uk:['Козел: хто вже скинув у взятці, до її кінця тільки скидає — перебивати не можна'],en:['Kozel: once you’ve thrown in a trick, you only throw until it ends — no beating'],ru:['Козёл: кто уже сбросил во взятке, до её конца только сбрасывает — бить нельзя']},
 {v:'0.173.0',d:'05.12.2026',uk:['Новий головний екран: «У що граємо сьогодні?» — три великі картки: Нарди, Козел, Таверна','На комп’ютері — бокове меню і завдання дня справа, на телефоні — нижня панель','Козел: стоп-гра рахує лише десятки й тузи — і кладуться на стіл тільки вони'],en:['New home: «What are we playing today?» — three big cards: Nardy, Kozel, Tavern','Computers get a sidebar and today’s quests on the right, phones a bottom bar','Kozel: a stop game counts only tens and aces — and only they go on the table'],ru:['Новый главный экран: «Во что играем сегодня?» — три большие карточки: Нарды, Козёл, Таверна','На компьютере — боковое меню и задания дня справа, на телефоне — нижняя панель','Козёл: стоп-игра считает только десятки и тузы — и на стол кладутся только они']},
 {v:'0.172.1',d:'05.12.2026',uk:['Козел: взятка йде повними колами — посеред кола кожен б’є або скидає, «пас» лише в того, хто заходив. Карт у всіх завжди порівну'],en:['Kozel: a trick goes in full circles — mid-circle everyone beats or throws, only the leader can pass. Everyone always holds the same number of cards'],ru:['Козёл: взятка идёт полными кругами — посреди круга каждый бьёт или сбрасывает, «пас» только у заходившего. Карт у всех всегда поровну']},
@@ -19690,7 +19796,7 @@ window.__kzSim=function(n,rounds){ const keep=K; kzNewMatch(n); K.pl.forEach(p=>
  const _sr=shRender; shRender=function(){ const r=_sr.apply(this,arguments); try{ const pg=$('shopPg'); if(pg&&!pg.querySelector('.shmodes')){ const row=el('div','shmodes'); [['nardy',L('Нарди','Nardy')],['tav',L('Таверна','Tavern')],['kz',L('Козел','Kozel')]].forEach(([k,l])=>{ const b=el('button',k==='nardy'?'on':'',l); b.type='button'; if(k!=='nardy') b.onclick=()=>{ closeShopPg(); openHub(k,'shop'); }; row.appendChild(b); }); const bar=pg.querySelector('.shbar'); if(bar) bar.after(row); else pg.prepend(row); } }catch(e){} return r; };
  // quieter tavern background: softer fire, almost no crowd
  try{ CP_AMB[120]=[['fire',.22],['cafe',.06]]; CP_AMB[121]=[['hall',.14],['fire',.1]]; CP_AMB[122]=[['hall',.18]]; }catch(e){}
- window.__q171={qState:m=>qState(m),QD,claim:(m,k,i,n)=>claim(m,k,i,n)};
+ window.__q171={qState:m=>qState(m),QD,AD,aState:m=>aState(m),claim:(m,k,i,n)=>claim(m,k,i,n)};
 })();
 /*SK171JEND*/
 /*SK171T*//* 0.171.0 Tavern: new units, spells and a hero */
@@ -19759,26 +19865,29 @@ function gpSide(){ const side=document.querySelector('#hsHome .gpSide'); if(!sid
 // navigation
 const NAV=[
  {k:'play',ic:'dice',t:()=>L('Грати','Play','Играть'),go:()=>{ try{ uiHome(); }catch(e){} gpSet('pick'); }},
- {k:'ev',ic:'tasks',t:()=>L('Завдання','Tasks','Задания'),go:()=>mnGo('ev')},
+ {k:'ev',ic:'tasks',t:()=>L('Події','Events','События'),go:()=>mnGo('ev')},
  {k:'ach',ic:'trophy',t:()=>L('Досягнення','Achievements','Достижения'),go:()=>openAch()},
- {k:'shop',ic:'shop',t:()=>L('Крамниця','Shop','Магазин'),go:()=>openShopPg('show')},
- {k:'col',ic:'col',t:()=>L('Колекція','Collection','Коллекция'),go:()=>openShopPg('me'),desk:1},
+ {k:'shop',ic:'shop',t:()=>L('Крамниця','Shop','Магазин'),go:()=>{ window._gpShopK='shop'; openShopPg('show'); }},
+ {k:'col',ic:'col',t:()=>L('Колекція','Collection','Коллекция'),go:()=>{ window._gpShopK='col'; openShopPg('me'); },desk:1},
  {k:'rank',ic:'swords',t:()=>L('Рейтинг','Ranking','Рейтинг'),go:()=>openRankPage(),desk:1},
  {k:'fr',ic:'friends',t:()=>L('Друзі','Friends','Друзья'),go:()=>mnGo('fr')}];
-function uiHome(){ let g=0; while(g++<6 && document.querySelector('#mhPg,#achPg,#shopPg,#evPg,#rankPg,#learnPg,#hsAdvPg')){ if(!uiBack()) break; } }
+function uiHome(){ try{ if($('mhPg')) closeHub(); }catch(e){} try{ if($('achPg')) closeAch(); }catch(e){} try{ mnCloseAll(); }catch(e){} try{ hsAdvClose(); }catch(e){} }
 function gpNav(){ if($('gpNav')) return; const n=E('nav','gpNav'); n.id='gpNav'; n.setAttribute('aria-label',L('Головне меню','Main menu','Главное меню'));
   const lg=E('div','gpLogo'); lg.innerHTML=M_BRAND+'<span>'+brandHTML()+'</span>'; n.appendChild(lg);
   NAV.forEach(it=>{ const b=E('button','gpN'+(it.desk?' desk':'')); b.type='button'; b.dataset.k=it.k; b.innerHTML=hsI(it.ic)+'<span>'+it.t()+'</span>'; b.onclick=()=>{ try{ vib('tap'); }catch(e){} if(it.k!=='play') uiHome(); it.go(); setTimeout(gpNavMark,60); }; n.appendChild(b); });
   n.appendChild(E('div','gpFlex'));
   const s=E('button','gpN desk'); s.type='button'; s.innerHTML=hsI('gear')+'<span>'+L('Налаштування','Settings','Настройки')+'</span>'; s.onclick=()=>hsClick('#btnSet'); n.appendChild(s);
   document.body.appendChild(n); }
-function gpNavMark(){ const n=$('gpNav'); if(!n) return; let cur='play'; if($('achPg')) cur='ach'; else if($('shopPg')) cur='shop'; else if($('rankPg')) cur='rank'; else { try{ const m=mnCur(); if(m==='ev'||m==='fr') cur=m; }catch(e){} }
+function gpNavMark(){ const n=$('gpNav'); if(!n) return; let cur='play'; if(pgVis('mhPg')) cur='play'; else if(pgVis('achPg')) cur='ach'; else if(pgVis('shopPg')) cur=(window._gpShopK||'shop'); else if(pgVis('rankPg')) cur='rank'; else if(pgVis('evPg')) cur='ev'; else { try{ const m=mnCur(); if(m==='ev'||m==='fr') cur=m; }catch(e){} }
   n.querySelectorAll('.gpN').forEach(b=>b.classList.toggle('on',b.dataset.k===cur)); }
 // the picker's card subtitles follow the live online count
 function gpPaint(){ const home=$('hsHome'); if(!home) return; gpBuild(home); gpNav();
   const tg=(home.querySelector('.hs-play .tag')||{}).textContent||''; const n=(tg.match(/\d+/)||[''])[0]; const s=home.querySelector('.gp-nardy .gpSub'); if(s){ const want=n?('● '+n+' '+L('онлайн','online','онлайн')+' · '+L('пригоди, арена, турнір','adventures, arena, tournament','приключения, арена, турнир')):GAMES[0].s(); if(s.textContent!==want) s.textContent=want; }
   gpSide(); }
-function gpTick(){ try{ const home=$('hsHome'); const on=!!home && document.body.classList.contains('hsOn'); if(home){ gpPaint(); if(!document.body.classList.contains('gpv-pick') && !document.body.classList.contains('gpv-nardy')) gpSet(GP.view); } document.body.classList.toggle('gpNavOn', on); gpNavMark(); }catch(e){} }
+const SHELL_PG=['achPg','evPg','shopPg','rankPg','mhPg'];
+const pgVis=id=>{ const e=$(id); if(!e) return false; const r=e.getBoundingClientRect(); return r.width>0&&r.height>0&&getComputedStyle(e).display!=='none'; };
+function shellOn(){ if(typeof gs!=='undefined'&&gs) return false; if(document.querySelector('#kzPg,#tavPg,#campPg,#c2Pg,#arnPg,#learnPg,#hsAdvPg')) return false; if(typeof guide!=='undefined'&&guide) return false; if([...document.querySelectorAll('.overlay:not(.hidden)')].some(o=>getComputedStyle(o).display!=='none')) return false; if(document.body.classList.contains('hsOn')) return true; return SHELL_PG.some(pgVis); }
+function gpTick(){ try{ const home=$('hsHome'); const on=!!home && shellOn(); document.body.classList.toggle('gpPage', on && SHELL_PG.some(pgVis)); if(home){ gpPaint(); if(!document.body.classList.contains('gpv-pick') && !document.body.classList.contains('gpv-nardy')) gpSet(GP.view); } document.body.classList.toggle('gpNavOn', on); gpNavMark(); }catch(e){} }
 setInterval(gpTick,300); new MutationObserver(()=>{ clearTimeout(window._gpMo); window._gpMo=setTimeout(gpTick,30); }).observe(document.body,{childList:true});
 // Escape / Telegram back from the Nardy console goes to the picker first
 const _top=uiTop; uiTop=function(){ const t=_top.apply(this,arguments); if(t) return t; if(GP.view==='nardy' && document.body.classList.contains('hsOn')) return {fn:()=>gpSet('pick')}; return null; };
@@ -19787,6 +19896,55 @@ gpSet('pick');
 gpTick();
 })();
 /*SK173JEND*/
+/*SK174J*/(function(){
+// ================= 0.174: one look across pages — achievements by game, events with every game's quests =================
+const L=(u,e,r)=>lang==='en'?e:lang==='ru'?(r||u):u;
+const E=(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; };
+const GN={nardy:()=>L('Нарди','Nardy','Нарды'),kz:()=>L('Козел','Kozel','Козёл'),tav:()=>L('Таверна','Tavern','Таверна')};
+
+// ---------- achievements ----------
+let AF='all';
+function achMode(m){ const Q=window.__q171; if(!Q) return null; const a=Q.aState(m), D=Q.AD[m]; let done=0; const items=Object.entries(D).map(([k,d])=>{ const p=Math.min(a.p[k]||0,d[0]), ok=p>=d[0]; if(ok) done++; return {k,d,p,ok,got:!!a.c[k]}; }); return {items,done,total:items.length}; }
+function achSection(m){ const r=achMode(m); if(!r) return null; const Q=window.__q171;
+  const sec=E('section','acg gpAcg'); sec.dataset.g=m; const h=E('h3',null,GN[m]()); h.appendChild(E('span',null,r.done+' / '+r.total)); sec.appendChild(h);
+  const grid=E('div','acgrid');
+  r.items.forEach(({k,d,p,ok,got})=>{ const c=E('div','acc'+(got?' got':ok?' ready':'')); const ic=E('span','acic gpEmo',d[2]); const m2=E('div','acm'); m2.append(E('b',null,L(d[3],d[4])), E('small',null,L(d[5],d[6])));
+    if(d[0]>1){ const pr=E('div','acpr'); const bar=E('div','acbar'); const f=E('i'); f.style.width=Math.round(p/d[0]*100)+'%'; bar.appendChild(f); pr.append(bar, E('em',null,p+' / '+d[0])); m2.appendChild(pr); }
+    const s=E('div','acs');
+    if(ok&&!got){ const b=E('button','gpClaim',L('Забрати','Claim','Забрать')+' '+d[1]); b.type='button'; b.onclick=async()=>{ b.disabled=true; if(await Q.claim(m,'ach',k,d[1])){ const st=Q.aState(m); st.c[k]=1; store.set('a171'+m,st); achPaint(true); } else b.disabled=false; }; s.appendChild(b); }
+    else { const rw=E('span','acrw'); rw.innerHTML='<i class="coin"></i>'; rw.appendChild(document.createTextNode(got?L('Отримано','Claimed','Получено'):d[1])); s.appendChild(rw); }
+    c.append(ic,m2,s); grid.appendChild(c); });
+  sec.appendChild(grid); return sec; }
+function nardyCounts(pg){ let d=0,t=0; pg.querySelectorAll('.acg:not(.gpAcg) .acc').forEach(c=>{ t++; if(c.classList.contains('ready')||c.classList.contains('got')) d++; }); return {d,t}; }
+function achPaint(force){ const pg=$('achPg'); if(!pg) return; const w=pg.querySelector('.lnw'); if(!w) return;
+  if(force) w.querySelectorAll('.gpAcg,.gpChips').forEach(e=>e.remove());
+  if(!w.querySelector('.gpChips')){
+    w.querySelectorAll('.acg:not(.gpAcg)').forEach(s=>s.dataset.g='nardy'); const sum=w.querySelector('.achd'); if(sum) sum.dataset.g='nardy';
+    ['kz','tav'].forEach(m=>{ const s=achSection(m); if(s) w.appendChild(s); });
+    const n=nardyCounts(pg); const kz=achMode('kz')||{done:0,total:0}, tv=achMode('tav')||{done:0,total:0};
+    const chips=E('div','gpChips'); chips.setAttribute('role','tablist');
+    [['all',L('Усі','All','Все'),n.d+kz.done+tv.done,n.t+kz.total+tv.total],['nardy',GN.nardy(),n.d,n.t],['kz',GN.kz(),kz.done,kz.total],['tav',GN.tav(),tv.done,tv.total]].forEach(([k,t,d,tot])=>{ const b=E('button','gpChip'+(AF===k?' on':'')); b.type='button'; b.setAttribute('role','tab'); b.append(E('span',null,t), E('em',null,d+' / '+tot)); b.onclick=()=>{ AF=k; achPaint(true); }; chips.appendChild(b); });
+    const lv=w.querySelector('.lv57'); if(lv) lv.after(chips); else w.prepend(chips); }
+  { const lb=w.querySelector('.lvbar i'), ln=w.querySelector('.lvn'); if(lb&&ln) ln.style.setProperty('--lvp', parseFloat(lb.style.width)||0); }
+  w.dataset.af=AF; }
+setInterval(()=>{ try{ if($('achPg')) achPaint(false); }catch(e){} },300);
+
+// ---------- events: today's quests from every game ----------
+function evQuests(){ const pg=$('evPg'); if(!pg||pg.getBoundingClientRect().width===0) return; const main=pg.querySelector('.h1main'); if(!main) return; const Q=window.__q171; if(!Q) return;
+  const items=[]; ['kz','tav'].forEach(m=>{ try{ const q=Q.qState(m); q.ks.forEach((k,i)=>{ const d=Q.QD[m][k]; items.push({m,k,i,t:L(d[1],d[2]),p:Math.min(q.p[k]||0,d[0]),n:d[0],c:!!q.c[k]}); }); }catch(e){} });
+  const key=JSON.stringify(items)+lang; let sec=main.querySelector('.gpEvQ'); if(sec&&sec._k===key) return; if(sec) sec.remove();
+  sec=E('section','h1c gpEvQ'); sec._k=key; const hd=E('div','gpEvQh'); hd.append(E('h3',null,L('Завдання дня в іграх','Today’s quests in the games','Задания дня в играх')), E('small',null,L('Оновлюються опівночі · 150 монет за кожне','Refresh at midnight · 150 coins each','Обновляются в полночь · 150 монет за каждое'))); sec.appendChild(hd);
+  const g=E('div','gpEvQg');
+  items.forEach(x=>{ const r=E('div','gpEvQi'+(x.c?' got':x.p>=x.n?' ok':'')); const t=E('div','tx'); t.append(E('em',null,GN[x.m]()), E('b',null,x.t)); const bar=E('span','bar'); const f=E('i'); f.style.width=Math.round(x.p/x.n*100)+'%'; bar.appendChild(f); t.append(bar);
+    let b; if(x.c) b=E('span','st',L('Отримано','Claimed','Получено')); else if(x.p>=x.n){ b=E('button','gpClaim',L('Забрати 150','Claim 150','Забрать 150')); b.type='button'; b.onclick=async()=>{ b.disabled=true; if(await Q.claim(x.m,'q3','q'+x.i,150)){ const s=Q.qState(x.m); s.c[x.k]=1; store.set('q171'+x.m,s); evQuests(); } else b.disabled=false; }; } else b=E('span','st',x.p+' / '+x.n);
+    r.append(t,b); r.onclick=e=>{ if(e.target.closest('button')) return; openHub(x.m,'quests'); }; g.appendChild(r); });
+  sec.appendChild(g); const lead=main.querySelector('.h1lead'); if(lead) lead.after(sec); else main.prepend(sec); }
+setInterval(()=>{ try{ evQuests(); }catch(e){} },400);
+
+// ---------- shop: a clear «goods for» switch ----------
+setInterval(()=>{ try{ const pg=$('shopPg'); const row=pg&&pg.querySelector('.shmodes'); if(!row) return; const bar=pg.querySelector('.nsbar'); if(bar&&row.previousElementSibling!==bar) bar.after(row); if(row.dataset.gp) return; row.dataset.gp=1; row.prepend(E('span','gpFor',L('Товари для гри:','Items for:','Товары для игры:'))); }catch(e){} },300);
+})();
+/*SK174JEND*/
 </script>
 </body>
 </html>
