@@ -192,8 +192,8 @@ function gameCoins(won: boolean, full: boolean, mars: boolean, tour = false) {
   const lucky = full && Math.random() < 0.05; if (lucky) c *= 2; return { coins: c, lucky };
 }
 // ---- shop (0.15.1): prices and rarities of the main site's items; the base set is free; owned items in profiles.ach.owned ----
-const SHOP_P: any = { med: { c: 400, r: 900, e: 1800, l: 3500 }, frm: { c: 500, r: 1200, e: 2500, l: 5000 }, board: { c: 200, r: 600, e: 1200, l: 2500 }, ck: { c: 150, r: 450, e: 1000, l: 1800 }, dice: { c: 100, r: 300, e: 750, l: 1350 }, table: { c: 300, e: 900 } };
-const SHOP_R: any = { med: { laurel: 'x', bolt: 'x', star: 'x', sun: 'c', rose: 'c', moon: 'c', oak: 'r', wave: 'r', lion: 'e', tryzub: 'e', mono: 'l' }, frm: { silver: 'c', pearl: 'r', orn: 'e', aurora: 'e', crown: 'l' }, board: { beech: 'r', leather: 'e', resin: 'e', burg: 'e', cloud: 'r', choco: 'e', linen: 'c', pistachio: 'r', cobalt: 'e', sultan: 'l', modern: 'c', tri: 'c', walnut: 'r', midnight: 'r', druzi: 'r', sage: 'r', marble: 'e', oak: 'e', ocean: 'e', carbon: 'e', terrazzo: 'r', carrara: 'e', noir: 'e', contrast: 'c', mint: 'c', slate: 'r', rosewood: 'r', lavender: 'e' },
+const SHOP_P: any = { med: { c: 400, r: 900, e: 1800, l: 3500 }, frm: { c: 500, r: 1200, e: 2500, l: 5000 }, board: { c: 200, r: 600, e: 1200, l: 2500 }, ck: { c: 150, r: 450, e: 1000, l: 1800 }, dice: { c: 100, r: 300, e: 750, l: 1350 }, table: { c: 300, e: 900 }, kzd: { c: 300, r: 700, e: 1400, l: 2500 }, kzt: { c: 200, r: 500, e: 1000 }, tvs: { r: 600, e: 1200 }, tve: { c: 250, r: 500, e: 900 } };
+const SHOP_R: any = { kzd: { gunia: 'r', type: 'c', cosmos: 'e', sea: 'r', medieval: 'e', prestige: 'l' }, kzt: { blue: 'c', wine: 'c', black: 'r', wood: 'r', night: 'e' }, tvs: { hetman: 'e', witch: 'r', kobzar: 'r', sultan: 'r', diva: 'r', voevoda: 'r', borsch: 'r', archmage: 'e' }, tve: { korchma: 'c', cossack: 'r', cats: 'r', gg: 'e' }, med: { laurel: 'x', bolt: 'x', star: 'x', sun: 'c', rose: 'c', moon: 'c', oak: 'r', wave: 'r', lion: 'e', tryzub: 'e', mono: 'l' }, frm: { silver: 'c', pearl: 'r', orn: 'e', aurora: 'e', crown: 'l' }, board: { beech: 'r', leather: 'e', resin: 'e', burg: 'e', cloud: 'r', choco: 'e', linen: 'c', pistachio: 'r', cobalt: 'e', sultan: 'l', modern: 'c', tri: 'c', walnut: 'r', midnight: 'r', druzi: 'r', sage: 'r', marble: 'e', oak: 'e', ocean: 'e', carbon: 'e', terrazzo: 'r', carrara: 'e', noir: 'e', contrast: 'c', mint: 'c', slate: 'r', rosewood: 'r', lavender: 'e' },
   ck: { xorn: 'e', xsnow: 'r', xholly: 'r', burg: 'e', cloud: 'r', choco: 'e', wood: 'c', stone: 'c', flat: 'c', metal: 'r', glass: 'r', retro: 'r', pearl: 'e', amber: 'e', jade: 'e', neon: 'e', vyshyvanka: 'l', frost: 'r', spooky: 'e', royal: 'e', iximmo: 'l', contrast: 'c', ruby: 'r', copper: 'r', obsidian: 'e', opal: 'e' },
   dice: { xfrost: 'r', xribbon: 'c', xpine: 'e', burg: 'r', cloud: 'r', choco: 'r', onyx: 'c', wood: 'c', ruby: 'r', marble: 'r', glass: 'r', gold: 'e', neon: 'e', sapphire: 'r', jade: 'r', pearl: 'e' },
   table: { xm1: 'e', xm2: 'e', xm3: 'c', fleather: 'c', fbeach: 'e', fcity: 'e', fhookah: 'e', fwindow: 'r', ffelt: 'c', fwood: 'c', ftrain: 'r', fmarble: 'e', fxmas: 'r', fcabin: 'e', fcarpet: 'r', nykyiv: 'e', nymoon: 'e', nypodil: 'e', nysnow: 'c', nygreen: 'c', burg: 'e', linen: 'e', kilim: 'c', zellige: 'c', velvet: 'c', teahouse: 'e', bokeh: 'e', rooftop: 'e', wood: 'c', felt: 'c', carpet: 'c', marble: 'c', cafe: 'c', stone: 'c', leather: 'c', ct1: 'e', ct2: 'e', ct3: 'e', ct4: 'e', ct5: 'e', ct6: 'e', ct7: 'e', ct8: 'e', ct9: 'e' } };
@@ -321,6 +321,8 @@ const CAMP_MINI: any[] = [null,
   { name: 'Охоронець', av: 'm12', board: () => BLOCK(4), noise: 0, lvl: 1 },
   { name: 'Учень Майстра', av: 'n10', board: () => RACE(EVEN, EVEN), t: 10, noise: 0, lvl: 3 },
   { name: 'Права рука Влада', av: 'm7', board: () => BLOCK(4), t: 20, noise: 0, lvl: 3 }];
+const TAV_ACH: any = { first: 300, top10: 500, gold5: 600, t6: 300, magic: 700, sp15: 500, tr3: 500, heroes5: 1000 };
+const KZ_ACH: any = { first: 300, letter: 500, stop: 300, eggs: 400, clean5: 500, team: 400, streak5: 800, big40: 600 };
 const SHOP_OPEN = Date.UTC(2026, 10, 7, 10, 0);   // accounts made before the shop opened get 3000 coins once, for the skins that became paid
 // ---- daily gift (7-day streak) and quests of the day; quest progress is counted on the server in rate() ----
 const DAILY = [50, 70, 90, 110, 130, 150, 300];
@@ -904,12 +906,28 @@ const handle = async (req: Request): Promise<Response> => {
         const td = A.tavDay && A.tavDay.d === day ? A.tavDay : { d: day, n: 0 }; n = Math.max(0, Math.min(n, TAV_CAP - td.n)); td.n += n; A.tavDay = td;
         A.coins = (A.coins ?? COIN_START) + n; A.tav = { ...T, st: 'done', place }; await db.from('profiles').update({ ach: A }).eq('id', user.id);
         return json({ ok: true, coins: A.coins, got: n, left: TAV_CAP - td.n }); }
-      if (op === 'reward') { const kind = String(args?.kind || ''), key = String(args?.key || '').replace(/[^a-z]/g, '').slice(0, 12);
+      if (op === 'reward') { const kind = String(args?.kind || ''), key = String(args?.key || '').replace(/[^a-z0-9]/g, '').slice(0, 12);
         if (kind === 'quest') { if (A.tavQ === day) return json({ error: 'done' }, 400); A.tavQ = day; A.coins = (A.coins ?? COIN_START) + 250; }
-        else if (kind === 'fac') { const F = ['yard', 'hook', 'guard', 'sharp', 'master', 'trade', 'music', 'cook']; if (!F.includes(key)) return json({ error: 'key' }, 400); const got = A.tavFac || []; if (got.includes(key)) return json({ error: 'done' }, 400); A.tavFac = [...got, key]; A.coins = (A.coins ?? COIN_START) + 500; }
+        else if (kind === 'q3') { const i = ['q0', 'q1', 'q2'].indexOf(key); if (i < 0) return json({ error: 'key' }, 400); const Q = A.tavQ3 && A.tavQ3.d === day ? A.tavQ3 : { d: day, got: [] }; if (Q.got.includes(i)) return json({ error: 'done' }, 400); Q.got = [...Q.got, i]; A.tavQ3 = Q; A.coins = (A.coins ?? COIN_START) + 150; }
+        else if (kind === 'ach') { const n = TAV_ACH[key]; if (!n) return json({ error: 'key' }, 400); const got = A.tavAch || []; if (got.includes(key)) return json({ error: 'done' }, 400); A.tavAch = [...got, key]; A.coins = (A.coins ?? COIN_START) + n; }
+        else if (kind === 'fac') { const F = ['yard', 'hook', 'guard', 'sharp', 'master', 'trade', 'music', 'cook', 'magic']; if (!F.includes(key)) return json({ error: 'key' }, 400); const got = A.tavFac || []; if (got.includes(key)) return json({ error: 'done' }, 400); A.tavFac = [...got, key]; A.coins = (A.coins ?? COIN_START) + 500; }
         else return json({ error: 'kind' }, 400);
         await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, coins: A.coins, fac: A.tavFac || [], q: A.tavQ || '' }); }
       if (op === 'meta') return json({ ok: true, fac: A.tavFac || [], q: A.tavQ || '' });
+      return json({ error: 'op' }, 400); }
+    if (action === 'kz') { const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
+      // Kozel (vs bots): coins for a finished game, capped per day; daily quests and one-time achievements
+      const A = { ...(p.ach || {}) }; const op = String(args?.op || ''); const day = new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
+      const KZ_PAY: any = { win: 150, mid: 75, goat: 0 }, KZ_CAP = 900;
+      if (op === 'start') { A.kz = { at: Date.now(), st: 'on' }; await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true }); }
+      if (op === 'end') { const T = A.kz; if (!T || T.st !== 'on') return json({ error: 'no_run' }, 400); const res = String(args?.res || 'goat'); let n = KZ_PAY[res] | 0; if (Date.now() - T.at < 120e3) n = 0;
+        const td = A.kzDay && A.kzDay.d === day ? A.kzDay : { d: day, n: 0 }; n = Math.max(0, Math.min(n, KZ_CAP - td.n)); td.n += n; A.kzDay = td; A.coins = (A.coins ?? COIN_START) + n; A.kz = { ...T, st: 'done' };
+        await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, coins: A.coins, got: n }); }
+      if (op === 'reward') { const kind = String(args?.kind || ''), key = String(args?.key || '').replace(/[^a-z0-9]/g, '').slice(0, 12);
+        if (kind === 'q3') { const i = ['q0', 'q1', 'q2'].indexOf(key); if (i < 0) return json({ error: 'key' }, 400); const Q = A.kzQ3 && A.kzQ3.d === day ? A.kzQ3 : { d: day, got: [] }; if (Q.got.includes(i)) return json({ error: 'done' }, 400); Q.got = [...Q.got, i]; A.kzQ3 = Q; A.coins = (A.coins ?? COIN_START) + 150; }
+        else if (kind === 'ach') { const n = KZ_ACH[key]; if (!n) return json({ error: 'key' }, 400); const got = A.kzAch || []; if (got.includes(key)) return json({ error: 'done' }, 400); A.kzAch = [...got, key]; A.coins = (A.coins ?? COIN_START) + n; }
+        else return json({ error: 'kind' }, 400);
+        await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, coins: A.coins }); }
       return json({ error: 'op' }, 400); }
     if (action === 'club') { const { data: p } = await db.from('profiles').select('id,name,av,rating,ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
       const A = { ...(p.ach || {}) }; const op = String(args?.op || 'mine'); const saveA = async () => { await db.from('profiles').update({ ach: A }).eq('id', user.id); };
