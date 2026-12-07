@@ -7775,6 +7775,53 @@ body.dark #setOv .gsetb{background:var(--k-s2)!important;border:1px solid var(--
 body.dark #setOv .seg button.on,body.dark #setOv .seg button[aria-pressed="true"]{background:var(--k-tx)!important;color:#15110e!important}
 @media (max-width:700px){ #setOv .spnav a .ni{width:24px;height:24px} #setOv .spnav a .ni svg{width:16px;height:16px} #setOv .gpSetHero{padding:16px;gap:12px} #setOv .gpSetHero .av{width:52px;height:52px} #setOv .gpSetHero b{font-size:17px} #setOv .gpSetPb{display:none} #setOv .gpQuick{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} }
 /*SK175CEND*/
+/*SK176C*//* old home behind the new one: never shown (it flashed when a nardy match was starting) */
+#h1Pg{display:none!important}
+/* ---- game hubs: full-width hero ---- */
+#mhPg .mhtop{position:absolute;left:0;right:0;top:0;z-index:3;background:linear-gradient(180deg,rgba(14,11,9,.7),transparent)!important;border:0!important}
+#mhPg .mhhero{max-width:none!important;margin:0!important;height:clamp(360px,52vh,520px)!important;border-radius:0!important;border:0!important;box-shadow:none!important;background-position:center 40%!important}
+#mhPg .mhhero::after{background:linear-gradient(90deg,rgba(17,13,11,.9) 0,rgba(17,13,11,.5) 45%,rgba(17,13,11,.05) 75%),linear-gradient(180deg,rgba(17,13,11,0) 55%,var(--k-bg) 100%)!important}
+#mhPg .mhhx{position:absolute;inset:auto 0 0 0;z-index:1;padding:0 max(28px,calc((100% - 1100px)/2)) 56px!important;display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:none!important}
+#mhPg .mhhx h1{font-size:clamp(44px,7vw,84px)!important;margin:0!important}
+#mhPg .mhhx p{font-size:17px!important;color:#e6ddd1;margin:0!important;max-width:520px}
+#mhPg .mhtabs{position:sticky;top:0;z-index:2;max-width:none!important;margin:0!important;padding:12px max(28px,calc((100% - 1100px)/2))!important;background:rgba(17,13,11,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--k-ln)}
+#mhPg .mhtabs .dot{background:var(--k-ac)!important;color:#15110e!important}
+#mhPg .mhbody{max-width:1100px!important;margin:22px auto 48px!important;padding:0 28px!important}
+#mhPg .mhnote{color:var(--k-mu)}
+/* quests */
+#mhPg .mhq{display:flex;align-items:center;gap:16px;padding:16px 18px!important}
+#mhPg .mhq .ic{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:24px;background:var(--k-s2);border:1px solid var(--k-ln2)}
+#mhPg .mhq .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+#mhPg .mhq .bar{width:100%!important;max-width:none!important;height:6px!important;border-radius:6px;background:rgba(243,239,231,.08)!important;overflow:hidden}
+#mhPg .mhq small{color:var(--k-mu)}
+/* achievements: same medal tiles as the achievements page */
+#mhPg .mhach,#mhPg .mhbody .mhgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+#mhPg .mha{gap:10px!important;padding:18px!important;min-height:200px;position:relative}
+#mhPg .mha .ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px!important;background:var(--k-s2);border:1px solid var(--k-ln2)}
+#mhPg .mha.ok .ic{border-color:rgba(224,137,111,.5);background:rgba(224,137,111,.12)}
+#mhPg .mha b{font:700 15px 'Onest',system-ui!important}
+#mhPg .mha small{color:var(--k-mu);opacity:1!important}
+#mhPg .mha .bar{height:6px!important;border-radius:6px;background:rgba(243,239,231,.08)!important;overflow:hidden;margin-top:auto}
+@media (max-width:1023px){ #mhPg .mhhero{height:clamp(300px,46vh,420px)!important} #mhPg .mhhx{padding:0 18px 36px!important} #mhPg .mhtabs{padding:10px 14px!important} #mhPg .mhbody{padding:0 14px!important} }
+@media (max-width:640px){ #mhPg .mhach,#mhPg .mhbody .mhgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} #mhPg .mha{min-height:180px;padding:14px!important} }
+/* ranking podium in the new palette */
+body.dark #rankPg .rpp .st{background:var(--k-s1)!important;border-color:var(--k-ln)!important}
+body.dark #rankPg .rpp1 .st{background:linear-gradient(180deg,rgba(224,137,111,.32),var(--k-s1))!important;color:var(--k-tx)!important}
+body.dark #rankPg .rptabs{background:var(--k-s1)!important;border-color:var(--k-ln)!important}
+body.dark #rankPg .lbrow{border-color:var(--k-ln)!important}
+body.dark #rankPg .lbrow:hover{background:rgba(243,239,231,.04)}
+body.dark #rankPg .lbrow.me,body.dark .rpme .in{background:linear-gradient(90deg,rgba(224,137,111,.16),transparent)!important;border-color:rgba(224,137,111,.45)!important}
+@media (min-width:1024px){ body.gpNavOn.gpPage .rpme{left:228px!important} }
+/* profile / sign-in window */
+body.dark #profOv .modal{background:var(--k-bg)!important}
+body.dark #profOv .field{background:var(--k-s1)!important;border-color:var(--k-ln2)!important;color:var(--k-tx)!important}
+body.dark #profOv .avopt.on{outline:2px solid var(--k-ac)!important;outline-offset:2px}
+#homeStage{display:none!important}
+@media (min-width:1024px){ #gpNav{background:#110d0b!important} }
+@media (max-width:1023px){ #gpNav{background:#110d0b!important} }
+#mhPg .mht{visibility:hidden}
+@media (max-width:640px){ #mhPg .mhhero{height:clamp(380px,58vh,480px)!important} #mhPg .mhhx h1{font-size:46px!important} #mhPg .mhhx p{font-size:15px!important} }
+/*SK176CEND*/
 </style>
 </head>
 <body>
@@ -8013,7 +8060,7 @@ function gameRef(id){
 
 // ================= i18n =================
 const T = {
- en:{ brandName:'Kubyk & Kozyr', tagline:'backgammon, cards and a tavern', st_classic:'Felt', st_modern:'Sand', st_tri:'Classic', login:'Log in', loginT:'Welcome to Nardy', loginD:'', loginD2:'Create an account with just a nickname and password to keep your rating on any device. Or jump in as a guest.', orGuest:'or without an account', nickRule:'Nickname: 3–16 letters or digits.', nickTaken:'This nickname is taken. Pick another or sign in.', badLogin:'Wrong nickname or password.', orAcc:'or use an account', email:'Email', pass:'Password (6+ characters)', signIn:'Sign in', signUp:'Create account', signOut:'Sign out', needNick:'Enter a nickname first.', passShort:'Password must be at least 6 characters.', checkMail:'Check your email to confirm the account.', authErr:'Something went wrong. Try again.', guestAcc:'Guest account. Stats are tied to this browser.', nick:'Nickname', nickPh:'e.g. Vlad', cont:'Continue', guest:'Play as guest', guestName:'Guest', profT:'Your profile', played:'Games', wins:'Wins', rate:'Win rate', saveN:'Save', logout:'Log out', accNote:'Full accounts (password, Google) arrive with the standalone site.', kicker:'Classic board game · for two', heroTitle:'Long nardy',
+ en:{ brandName:'Kubyk & Kozyr', tagline:'backgammon, cards and a tavern', st_classic:'Felt', st_modern:'Sand', st_tri:'Classic', login:'Log in', loginT:'Welcome to Kubyk & Kozyr', loginD:'', loginD2:'Create an account with just a nickname and password to keep your rating on any device. Or jump in as a guest.', orGuest:'or without an account', nickRule:'Nickname: 3–16 letters or digits.', nickTaken:'This nickname is taken. Pick another or sign in.', badLogin:'Wrong nickname or password.', orAcc:'or use an account', email:'Email', pass:'Password (6+ characters)', signIn:'Sign in', signUp:'Create account', signOut:'Sign out', needNick:'Enter a nickname first.', passShort:'Password must be at least 6 characters.', checkMail:'Check your email to confirm the account.', authErr:'Something went wrong. Try again.', guestAcc:'Guest account. Stats are tied to this browser.', nick:'Nickname', nickPh:'e.g. Vlad', cont:'Continue', guest:'Play as guest', guestName:'Guest', profT:'Your profile', played:'Games', wins:'Wins', rate:'Win rate', saveN:'Save', logout:'Log out', accNote:'Full accounts (password, Google) arrive with the standalone site.', kicker:'Classic board game · for two', heroTitle:'Long nardy',
   heroSub:'Play a friend by link, or two people on one device.',
   friendT:'Play a friend', friendD:'Your own rules: points, time, doubles. Send the link to a friend or open it to everyone.', friendB:'Create a lobby',
   localT:'Same device', localD:'Pass the phone or laptop back and forth.', localB:'Start a game',
@@ -8035,7 +8082,7 @@ const T = {
   notFound:'Game not found. The link may be outdated.', full:'This game already has two players. You are watching.', joined:'Your opponent joined!', saveErr:'Could not save the move', connErr:'Connection problem',
   keys:'<kbd>Space</kbd> roll · <kbd>Backspace</kbd> undo',
   rulesL:['Each player starts with 15 checkers on their “head”. Both move the same way round the board; the heads face each other.','No hitting. You cannot land on a point your opponent holds.','Only one checker may leave the head per turn — except on the very first turn with 6-6, 4-4 or 3-3, when two may.','Doubles are played four times. Use both dice if you can; if only one fits, play the higher.','You may not build a wall of 6 in a row unless at least one enemy checker is already ahead of it.','Bear off once all 15 are home. Winning before your opponent bears off any checker is a “mars” — 2 points.'] },
- uk:{ brandName:'Кубик і Козир', tagline:'нарди, козел і таверна', st_classic:'Сукно', st_modern:'Пісок', st_tri:'Класика', login:'Увійти', loginT:'Вітаємо в Нардах', loginD:'', loginD2:'Створіть акаунт: лише нікнейм і пароль, і рейтинг буде з вами на будь-якому пристрої. Або грайте як гість.', orGuest:'або без акаунта', nickRule:'Нікнейм: 3–16 літер або цифр.', nickTaken:'Цей нікнейм уже зайнятий. Оберіть інший або увійдіть.', badLogin:'Неправильний нікнейм або пароль.', orAcc:'або через акаунт', email:'Email', pass:'Пароль (від 6 символів)', signIn:'Увійти', signUp:'Створити акаунт', signOut:'Вийти з акаунта', needNick:'Спершу введіть нікнейм.', passShort:'Пароль має бути не коротший за 6 символів.', checkMail:'Підтвердіть акаунт через email.', authErr:'Щось пішло не так. Спробуйте ще раз.', guestAcc:'Гостьовий акаунт: статистика прив’язана до цього браузера.', nick:'Нікнейм', nickPh:'напр. Влад', cont:'Продовжити', guest:'Грати як гість', guestName:'Гість', profT:'Ваш профіль', played:'Партій', wins:'Перемог', rate:'Відсоток', saveN:'Зберегти', logout:'Вийти', accNote:'Повноцінні акаунти (пароль, Google) зʼявляться разом з окремим сайтом.', kicker:'Класична гра · для двох', heroTitle:'Довгі нарди',
+ uk:{ brandName:'Кубик і Козир', tagline:'нарди, козел і таверна', st_classic:'Сукно', st_modern:'Пісок', st_tri:'Класика', login:'Увійти', loginT:'Вітаємо в «Кубик і Козир»', loginD:'', loginD2:'Створіть акаунт: лише нікнейм і пароль, і рейтинг буде з вами на будь-якому пристрої. Або грайте як гість.', orGuest:'або без акаунта', nickRule:'Нікнейм: 3–16 літер або цифр.', nickTaken:'Цей нікнейм уже зайнятий. Оберіть інший або увійдіть.', badLogin:'Неправильний нікнейм або пароль.', orAcc:'або через акаунт', email:'Email', pass:'Пароль (від 6 символів)', signIn:'Увійти', signUp:'Створити акаунт', signOut:'Вийти з акаунта', needNick:'Спершу введіть нікнейм.', passShort:'Пароль має бути не коротший за 6 символів.', checkMail:'Підтвердіть акаунт через email.', authErr:'Щось пішло не так. Спробуйте ще раз.', guestAcc:'Гостьовий акаунт: статистика прив’язана до цього браузера.', nick:'Нікнейм', nickPh:'напр. Влад', cont:'Продовжити', guest:'Грати як гість', guestName:'Гість', profT:'Ваш профіль', played:'Партій', wins:'Перемог', rate:'Відсоток', saveN:'Зберегти', logout:'Вийти', accNote:'Повноцінні акаунти (пароль, Google) зʼявляться разом з окремим сайтом.', kicker:'Класична гра · для двох', heroTitle:'Довгі нарди',
   heroSub:'Грайте з другом за посиланням або вдвох на одному пристрої.',
   friendT:'Грати з другом', friendD:'Свої правила: очки, час, дублі. Посилання — другу або відкрите лобі для всіх.', friendB:'Створити лобі',
   localT:'На одному пристрої', localD:'Передавайте телефон чи ноутбук одне одному.', localB:'Почати партію',
@@ -11195,7 +11242,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.175.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.176.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13457,6 +13504,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.176.0',d:'07.12.2026',uk:['Виправлено: на старті партії в нарди більше не проблискує старий інтерфейс','Виправлено: у лічильнику монет зверху не злипається друге число','Хаби Козла й Таверни: картинка на всю ширину, досягнення й завдання тими ж плитками, що й на сторінці досягнень','Рейтинг і вікно входу — в новій палітрі; стару головну й старі кнопки прибрано'],en:['Fixed: the old interface no longer flashes when a backgammon match starts','Fixed: the coin counter at the top no longer glues a second number on','Kozel and Tavern hubs: full-width picture, achievements and quests as the same tiles as the achievements page','Ranking and sign-in in the new palette; the old home and old buttons are gone'],ru:['Исправлено: при старте партии в нарды больше не мелькает старый интерфейс','Исправлено: в счётчике монет сверху не слипается второе число','Хабы Козла и Таверны: картинка на всю ширину, достижения и задания плитками','Рейтинг и окно входа — в новой палитре; старая главная и старые кнопки убраны']},
 {v:'0.175.0',d:'05.12.2026',uk:['Крамниця і колекція: великі вкладки ігор з власними іконками — кубики, віяло карт, кухоль. Колоди, столи й скіни героїв тепер прямо тут','Нові налаштування: профіль зверху, швидкі перемикачі (звук, радіо, тема, вібрація), окремі розділи Нарди / Козел / Таверна, іконки в меню'],en:['Shop and collection: big game tabs with their own icons — dice, a fan of cards, a tankard. Decks, tables and hero skins are right here now','New settings: your profile on top, quick switches (sound, radio, theme, vibration), separate Nardy / Kozel / Tavern sections, icons in the menu'],ru:['Магазин и коллекция: большие вкладки игр со своими иконками. Колоды, столы и скины героев теперь прямо здесь','Новые настройки: профиль сверху, быстрые переключатели, отдельные разделы Нарды / Козёл / Таверна, иконки в меню']},
 {v:'0.174.0',d:'05.12.2026',uk:['Одна палітра на всьому сайті: теплий темний фон, кремові кнопки, один мідний акцент','Бокове меню і нижня панель тепер на всіх сторінках, а не лише на головній','Нові досягнення: фільтр Усі / Нарди / Козел / Таверна, медалі плитками, кільце рівня','Події: завдання дня з Козла й Таверни в одному місці, новий вигляд турніру','Крамниця: зрозумілий перемикач «Товари для гри»; хаби Козла й Таверни в тому ж стилі'],en:['One palette across the site: warm dark background, cream buttons, one copper accent','The sidebar and bottom bar now stay on every page, not just home','New achievements: All / Nardy / Kozel / Tavern filter, medal tiles, a level ring','Events: today’s Kozel and Tavern quests in one place, a new tournament card','Shop: a clear «Items for» switch; Kozel and Tavern hubs in the same style'],ru:['Одна палитра на всём сайте: тёплый тёмный фон, кремовые кнопки, один медный акцент','Боковое меню и нижняя панель теперь на всех страницах','Новые достижения: фильтр Все / Нарды / Козёл / Таверна, медали плитками, кольцо уровня','События: задания дня из Козла и Таверны в одном месте','Магазин: понятный переключатель «Товары для игры»; хабы в том же стиле']},
 {v:'0.173.1',d:'05.12.2026',uk:['Козел: хто вже скинув у взятці, до її кінця тільки скидає — перебивати не можна'],en:['Kozel: once you’ve thrown in a trick, you only throw until it ends — no beating'],ru:['Козёл: кто уже сбросил во взятке, до её конца только сбрасывает — бить нельзя']},
@@ -16961,13 +17009,11 @@ function hsBuild(){ let el=$('hsHome'); if(el) return el; hsDefs(); el=uxH('div'
   const q=uxH('div','hsQuick'); [['bot','bot'],['fr','fr'],['loc','loc']].forEach(([k,c])=>{ const b=uxH('button'); b.type='button'; b.innerHTML=hsI({bot:'bot',fr:'link',loc:'phone'}[k])+'<span>'+hsT(k)+'</span>'; b.onclick=()=>hsClick('#h1Pg .h38m-'+c); q.appendChild(b); }); con.appendChild(q);
   st.appendChild(con);
   const cb=(icon,label,fn,cls)=>{ const b=uxH('button','hsCb'+(cls?' '+cls:'')); b.type='button'; b.innerHTML='<i>'+icon+'<em></em></i>'; b.appendChild(document.createTextNode(label)); b.onclick=fn; return b; };
-  const L=uxH('div','hsCorner l'); L.append(cb(hsI('shop'),hsT('shop'),()=>openShopPg('show')), cb(hsI('tasks'),hsT('tasks'),()=>mnGo('ev'),'hsTasks'));
-  const R=uxH('div','hsCorner r'); R.append(cb(hsI('col'),hsT('col'),()=>openShopPg('me')), cb(hsI('friends'),hsT('frs'),()=>mnGo('fr'),'hsFr'));
-  el.append(uxH('div','hsBg'), top, st, L, R); document.body.appendChild(el); return el; }
+  el.append(uxH('div','hsBg'), top, st); document.body.appendChild(el); return el; }
 function hsOther(){ return [...document.querySelectorAll('[id$="Pg"]')].some(e=>e.id!=='h1Pg' && e.id!=='btnRulesPg' && e.getBoundingClientRect().width>0); }
 function hsPaint(el){ try{
   { const stg=document.querySelector('.ui2stage'); const v=stg?getComputedStyle(stg).getPropertyValue('--stg'):''; const bg=el.querySelector('.hsBg'); if(v && bg._v!==v){ bg._v=v; bg.style.setProperty('--stg',v); } }
-  const c=$('coinPill'); el.querySelector('.hsCoins b').textContent=c ? (c.textContent||'').replace(/[^\d\s ]/g,'').trim() : '';
+  const c=$('coinPill'); el.querySelector('.hsCoins b').textContent=c ? ((c.querySelector('b')||c).textContent||'').trim() : '';
   const bn=$('btnBell'); const bc=bn && bn.querySelector('.cnt,.badge,em,i:not(.i)'); el.querySelector('.hsBell em').textContent=bc ? (bc.textContent||'').trim() : (bn&&bn.dataset.n)||'';
   const g=document.querySelector('.h1acts .ui2gift'); el.querySelector('.hsGift').style.display=g?'':'none'; el.querySelector('.hsGift em').textContent=g && g.classList.contains('ready') ? '1' : '';
   const mb=$('btnMe'); const av=el.querySelector('.hsMe .av'), nm=el.querySelector('.hsMe .nm'); if(mb){ let key=''; try{ key=selfAv()+'|'+(profile.name||''); }catch(e){} if(av._k!==key){ av._k=key; av.innerHTML=''; delete av.dataset.fr; try{ avatarInto(av, selfAv(), profile.name||'?'); }catch(e){} } let tx=''; try{ tx=(profile && profile.name) || ''; }catch(e){} if(!tx) tx=(mb.textContent||'').trim(); if(nm.textContent!==tx) nm.textContent=tx; }
@@ -17269,12 +17315,7 @@ setInterval(hsRadPaint,500); setTimeout(hsRadPaint,300);
     if(window.innerWidth<=760 && !el._snap){ const md=el.querySelector('.hsModes'), pl=el.querySelector('.hsMode.hs-play'); if(md&&pl&&md.scrollWidth>md.clientWidth){ el._snap=1; md.scrollLeft=0; } } }
   setInterval(hsCardsFix,600); setTimeout(hsCardsFix,200); })();
 
-(function(){ function hsTabFix(){ const el=$('hsHome'); if(!el) return; el.classList.add('tv6'); if(el.querySelector('.hsTab')) return; const tb=uxH('nav','hsTab'); const cbs=[...el.querySelectorAll('.hsCorner .hsCb')];
-  const mk=(src,cls)=>{ const b=uxH('button',cls||''); b.type='button'; const ic=src.querySelector('i'); const i2=uxH('i'); i2.innerHTML=ic?ic.innerHTML:''; b.appendChild(i2); b.appendChild(document.createTextNode((src.textContent||'').trim())); b.onclick=()=>src.click(); b._src=src; return b; };
-  if(cbs.length<4) return; const pl=el.querySelector('.hsMode.hs-play'); const home=uxH('button','home'); home.type='button'; const hi=uxH('i'); hi.innerHTML=hsI('dice'); home.append(hi, document.createTextNode((pl&&pl.querySelector('.tx b')||{}).textContent?({uk:'Грати',en:'Play',ru:'Играть'}[lang]||'Play'):'Play')); home.onclick=()=>{ if(pl) pl.click(); };
-  tb.append(mk(cbs[0]),mk(cbs[1]),home,mk(cbs[2]),mk(cbs[3])); el.appendChild(tb);
-  setInterval(()=>{ tb.querySelectorAll('button').forEach(b=>{ if(!b._src) return; const a=b._src.querySelector('em'), c=b.querySelector('em'); if(c&&a&&c.textContent!==a.textContent) c.textContent=a.textContent; }); },800); }
-  setInterval(hsTabFix,700); setTimeout(hsTabFix,250); })();
+/* old phone tab bar removed in 0.176 (replaced by #gpNav) */
 
 /* 0.140.3 phones: cover-flow cards — the centre card is full size, the neighbours peek out smaller; swipe, no arrows */
 (function(){ let bound=null;
@@ -19867,7 +19908,7 @@ window.__kzSim=function(n,rounds){ const keep=K; kzNewMatch(n); K.pl.forEach(p=>
  const _ct=window.closeTavern; if(_ct){ window.closeTavern=function(){ const r=_ct.apply(this,arguments); try{ if($('mhPg')) hubPaint(true); }catch(e){} return r; }; }
  const _ck=window.closeKozel; window.closeKozel=function(){ const r=_ck.apply(this,arguments); try{ if($('mhPg')) hubPaint(true); }catch(e){} return r; };
  // the main shop gets a mode switch
- const _sr=shRender; shRender=function(){ const r=_sr.apply(this,arguments); try{ const pg=$('shopPg'); if(pg&&!pg.querySelector('.shmodes')){ const row=el('div','shmodes'); [['nardy',L('Нарди','Nardy')],['tav',L('Таверна','Tavern')],['kz',L('Козел','Kozel')]].forEach(([k,l])=>{ const b=el('button',k==='nardy'?'on':'',l); b.type='button'; if(k!=='nardy') b.onclick=()=>{ closeShopPg(); openHub(k,'shop'); }; row.appendChild(b); }); const bar=pg.querySelector('.shbar'); if(bar) bar.after(row); else pg.prepend(row); } }catch(e){} return r; };
+ /* the old «Нарди / Таверна / Козел» row is replaced by the game tabs of 0.175 */
  // quieter tavern background: softer fire, almost no crowd
  try{ CP_AMB[120]=[['fire',.22],['cafe',.06]]; CP_AMB[121]=[['hall',.14],['fire',.1]]; CP_AMB[122]=[['hall',.18]]; }catch(e){}
  window.__q171={qState:m=>qState(m),QD,AD,aState:m=>aState(m),claim:(m,k,i,n)=>claim(m,k,i,n),shopIn:(b,m)=>hubShop(b,m)};
