@@ -7864,6 +7864,24 @@ html body.gpv-nardy #hsHome .hsStage>.hsCon{box-sizing:border-box;width:100%!imp
 html body.gpv-nardy #hsHome .hsStage .hsCon .hsModes{margin:0!important;width:100%!important;box-sizing:border-box}
 @media (max-width:1023px){ html body.gpv-nardy #hsHome .hsStage>.hsCon{padding:0 14px!important} html body #hsHome .hsStage>.gpNModes{padding:0 14px!important} }
 /*SK177CEND*/
+/*SK178C*//* ---- 0.178 polish: icons dead-centre in square buttons, rows of buttons share one height ---- */
+.uicb,.mhb,#mhPg .mhb,button.spback,button.rpback,button.shback{display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0!important;line-height:1}
+.uicb>svg,.mhb>svg,.spback>svg,.rpback>svg,.shback>svg{display:block;margin:0!important;flex:none;position:static!important;transform:none!important}
+#kzPg .kztop button,#tavPg .tvtop button,#tavPg .ztop button,#kzPg .kzhud button{display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1}
+#kzPg .kztop button>svg,#tavPg .ztop button>svg,#tavPg .tvtop button>svg{display:block;margin:0}
+.zend .row{align-items:stretch!important;flex-wrap:wrap}
+.zend .row>button,.zend>div>button{flex:1 1 0;min-width:110px;height:50px!important;min-height:50px!important;margin:0!important;padding:0 14px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;border-radius:14px!important;font:800 15px 'Onest',system-ui,sans-serif!important;white-space:nowrap;box-sizing:border-box;line-height:1}
+.zend>div>button{width:100%;flex:none}
+header .hdr-r{align-items:center}
+header .hdr-r>button,header .hdr-r>a{height:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+#evPg .h1acts>*,#rankPg .h1acts>*{height:40px;min-height:40px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
+#evPg .h1acts .ui2hud svg,#rankPg .h1acts .ui2hud svg{margin:0}
+#tavPg .zback,#tavPg .zhelp,#tavPg .zsnd,#tavPg .zemo{top:16px!important;width:40px!important;height:40px!important;border-radius:12px!important;background:rgba(17,13,11,.82)!important;border:1px solid rgba(243,239,231,.16)!important;display:inline-flex!important;align-items:center;justify-content:center;padding:0!important;box-sizing:border-box}
+#tavPg .zback{left:16px!important}#tavPg .zhelp{left:64px!important}#tavPg .zsnd{left:112px!important}#tavPg .zemo{left:160px!important}
+.emor button{display:inline-flex!important;align-items:center;justify-content:center;padding:0!important;line-height:1!important;vertical-align:top}
+.emor button>*{display:block;margin:0!important}
+.emor button img,.emor button svg{width:28px;height:28px}
+/*SK178CEND*/
 </style>
 </head>
 <body>
@@ -11284,7 +11302,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.177.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.178.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13546,6 +13564,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.178.0',d:'07.12.2026',uk:['Вирівнювання по всьому сайту: стрілки «назад» і значки стоять рівно по центру кнопок, кнопки в Таверні зверху на одній лінії, у фіналі Таверни «Ще раз», «У меню» і «Мої успіхи» однакові, підсвітка емоджі не з’їжджає'],en:['Alignment fixes across the site: back arrows and icons sit dead-centre, the Tavern top buttons share one line, the Tavern result buttons are the same size, the emoji highlight no longer slips'],ru:['Выравнивание по всему сайту: стрелки «назад» и значки по центру кнопок, кнопки Таверны сверху на одной линии, кнопки в финале Таверны одинаковые, подсветка эмодзи не съезжает']},
 {v:'0.177.0',d:'07.12.2026',uk:['Екран нардів тепер як хаби Козла й Таверни: велика картинка, «Знайти гру», з ботом / з другом / удвох, а нижче — Пригоди, Арена й Турнір','Старі кольори прибрано з усього сайту: замість м’ятно-зеленого — мідь, замість холодного синього тла — теплий темний. Кнопка «Кинути кубики» тепер кремова'],en:['The Nardy screen now looks like the Kozel and Tavern hubs: a big picture, «Find a game», bot / friend / two players, then Adventures, Arena and Tournament','Old colours are gone site-wide: copper instead of mint green, warm dark instead of the cold blue background. The «Roll» button is cream now'],ru:['Экран нард теперь как хабы Козла и Таверны: большая картинка, «Найти игру», с ботом / с другом / вдвоём, ниже — Приключения, Арена и Турнир','Старые цвета убраны со всего сайта: медь вместо мятно-зелёного, тёплый тёмный вместо холодного синего фона']},
 {v:'0.176.0',d:'07.12.2026',uk:['Виправлено: на старті партії в нарди більше не проблискує старий інтерфейс','Виправлено: у лічильнику монет зверху не злипається друге число','Хаби Козла й Таверни: картинка на всю ширину, досягнення й завдання тими ж плитками, що й на сторінці досягнень','Рейтинг і вікно входу — в новій палітрі; стару головну й старі кнопки прибрано'],en:['Fixed: the old interface no longer flashes when a backgammon match starts','Fixed: the coin counter at the top no longer glues a second number on','Kozel and Tavern hubs: full-width picture, achievements and quests as the same tiles as the achievements page','Ranking and sign-in in the new palette; the old home and old buttons are gone'],ru:['Исправлено: при старте партии в нарды больше не мелькает старый интерфейс','Исправлено: в счётчике монет сверху не слипается второе число','Хабы Козла и Таверны: картинка на всю ширину, достижения и задания плитками','Рейтинг и окно входа — в новой палитре; старая главная и старые кнопки убраны']},
 {v:'0.175.0',d:'05.12.2026',uk:['Крамниця і колекція: великі вкладки ігор з власними іконками — кубики, віяло карт, кухоль. Колоди, столи й скіни героїв тепер прямо тут','Нові налаштування: профіль зверху, швидкі перемикачі (звук, радіо, тема, вібрація), окремі розділи Нарди / Козел / Таверна, іконки в меню'],en:['Shop and collection: big game tabs with their own icons — dice, a fan of cards, a tankard. Decks, tables and hero skins are right here now','New settings: your profile on top, quick switches (sound, radio, theme, vibration), separate Nardy / Kozel / Tavern sections, icons in the menu'],ru:['Магазин и коллекция: большие вкладки игр со своими иконками. Колоды, столы и скины героев теперь прямо здесь','Новые настройки: профиль сверху, быстрые переключатели, отдельные разделы Нарды / Козёл / Таверна, иконки в меню']},
