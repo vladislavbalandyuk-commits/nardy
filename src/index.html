@@ -7511,6 +7511,11 @@ html body #tavPg .skwhy{position:absolute;right:18px;bottom:16px;z-index:3;paddi
 #kzPg .kzsetup .kzfrb{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin-top:10px;padding:12px 16px;border-radius:999px;border:2.5px solid #2a120b;background:#fbf3e3;color:#2a120b;cursor:pointer;font:inherit}
 #kzPg .kzsetup .kzfrb:hover{background:#f3ead8}
 #kzPg .kzsetup .kzfrb b{font:800 15px 'Unbounded',system-ui}#kzPg .kzsetup .kzfrb small{font:600 12px 'Onest',system-ui;opacity:.7}
+/* paid frames, drawn thicker at the card table so they read at a small size */
+#kzPg .kzav[data-fr=silver]{box-shadow:0 0 0 3px #dfe4ea,0 0 0 5.5px #7d8794,0 0 10px 2px rgba(223,228,234,.45)!important}
+#kzPg .kzav[data-fr=pearl]{box-shadow:0 0 0 3px #f6f1e7,0 0 0 6px #b9c7da,0 0 16px 4px rgba(210,225,255,.75)!important}
+#kzPg .kzav[data-fr=orn]{box-shadow:0 0 0 3px #e86a5a,0 0 0 6px #f1e6d0,0 0 0 9px #2f6fb0,0 0 0 10px rgba(0,0,0,.35)!important}
+#kzPg .kzav[data-fr]{margin:4px}
 /*SK169CEND*/
 /*SK170C*/#tavPg .zrow.zshop:has(>:nth-child(8)){zoom:.76}
 /*SK170CEND*/
@@ -11481,7 +11486,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.184.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.185.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13743,6 +13748,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.185.0',d:'09.12.2026',uk:['Козел: рамки на аватарах за столом тепер помітні — срібна, перлова й орнамент видно навіть на телефоні'],en:['Kozel: avatar frames at the table are now easy to see — silver, pearl and ornament show even on phones']},
 {v:'0.184.0',d:'09.12.2026',uk:['Козел: тепер «Знайти гру» — шукаємо суперників у корчмі, кілька секунд — і за стіл','«Грати з другом» — свій стіл, кличеш друга за посиланням, вільні місця займуть гравці з пошуку'],en:['Kozel: now Find a game — we look for opponents in the tavern, a few seconds and you’re at the table','Play with a friend — your own table, invite a friend by link, players from the search take the free seats']},
 {v:'0.183.2',d:'09.12.2026',uk:['Козел з друзями: кнопка «Надіслати» — у Telegram відкриває вибір чату, на телефоні — меню «Поділитися»','«Копіювати» тепер працює і в Telegram, і показує «Скопійовано ✓»','Список твоїх друзів за столом: тим, хто в мережі, — «Покликати», іншим — «Надіслати» посилання'],en:['Kozel with friends: a Send button — opens the chat picker in Telegram and the Share menu on phones','Copy now works in Telegram too and shows “Copied ✓”','Your friends list at the table: Invite those online, Send the link to the rest']},
 {v:'0.183.1',d:'09.12.2026',uk:['Виправлено «Помилка сервера», коли забираєш нагороду, яку вже отримав раніше (наприклад, на старій адресі сайту)'],en:['Fixed “Server error” when claiming a reward you had already received before (for example, on the old site address)']},
@@ -19876,10 +19882,15 @@ function netGone(){ const pg=$('kzPg'); if(!pg) return; netClose(false); if(K){ 
 let _snapT=null, _snapLast='';
 function hostSnap(force){ if(!NET||NET.role!=='host'||!K||K.phase==='room'||K.phase==='search') return; clearTimeout(_snapT); _snapT=setTimeout(()=>{ if(!NET||!K) return; const s=ser(); if(!force&&s===_snapLast) return; _snapLast=s; netSend({t:'st',s}); },force?0:40); }
 // search: 10–15 s, the empty seats fill one by one with people-looking bots
+// players from the search look like people who spend in the shop: paid portraits and case avatars, frames
+function ghostAvs(n){ const pick=a=>a[Math.floor(Math.random()*a.length)]; let pt=[], cs=[], fr=[];
+ try{ pt=PT_ALL.slice(); }catch(e){} try{ cs=caseAvs().filter(k=>!/^(koliad|snowmn|mykolai)$/.test(k)); }catch(e){} let free=(window.__KZA||[]).filter(k=>/^[nm]\d/.test(k)); if(!free.length) for(let i=1;i<=12;i++) free.push('n'+i,'m'+i);
+ const FR=[['silver',5],['pearl',4],['orn',3],['aurora',3],['crown',1]]; const frPick=()=>{ const t=FR.reduce((a,x)=>a+x[1],0); let r=Math.random()*t; for(const [k,w] of FR){ if((r-=w)<0) return k; } return 'silver'; };
+ const out=[], used=new Set(); for(let i=0;i<n;i++){ let k=''; for(let g=0;g<20;g++){ const r=Math.random(); k=r<.55&&pt.length?pick(pt):r<.85&&cs.length?pick(cs):pick(free); if(!used.has(k)) break; } used.add(k); out.push(Math.random()<.6?k+'~'+frPick():k); } return out; }
 function netStart(){ if(!NET||NET.role!=='host') return; const empty=NET.seats.map((x,i)=>x.kind==='empty'?i:-1).filter(i=>i>=0);
  if(!empty.length) return netDealMatch();
  K.phase='search'; const dur=NET.solo?(4500+Math.random()*5000):(10000+Math.random()*5000); NET.sEnd=Date.now()+dur; NET.sStart=Date.now();
- const pool=(isEn()?NICK_EN:NICK_H).slice().sort(()=>Math.random()-.5); let avs=(window.__KZA||[]).slice(); if(avs.length<3){ avs=[]; for(let i=1;i<=12;i++) avs.push('n'+i,'m'+i); } avs.sort(()=>Math.random()-.5);
+ const pool=(isEn()?NICK_EN:NICK_H).slice().sort(()=>Math.random()-.5); const avs=ghostAvs(empty.length);
  empty.forEach((si,k)=>{ const at=dur*(.3+.6*(k+1)/(empty.length+1))+Math.random()*900-450; NET.timers.push(setTimeout(()=>{ if(!NET||!K||K.phase!=='search') return; NET.seats[si]={kind:'bot',name:pool[k]||('Гравець '+si),av:avs[k]||''}; try{ tvSnd('up'); }catch(e){} paint(); hostLobby(); },Math.max(1500,at))); });
  NET.timers.push(setTimeout(()=>{ if(!NET||!K||K.phase!=='search') return; netDealMatch(); },dur));
  paint(); hostLobby(); NET.sTick=setInterval(()=>{ if(!NET||!K||K.phase!=='search'){ clearInterval(NET&&NET.sTick); return; } const t=$('kzPg')&&$('kzPg').querySelector('.kzsrch .tm'); if(t) t.textContent=srchTime(); },500); }
@@ -20206,7 +20217,7 @@ window.__kzSim=function(n,rounds,gh){ const keep=K; kzNewMatch(n); K.pl.forEach(
  // ---------- emotes ----------
  let lay=null; const layer=()=>{ if(!lay||!lay.isConnected){ lay=document.createElement('div'); lay.id='emoL'; document.body.appendChild(lay); } return lay; };
  window.emoShow=function(el,e){ try{ const r=el.getBoundingClientRect(); const b=document.createElement('div'); b.className='emob'; b.textContent=e; b.style.left=(r.left+r.width/2)+'px'; b.style.top=(r.top-6)+'px'; layer().appendChild(b); setTimeout(()=>b.classList.add('out'),1900); setTimeout(()=>b.remove(),2400); }catch(_){} };
- window.emoBotPick=function(kind){ const P={win:['😂','🔥','💪','👑','😼','🎉','😎'],lose:['😡','😮','🙀','😿','🥶','💀','🤡']}; const A=P[kind]||Object.values(EMO).flat(); return A[Math.floor(Math.random()*A.length)]; };
+ window.emoBotPick=function(kind){ const P={win:['👑','🔥','💪','🎉','😹','😼','🐐','⚔️','🫡','🍺','🥟','🎻','😂'],lose:['💀','🤡','🙀','😿','🥶','😡','🛡️','😮','🐎']}; const A=P[kind]||Object.values(EMO).flat(); return A[Math.floor(Math.random()*A.length)]; };
  window.emoBtn=function(cls,onPick){ const b=document.createElement('button'); b.type='button'; b.className=cls+' emobtn'; b.title=L('Емоджі','Emoji'); b.setAttribute('aria-label',b.title); b.textContent='😊';
   b.onclick=ev=>{ ev.stopPropagation(); let w=$('emoW'); if(w){ w.remove(); return; } w=document.createElement('div'); w.id='emoW';
    myPacks().forEach(k=>{ const row=document.createElement('div'); row.className='emor'; EMO[k].forEach(e=>{ const x=document.createElement('button'); x.type='button'; x.textContent=e; x.onclick=()=>{ w.remove(); try{ onPick(e); }catch(_){} }; row.appendChild(x); }); w.appendChild(row); });
