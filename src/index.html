@@ -11470,7 +11470,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.183.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.183.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13732,6 +13732,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.183.1',d:'09.12.2026',uk:['Виправлено «Помилка сервера», коли забираєш нагороду, яку вже отримав раніше (наприклад, на старій адресі сайту)'],en:['Fixed “Server error” when claiming a reward you had already received before (for example, on the old site address)']},
 {v:'0.183.0',d:'09.12.2026',uk:['Рейтинг у Козлі — «Слава корчми»: вісім рангів від Козеняти до Гетьмана корчми, ранг не згорає','Слава за перемогу, серію перемог, сухий матч; за перемогу за столом з друзями — ×1.5','Нова вкладка «Рейтинг» у Козлі: твій ранг, останні матчі, скільки разів був козлом і таблиця корчми'],en:['Kozel rating — Tavern glory: eight ranks from Kid to Hetman of the tavern, and you never lose a rank','Glory for a win, a win streak, a clean match; a win at the friends table gives ×1.5','A new Rating tab in Kozel: your rank, last matches, how many times you were the goat and the tavern table']},
 {v:'0.182.0',d:'09.12.2026',uk:['Козел з друзями: гравці з пошуку тепер грають на рівні майстрів — обіграти їх дуже важко, тож тримайтеся з другом разом'],en:['Kozel with friends: players from the search now play at master level — they are very hard to beat, so stick together with your friend']},
 {v:'0.181.0',d:'09.12.2026',uk:['Козел: прибрали «скоро» біля «З друзями». Вибір «З ботами / З друзями» тепер — дві зрозумілі картки з підписом','На телефоні Козел став більшим і зручнішим: великі кнопки й підказки, екран вибору гри на весь екран, суперники не залазять під верхню панель і за край, колода не обрізається','Стіл з друзями на телефоні: панель більше не вилазить за екран, кнопка «Копіювати» видна повністю','Підказка тепер пише «перебив», коли карта на столі вже перебита'],en:['Kozel: removed “soon” next to Friends. Bots / Friends is now two clear cards with a subtitle','On phones Kozel is bigger and easier to use: large buttons and hints, a full-screen setup, opponents no longer hide under the top bar or past the edge, the deck isn’t cut off','Friends table on phones: the panel no longer spills off the screen, Copy is fully visible','The hint now says “beat” when the card on the table has already been beaten']},
@@ -20210,9 +20211,9 @@ window.__kzSim=function(n,rounds,gh){ const keep=K; kzNewMatch(n); K.pl.forEach(
  const aState=m=>store.get('a171'+m,{p:{},c:{}});
  function qAdd(m,k,v,set){ const q=qState(m); if(!q.ks.includes(k)) return; const need=QD[m][k][0]; const was=(q.p[k]||0)>=need; q.p[k]=set?Math.max(q.p[k]||0,v):(q.p[k]||0)+v; store.set('q171'+m,q); if(!was&&q.p[k]>=need) toast('📜 '+L('Завдання виконано: ','Quest done: ')+L(QD[m][k][1],QD[m][k][2])); hubDots(); }
  function aAdd(m,k,v,set){ const a=aState(m); const need=AD[m][k][0]; const was=(a.p[k]||0)>=need; a.p[k]=set?Math.max(a.p[k]||0,v):(a.p[k]||0)+v; store.set('a171'+m,a); if(!was&&a.p[k]>=need) toast(AD[m][k][2]+' '+L('Досягнення: ','Achievement: ')+L(AD[m][k][3],AD[m][k][4])); hubDots(); }
- async function srvCall(action,args){ try{ if(!coinsOnline()) return null; const {data}=await sb.functions.invoke('game',{body:{action,args}}); if(data&&data.coins!=null){ try{ profile.ach=Object.assign({},profile.ach||{},{coins:data.coins}); }catch(e){} } return data; }catch(e){ return null; } }
+ async function srvCall(action,args){ try{ if(!coinsOnline()) return null; let {data,error}=await sb.functions.invoke('game',{body:{action,args}}); if(!data&&error&&error.context&&error.context.json){ try{ data=await error.context.json(); }catch(_){ } } if(data&&data.coins!=null){ try{ profile.ach=Object.assign({},profile.ach||{},{coins:data.coins}); }catch(e){} } return data; }catch(e){ return null; } }
  function give(n){ if(!coinsOnline()) store.set('coins',coinsNow()+n); try{ coinsPaint(); coinFly(n); }catch(e){} }
- async function claim(m,kind,k,amount){ const act=m==='tav'?'tav':'kz'; const d=await srvCall(act,{op:'reward',kind,key:k}); if(coinsOnline()&&!(d&&d.ok)){ toast(t('srvErr')); return false; } if(!coinsOnline()) give(amount); else { try{ coinsPaint(); coinFly(amount); }catch(e){} } try{ sfx('win'); }catch(e){} return true; }
+ async function claim(m,kind,k,amount){ const act=m==='tav'?'tav':'kz'; const d=await srvCall(act,{op:'reward',kind,key:k}); if(coinsOnline()&&d&&d.error==='done'){ toast(L('Цю нагороду вже отримано раніше','This reward was already claimed')); return true; } if(coinsOnline()&&!(d&&d.ok)){ toast(t('srvErr')); return false; } if(!coinsOnline()) give(amount); else { try{ coinsPaint(); coinFly(amount); }catch(e){} } try{ sfx('win'); }catch(e){} return true; }
 
  // ---------- Tavern tracking ----------
  const _tr=tvTriple; tvTriple=function(){ const r=_tr.apply(this,arguments); try{ if(TV&&document.getElementById('tavPg')) TV.tr171=(TV.tr171||0)+1; }catch(e){} return r; };
