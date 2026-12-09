@@ -12,7 +12,7 @@ jobs:
       - run: |
           sudo apt-get -qq install -y ffmpeg >/dev/null 2>&1 || true
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q ukrainian-tts
+          pip install -q ukrainian-tts six
       - run: |
           mkdir -p work out && cd work
           cat > gen.py <<'EOF'
