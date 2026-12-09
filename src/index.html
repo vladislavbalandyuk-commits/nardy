@@ -11405,7 +11405,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.181.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.182.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13667,6 +13667,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.182.0',d:'09.12.2026',uk:['Козел з друзями: гравці з пошуку тепер грають на рівні майстрів — обіграти їх дуже важко, тож тримайтеся з другом разом'],en:['Kozel with friends: players from the search now play at master level — they are very hard to beat, so stick together with your friend']},
 {v:'0.181.0',d:'09.12.2026',uk:['Козел: прибрали «скоро» біля «З друзями». Вибір «З ботами / З друзями» тепер — дві зрозумілі картки з підписом','На телефоні Козел став більшим і зручнішим: великі кнопки й підказки, екран вибору гри на весь екран, суперники не залазять під верхню панель і за край, колода не обрізається','Стіл з друзями на телефоні: панель більше не вилазить за екран, кнопка «Копіювати» видна повністю','Підказка тепер пише «перебив», коли карта на столі вже перебита'],en:['Kozel: removed “soon” next to Friends. Bots / Friends is now two clear cards with a subtitle','On phones Kozel is bigger and easier to use: large buttons and hints, a full-screen setup, opponents no longer hide under the top bar or past the edge, the deck isn’t cut off','Friends table on phones: the panel no longer spills off the screen, Copy is fully visible','The hint now says “beat” when the card on the table has already been beaten']},
 {v:'0.180.0',d:'09.12.2026',uk:['Козел з друзями: «З друзями» відкриває твій стіл у корчмі — кидай другові посилання або клич друзів онлайн','На чотирьох друг сідає навпроти — ви в парі. Вільні місця заповнюються після пошуку гравців (10–15 секунд)','Якщо друг вийде посеред гри, його карти візьме бот, і партія продовжиться'],en:['Kozel with friends: «Friends» opens your table in the tavern — send a friend the link or invite friends who are online','With four players your friend sits opposite — you’re a pair. Free seats fill after a player search (10–15 seconds)','If a friend leaves mid-game, a bot takes their cards and the game goes on'],ru:['Козёл с друзьями: «С друзьями» открывает твой стол в корчме — кинь другу ссылку или позови друзей онлайн','На четверых друг садится напротив — вы в паре. Свободные места заполняются после поиска игроков (10–15 секунд)','Если друг выйдет посреди игры, его карты возьмёт бот']},
 {v:'0.179.0',d:'09.12.2026',uk:['Нова адреса: kubyk-kozyr.vercel.app. Стара посилання працюють і самі перекидають сюди разом з твоїм прогресом','Нове лого: кубик, у якого центральне очко — бубна-козир'],en:['New address: kubyk-kozyr.vercel.app. Old links still work and bring you here together with your progress','New logo: a die whose centre pip is the trump diamond'],ru:['Новый адрес: kubyk-kozyr.vercel.app. Старые ссылки работают и сами переносят сюда вместе с прогрессом','Новый логотип: кубик, у которого центральное очко — бубна-козырь']},
@@ -19504,37 +19505,54 @@ function endRound(){ const S=nSides(), res=[]; let eggs=false;
  if(S===2 && res[0].pts===60 && res[1].pts===60) eggs=true;
  res.forEach(r=>{ r.add=eggs?0:(r.cnt===0?6:r.pts>60?0:r.pts>30?2:4); K.pen[r.s]+=r.add; r.tot=K.pen[r.s]; });
  K.rres={res,eggs,stop:K.stop}; K.turn=-1; K.trick=null; K.phase='rend';
- try{ setTimeout(()=>{ if(window.kzEv&&K) kzEv('round',{res,eggs,me:side(0),n:K.n,team:K.team,over:K.pen.some(x=>x>=12),pen:K.pen.slice(),start:K.start}); },0); }catch(e){}
+ if(!K.sim) try{ setTimeout(()=>{ if(window.kzEv&&K) kzEv('round',{res,eggs,me:side(0),n:K.n,team:K.team,over:K.pen.some(x=>x>=12),pen:K.pen.slice(),start:K.start}); },0); }catch(e){}
  K.over=K.pen.some(x=>x>=12); }
 
 // ---------- bots ----------
 function unseenFor(p){ const kn=new Set(K.seen); K.pl[p].hand.forEach(c=>kn.add(c.id)); K.pl[p].pile.forEach(c=>kn.add(c.id)); const u=[]; SUITS.forEach(s=>RANKS.forEach(r=>{ if(!kn.has(r+s)) u.push({r,s}); })); return u; }
 function pBeatAll(cards,U,opp,tr){ if(!opp) return 0; const H=5*opp; let pr=1; cards.forEach(c=>{ const b=U.filter(x=>beats(x,c,tr)).length; const q=1-Math.pow(1-Math.min(1,b/Math.max(1,U.length)),H); pr*=q; }); return cards.length>1?pr*Math.pow(.75,cards.length-1):pr; }
+// table with friends: bots that pass for people play with open eyes (they know every hand) — only when no real player sits on their side
+const omni=p=>{ const P=K.pl[p]; if(!P||!P.ghost||K.sim) return false; for(let i=0;i<K.n;i++){ if(side(i)===side(p)&&(i===0||K.pl[i].remote)) return false; } return true; };
+const omH=p=>K.sim?K.simOm===side(p):omni(p);
+const exBeat=(S,ps)=>ps.some(q=>K.pl[q].hand.length>=S.length&&covers(K.pl[q].hand,S,K.trump).length>0)?1:0;
+// pick the move by playing the round out to the end a few times from the exact position (the deck order is known too)
+function omniCands(p){ const P=K.pl[p], t=K.trick, out=[]; if(canStop(p)) out.push({kind:'stop',cards:[]});
+ const subs=(arr,k)=>{ const r=[]; const go=(i,a)=>{ if(a.length===k){ r.push(a.slice()); return; } for(let j=i;j<arr.length;j++){ a.push(arr[j]); go(j+1,a); a.pop(); } }; go(0,[]); return r; };
+ if(!t){ SUITS.forEach(s=>{ const g=P.hand.filter(c=>c.s===s); for(let m=1;m<(1<<g.length);m++) out.push({kind:'lead',cards:g.filter((c,i)=>m>>i&1)}); }); return out; }
+ if(!discd(p)) covers(P.hand,t.top.cards,K.trump).forEach(S=>out.push({kind:'beat',cards:S}));
+ if(played(p)) out.push({kind:'pass',cards:[]}); else subs(P.hand,t.n).forEach(S=>out.push({kind:'disc',cards:S}));
+ return out; }
+function omniScore(p,m,R){ const keep=K, ev=window.kzEv; let sum=0; try{ window.kzEv=null; const snap=ser(); for(let r=0;r<R;r++){ K=deser(snap); K.ui={sel:new Set()}; K.sim=true; K.simOm=side(p); const id=new Set(m.cards.map(c=>c.id)); const cs=K.pl[p].hand.filter(c=>id.has(c.id));
+   act(p,m.kind,cs); let g=0; while(K.phase==='play'&&g++<400){ if(K.resolving){ resolveTrick(); continue; } if(K.turn<0) break; const b=botMove(K.turn); act(K.turn,b.kind,b.cards); }
+   const me=side(p); if(K.rres){ let opp=0,op=0,no=0; K.rres.res.forEach(x=>{ if(x.s===me) return; opp+=x.add; op+=x.pts; no++; }); const mine=K.rres.res.find(x=>x.s===me); sum+=((no?opp/no:0)-(mine?mine.add:0))*6+((mine?mine.pts:0)-(no?op/no:0))/10; } else sum+=sidePts(me)/10; } }
+ catch(e){ sum=-99; } finally{ K=keep; window.kzEv=ev; } return sum/R; }
+function omniMove(p){ const cs=omniCands(p); if(cs.length<2) return cs[0]||null; const t0=performance.now(); let best={m:cs[0],v:omniScore(p,cs[0],4)}; const per=Math.max(.05,(performance.now()-t0)/4); const R=Math.max(3,Math.min(40,Math.floor(220/(per*cs.length))));
+ for(let i=1;i<cs.length;i++){ const v=omniScore(p,cs[i],R); if(v>best.v) best={m:cs[i],v}; if(performance.now()-t0>320) break; } return best.m; }
 function oppsAfter(p){ // opponents still able to answer in the current circle (rough)
  let c=0; for(let i=0;i<K.n;i++){ if(i===p||side(i)===side(p)) continue; if(K.pl[i].hand.length) c++; } return c; }
-function botLead(p){ const P=K.pl[p], tr=K.trump, U=unseenFor(p), opp=oppsAfter(p); const st=canStop(p);
+function botLead(p){ const P=K.pl[p], tr=K.trump, U=unseenFor(p), opp=oppsAfter(p); const om=omH(p), ops=[]; for(let i=0;i<K.n;i++) if(side(i)!==side(p)) ops.push(i); const st=canStop(p);
  if(st==='letter'||(st&&sidePts(side(p))>60)) return {kind:'stop'};
  let best=null; const late=K.deck.length===0;
  SUITS.forEach(s=>{ const g=P.hand.filter(c=>c.s===s); const m=g.length; for(let mask=1;mask<(1<<m);mask++){ const S=g.filter((c,i)=>mask>>i&1); const v=S.reduce((a,c)=>a+pts(c),0);
-   const pb=pBeatAll(S,U,opp,tr); let ev=(1-pb)*(v+S.length*opp*1.6)-pb*v; if(s===tr&&!late) ev-=2.5*S.length; ev-=S.reduce((a,c)=>a+(c.s!==tr?0:RV[c.r]*.4),0); if(!v) ev+=.4; ev+=Math.random()*.6;
+   const pb=om?exBeat(S,ops):pBeatAll(S,U,opp,tr); let ev=(1-pb)*(v+S.length*opp*1.6)-pb*v; if(s===tr&&!late) ev-=2.5*S.length; ev-=S.reduce((a,c)=>a+(c.s!==tr?0:RV[c.r]*.4),0); if(!v) ev+=.4; ev+=om?0:Math.random()*.6;
    if(!best||ev>best.ev) best={ev,S}; } });
  return {kind:'lead',cards:best.S}; }
 function botAnswer(p){ const P=K.pl[p], t=K.trick, tr=K.trump, n=t.n; const top=t.top; const U=unseenFor(p);
  const mate=side(top.p)===side(p); const table=t.plays.reduce((a,pl)=>a+(pl.kind==='disc'?pl.cards.length*1.5:pl.cards.reduce((x,c)=>x+pts(c),0)),0);
  // who can still answer after me
- let restOpp=0; { let q=nxt(p); for(let g=0;g<K.n;g++){ if(q===t.lead) break; if(q!==p&&side(q)!==side(p)&&K.pl[q].hand.length>=n) restOpp++; q=nxt(q); } if(!mate) restOpp+=0; else restOpp=restOpp; }
+ let restOpp=0; { let q=nxt(p); for(let g=0;g<K.n;g++){ if(q===t.lead) break; if(q!==p&&side(q)!==side(p)&&K.pl[q].hand.length>=n) restOpp++; q=nxt(q); } if(!mate) restOpp+=0; else restOpp=restOpp; } const om=omH(p), rps=[]; { let q=nxt(p); for(let g=0;g<K.n;g++){ if(q===t.lead) break; if(q!==p&&side(q)!==side(p)) rps.push(q); q=nxt(q); } } if(om&&t.lead!==p&&side(t.lead)!==side(p)) rps.push(t.lead);
  const discCost=c=>pts(c)+(c.s===tr?6:0)+RV[c.r]*.25;
  const throwSet=giveMate=>{ const h=P.hand.slice(); h.sort(giveMate?((a,b)=>(pts(b)-(b.s===tr?20:0))-(pts(a)-(a.s===tr?20:0))):((a,b)=>discCost(a)-discCost(b))); return h.slice(0,n); };
- if(mate){ const safe=restOpp===0||pBeatAll(top.cards,U,restOpp,tr)<.3; return {kind:'disc',cards:throwSet(safe)}; }
+ if(mate){ const safe=om?!exBeat(top.cards,rps):(restOpp===0||pBeatAll(top.cards,U,restOpp,tr)<.3); return {kind:'disc',cards:throwSet(safe)}; }
  const cs=covers(P.hand,top.cards,tr); const dis=throwSet(false); const disV=-dis.reduce((a,c)=>a+pts(c),0);
- let best=null; cs.forEach(S=>{ const own=S.reduce((a,c)=>a+pts(c),0), trumps=S.filter(c=>c.s===tr).length; const pr=pBeatAll(S,U,restOpp,tr);
+ let best=null; cs.forEach(S=>{ const own=S.reduce((a,c)=>a+pts(c),0), trumps=S.filter(c=>c.s===tr).length; const pr=om?exBeat(S,rps):pBeatAll(S,U,restOpp,tr);
    const ev=(1-pr)*(table+own)-pr*own-trumps*(K.deck.length?2.2:.6)-S.reduce((a,c)=>a+RV[c.r]*.15,0); if(!best||ev>best.ev) best={ev,S}; });
  if(best && best.ev>disV-.5) return {kind:'beat',cards:best.S};
  return {kind:'disc',cards:dis}; }
 const sets=p=>K.trick?K.trick.plays.filter(x=>x.p===p&&(x.kind==='lead'||x.kind==='beat'||x.kind==='disc')).length:0;
 const discd=p=>!!K.trick&&K.trick.plays.some(x=>x.p===p&&x.kind==='disc');
 const played=p=>!!K.trick&&!!K.trick.bound&&p===K.trick.lead;
-function botMove(p){ if(canStop(p)) return {kind:'stop'}; if(!K.trick) return botLead(p); let m=botAnswer(p); if(m.kind==='beat'&&discd(p)){ const n=K.trick.n, tr=K.trump; const h=K.pl[p].hand.slice().sort((a,b)=>(pts(a)+(a.s===tr?6:0)+RV[a.r]*.25)-(pts(b)+(b.s===tr?6:0)+RV[b.r]*.25)); m={kind:'disc',cards:h.slice(0,n)}; } if(m.kind==='disc'&&played(p)) return {kind:'pass',cards:[]}; return m; }
+function botMove(p){ if(omni(p)){ try{ const m=omniMove(p); if(m) return m; }catch(e){} } if(canStop(p)) return {kind:'stop'}; if(!K.trick) return botLead(p); let m=botAnswer(p); if(m.kind==='beat'&&discd(p)){ const n=K.trick.n, tr=K.trump; const h=K.pl[p].hand.slice().sort((a,b)=>(pts(a)+(a.s===tr?6:0)+RV[a.r]*.25)-(pts(b)+(b.s===tr?6:0)+RV[b.r]*.25)); m={kind:'disc',cards:h.slice(0,n)}; } if(m.kind==='disc'&&played(p)) return {kind:'pass',cards:[]}; return m; }
 
 // ---------- view ----------
 let LAY=null;
@@ -19848,7 +19866,7 @@ const _kzEmote=kzEmote; kzEmote=function(p,e){ _kzEmote(p,e); try{ if(NET&&NET.r
 // debug / test hooks
 window.__kzRules=()=>T('rulesTxt'); window.__kz=()=>K; window.__kzBot=botMove; window.__kzHuman=(k,c)=>human(k,c); window.__kzT={cover,covers,beats,act,resolveTrick,endRound,kzDeal,kzNewMatch:n=>kzNewMatch(n),canStop,side:p=>side(p)};
 // sim: full bot-vs-bot match without UI
-window.__kzSim=function(n,rounds){ const keep=K; kzNewMatch(n); K.pl.forEach(p=>{ p.bot=true; }); const stat={rounds:0,stops:0,eggs:0,tricks:0,multi:0,pen:null,err:null};
+window.__kzSim=function(n,rounds,gh){ const keep=K; kzNewMatch(n); K.pl.forEach((p,i)=>{ p.bot=true; if(gh&&gh.includes(i)) p.ghost=true; }); const stat={rounds:0,stops:0,eggs:0,tricks:0,multi:0,pen:null,err:null};
  try{ while(!K.over && stat.rounds<(rounds||50)){ kzDeal(); K.phase='play'; let g=0; while(K.phase==='play' && g++<500){ if(K.resolving){ resolveTrick(); stat.tricks++; continue; } const m=botMove(K.turn); if(m.kind==='lead'&&m.cards.length>1) stat.multi++; act(K.turn,m.kind,m.cards); }
    if(g>=500) throw new Error('stuck'); stat.rounds++; if(K.rres.stop) stat.stops++; if(K.rres.eggs) stat.eggs++;
    const tot=K.pl.reduce((a,p)=>a+p.pile.reduce((x,c)=>x+pts(c),0),0); if(!K.rres.stop && tot!==120) throw new Error('points '+tot); } }catch(e){ stat.err=String(e); }
