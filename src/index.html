@@ -7465,6 +7465,41 @@ html body #tavPg .skwhy{position:absolute;right:18px;bottom:16px;z-index:3;paddi
 #kzPg>.kzroom.port{inset:64px 14px 14px;display:flex;flex-direction:column;gap:12px}
 #kzPg>.kzroom.port .hd h1{font-size:28px}#kzPg>.kzroom.port .hd p{font-size:13.5px}
 #kzPg>.kzroom.port .side{padding:14px}
+/* ---- 0.181: spacing + usability ---- */
+#kzPg .kzsetup .kzwith{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#kzPg .kzsetup .kzchip{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:12px 16px;border-radius:16px;border:2.5px solid rgba(42,18,11,.25)}
+#kzPg .kzsetup .kzchip:hover{border-color:#2a120b}
+#kzPg .kzsetup .kzchip b{font:800 14px 'Unbounded',system-ui}
+#kzPg .kzsetup .kzchip small{font:600 12px 'Onest',system-ui;opacity:.7}
+#kzPg .kzsetup .kzchip.on{border-color:#2a120b}
+#kzPg>.kzsetup.port{position:fixed;left:12px;right:12px;top:66px;bottom:12px;transform:none;width:auto;overflow:auto;padding:20px 18px;gap:16px;z-index:5;border-radius:22px;align-content:start;box-shadow:0 6px 0 rgba(42,18,11,.6)}
+#kzPg>.kzsetup.port h1{font-size:30px!important}
+#kzPg>.kzsetup.port .lead{font-size:14px;margin:6px 0 16px}
+#kzPg>.kzsetup.port .np{gap:8px;margin-bottom:16px}
+#kzPg>.kzsetup.port .kzopt{padding:12px 4px 10px;min-width:0}
+#kzPg>.kzsetup.port .kzopt small{font-size:11px;text-align:center}
+#kzPg>.kzsetup.port .kzwith{margin-bottom:18px}
+#kzPg>.kzsetup.port .col.r{padding:16px}
+#kzPg>.kzsetup.port .ord{gap:3px}#kzPg>.kzsetup.port .ord .kzc.mini{width:auto;flex:1;min-width:0}
+/* portrait game: the stage is drawn at ~0.55, so grow the HUD to stay readable and tappable */
+#kzPg.port .kzst>.kztop{zoom:1.6;left:8px;right:8px;top:8px}
+#kzPg.port .kzopp .who,#kzPg.port .kzme>*,#kzPg.port .kzpile>*,#kzPg.port .kzacts>*{zoom:1.45}
+#kzPg.port .kzcnt,#kzPg.port .kztrb{zoom:1.45}
+#kzPg.port .kztrb{top:100px}
+#kzPg.port .kzhint{font-size:23px;padding:12px 22px;border-radius:16px;max-width:660px}
+#kzPg.port .kzlab{font-size:17px;padding:6px 14px}#kzPg.port .kzlab.dim{font-size:15px}
+#kzPg.port .kzlab.big{font-size:22px}
+/* friends room */
+#kzPg .kzroom .side{min-width:0}
+#kzPg .kzroom .np .kzopt{min-width:0}#kzPg .kzroom .np .kzopt small{text-align:center;line-height:1.25}
+#kzPg .kzroom .link .kzbtn{flex:none;padding:0 14px}
+#kzPg>.kzroom.port .kzbtn.go{white-space:normal;font-size:14px}
+#kzPg>.kzroom.port .tbl{margin:60px auto 92px}
+#kzPg .kzroom .p2-1 b,#kzPg .kzroom .p4-2 b{text-shadow:0 1px 3px rgba(0,0,0,.8)}
+#kzPg .kzroom .p2-1,#kzPg .kzroom .p4-2{top:-12%}
+#kzPg>.kzroom.port{align-items:stretch}#kzPg>.kzroom.port .side{width:100%}
+#kzPg.port .kzopp.side-l .who,#kzPg.port .kzopp.side-r .who{zoom:1.15}
+#kzPg.port .kzopp.side-l .who b,#kzPg.port .kzopp.side-r .who b{max-width:120px}
 /*SK169CEND*/
 /*SK170C*/#tavPg .zrow.zshop:has(>:nth-child(8)){zoom:.76}
 /*SK170CEND*/
@@ -11370,7 +11405,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.180.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.181.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13632,6 +13667,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.181.0',d:'09.12.2026',uk:['Козел: прибрали «скоро» біля «З друзями». Вибір «З ботами / З друзями» тепер — дві зрозумілі картки з підписом','На телефоні Козел став більшим і зручнішим: великі кнопки й підказки, екран вибору гри на весь екран, суперники не залазять під верхню панель і за край, колода не обрізається','Стіл з друзями на телефоні: панель більше не вилазить за екран, кнопка «Копіювати» видна повністю','Підказка тепер пише «перебив», коли карта на столі вже перебита'],en:['Kozel: removed “soon” next to Friends. Bots / Friends is now two clear cards with a subtitle','On phones Kozel is bigger and easier to use: large buttons and hints, a full-screen setup, opponents no longer hide under the top bar or past the edge, the deck isn’t cut off','Friends table on phones: the panel no longer spills off the screen, Copy is fully visible','The hint now says “beat” when the card on the table has already been beaten']},
 {v:'0.180.0',d:'09.12.2026',uk:['Козел з друзями: «З друзями» відкриває твій стіл у корчмі — кидай другові посилання або клич друзів онлайн','На чотирьох друг сідає навпроти — ви в парі. Вільні місця заповнюються після пошуку гравців (10–15 секунд)','Якщо друг вийде посеред гри, його карти візьме бот, і партія продовжиться'],en:['Kozel with friends: «Friends» opens your table in the tavern — send a friend the link or invite friends who are online','With four players your friend sits opposite — you’re a pair. Free seats fill after a player search (10–15 seconds)','If a friend leaves mid-game, a bot takes their cards and the game goes on'],ru:['Козёл с друзьями: «С друзьями» открывает твой стол в корчме — кинь другу ссылку или позови друзей онлайн','На четверых друг садится напротив — вы в паре. Свободные места заполняются после поиска игроков (10–15 секунд)','Если друг выйдет посреди игры, его карты возьмёт бот']},
 {v:'0.179.0',d:'09.12.2026',uk:['Нова адреса: kubyk-kozyr.vercel.app. Стара посилання працюють і самі перекидають сюди разом з твоїм прогресом','Нове лого: кубик, у якого центральне очко — бубна-козир'],en:['New address: kubyk-kozyr.vercel.app. Old links still work and bring you here together with your progress','New logo: a die whose centre pip is the trump diamond'],ru:['Новый адрес: kubyk-kozyr.vercel.app. Старые ссылки работают и сами переносят сюда вместе с прогрессом','Новый логотип: кубик, у которого центральное очко — бубна-козырь']},
 {v:'0.178.0',d:'07.12.2026',uk:['Вирівнювання по всьому сайту: стрілки «назад» і значки стоять рівно по центру кнопок, кнопки в Таверні зверху на одній лінії, у фіналі Таверни «Ще раз», «У меню» і «Мої успіхи» однакові, підсвітка емоджі не з’їжджає'],en:['Alignment fixes across the site: back arrows and icons sit dead-centre, the Tavern top buttons share one line, the Tavern result buttons are the same size, the emoji highlight no longer slips'],ru:['Выравнивание по всему сайту: стрелки «назад» и значки по центру кнопок, кнопки Таверны сверху на одной линии, кнопки в финале Таверны одинаковые, подсветка эмодзи не съезжает']},
@@ -19301,12 +19337,12 @@ const pts=c=>PTS[c.r]||0;
 const isEn=()=>lang==='en';
 const TXT={
  uk:{title:'Козел',sub:'Карти на 2–4 гравці',tag:'НОВЕ',intro:'Класична могилівська гра на 36 карт. Забирай очки у свій відбій — хто першим назбирає 12 штрафних, той і козел.',
-  players:'Скільки гравців',p2:'Один на один',p3:'Кожен сам за себе',p4:'Пара на пару',with:'З ким граємо',bots:'З ботами',friends:'З друзями · скоро',go:'Роздати карти',
+  players:'Скільки гравців',p2:'Один на один',p3:'Кожен сам за себе',p4:'Пара на пару',with:'З ким граємо',bots:'З ботами',botsS:'Одразу за стіл',friends:'З друзями',friendsS:'Стіл за посиланням',go:'Роздати карти',
   rules:'Коротко про правила',order:'Старшинство',points:'Очки',pen:'Штрафні за раунд',penRows:[['понад 60 очок','0'],['31–60','+2'],['до 30','+4'],['без відбою','+6']],to12:'Гра до 12 штрафних. 60 на 60 — «яйця», нічия.',
   howto:'Як грати',round:'Раунд {n}',trump:'Козир',trumpCh:'Козир змінився: {s}',inDeck:'у колоді {n}',to:'до 12',you:'Ти',partner:'партнер',
   cards:'{n} карт',cards1:'{n} карта',cards2:'{n} карти',pile:'відбій {n}',pileN:'відбій: {n}',hidN:'сорочкою вгору — дізнаєшся в кінці раунду',pileT:'Відбій · {n} оч',pileS:'{n} карт',penS:'штраф {n}',
   lead:'Зайти',beat:'Перебити',disc:'Скинути {n}',stop:'Стоп-гра',hintLead:'Твій хід: перетягни карту на стіл. Кілька однієї масті — спершу торкнись їх.',hintLeadStop:'У тебе {w} — тисни «Стоп-гра», ходиш поза чергою.',
-  hintBeat:'{p} заходить ({c}) — перетягни на стіл, щоб перебити, або скинь {n}.',needN:'Треба {c} — торкнись ще, потім перетягни.',hintRe:'{p} перебив тебе — перетягни, щоб перебити ще раз, або пас.',pass:'Пас',hintDisc:'Ти вже скинув у цій взятці — перебивати не можна, скинь {n}.',hintCantP:'Коло повернулось до тебе, а бити нічим — тисни «Пас», взятку забирає той, хто перебив.',hintCant:'Перебити нічим — торкнись {c} і натисни «Скинути».',
+  hintBeat2:'{p} перебив ({c}) — перетягни на стіл, щоб перебити, або скинь {n}.',hintBeat:'{p} заходить ({c}) — перетягни на стіл, щоб перебити, або скинь {n}.',needN:'Треба {c} — торкнись ще, потім перетягни.',hintRe:'{p} перебив тебе — перетягни, щоб перебити ще раз, або пас.',pass:'Пас',hintDisc:'Ти вже скинув у цій взятці — перебивати не можна, скинь {n}.',hintCantP:'Коло повернулось до тебе, а бити нічим — тисни «Пас», взятку забирає той, хто перебив.',hintCant:'Перебити нічим — торкнись {c} і натисни «Скинути».',
   hintWait:'Ходить {p}…',hintPick:'Обери {n} карт',sameSuit:'Заходити можна лише картами однієї масті',noBeat:'Ці карти не б\'ють',
   wentIn:'{p} заходить · {n}',beatL:'{p} перебив',discL:'{p} скинув {n}',wentInMe:'Ти заходиш · {n}',beatLMe:'Ти перебив',discLMe:'Ти скинув {n}',passL:'{p} пас',takes:'{p} забирає {v} оч',
   letter:'письмо',over40:'понад 40 очок десятками й тузами',stopBy:'{p}: стоп-гра! {c}: десятки й тузи — перебий усі або скинь {n}.',letterBy:'{p}: письмо! 5 карт однієї масті — перебий усі або скинь 5.',stopL:'Стоп-гра · {p}',letterL:'Письмо · {p}',letterB:'Письмо',closed:'',closedD:'',
@@ -19317,12 +19353,12 @@ const TXT={
   rulesTxt:['Колода 36 карт: 6, 7, 8, 9, валет, дама, король, 10, туз — від молодшої до старшої.','Очки: валет 2, дама 3, король 4, десятка 10, туз 11. Всього в колоді 120.','Кожному роздають по 5 карт. Передостання карта колоди лежить відкрито — це козир. Нижня схована: хто її забере, той її покаже, і її масть стає новим козирем.','Хто ходить, заходить однією або кількома картами однієї масті. Інші по черзі або перебивають усі ці карти, або скидають стільки ж карт сорочкою вгору.','Бити можна старшою картою тієї ж масті або козирем. Взятка йде колами: посеред кола кожен по черзі або перебиває, або скидає стільки ж карт — пасувати не можна. Хто вже скинув у цій взятці, до її кінця тільки скидає — перебивати не може. Коли коло повертається до того, хто заходив, він або перебиває ще раз — і тоді йде нове коло, де всі знову б’ють або скидають, — або каже «пас», і взятку забирає той, хто перебив останнім. Тому карт у всіх завжди порівну.','Хто останній перебив, забирає всі карти собі у відбій. Усі добирають до 5, і він ходить першим.','Стоп-гра: якщо десятки й тузи на руці дають понад 40 очок (наприклад, три десятки й туз), ходиш поза чергою, навіть коли суперник уже виклав карти (вони повертаються йому): кладеш усі десятки й тузи, будь-яких мастей. Валети, дами й королі не рахуються і лишаються в руці. Їх треба перебити всі (наприклад, козирями) або скинути стільки ж. Сильніше за стоп-гру — письмо: 5 карт однієї масті, його можна поставити навіть поверх стоп-гри. Далі гра йде як звичайно.','Штрафні за раунд: понад 60 очок — 0, 31–60 — +2, до 30 — +4, без жодної карти у відбої — +6. 60 на 60 — «яйця», нічия.','Гра йде до 12 штрафних. На чотирьох граєте парами: ти і гравець навпроти — одна команда, відбій рахується разом.'],
   back:'Назад',confirmExit:'Вийти з партії?',seats:'місця'},
  en:{title:'Kozel',sub:'Card game for 2–4 players',tag:'NEW',intro:'A classic 36-card game from Mohyliv. Win points into your pile — whoever collects 12 penalty points first is the goat.',
-  players:'Players',p2:'Head to head',p3:'Every man for himself',p4:'Two on two',with:'Play with',bots:'Bots',friends:'Friends · soon',go:'Deal the cards',
+  players:'Players',p2:'Head to head',p3:'Every man for himself',p4:'Two on two',with:'Play with',bots:'Bots',botsS:'Play right away',friends:'Friends',friendsS:'A table by link',go:'Deal the cards',
   rules:'Rules in short',order:'Card order',points:'Points',pen:'Penalty per round',penRows:[['over 60 points','0'],['31–60','+2'],['30 or less','+4'],['no pile at all','+6']],to12:'Play to 12 penalty points. 60–60 is «eggs», a draw.',
   howto:'How to play',round:'Round {n}',trump:'Trump',trumpCh:'Trump changed: {s}',inDeck:'{n} in deck',to:'to 12',you:'You',partner:'partner',
   cards:'{n} cards',cards1:'{n} card',cards2:'{n} cards',pile:'pile {n}',pileN:'pile: {n}',hidN:'face down — you’ll see them at the end of the round',pileT:'Pile · {n} pts',pileS:'{n} cards',penS:'penalty {n}',
   lead:'Lead',beat:'Beat',disc:'Throw {n}',stop:'Stop game',hintLead:'Your turn: drag a card to the table. Several of one suit — tap them first.',hintLeadStop:'You have {w} — press «Stop game» to play out of turn.',
-  hintBeat:'{p} leads {c} — drag to the table to beat, or throw {n}.',needN:'You need {c} — tap more, then drag.',hintRe:'{p} beat you — drag to beat again, or pass.',pass:'Pass',hintDisc:'You already threw in this trick — you can’t beat now, throw {n}.',hintCantP:'The circle is back to you and you have nothing to beat with — press Pass, the last one to beat takes the trick.',hintCant:'Nothing beats it — tap {c} and press Throw.',
+  hintBeat2:'{p} beat with {c} — drag to the table to beat, or throw {n}.',hintBeat:'{p} leads {c} — drag to the table to beat, or throw {n}.',needN:'You need {c} — tap more, then drag.',hintRe:'{p} beat you — drag to beat again, or pass.',pass:'Pass',hintDisc:'You already threw in this trick — you can’t beat now, throw {n}.',hintCantP:'The circle is back to you and you have nothing to beat with — press Pass, the last one to beat takes the trick.',hintCant:'Nothing beats it — tap {c} and press Throw.',
   hintWait:'{p} is playing…',hintPick:'Pick {n} cards',sameSuit:'You can only lead cards of one suit',noBeat:'These cards don\'t beat it',
   wentIn:'{p} leads · {n}',beatL:'{p} beat it',discL:'{p} threw {n}',wentInMe:'You lead · {n}',beatLMe:'You beat it',discLMe:'You threw {n}',passL:'{p} passed',takes:'{p} takes {v} pts',
   letter:'a letter',over40:'over 40 points in tens and aces',stopBy:'{p}: stop game! {c}: tens and aces — beat them all or throw {n}.',letterBy:'{p}: a letter! 5 cards of one suit — beat them all or throw 5.',stopL:'Stop game · {p}',letterL:'Letter · {p}',letterB:'Letter',closed:'',closedD:'',
@@ -19507,7 +19543,7 @@ function seatPos(p){ // index relative to me → place
  const n=K.n, L=LAY; const pl=n===2?['me','top']:n===3?['me','tl','tr']:['me','left','top','right']; return L.seats[pl[p]]; }
 function layout(){ const W=innerWidth, H=innerHeight, port=H>W*1.05;
  if(port){ const sw=720, sh=Math.round(Math.max(1180,Math.min(1600,sw*H/W))), sc=Math.min(W/sw,H/sh); const fb=sh-540, cy=Math.round((290+fb)/2);
-  LAY={port,sw,sh,sc,felt:[24,290,672,fb-290],center:[380,cy+30],discY:cy-170,deck:[120,cy-60],seats:{me:[360,sh-90],top:[360,170],left:[120,250],right:[600,250],tl:[180,190],tr:[540,190]},hand:[360,sh-422,132],hint:[360,sh-505],acts:[360,sh-188],meBox:[24,sh-86],pile:[696,sh-86]}; }
+  LAY={port,sw,sh,sc,felt:[24,290,672,fb-290],center:[380,cy+30],discY:cy-170,deck:[150,cy-40],seats:{me:[360,sh-90],top:[360,250],left:[150,330],right:[570,330],tl:[180,270],tr:[540,270]},hand:[360,sh-422,132],hint:[360,sh-505],acts:[360,sh-188],meBox:[24,sh-86],pile:[696,sh-86]}; }
  else { const sh=720, sw=Math.round(Math.max(1180,Math.min(1560,sh*W/H))), sc=Math.min(W/sw,H/sh), cx=sw/2;
   LAY={port,sw,sh,sc,felt:[150,96,sw-300,470],center:[cx+40,330],deck:[cx-320,300],seats:{me:[cx,700],top:[cx,70],left:[100,300],right:[sw-100,300],tl:[100,300],tr:[sw-100,300]},hand:[cx,538,112],hint:[cx,468],acts:[sw-28,650],meBox:[24,630],pile:[sw-28,520]}; }
  return LAY; }
@@ -19536,7 +19572,7 @@ function paint(){ try{ if(NET&&NET.role==='host') hostSnap(false); }catch(e){} c
  if(K.flash){ const f=el('kzflash',K.flash); st.appendChild(f); }
  if(K.phase==='rend') paintRoundEnd(st);
 }
-function paintOpp(st,p){ const L=LAY, P=K.pl[p], [x,y]=seatPos(p); const o=el('kzopp'+(K.turn===p?' turn':'')+(K.team&&side(p)===side(0)?' mate':'')); o.style.left=x+'px'; o.style.top=y+'px';
+function paintOpp(st,p){ const L=LAY, P=K.pl[p], [x,y]=seatPos(p); const pk=(K.n===2?['me','top']:K.n===3?['me','tl','tr']:['me','left','top','right'])[p]; const o=el('kzopp'+(pk==='left'?' side-l':pk==='right'?' side-r':'')+(K.turn===p?' turn':'')+(K.team&&side(p)===side(0)?' mate':'')); o.style.left=x+'px'; o.style.top=y+'px';
  const who=el('who'); who.appendChild(avEl(p,40)); const tx=el('tx'); tx.append(sH('b',null,P.name)); const hn=K.phase==='deal'?Math.min(P.hand.length,dealCount(p)):P.hand.length; let sub=nCards(hn)+' · '+T('pileN',{n:nCards(K.pl[p].pile.length)}); if(K.team&&side(p)===side(0)) sub=T('partner')+' · '+nCards(hn);
  const t=K.trick; const lp=t&&t.plays.slice().reverse().find(x=>x.p===p); if(lp&&(lp.kind==='pass'||lp.kind==='disc')) sub=lp.kind==='pass'?T('passL',{p:''}).trim():T('discL',{p:'',n:''}).trim(); tx.append(sH('small',null,sub)); who.appendChild(tx); o.appendChild(who);
  const fan=el('fan'); const shown=K.phase==='deal'?Math.min(P.hand.length,dealCount(p)):P.hand.length; for(let i=0;i<shown;i++){ const c=cardEl(null); const a=(i-(shown-1)/2)*7; c.style.left=(52+(i-(shown-1)/2)*16)+'px'; c.style.transform=`rotate(${a}deg)`; fan.appendChild(c); } o.appendChild(fan); st.appendChild(o); }
@@ -19572,7 +19608,7 @@ function paintMe(st){ const L=LAY; const me=el('kzme'+(K.turn===0?' turn':'')); 
   else { const n=t.n; const dd=discd(0); const can=!dd&&covers(P.hand,t.top.cards,K.trump).length>0; const okB=!dd&&sel.length===n&&!!cover(sel,t.top.cards,K.trump); const okD=sel.length===n;
    const pl=played(0); const db=pl?btn(T('pass'),'',true,()=>human('pass')):btn(T('disc',{n}),'',okD,()=>human('disc',sel)); ac.appendChild(db);
    const re=pl;
-   hint.textContent=dd?T('hintDisc',{n}):s&&!sel.length?T('hintLeadStop',{w:T(s)}):sel.length===n&&!okB&&can?T('noBeat'):!can&&pl?T('hintCantP'):!can?T('hintCant',{n,c:nAcc(n)}):re?T('hintRe',{p:pName(t.top.p),n}):T('hintBeat',{p:pName(t.top.p),n,c:nCards(n)}); } }
+   hint.textContent=dd?T('hintDisc',{n}):s&&!sel.length?T('hintLeadStop',{w:T(s)}):sel.length===n&&!okB&&can?T('noBeat'):!can&&pl?T('hintCantP'):!can?T('hintCant',{n,c:nAcc(n)}):re?T('hintRe',{p:pName(t.top.p),n}):T((t.plays.filter(x=>x.kind==='lead'||x.kind==='beat').pop()||{}).kind==='beat'?'hintBeat2':'hintBeat',{p:pName(t.top.p),n,c:nCards(n)}); } }
  else if(K.phase==='play'&&K.turn>0){ hint.textContent=T('hintWait',{p:pName(K.turn)}); hint.classList.add('soft'); }
  else hint.style.display='none';
  if(K.msg){ hint.textContent=K.msg; hint.style.display=''; hint.classList.remove('soft'); }
@@ -19615,13 +19651,13 @@ function tilt(c){ if(matchMedia('(hover:none)').matches) return; c.addEventListe
 function paintSetup(st){ const L=LAY; const w=el('kzsetup'+(L.port?' port':'')); const a=el('col'); const b=el('col r');
  a.append(sH('h1',null,T('title')), sH('p','lead',T('intro')), sH('h3',null,T('players')));
  const np=el('np'); [2,3,4].forEach(n=>{ const o=sH('button','kzopt'+(K.n===n?' on':'')); o.type='button'; const seats=el('seats s'+n); for(let i=0;i<n;i++){ const d=sH('i'); if(n===4&&i%2===0) d.className='m'; seats.appendChild(d); } o.append(seats, sH('b',null,String(n)), sH('small',null,T('p'+n))); o.onclick=()=>{ K.n=n; kzNewMatch(n); K.n=n; paint(); }; np.appendChild(o); }); a.appendChild(np);
- a.append(sH('h3',null,T('with'))); const wf=el('kzwith'); const b1=sH('button','kzchip on',T('bots')); b1.type='button'; const b2=sH('button','kzchip',T('friends')); b2.type='button'; b2.onclick=()=>{ try{ vib('tap'); }catch(e){} netHost(); }; wf.append(b1,b2); a.appendChild(wf);
+ a.append(sH('h3',null,T('with'))); const wf=el('kzwith'); const b1=sH('button','kzchip on'); b1.type='button'; b1.append(sH('b',null,T('bots')),sH('small',null,T('botsS'))); const b2=sH('button','kzchip'); b2.type='button'; b2.append(sH('b',null,T('friends')),sH('small',null,T('friendsS'))); b2.onclick=()=>{ try{ vib('tap'); }catch(e){} netHost(); }; wf.append(b1,b2); a.appendChild(wf);
  const go=sH('button','kzbtn go big',T('go')); go.type='button'; go.onclick=startMatch; a.appendChild(go);
  b.append(sH('h3',null,T('rules')), sH('h4',null,T('order'))); const ord=el('ord'); ['6','7','8','9','J','Q','K','10','A'].forEach((r,i)=>{ const c=cardEl({r,s:['h','s','d','c'][i%4],id:'x'+i},'mini'); ord.appendChild(c); }); b.appendChild(ord);
  b.append(sH('h4',null,T('points'))); const pt=el('pts'); (isEn()?[['J',2],['Q',3],['K',4],['10',10],['A',11]]:[['В',2],['Д',3],['К',4],['10',10],['Т',11]]).forEach(([r,v])=>{ const s=sH('span'); s.append(sH('b',null,r),sH('i',null,String(v))); pt.appendChild(s); }); b.appendChild(pt);
  b.append(sH('h4',null,T('pen'))); const tb=el('pen'); T('penRows').forEach(([x,y])=>{ const r=el('row'); r.append(sH('span',null,x),sH('b',null,y)); tb.appendChild(r); }); b.append(tb, sH('p','note',T('to12')));
  const hw=sH('button','kzlink',T('howto')); hw.type='button'; hw.onclick=rulesBox; b.appendChild(hw);
- w.append(a,b); st.appendChild(w); }
+ w.append(a,b); (L.port&&$('kzPg')||st).appendChild(w); }
 function startMatch(){ const n=K.n; kzNewMatch(n); K.start=Date.now(); kzDeal(); paint(); runDeal(); }
 function flyCard(p,ms,cb){ try{ const pg=$('kzPg'), st=pg&&pg.querySelector('.kzst'), dk=pg&&pg.querySelector('.kzdeck'); if(!st||!dk) return cb();
   const L=LAY, sr=st.getBoundingClientRect(), dr=dk.getBoundingClientRect(); const to=p===0?[L.hand[0],L.hand[1]+L.hand[2]*.72]:seatPos(p); const tx=sr.left+to[0]*L.sc, ty=sr.top+(to[1]+(p===0?0:30))*L.sc;
