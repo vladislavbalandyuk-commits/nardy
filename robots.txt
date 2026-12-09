@@ -8,4 +8,4 @@ Disallow: /*?fr=
 Disallow: /*?club=
 Disallow: /*?portal=
 Disallow: /*?lang=
-Sitemap: https://nardy-nine.vercel.app/sitemap.xml
+Sitemap: https://kubyk-kozyr.vercel.app/sitemap.xml

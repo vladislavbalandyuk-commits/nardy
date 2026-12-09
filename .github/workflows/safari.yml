@@ -15,7 +15,7 @@ jobs:
             p.on('pageerror',e=>errs.push('PAGEERROR '+e.message+' @ '+(e.stack||'').split('\n').slice(0,3).join(' | ')));
             p.on('console',m=>{ if(m.type()==='error') errs.push('console '+m.text().slice(0,300)); });
             p.on('requestfailed',r=>errs.push('reqfail '+r.url().slice(0,120)+' '+(r.failure()&&r.failure().errorText)));
-            await p.goto('https://nardy-nine.vercel.app/',{waitUntil:'load'}); await p.waitForTimeout(6000);
+            await p.goto('https://kubyk-kozyr.vercel.app/',{waitUntil:'load'}); await p.waitForTimeout(6000);
             const st=await p.evaluate(()=>({ver:typeof APP_VERSION!=='undefined'?APP_VERSION:null, route:typeof route, findBtn:!!document.querySelector('#btnFind'), visibleOverlays:[...document.querySelectorAll('.overlay:not(.hidden)')].map(o=>o.id), bodyText:document.body.innerText.slice(0,200).replace(/\s+/g,' ')})).catch(e=>({evalErr:e.message}));
             console.log('=====',name,w+'x'+h,JSON.stringify(st)); errs.slice(0,15).forEach(e=>console.log('   ',e));
             await p.screenshot({path:name+'_'+w+'.png'}); await b.close(); } } })();
@@ -27,7 +27,7 @@ jobs:
            for(const name of ['webkit']){ for(const [w,h,mob] of [[1440,860,0],[1280,720,0],[390,844,1],[844,390,1]]){ for(const [ch,k] of lessons){
             const b=await pw[name].launch(); const p=await (await b.newContext({viewport:{width:w,height:h},isMobile:!!mob,hasTouch:!!mob})).newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
             await p.addInitScript(()=>{ localStorage.setItem('nardy_guideSeen','1'); localStorage.setItem('nardy_lang','"uk"'); localStorage.setItem('nardy_stc','6'); localStorage.setItem('nardy_tutDone','1'); });
-            await p.goto('https://nardy-nine.vercel.app/'); await p.waitForTimeout(3500);
+            await p.goto('https://kubyk-kozyr.vercel.app/'); await p.waitForTimeout(3500);
             await p.evaluate(async([ch,k])=>{ document.querySelectorAll('.overlay').forEach(o=>o.classList.add('hidden')); startChapter(ch); tut.i=TUT.findIndex(x=>String(x.k)===k); tutLoad(); await new Promise(r=>setTimeout(r,300)); for(let i=0;i<14;i++){ if(story && story.phase==='play') break; storyNext(); storyNext(); await new Promise(r=>setTimeout(r,60)); } },[ch,k]);
             await p.waitForTimeout(500);
             const rb=await p.evaluate(()=>{ const bt=[...document.querySelectorAll('button')].find(x=>x.offsetParent && /Кинути/.test(x.textContent)); if(!bt) return null; const r=bt.getBoundingClientRect(); return {x:r.left+r.width/2,y:r.top+r.height/2}; });
@@ -48,7 +48,7 @@ jobs:
             await b.close(); } } }
            // a bot game starts and the bot moves
            const b=await pw.webkit.launch(); const p=await (await b.newContext({viewport:{width:1440,height:860}})).newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
-           await p.addInitScript(()=>{ localStorage.setItem('nardy_guideSeen','1'); }); await p.goto('https://nardy-nine.vercel.app/'); await p.waitForTimeout(3500);
+           await p.addInitScript(()=>{ localStorage.setItem('nardy_guideSeen','1'); }); await p.goto('https://kubyk-kozyr.vercel.app/'); await p.waitForTimeout(3500);
            await p.evaluate(()=>{ document.querySelectorAll('.overlay').forEach(o=>o.classList.add('hidden')); startBot(); }); await p.waitForTimeout(1500);
            for(let i=0;i<30;i++){ await p.evaluate(()=>{ if(!gs) return; if(gs.phase==='opening'){ try{ openRoll(); }catch(e){} return; } if(canPlay()&&!gs.rolled){ roll(); return; } if(canPlay()&&gs.rolled){ const L=legalMoves(gs,gs.turn); if(L.length){ let bb=null; for(let i=0;i<24;i++) if(p2(gs.turn,i)===L[0].from) bb=i; onPoint(bb); if(L[0].to===24) onTray(); else { let tb=null; for(let i=0;i<24;i++) if(p2(gs.turn,i)===L[0].to) tb=i; onPoint(tb); } } } }); await p.waitForTimeout(700); }
            console.log('BOTGAME', JSON.stringify(await p.evaluate(()=>({phase:gs&&gs.phase, hist:gs&&gs.hist&&gs.hist.length, mode}))), errs.slice(0,3).join(' / '));

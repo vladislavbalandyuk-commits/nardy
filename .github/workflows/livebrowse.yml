@@ -14,7 +14,7 @@ jobs:
             const p=await (await b.newContext({viewport:{width:w,height:h}})).newPage(); const errs=[], bad=[];
             p.on('pageerror',e=>errs.push(e.message)); p.on('response',r=>{ if(r.status()>=400) bad.push(r.status()+' '+r.url()); }); p.on('requestfailed',r=>bad.push('fail '+r.url()));
             await p.addInitScript(()=>{ localStorage.setItem('nardy_guideSeen','1'); localStorage.setItem('nardy_ob40','"done"'); localStorage.setItem('nardy_lang','"uk"'); });
-            const t0=Date.now(); await p.goto('https://nardy-nine.vercel.app/',{waitUntil:'load'}); console.log(w,'load ms',Date.now()-t0);
+            const t0=Date.now(); await p.goto('https://kubyk-kozyr.vercel.app/',{waitUntil:'load'}); console.log(w,'load ms',Date.now()-t0);
             await p.waitForTimeout(5000); console.log(w,'version',await p.evaluate(()=>APP_VERSION),'supabase',await p.evaluate(()=>typeof window.supabase),'font',await p.evaluate(()=>document.fonts.check('16px Jost')));
             for(const f of ["openShopPg('cat')","shGo('case')","openTour()","openRankPage()","openCampaign()"]){ try{ await p.evaluate(x=>{ document.querySelectorAll('.overlay').forEach(o=>o.classList.add('hidden')); eval(x); },f); }catch(e){ errs.push('open '+f+': '+e.message); } await p.waitForTimeout(2500); }
             await p.screenshot({path:'live_'+w+'.png'});

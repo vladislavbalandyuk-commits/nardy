@@ -3,6 +3,11 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 0.179.0 — 2026-12-09
+- Адреса: kubyk-kozyr.vercel.app (додано у Vercel як Production поруч зі старою). Усі посилання в коді, SEO-сторінках, sitemap/robots, сервері (SITE, посилання скидання пароля) і воркфлоу — на нову адресу.
+- Переїзд гостей (script#kkmig на початку <head>, gen/mig.js): на старій адресі весь localStorage (крім значень >200 КБ, разом ≤1.5 МБ) пакується в #kkmig=… і location.replace на нову; на новій ключі імпортуються лише якщо їх ще немає, хеш відновлюється. Не спрацьовує в Telegram і в iframe (CrazyGames).
+- Лого A: кремовий кубик, центральне очко — коралова бубна, два темні кутові очка (brand/markA.py): марка в інтерфейсі, favicon, іконки 180/192/512/maskable, og.png, аватар бота 640.
+
 ## 0.178.0 — 2026-12-07
 - UI-полірування (SK178C, gen/sk178.css) за автоаудитом kzt/audit.js (21 екран × 2 в'юпорти: іконки не по центру, різні висоти в рядах кнопок, обрізаний текст, вихід за ширину, розбіжність абсолютних кнопок): .uicb/.mhb/.spback/.rpback/.shback — flex-центр; верх Таверни (.zback/.zhelp/.zsnd/.zemo) — одна лінія top:16, один стиль; фінал Таверни — кнопки однієї висоти 50px; емоджі-пікер — flex-центр; шапки сторінок — 40px.
 

@@ -498,7 +498,7 @@ async function cgSession(db: any, cu: any) {
   return { ok: true, token_hash: L.properties.hashed_token, isNew, cg: { id, name: String(cu.username || '').slice(0, 30) } }; }
 
 // ---- the Telegram bot itself (needs TG_BOT_TOKEN): answers /start with a "Play" button; set up from Admin → Tools ----
-const SITE = 'https://nardy-nine.vercel.app/';
+const SITE = 'https://kubyk-kozyr.vercel.app/';
 const tgTok = () => (globalThis as any).Deno?.env.get('TG_BOT_TOKEN') || '';
 async function tgApi(method: string, body: any) {
   const r = await fetch('https://api.telegram.org/bot' + tgTok() + '/' + method, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -768,7 +768,7 @@ const handle = async (req: Request): Promise<Response> => {
       if (!chat || !tgTok()) return json({ ok: false, why: 'notg' });
       const cdP = 'pwreset/u_' + u.id + '.json', cd = await lgFile(db, cdP); if (cd && Date.now() - cd.at < 90e3) return json({ ok: false, why: 'wait' });
       const tok = rndTok(24); await lgSave(db, 'pwreset/' + tok + '.json', { uid: u.id, exp: Date.now() + 20 * 60e3 }); await lgSave(db, cdP, { at: Date.now() });
-      const link = 'https://nardy-nine.vercel.app/#pw-' + tok;
+      const link = 'https://kubyk-kozyr.vercel.app/#pw-' + tok;
       const r = await tgApi('sendMessage', { chat_id: Number(chat), parse_mode: 'HTML', text: en ? '🔑 <b>New password for ' + (pf?.name || nick) + '</b>\nTap the button to set a new password. The link works for 20 minutes.\nIf it was not you — just ignore this message.' : '🔑 <b>Новий пароль для ' + (pf?.name || nick) + '</b>\nНатисніть кнопку, щоб задати новий пароль. Посилання діє 20 хвилин.\nЯкщо це були не ви — просто ігноруйте це повідомлення.', reply_markup: { inline_keyboard: [[{ text: en ? 'Set a new password' : 'Задати новий пароль', url: link }]] } }).catch(() => null);
       return json(r?.ok ? { ok: true } : { ok: false, why: 'tgfail' }); }
     if (body0.action === 'pw_reset') {

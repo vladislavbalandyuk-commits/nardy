@@ -14,7 +14,7 @@ jobs:
           (async()=>{ const b=await pw.chromium.launch(); for(const [w,h,mob] of [[1440,900,0],[390,844,1]]){
             const p=await (await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:mob?2:1,isMobile:!!mob,hasTouch:!!mob})).newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
             await p.addInitScript(()=>{ localStorage.setItem('nardy_guideSeen','1'); localStorage.setItem('nardy_lang','"uk"'); });
-            await p.goto('https://nardy-nine.vercel.app/'); await p.waitForTimeout(5000);
+            await p.goto('https://kubyk-kozyr.vercel.app/'); await p.waitForTimeout(5000);
             console.log(w, await p.evaluate(()=>APP_VERSION));
             await p.evaluate(()=>{ document.querySelectorAll('.overlay').forEach(o=>o.classList.add('hidden')); openShopPg('show'); }); await p.waitForTimeout(3000);
             await p.screenshot({path:'show_'+w+'.png'}); await p.evaluate(()=>{ const n=document.querySelector('.s2new'); n.scrollIntoView(); }); await p.waitForTimeout(2500); await p.screenshot({path:'show_new_'+w+'.png'});

@@ -2,7 +2,7 @@
 # 0.64: static pages for search engines — "long nardy online", rules and the daily puzzle, in 5 languages.
 # Run from the repo root: python3 tools/seo.py  → writes <lang>/…/index.html, sitemap.xml, robots.txt
 import os, json, html
-SITE='https://nardy-nine.vercel.app'
+SITE='https://kubyk-kozyr.vercel.app'
 L={}
 L['uk']=dict(name='Українська', app='uk', slugs=('', 'pravyla', 'zadacha-dnya'),
  nav=('Нарди онлайн','Правила','Задача дня'), play='Грати зараз', bot='Тренування з ботом', pz='Розв’язати задачу дня',
