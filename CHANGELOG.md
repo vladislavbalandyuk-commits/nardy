@@ -3,6 +3,10 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 0.183.2 — 2026-12-09
+- Кімната Козла: netCopy (clipboard → запасний execCommand, кнопка «Скопійовано ✓»), netShare (Telegram openTelegramLink t.me/share/url → navigator.share → копіювання). Кнопки «Копіювати» / «Надіслати» в один рядок.
+- Друзі: увесь список (frLoad(true)), спершу ті, хто в мережі; онлайн — запрошення через lobby, офлайн — «Надіслати» посилання. Без акаунта — підказка увійти.
+
 ## 0.183.1 — 2026-12-09
 - srvCall читає тіло помилки (FunctionsHttpError.context.json()); claim: відповідь {error:'done'} — нагорода вже на сервері, позначаємо отриманою без «Помилка сервера» (після переїзду на нову адресу локальний стан міг не знати про отримані нагороди).
 - Edge function: кожна відповідь ≥400 пишеться в логи ('E400 {...}') — видно у fnlogs.

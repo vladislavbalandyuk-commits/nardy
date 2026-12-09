@@ -7500,6 +7500,13 @@ html body #tavPg .skwhy{position:absolute;right:18px;bottom:16px;z-index:3;paddi
 #kzPg>.kzroom.port{align-items:stretch}#kzPg>.kzroom.port .side{width:100%}
 #kzPg.port .kzopp.side-l .who,#kzPg.port .kzopp.side-r .who{zoom:1.15}
 #kzPg.port .kzopp.side-l .who b,#kzPg.port .kzopp.side-r .who b{max-width:120px}
+#kzPg .kzroom .invb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#kzPg .kzroom .invb .kzbtn{height:44px;width:100%}
+#kzPg .kzroom .kzbtn.hot{background:#f3efe7;color:#15110e;border-color:#f3efe7}
+#kzPg .kzroom .frl{display:flex;flex-direction:column;gap:8px}
+#kzPg .kzroom .fr .nmx{flex:1;min-width:0}#kzPg .kzroom .fr .nmx b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#kzPg .kzroom .fr .nmx small{display:block;font-size:11px;color:#a39b91}#kzPg .kzroom .fr.on .nmx small{color:#5DCAA5}
+#kzPg .kzroom .fr .kzav{position:relative}
 /*SK169CEND*/
 /*SK170C*/#tavPg .zrow.zshop:has(>:nth-child(8)){zoom:.76}
 /*SK170CEND*/
@@ -11470,7 +11477,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.183.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.183.2';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13732,6 +13739,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.183.2',d:'09.12.2026',uk:['Козел з друзями: кнопка «Надіслати» — у Telegram відкриває вибір чату, на телефоні — меню «Поділитися»','«Копіювати» тепер працює і в Telegram, і показує «Скопійовано ✓»','Список твоїх друзів за столом: тим, хто в мережі, — «Покликати», іншим — «Надіслати» посилання'],en:['Kozel with friends: a Send button — opens the chat picker in Telegram and the Share menu on phones','Copy now works in Telegram too and shows “Copied ✓”','Your friends list at the table: Invite those online, Send the link to the rest']},
 {v:'0.183.1',d:'09.12.2026',uk:['Виправлено «Помилка сервера», коли забираєш нагороду, яку вже отримав раніше (наприклад, на старій адресі сайту)'],en:['Fixed “Server error” when claiming a reward you had already received before (for example, on the old site address)']},
 {v:'0.183.0',d:'09.12.2026',uk:['Рейтинг у Козлі — «Слава корчми»: вісім рангів від Козеняти до Гетьмана корчми, ранг не згорає','Слава за перемогу, серію перемог, сухий матч; за перемогу за столом з друзями — ×1.5','Нова вкладка «Рейтинг» у Козлі: твій ранг, останні матчі, скільки разів був козлом і таблиця корчми'],en:['Kozel rating — Tavern glory: eight ranks from Kid to Hetman of the tavern, and you never lose a rank','Glory for a win, a win streak, a clean match; a win at the friends table gives ×1.5','A new Rating tab in Kozel: your rank, last matches, how many times you were the goat and the tavern table']},
 {v:'0.182.0',d:'09.12.2026',uk:['Козел з друзями: гравці з пошуку тепер грають на рівні майстрів — обіграти їх дуже важко, тож тримайтеся з другом разом'],en:['Kozel with friends: players from the search now play at master level — they are very hard to beat, so stick together with your friend']},
@@ -19912,16 +19920,24 @@ function paintRoom(st){ const host=NET&&NET.role==='host'; const lob=host?lobbyM
  w.appendChild(tbl);
  const side=el('side');
  if(host&&K.phase==='room'){ side.append(sH('h3',null,T('players'))); const np=el('np'); [2,3,4].forEach(k=>{ const o=sH('button','kzopt'+(NET.n===k?' on':'')); o.type='button'; o.append(sH('b',null,String(k)), sH('small',null,T('p'+k))); o.onclick=()=>{ store.set('kz_n',k); K.n=k; netSeats(k); paint(); hostLobby(); }; np.appendChild(o); }); side.appendChild(np);
-  side.append(sH('h3',null,NT('Запросити','Invite'))); const link=roomLink(NET.room); const lk=el('link'); const inp=sH('input'); inp.readOnly=true; inp.value=link; const cp=sH('button','kzbtn',NT('Копіювати','Copy')); cp.type='button'; cp.onclick=()=>{ try{ navigator.clipboard.writeText(link); toast(NT('Посилання скопійовано','Link copied')); }catch(e){ inp.select(); } }; lk.append(inp,cp); side.appendChild(lk);
-  if(navigator.share){ const sh=sH('button','kzbtn',NT('Поділитися','Share')); sh.type='button'; sh.onclick=()=>{ navigator.share({text:NT('Сідай до мене за стіл у Козла','Join my Kozel table'),url:link}).catch(()=>{}); }; side.appendChild(sh); }
-  const fl=el('frl'); side.appendChild(fl); netFriends(fl);
+  side.append(sH('h3',null,NT('Запросити друга','Invite a friend'))); const link=roomLink(NET.room); const lk=el('link'); const inp=sH('input'); inp.readOnly=true; inp.value=link; inp.onclick=()=>inp.select(); lk.appendChild(inp); side.appendChild(lk);
+  const br=el('invb'); const cp=sH('button','kzbtn',NT('Копіювати','Copy')); cp.type='button'; cp.onclick=()=>netCopy(link,cp,inp); const sh=sH('button','kzbtn hot',NT('Надіслати','Send')); sh.type='button'; sh.onclick=()=>netShare(link,cp,inp); br.append(cp,sh); side.appendChild(br);
+  const fl=el('frl'); side.appendChild(fl); netFriends(fl,link);
   const go=sH('button','kzbtn go big',NET.seats.some(x=>x.kind==='empty')?NT('Почати · знайти гравців','Start · find players'):NT('Почати гру','Start the game')); go.type='button'; go.onclick=netStart; side.appendChild(go);
   const bk=sH('button','kzlink',NT('Грати з ботами','Play with bots')); bk.type='button'; bk.onclick=()=>{ netClose(true); K.phase='setup'; paint(); }; side.appendChild(bk); }
  else if(K.phase==='search'){ side.append(sH('p','note',NT('Зазвичай пошук триває 10–15 секунд.','The search usually takes 10–15 seconds.'))); if(host){ const c=sH('button','kzlink',NT('Скасувати пошук','Cancel the search')); c.type='button'; c.onclick=()=>{ NET.timers.forEach(clearTimeout); NET.timers=[]; NET.sEnd=0; NET.seats.forEach((x,i)=>{ if(x.kind==='bot') NET.seats[i]={kind:'empty'}; }); K.phase='room'; paint(); hostLobby(); }; side.appendChild(c); } }
  else { side.append(sH('p','note',NET&&NET.lobby?NT('Господар столу обирає кількість гравців і починає гру.','The host picks the number of players and starts.'):NT('Підключаємося до столу…','Connecting to the table…'))); const bk=sH('button','kzlink',NT('Вийти','Leave')); bk.type='button'; bk.onclick=()=>window.closeKozel(); side.appendChild(bk); }
  w.appendChild(side); ($('kzPg')||st).appendChild(w); }
-async function netFriends(box){ try{ if(!frReg()) return; const rows=await frLoad(); const on=(rows||[]).filter(r=>frOnline(r.id)); if(!on.length||!NET) return; box.appendChild(sH('h4',null,NT('Друзі онлайн','Friends online')));
-  on.slice(0,6).forEach(r=>{ const row=el('fr'); const a=sH('span','kzav'); a.style.setProperty('--s','30px'); try{ avatarInto(a,r.av,r.name); }catch(e){} const b=sH('button','kzbtn',NT('Покликати','Invite')); b.type='button'; b.onclick=()=>{ try{ lobby&&lobby.send({type:'broadcast',event:'invite',payload:{to:r.id,from:uid,name:profile.name||'',av:avPub(),kind:'kz',room:NET.room}}); toast(NT('Запрошення надіслано','Invite sent')); b.disabled=true; }catch(e){} }; row.append(a,sH('b',null,r.name||''),b); box.appendChild(row); }); }catch(e){} }
+function netCopy(link,btn,inp){ const ok=()=>{ try{ toast(NT('Посилання скопійовано','Link copied')); }catch(e){} if(btn){ const t0=btn.textContent; btn.textContent=NT('Скопійовано ✓','Copied ✓'); setTimeout(()=>{ btn.textContent=t0; },1600); } };
+ const old=()=>{ try{ const ta=document.createElement('textarea'); ta.value=link; ta.style.cssText='position:fixed;left:-9999px;top:0'; document.body.appendChild(ta); ta.select(); const r=document.execCommand('copy'); ta.remove(); if(r) ok(); else if(inp){ inp.select(); } }catch(e){ if(inp) inp.select(); } };
+ try{ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(ok,old); else old(); }catch(e){ old(); } }
+function netShare(link,btn,inp){ const text=NT('Сідай до мене за стіл у Козла','Join my Kozel table');
+ try{ if(typeof TG!=='undefined'&&TG&&TG.openTelegramLink){ TG.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent(text)); return; } }catch(e){}
+ try{ if(navigator.share){ navigator.share({text,url:link}).catch(()=>{}); return; } }catch(e){}
+ netCopy(link,btn,inp); }
+async function netFriends(box,link){ try{ if(!frReg()){ box.appendChild(sH('p','note',NT('Увійди в акаунт, щоб кликати друзів зі списку. Посилання працює і так.','Log in to invite friends from your list. The link works anyway.'))); return; } const rows=await frLoad(true); if(!NET) return; const all=(rows||[]).slice().sort((x,y)=>frOnline(y.id)-frOnline(x.id)); if(!all.length){ box.appendChild(sH('p','note',NT('У тебе ще немає друзів у списку — надішли посилання.','No friends in your list yet — send the link.'))); return; } box.appendChild(sH('h4',null,NT('Твої друзі','Your friends')));
+  all.slice(0,12).forEach(r=>{ const on=frOnline(r.id); const row=el('fr'+(on?' on':'')); const a=sH('span','kzav'); a.style.setProperty('--s','30px'); try{ avatarInto(a,r.av,r.name); }catch(e){} const nm=el('nmx'); nm.append(sH('b',null,r.name||''), sH('small',null,on?NT('у мережі','online'):NT('не в мережі','offline')));
+   const b=sH('button','kzbtn'+(on?' hot':''),on?NT('Покликати','Invite'):NT('Надіслати','Send')); b.type='button'; b.onclick=()=>{ if(!frOnline(r.id)){ netShare(link); return; } try{ lobby.send({type:'broadcast',event:'invite',payload:{to:r.id,from:uid,name:profile.name||'',av:avPub(),kind:'kz',room:NET.room}}); toast(NT('Запрошення надіслано','Invite sent')); b.disabled=true; b.textContent=NT('Надіслано','Sent'); }catch(e){ netShare(link); } }; row.append(a,nm,b); box.appendChild(row); }); }catch(e){} }
 // an invite to a Kozel table while on the site
 try{ const _fi=frIncoming; frIncoming=function(p){ if(p&&p.kind==='kz'&&p.room){ try{ if(p.to!==uid) return; }catch(e){ return; } const box=sH('div'); box.append(sH('p',null,NT((p.name||'Друг')+' кличе тебе за свій стіл у Козла.',(p.name||'A friend')+' invites you to a Kozel table.'))); let ov=$('kzInv'); if(ov) ov.remove(); ov=sH('div','overlay'); ov.id='kzInv'; const m=sH('div','modal frinv'); const h=sH('h2',null,NT('Запрошення в Козла','Kozel invite')); const r=sH('div','r'); const ok=sH('button','cta',NT('Сісти за стіл','Join the table')); const no=sH('button','ghost',NT('Пізніше','Later')); ok.onclick=()=>{ ov.remove(); window.kzJoin(p.room); }; no.onclick=()=>ov.remove(); r.append(no,ok); m.append(h,box,r); ov.appendChild(m); document.body.appendChild(ov); return; } return _fi(p); }; }catch(e){}
 // open a room from the link (#kz-<id>, also the Telegram start parameter)
