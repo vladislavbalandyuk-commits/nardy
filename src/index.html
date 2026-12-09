@@ -7413,6 +7413,58 @@ html body #tavPg .skwhy{position:absolute;right:18px;bottom:16px;z-index:3;paddi
 #kzPg .kztrick .grp.top .kzc{filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
 #kzPg .kzcnt.stop{background:#b3261e;color:#fbf3e3}
 #kzPg .kzhidn{width:100%;text-align:center;margin:8px 0 0;font-size:13px;color:#5a3a2a}
+/* ---- play with friends: the room and the search ---- */
+#kzPg .kzroom{position:absolute;inset:70px 24px 24px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:center;color:#f3efe7;z-index:3}
+#kzPg .kzroom.port{inset:64px 12px 12px;grid-template-columns:1fr;align-content:start;gap:16px;overflow:auto}
+#kzPg .kzroom .hd{grid-column:1/-1;text-align:center}
+#kzPg .kzroom .hd small{font:700 12px 'Onest',system-ui;letter-spacing:.08em;text-transform:uppercase;color:#e0896f}
+#kzPg .kzroom .hd h1{margin:6px 0 4px;font:800 clamp(28px,4vw,44px)/1.05 'Unbounded',system-ui;letter-spacing:-.03em}
+#kzPg .kzroom .hd p{margin:0;color:#cfc6ba;font-size:15px}
+#kzPg .kzroom .tbl{position:relative;justify-self:center;width:min(560px,100%);aspect-ratio:1.45;margin:30px 0}
+#kzPg .kzroom .felt{position:absolute;inset:16% 12%;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#2f6b4f,#1a4031 70%);box-shadow:0 0 0 12px #3a2219,0 0 0 15px rgba(224,137,111,.35),0 24px 60px rgba(0,0,0,.55)}
+#kzPg .kzroom .seat{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;width:130px;margin-left:-65px;text-align:center;transition:transform .3s}
+#kzPg .kzroom .seat b{font:700 14px 'Onest',system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+#kzPg .kzroom .seat small{font-size:11.5px;color:#a39b91;min-height:14px}
+#kzPg .kzroom .seat .kzav{box-shadow:0 0 0 3px #3a2219,0 6px 16px rgba(0,0,0,.5)}
+#kzPg .kzroom .seat.k-me .kzav,#kzPg .kzroom .seat.k-friend .kzav{box-shadow:0 0 0 3px #e0896f,0 6px 16px rgba(0,0,0,.5)}
+#kzPg .kzroom .seat.k-bot{animation:kzSit .5s cubic-bezier(.3,1.4,.5,1)}
+#kzPg .kzroom .kzav.emp{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:rgba(243,239,231,.06);border:2px dashed rgba(243,239,231,.25);color:#a39b91;font:700 24px 'Onest'}
+#kzPg .kzroom .seat.look .kzav.emp{animation:kzLook 1.4s ease-in-out infinite}
+@keyframes kzLook{0%,100%{border-color:rgba(243,239,231,.2)}50%{border-color:#e0896f;box-shadow:0 0 18px rgba(224,137,111,.45)}}
+@keyframes kzSit{0%{transform:translateY(-14px) scale(.8);opacity:0}100%{transform:none;opacity:1}}
+#kzPg .kzroom .p2-0,#kzPg .kzroom .p3-0,#kzPg .kzroom .p4-0{left:50%;top:84%}
+#kzPg .kzroom .p2-1,#kzPg .kzroom .p4-2{left:50%;top:-6%}
+#kzPg .kzroom .p3-1,#kzPg .kzroom .p4-1{left:4%;top:36%}
+#kzPg .kzroom .p3-2,#kzPg .kzroom .p4-3{left:96%;top:36%}
+#kzPg .kzsrch{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px}
+#kzPg .kzsrch .dice{width:44px;height:44px;border-radius:11px;background:#f3efe7;position:relative;animation:kzRoll 1.2s cubic-bezier(.5,0,.5,1) infinite;box-shadow:0 8px 18px rgba(0,0,0,.45)}
+#kzPg .kzsrch .dice::before{content:'';position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;background:#d9634c;transform:rotate(45deg)}
+#kzPg .kzsrch .dice::after{content:'';position:absolute;left:8px;top:8px;width:7px;height:7px;border-radius:50%;background:#15110e;box-shadow:21px 21px 0 #15110e}
+@keyframes kzRoll{0%{transform:rotate(0)}40%{transform:rotate(200deg) scale(1.08)}60%,100%{transform:rotate(360deg)}}
+#kzPg .kzsrch .tm{font:800 22px 'Unbounded',system-ui;color:#f3efe7;font-variant-numeric:tabular-nums}
+#kzPg .kzroom .side{display:flex;flex-direction:column;gap:10px;background:rgba(17,13,11,.82);border:1px solid rgba(243,239,231,.1);border-radius:22px;padding:18px}
+#kzPg .kzroom .side h3{margin:4px 0 0;font:700 13px 'Onest',system-ui;color:#a39b91}
+#kzPg .kzroom .side h4{margin:8px 0 2px;font:700 12px 'Onest',system-ui;color:#a39b91}
+#kzPg .kzroom .np{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#kzPg .kzroom .np .kzopt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:12px;border:1px solid rgba(243,239,231,.16);background:#1a1512;color:#f3efe7;cursor:pointer}
+#kzPg .kzroom .np .kzopt b{font:800 18px 'Unbounded',system-ui}#kzPg .kzroom .np .kzopt small{font-size:11px;color:#a39b91}
+#kzPg .kzroom .np .kzopt.on{background:#f3efe7;color:#15110e;border-color:#f3efe7}#kzPg .kzroom .np .kzopt.on small{color:#5c544b}
+#kzPg .kzroom .link{display:flex;gap:6px}
+#kzPg .kzroom .link input{flex:1;min-width:0;height:40px;border-radius:10px;border:1px solid rgba(243,239,231,.16);background:#1a1512;color:#f3efe7;padding:0 10px;font-size:13px}
+#kzPg .kzroom .kzbtn{height:40px}
+#kzPg .kzroom .kzbtn.go{height:52px;margin-top:6px}
+#kzPg .kzroom .fr{display:flex;align-items:center;gap:8px}#kzPg .kzroom .fr b{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#kzPg .kzroom .fr .kzbtn{height:32px;padding:0 10px;font-size:12px}
+#kzPg .kzroom .note{color:#cfc6ba;font-size:13px;margin:0}
+#kzPg .kzroom .kzlink{align-self:center}
+#kzPg .kzroom{grid-template-columns:minmax(0,1fr) 340px}
+#kzPg .kzroom .tbl{margin:56px 0 40px}
+#kzPg .kzroom .kzbtn.go{font-size:15px;white-space:nowrap;padding:0 14px}
+#kzPg .kzroom.port .tbl{margin:56px auto 46px;width:min(420px,92%)}
+#kzPg .kzroom.port .seat{width:100px;margin-left:-50px}#kzPg .kzroom.port .seat b{max-width:100px;font-size:12.5px}
+#kzPg>.kzroom{position:fixed;z-index:5}
+#kzPg>.kzroom.port{inset:64px 14px 14px;display:flex;flex-direction:column;gap:12px}
+#kzPg>.kzroom.port .hd h1{font-size:28px}#kzPg>.kzroom.port .hd p{font-size:13.5px}
+#kzPg>.kzroom.port .side{padding:14px}
 /*SK169CEND*/
 /*SK170C*/#tavPg .zrow.zshop:has(>:nth-child(8)){zoom:.76}
 /*SK170CEND*/
@@ -11318,7 +11370,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.179.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.180.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13580,6 +13632,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.180.0',d:'09.12.2026',uk:['Козел з друзями: «З друзями» відкриває твій стіл у корчмі — кидай другові посилання або клич друзів онлайн','На чотирьох друг сідає навпроти — ви в парі. Вільні місця заповнюються після пошуку гравців (10–15 секунд)','Якщо друг вийде посеред гри, його карти візьме бот, і партія продовжиться'],en:['Kozel with friends: «Friends» opens your table in the tavern — send a friend the link or invite friends who are online','With four players your friend sits opposite — you’re a pair. Free seats fill after a player search (10–15 seconds)','If a friend leaves mid-game, a bot takes their cards and the game goes on'],ru:['Козёл с друзьями: «С друзьями» открывает твой стол в корчме — кинь другу ссылку или позови друзей онлайн','На четверых друг садится напротив — вы в паре. Свободные места заполняются после поиска игроков (10–15 секунд)','Если друг выйдет посреди игры, его карты возьмёт бот']},
 {v:'0.179.0',d:'09.12.2026',uk:['Нова адреса: kubyk-kozyr.vercel.app. Стара посилання працюють і самі перекидають сюди разом з твоїм прогресом','Нове лого: кубик, у якого центральне очко — бубна-козир'],en:['New address: kubyk-kozyr.vercel.app. Old links still work and bring you here together with your progress','New logo: a die whose centre pip is the trump diamond'],ru:['Новый адрес: kubyk-kozyr.vercel.app. Старые ссылки работают и сами переносят сюда вместе с прогрессом','Новый логотип: кубик, у которого центральное очко — бубна-козырь']},
 {v:'0.178.0',d:'07.12.2026',uk:['Вирівнювання по всьому сайту: стрілки «назад» і значки стоять рівно по центру кнопок, кнопки в Таверні зверху на одній лінії, у фіналі Таверни «Ще раз», «У меню» і «Мої успіхи» однакові, підсвітка емоджі не з’їжджає'],en:['Alignment fixes across the site: back arrows and icons sit dead-centre, the Tavern top buttons share one line, the Tavern result buttons are the same size, the emoji highlight no longer slips'],ru:['Выравнивание по всему сайту: стрелки «назад» и значки по центру кнопок, кнопки Таверны сверху на одной линии, кнопки в финале Таверны одинаковые, подсветка эмодзи не съезжает']},
 {v:'0.177.0',d:'07.12.2026',uk:['Екран нардів тепер як хаби Козла й Таверни: велика картинка, «Знайти гру», з ботом / з другом / удвох, а нижче — Пригоди, Арена й Турнір','Старі кольори прибрано з усього сайту: замість м’ятно-зеленого — мідь, замість холодного синього тла — теплий темний. Кнопка «Кинути кубики» тепер кремова'],en:['The Nardy screen now looks like the Kozel and Tavern hubs: a big picture, «Find a game», bot / friend / two players, then Adventures, Arena and Tournament','Old colours are gone site-wide: copper instead of mint green, warm dark instead of the cold blue background. The «Roll» button is cream now'],ru:['Экран нард теперь как хабы Козла и Таверны: большая картинка, «Найти игру», с ботом / с другом / вдвоём, ниже — Приключения, Арена и Турнир','Старые цвета убраны со всего сайта: медь вместо мятно-зелёного, тёплый тёмный вместо холодного синего фона']},
@@ -19393,7 +19446,7 @@ function trickNext(from){ const t=K.trick; let q=from; for(let g=0;g<K.n;g++){ q
 function takeCards(p,cards){ const h=K.pl[p].hand; cards.forEach(c=>{ const i=h.findIndex(x=>x.id===c.id); if(i>=0) h.splice(i,1); }); }
 function act(p,kind,cards){ // kind: lead|beat|disc|stop
  if(kind==='stop'){ const why=canStop(p); if(!why) return; if(K.trick){ K.trick.plays.forEach(pl=>{ pl.cards.forEach(c=>{ delete c.fd; delete c.by; }); K.pl[pl.p].hand.push(...pl.cards); }); K.trick=null; sortHand(K.pl[0].hand); }
-  const cs=stopCards(p,why); takeCards(p,cs); K.pid=(K.pid||0)+1; K.trick={lead:p,n:cs.length,plays:[{p,cards:cs,kind:'lead',id:K.pid,sp:why}],top:{p,cards:cs},out:new Set(),special:why}; cs.forEach(c=>K.seen.add(c.id)); K.msg=T(why==='letter'?'letterBy':'stopBy',{p:pName(p),n:cs.length,c:nCards(cs.length)}); try{ window.kzEv&&kzEv('stop',{p,why,me:p===0,n:cs.length}); }catch(e){}
+  const cs=stopCards(p,why); takeCards(p,cs); K.pid=(K.pid||0)+1; K.trick={lead:p,n:cs.length,plays:[{p,cards:cs,kind:'lead',id:K.pid,sp:why}],top:{p,cards:cs},out:new Set(),special:why}; cs.forEach(c=>K.seen.add(c.id)); K.msg=T(why==='letter'?'letterBy':'stopBy',{p:pName(p),n:cs.length,c:nCards(cs.length)}); K.msgK={k:why==='letter'?'letterBy':'stopBy',p,n:cs.length}; try{ window.kzEv&&kzEv('stop',{p,why,me:p===0,n:cs.length}); }catch(e){}
   const q=trickNext(p); if(q<0){ K.turn=-1; K.resolving=true; } else K.turn=q; K.ui.sel.clear(); return; }
  takeCards(p,cards); K.pid=(K.pid||0)+1;
  if(kind==='lead'){ K.trick={lead:p,n:cards.length,plays:[{p,cards,kind:'lead',id:K.pid}],top:{p,cards},out:new Set()}; cards.forEach(c=>K.seen.add(c.id)); }
@@ -19460,16 +19513,17 @@ function layout(){ const W=innerWidth, H=innerHeight, port=H>W*1.05;
  return LAY; }
 function el(cls,txt){ return sH('div',cls,txt); }
 function avEl(p,sz){ const a=sH('span','kzav'); if(sz) a.style.setProperty('--s',sz+'px'); try{ avatarInto(a,K.pl[p].av,K.pl[p].name); }catch(e){ a.textContent=(K.pl[p].name||'?')[0]; } return a; }
-function paint(){ const pg=$('kzPg'); if(!pg||!K) return; layout(); const L=LAY; pg.innerHTML=''; pg.classList.toggle('port',L.port); try{ const tb=window.kzTableNow?kzTableNow():'green'; pg.dataset.tb=tb; }catch(e){}
+function paint(){ try{ if(NET&&NET.role==='host') hostSnap(false); }catch(e){} const pg=$('kzPg'); if(!pg||!K) return; layout(); const L=LAY; pg.innerHTML=''; pg.classList.toggle('port',L.port); try{ const tb=window.kzTableNow?kzTableNow():'green'; pg.dataset.tb=tb; }catch(e){}
  const st=el('kzst'); st.style.width=L.sw+'px'; st.style.height=L.sh+'px'; st.style.transform=`translate(-50%,-50%) scale(${L.sc})`; pg.appendChild(st);
  const fe=el('kzfelt'); Object.assign(fe.style,{left:L.felt[0]+'px',top:L.felt[1]+'px',width:L.felt[2]+'px',height:L.felt[3]+'px'}); st.appendChild(fe);
  // top bar
- const tb=el('kztop'); const bk=sH('button','kzib','‹'); bk.type='button'; bk.title=T('back'); bk.onclick=()=>{ if(K.phase==='setup'||K.phase==='mend'||confirm(T('confirmExit'))) closeKozel(); };
- const hp=sH('button','kzib','?'); hp.type='button'; hp.onclick=rulesBox; tb.append(bk,hp); try{ if(window.sndBtn) tb.append(sndBtn('kzib')); }catch(e){} try{ if(window.emoBtn&&K.phase!=='setup') tb.append(emoBtn('kzib',e=>kzEmote(0,e))); }catch(e){}
- if(K.phase!=='setup'){ const pill=el('kzpill'); pill.append(sH('b',null,T('round',{n:K.round}))); if(K.lastTrump) pill.append(sH('small',null,T('trumpCh',{s:sName(K.trump)}))); else pill.append(sH('small',null,T('trump')+' '+sName(K.trump))); tb.appendChild(pill);
+ const tb=el('kztop'); const bk=sH('button','kzib','‹'); bk.type='button'; bk.title=T('back'); bk.onclick=()=>{ if((K.phase==='setup'||K.phase==='room'||K.phase==='search')||K.phase==='mend'||confirm(T('confirmExit'))) closeKozel(); };
+ const hp=sH('button','kzib','?'); hp.type='button'; hp.onclick=rulesBox; tb.append(bk,hp); try{ if(window.sndBtn) tb.append(sndBtn('kzib')); }catch(e){} try{ if(window.emoBtn&&!(K.phase==='setup'||K.phase==='room'||K.phase==='search')) tb.append(emoBtn('kzib',e=>kzEmote(0,e))); }catch(e){}
+ if(!(K.phase==='setup'||K.phase==='room'||K.phase==='search')){ const pill=el('kzpill'); pill.append(sH('b',null,T('round',{n:K.round}))); if(K.lastTrump) pill.append(sH('small',null,T('trumpCh',{s:sName(K.trump)}))); else pill.append(sH('small',null,T('trump')+' '+sName(K.trump))); tb.appendChild(pill);
   const sc=el('kzsc'); for(let s=0;s<nSides();s++){ const b=el('s'+(side(0)===s?' me':'')); const ps=sideOf(s); ps.forEach(p=>b.appendChild(avEl(p,24))); b.append(sH('span',null,(K.team?(s===side(0)?T('sideUs'):T('sideThem')):pName(ps[0]))+' · '+K.pen[s])); sc.appendChild(b); } sc.appendChild(el('s to',T('to'))); tb.appendChild(sc); }
  st.appendChild(tb);
  if(K.phase==='setup'){ paintSetup(st); return; }
+ if(K.phase==='room'||K.phase==='search'){ try{ fe.remove(); }catch(e){} paintRoom(st); return; }
  // deck + trump
  const dk=el('kzdeck'); dk.style.left=L.deck[0]+'px'; dk.style.top=L.deck[1]+'px';
  if(K.deck.length){ if(K.deck.length>=2){ const tc=cardEl(K.trumpCard,'trc'); dk.appendChild(tc); } const nb=Math.min(6,Math.ceil((K.deck.length-1)/4)); for(let i=0;i<nb;i++){ const b=cardEl(null,'stk'); b.style.left=(i*1.5)+'px'; b.style.top=(-i*1.5)+'px'; dk.appendChild(b); } }
@@ -19561,7 +19615,7 @@ function tilt(c){ if(matchMedia('(hover:none)').matches) return; c.addEventListe
 function paintSetup(st){ const L=LAY; const w=el('kzsetup'+(L.port?' port':'')); const a=el('col'); const b=el('col r');
  a.append(sH('h1',null,T('title')), sH('p','lead',T('intro')), sH('h3',null,T('players')));
  const np=el('np'); [2,3,4].forEach(n=>{ const o=sH('button','kzopt'+(K.n===n?' on':'')); o.type='button'; const seats=el('seats s'+n); for(let i=0;i<n;i++){ const d=sH('i'); if(n===4&&i%2===0) d.className='m'; seats.appendChild(d); } o.append(seats, sH('b',null,String(n)), sH('small',null,T('p'+n))); o.onclick=()=>{ K.n=n; kzNewMatch(n); K.n=n; paint(); }; np.appendChild(o); }); a.appendChild(np);
- a.append(sH('h3',null,T('with'))); const wf=el('kzwith'); const b1=sH('button','kzchip on',T('bots')); b1.type='button'; const b2=sH('button','kzchip off',T('friends')); b2.type='button'; b2.onclick=()=>{ try{ toast(T('friends')); }catch(e){} }; wf.append(b1,b2); a.appendChild(wf);
+ a.append(sH('h3',null,T('with'))); const wf=el('kzwith'); const b1=sH('button','kzchip on',T('bots')); b1.type='button'; const b2=sH('button','kzchip',T('friends')); b2.type='button'; b2.onclick=()=>{ try{ vib('tap'); }catch(e){} netHost(); }; wf.append(b1,b2); a.appendChild(wf);
  const go=sH('button','kzbtn go big',T('go')); go.type='button'; go.onclick=startMatch; a.appendChild(go);
  b.append(sH('h3',null,T('rules')), sH('h4',null,T('order'))); const ord=el('ord'); ['6','7','8','9','J','Q','K','10','A'].forEach((r,i)=>{ const c=cardEl({r,s:['h','s','d','c'][i%4],id:'x'+i},'mini'); ord.appendChild(c); }); b.appendChild(ord);
  b.append(sH('h4',null,T('points'))); const pt=el('pts'); (isEn()?[['J',2],['Q',3],['K',4],['10',10],['A',11]]:[['В',2],['Д',3],['К',4],['10',10],['Т',11]]).forEach(([r,v])=>{ const s=sH('span'); s.append(sH('b',null,r),sH('i',null,String(v))); pt.appendChild(s); }); b.appendChild(pt);
@@ -19580,12 +19634,12 @@ function runDeal(){ const total=K.n*5; K.busy=true; let i=0; const fly=()=>{ if(
 // ---------- flow ----------
 function stopNow(){ if(!K||K.phase!=='play'||K.busy||K.resolving||!canStop(0)) return; clearTimeout(K._t); doAct(0,'stop',[]); }
 function human(kind,cards){ if(!K||K.turn!==0||K.busy) return; if(kind==='beat'&&(discd(0)||!cover(cards,K.trick.top.cards,K.trump))){ if(discd(0)){ K.msg=T('hintDisc',{n:K.trick.n}); paint(); } return; } doAct(0,kind,cards); }
-function doAct(p,kind,cards){ K.msg=null; act(p,kind,cards||[]); K.animId=K.pid; try{ tvSnd(kind==='beat'?'hit':kind==='disc'||kind==='pass'?'sell':kind==='stop'?'up':'play'); }catch(e){} paint(); loop(); }
-function loop(){ clearTimeout(K._t); if(!K) return;
+function doAct(p,kind,cards){ if(K&&K.remote){ if(p!==0) return; netSend({t:'act',kind,ids:(cards||[]).map(c=>c.id)}); K.busy=true; K.ui.sel.clear(); paint(); return; } K.msg=null; K.msgK=null; act(p,kind,cards||[]); K.animId=K.pid; try{ tvSnd(kind==='beat'?'hit':kind==='disc'||kind==='pass'?'sell':kind==='stop'?'up':'play'); }catch(e){} paint(); loop(); }
+function loop(){ if(!K) return; clearTimeout(K._t); if(K.remote) return;
  if(K.phase==='rend'){ paint(); return; }
  if(K.resolving){ K.busy=true; K._t=setTimeout(()=>{ if(!K) return; K.collect=K.trick.top.p; paint(); try{ tvSnd('gold'); }catch(e){} K._t=setTimeout(()=>{ if(!K) return; const before=new Set(K.pl[0].hand.map(c=>c.id)); resolveTrick(); K.collect=null; K.animId=null; K.newIds=new Set(K.pl[0].hand.filter(c=>!before.has(c.id)).map(c=>c.id)); K.busy=false; K.showWin=true; K.trFlash=!!K.lastTrump||!!K.revealed;
    if(K.phase==='rend'){ paint(); return; } paint(); K._t=setTimeout(()=>{ if(!K) return; K.showWin=false; K.trFlash=false; K.revealed=null; K.lastTrump=null; K.newIds=null; paint(); loop(); },900); },650); },900); return; }
- if(K.turn>0){ const p=K.turn; K._t=setTimeout(()=>{ if(!K||K.turn!==p) return; const m=botMove(p); doAct(p,m.kind,m.cards); },650+Math.random()*550); }
+ if(K.turn>0){ const p=K.turn; if(K.pl[p].remote) return; const d=K.pl[p].ghost?(1100+Math.random()*2400+(Math.random()<.15?2200:0)):(650+Math.random()*550); K._t=setTimeout(()=>{ if(!K||K.turn!==p) return; const m=botMove(p); doAct(p,m.kind,m.cards); },d); }
 }
 function paintRoundEnd(st){ const R=K.rres; const ov=el('kzmodal'); const bx=el('box');
  if(K.over){ const lost=[]; K.pen.forEach((v,s)=>{ if(v>=12) lost.push(s); }); const meLost=lost.includes(side(0)); const nm=lost.map(s=>K.team?(s===side(0)?T('sideUs'):T('sideThem')):pName(sideOf(s)[0])).join(', ');
@@ -19595,7 +19649,7 @@ function paintRoundEnd(st){ const R=K.rres; const ov=el('kzmodal'); const bx=el(
  const tb=el('tbl'); const hd=el('row hd'); hd.append(sH('span'),sH('span',null,T('rWin')),sH('span',null,T('rPen')),sH('span',null,T('rTot'))); tb.appendChild(hd);
  R.res.forEach(r=>{ const row=el('row'+(r.s===side(0)?' me':'')+(r.tot>=12?' lost':'')); const nm=el('nm'); sideOf(r.s).forEach(p=>nm.appendChild(avEl(p,26))); nm.append(sH('b',null,K.team?(r.s===side(0)?T('sideUs'):T('sideThem')):pName(r.s)));
   row.append(nm, sH('span',null,String(r.pts)), sH('span','add'+(r.add?'':' z'),r.add?'+'+r.add:'0'), sH('span','tot',r.tot+' / 12')); tb.appendChild(row); }); bx.appendChild(tb);
- const ac=el('acts'); if(K.over){ const a=sH('button','kzbtn go',T('again')); a.type='button'; a.onclick=()=>{ const n=K.n; kzNewMatch(n); K.start=Date.now(); kzDeal(); paint(); runDeal(); }; const e=sH('button','kzbtn',T('exit')); e.type='button'; e.onclick=closeKozel; ac.append(e,a); }
+ const ac=el('acts'); if(K.remote){ ac.appendChild(sH('p','sub',isEn()?'The host starts the next round.':'Наступний раунд почне господар столу.')); bx.appendChild(ac); ov.appendChild(bx); st.appendChild(ov); return; } if(K.over){ const a=sH('button','kzbtn go',T('again')); a.type='button'; a.onclick=()=>{ if(NET&&NET.role==='host'){ netRestart(); return; } const n=K.n; kzNewMatch(n); K.start=Date.now(); kzDeal(); paint(); runDeal(); }; const e=sH('button','kzbtn',T('exit')); e.type='button'; e.onclick=closeKozel; ac.append(e,a); }
  else { const a=sH('button','kzbtn go',T('next')); a.type='button'; a.onclick=()=>{ kzDeal(); paint(); runDeal(); }; ac.append(a); }
  bx.appendChild(ac); ov.appendChild(bx); st.appendChild(ov); }
 function modal(title,body){ const pg=$('kzPg'); if(!pg) return; const ov=sH('div','kzmodal top'); const bx=el('box wide'); bx.append(sH('h2',null,title)); bx.appendChild(body); const c=sH('button','kzbtn',T('close')); c.type='button'; c.onclick=()=>ov.remove(); const ac=el('acts'); ac.appendChild(c); bx.appendChild(ac); ov.appendChild(bx); ov.onclick=e=>{ if(e.target===ov) ov.remove(); }; pg.appendChild(ov); }
@@ -19607,7 +19661,7 @@ function pileBox(){ if(!K||K.phase==='setup') return; const P=K.team?[0,2]:[0]; 
 
 // emotes: bubbles over the seats; bots answer sometimes
 function seatEl(p){ const pg=$('kzPg'); if(!pg) return null; if(p===0) return pg.querySelector('.kzme .kzav')||pg.querySelector('.kzme'); const o=pg.querySelectorAll('.kzopp .who'); return o[p-1]||null; }
-function kzEmote(p,e){ if(!K) return; const el=seatEl(p); if(el&&window.emoShow) emoShow(el,e); if(p===0){ try{ window.kzEv&&kzEv('emote',{}); }catch(_){}; if(Math.random()<.45) setTimeout(()=>{ if(!K) return; const b=1+Math.floor(Math.random()*(K.n-1)); kzEmote(b,window.emoBotPick?emoBotPick(e):'😄'); },900+Math.random()*1200); } }
+function kzEmote(p,e){ if(!K) return; const el=seatEl(p); if(el&&window.emoShow) emoShow(el,e); if(p===0){ try{ window.kzEv&&kzEv('emote',{}); }catch(_){}; if(!K.remote&&Math.random()<.45) setTimeout(()=>{ if(!K) return; const b=1+Math.floor(Math.random()*(K.n-1)); kzEmote(b,window.emoBotPick?emoBotPick(e):'😄'); },900+Math.random()*1200); } }
 window.kzEmoteBot=function(kind,data){ if(!K||!window.emoBotPick) return; if(kind==='trick'&&data.p>0&&data.v>=20&&Math.random()<.35) setTimeout(()=>kzEmote(data.p,emoBotPick('win')),500);
  if(kind==='trick'&&data.p===0&&data.v>=25&&Math.random()<.3){ const b=1+Math.floor(Math.random()*(K.n-1)); setTimeout(()=>kzEmote(b,emoBotPick('lose')),700); }
  if(kind==='stop'&&!data.me&&Math.random()<.6) setTimeout(()=>kzEmote(data.p,emoBotPick('win')),400); };
@@ -19616,10 +19670,145 @@ window.openKozel=function(){ try{ $('shopPg')&&closeShopPg(); }catch(e){} try{ i
  kzNewMatch(store.get('kz_n',2)); let pg=$('kzPg'); if(!pg){ pg=sH('div'); pg.id='kzPg'; document.body.appendChild(pg);
   const defs=document.createElementNS('http://www.w3.org/2000/svg','svg'); defs.setAttribute('width','0'); defs.setAttribute('height','0'); defs.style.position='absolute'; defs.innerHTML='<defs><linearGradient id="kzPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf3e3"/><stop offset="1" stop-color="#efe1c6"/></linearGradient></defs>'; document.body.appendChild(defs); defs.id='kzDefs'; }
  paint(); try{ hsSync(); }catch(e){} };
-window.closeKozel=function(){ if(K) clearTimeout(K._t); K=null; const pg=$('kzPg'); if(pg) pg.remove(); try{ hsSync(); }catch(e){} try{ route(); }catch(e){} };
+window.closeKozel=function(){ try{ netClose(true); }catch(e){} if(K) clearTimeout(K._t); K=null; const pg=$('kzPg'); if(pg) pg.remove(); try{ hsSync(); }catch(e){} try{ route(); }catch(e){} };
 try{ UI_PAGES.unshift('kzPg'); }catch(e){}
 window.addEventListener('resize',()=>{ if(K&&$('kzPg')){ clearTimeout(window._kzRs); window._kzRs=setTimeout(paint,150); } });
 const _snm=kzNewMatch; kzNewMatch=function(n){ try{ store.set('kz_n',n); }catch(e){} return _snm(n); };
+// ---------- play with friends ----------
+// A room is a Supabase broadcast channel «kz-<id>». The host runs the whole game (engine + bots) and sends the table
+// after every change; a friend's page turns it so that the friend sits at the bottom, and sends back only his moves.
+// Empty seats are filled after a 10–15 s search by bots with ordinary player names who think and emote like people.
+let NET=null;
+const NICK_H=['Оксана_К','taras1987','Сашко з Житомира','Bohdana','Ivan_UA','Марічка','Дід Панас','Lesia_23','Andrii.k','Володимир','Kateryna_M','Roman_Lviv','Святослав','Nastya_kv','Petro44','Olena_V','Dmytro_O','Галинка','Serhii_P','Юля_Одеса','Max_Kharkiv','Ярослав','oleg.dnipro','Natalka'];
+const NICK_EN=['Olena_K','taras1987','Sasha_UA','Bohdana','Ivan_UA','Maria_L','Old_Panas','Lesia_23','Andrii.k','Volodymyr','Kateryna_M','Roman_Lviv','Sviatoslav','Nastya_kv','Petro44','Olena_V','Dmytro_O','Halyna','Serhii_P','Yulia_Odesa'];
+const FRIEND_SEATS={2:[1],3:[1,2],4:[2,1,3]};
+const NT=(u,e)=>isEn()?e:u;
+const rid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-3);
+const myNetId=()=>{ try{ if(uid) return String(uid); }catch(e){} if(!window.__kzNetId) window.__kzNetId='a'+rid(); return window.__kzNetId; };
+const myName=()=>{ try{ return profile.name||NT('Гравець','Player'); }catch(e){ return NT('Гравець','Player'); } };
+const myAv=()=>{ try{ return selfAv()||profile.av||''; }catch(e){ return ''; } };
+function roomLink(id){ try{ if(typeof TG!=='undefined'&&TG) return tgLink('kz-'+id); }catch(e){} return location.origin+location.pathname+'#kz-'+id; }
+function netSend(o){ if(!NET||!NET.ch) return; try{ NET.ch.send({type:'broadcast',event:'m',payload:Object.assign({from:NET.me},o)}); }catch(e){} }
+function netOpen(id,onMsg){ if(typeof sb==='undefined'||!sb) return null; const ch=sb.channel('kz-'+id,{config:{broadcast:{self:false},presence:{key:NET.me}}});
+ ch.on('broadcast',{event:'m'},({payload})=>{ try{ onMsg(payload||{}); }catch(e){} });
+ ch.on('presence',{event:'leave'},({key})=>{ try{ netLeft(key); }catch(e){} });
+ ch.subscribe(st=>{ if(st==='SUBSCRIBED'){ NET.ready=true; try{ ch.track({id:NET.me,name:myName()}); }catch(e){} if(NET.onReady) NET.onReady(); } }); return ch; }
+function netClose(bye){ if(!NET) return; try{ if(bye) netSend({t:'bye'}); }catch(e){} try{ clearInterval(NET.hello); clearTimeout(NET.sT); NET.timers&&NET.timers.forEach(clearTimeout); }catch(e){} try{ NET.ch&&sb.removeChannel(NET.ch); }catch(e){} NET=null; }
+// ---- state on the wire ----
+const SKIP={ui:1,_t:1,srv171:1,log:1,remote:1};
+function ser(){ const o={}; for(const k in K){ if(!SKIP[k]) o[k]=K[k]; } return JSON.stringify(o,(k,v)=>v instanceof Set?{__s:[...v]}:v); }
+function deser(s){ return JSON.parse(s,(k,v)=>v&&typeof v==='object'&&Array.isArray(v.__s)?new Set(v.__s):v); }
+function rot(S,s){ const n=S.n, m=i=>(typeof i==='number'&&i>=0)?(i-s+n)%n:i; if(!s) return S;
+ const pl=new Array(n); S.pl.forEach((p,i)=>{ pl[m(i)]=p; }); S.pl=pl;
+ const mc=c=>{ if(c&&typeof c.by==='number') c.by=m(c.by); };
+ pl.forEach(p=>{ p.hand.forEach(mc); p.pile.forEach(mc); });
+ ['turn','dealer','lastTaker','collect'].forEach(k=>{ if(k in S) S[k]=m(S[k]); });
+ if(S.trick){ const t=S.trick; t.lead=m(t.lead); t.top.p=m(t.top.p); t.top.cards.forEach(mc); t.plays.forEach(x=>{ x.p=m(x.p); if(x.over!=null) x.over=m(x.over); x.cards.forEach(mc); }); }
+ ['lastWin','revealed','stop','msgK'].forEach(k=>{ if(S[k]&&typeof S[k].p==='number') S[k].p=m(S[k].p); });
+ const ms=v=>S.team?((s%2)?1-v:v):m(v);
+ if(S.pen){ if(S.team){ if(s%2) S.pen=[S.pen[1],S.pen[0]]; } else { const pe=new Array(n); S.pen.forEach((v,i)=>{ pe[m(i)]=v; }); S.pen=pe; } }
+ if(S.rres){ S.rres.res.forEach(r=>{ r.s=ms(r.s); }); S.rres.res.sort((a,b)=>a.s-b.s); if(S.rres.stop&&typeof S.rres.stop.p==='number') S.rres.stop.p=m(S.rres.stop.p); }
+ return S; }
+// ---- host ----
+function netHost(){ if(typeof sb==='undefined'||!sb){ try{ toast(NT('Немає зв’язку з сервером','No connection to the server')); }catch(e){} return; }
+ netClose(false); const n=K&&K.n||store.get('kz_n',4);
+ NET={role:'host',room:rid(),me:myNetId(),seats:[],byId:{},timers:[]};
+ netSeats(n); K.phase='room'; NET.ch=netOpen(NET.room,hostMsg); paint(); }
+function netSeats(n){ const old=NET.seats||[]; NET.n=n; NET.seats=new Array(n).fill(null).map(()=>({kind:'empty'})); NET.seats[0]={kind:'me',id:NET.me,name:myName(),av:myAv()};
+ const fr=old.filter(x=>x&&x.kind==='friend'); NET.byId={}; FRIEND_SEATS[n].forEach((si,i)=>{ if(fr[i]){ NET.seats[si]=fr[i]; NET.byId[fr[i].id]=si; } }); fr.slice(FRIEND_SEATS[n].length).forEach(f=>netSend({t:'full',to:f.id})); }
+function lobbyMsg(){ return {t:'lobby',n:NET.n,seats:NET.seats.map(x=>({kind:x.kind,name:x.name||'',av:x.av||''})),phase:K?K.phase:'room',sLeft:NET.sEnd?Math.max(0,NET.sEnd-Date.now()):0}; }
+function hostLobby(){ if(!NET||!NET.ready) return; Object.keys(NET.byId).forEach(id=>netSend({t:'seat',to:id,seat:NET.byId[id]})); netSend(lobbyMsg()); }
+function hostMsg(p){ if(!NET||NET.role!=='host') return; const id=p.from;
+ if(p.t==='hello'){ let si=NET.byId[id]; if(si==null){ if(K.phase!=='room'){ netSend({t:'busy',to:id}); return; } si=FRIEND_SEATS[NET.n].find(i=>NET.seats[i].kind==='empty'); if(si==null){ netSend({t:'full',to:id}); return; } NET.seats[si]={kind:'friend',id,name:String(p.name||'?').slice(0,24),av:String(p.av||'')}; NET.byId[id]=si; try{ tvSnd('up'); }catch(e){} paint(); }
+  else if(NET.seats[si]){ NET.seats[si].name=String(p.name||NET.seats[si].name).slice(0,24); }
+  hostLobby(); if(K.phase!=='room'&&K.phase!=='search') hostSnap(true); return; }
+ const si=NET.byId[id]; if(si==null) return;
+ if(p.t==='act'){ if(!K||K.phase!=='play'||K.busy||K.resolving){ hostSnap(true); return; } const kind=p.kind; if(!['lead','beat','disc','pass','stop'].includes(kind)){ return; }
+  if(kind!=='stop'&&K.turn!==si){ hostSnap(true); return; } const H=K.pl[si].hand; const cards=(p.ids||[]).map(x=>H.find(c=>c.id===x)).filter(Boolean);
+  if(kind==='stop'){ if(!canStop(si)){ hostSnap(true); return; } clearTimeout(K._t); doAct(si,'stop',[]); return; }
+  if(kind==='beat'&&(discd(si)||!cover(cards,K.trick.top.cards,K.trump))){ hostSnap(true); return; }
+  if(kind!=='pass'&&(!cards.length||(K.trick&&cards.length!==K.trick.n))){ hostSnap(true); return; }
+  doAct(si,kind,cards); return; }
+ if(p.t==='emote'){ const e=String(p.e||'').slice(0,8); _kzEmote(si,e); netSend({t:'emo',seat:si,e}); return; }
+ if(p.t==='bye'){ netLeft(id); } }
+function netLeft(id){ if(!NET) return;
+ if(NET.role==='host'){ const si=NET.byId[id]; if(si==null) return; const nm=NET.seats[si].name; delete NET.byId[id];
+  if(K&&K.phase==='room'){ NET.seats[si]={kind:'empty'}; paint(); hostLobby(); return; }
+  if(K&&K.pl[si]){ K.pl[si].remote=false; K.pl[si].bot=true; K.msg=NT(nm+' вийшов з-за столу — його карти бере бот',nm+' left the table — a bot takes the cards'); paint(); loop(); }
+  return; }
+ if(NET.role==='guest'&&id===NET.host){ netGone(); } }
+function netGone(){ const pg=$('kzPg'); if(!pg) return; netClose(false); if(K){ clearTimeout(K._t); K.remote=false; }
+ const box=sH('div'); box.append(sH('p',null,NT('Господар столу вийшов. Гру завершено.','The host left the table. The game is over.')));
+ modal(NT('Стіл закрито','Table closed'),box); const b=pg.querySelector('.kzmodal.top .box button'); if(b) b.onclick=()=>window.closeKozel(); }
+let _snapT=null, _snapLast='';
+function hostSnap(force){ if(!NET||NET.role!=='host'||!K||K.phase==='room'||K.phase==='search') return; clearTimeout(_snapT); _snapT=setTimeout(()=>{ if(!NET||!K) return; const s=ser(); if(!force&&s===_snapLast) return; _snapLast=s; netSend({t:'st',s}); },force?0:40); }
+// search: 10–15 s, the empty seats fill one by one with people-looking bots
+function netStart(){ if(!NET||NET.role!=='host') return; const empty=NET.seats.map((x,i)=>x.kind==='empty'?i:-1).filter(i=>i>=0);
+ if(!empty.length) return netDealMatch();
+ K.phase='search'; const dur=10000+Math.random()*5000; NET.sEnd=Date.now()+dur; NET.sStart=Date.now();
+ const pool=(isEn()?NICK_EN:NICK_H).slice().sort(()=>Math.random()-.5); let avs=(window.__KZA||[]).slice(); if(avs.length<3){ avs=[]; for(let i=1;i<=12;i++) avs.push('n'+i,'m'+i); } avs.sort(()=>Math.random()-.5);
+ empty.forEach((si,k)=>{ const at=dur*(.3+.6*(k+1)/(empty.length+1))+Math.random()*900-450; NET.timers.push(setTimeout(()=>{ if(!NET||!K||K.phase!=='search') return; NET.seats[si]={kind:'bot',name:pool[k]||('Гравець '+si),av:avs[k]||''}; try{ tvSnd('up'); }catch(e){} paint(); hostLobby(); },Math.max(1500,at))); });
+ NET.timers.push(setTimeout(()=>{ if(!NET||!K||K.phase!=='search') return; netDealMatch(); },dur));
+ paint(); hostLobby(); NET.sTick=setInterval(()=>{ if(!NET||!K||K.phase!=='search'){ clearInterval(NET&&NET.sTick); return; } const t=$('kzPg')&&$('kzPg').querySelector('.kzsrch .tm'); if(t) t.textContent=srchTime(); },500); }
+function srchTime(){ const s=Math.floor((Date.now()-(NET&&NET.sStart||Date.now()))/1000); return '0:'+String(s).padStart(2,'0'); }
+function netDealMatch(){ const n=NET.n; const keepSeats=NET.seats; kzNewMatch(n); NET.seats=keepSeats;
+ NET.seats.forEach((x,i)=>{ if(i===0) return; const P=K.pl[i]; P.name=x.name||P.name; P.av=x.av||P.av; if(x.kind==='friend'){ P.remote=true; P.bot=false; P.netId=x.id; } else { P.bot=true; P.ghost=true; } });
+ K.net=true; K.start=Date.now(); kzDeal(); paint(); hostLobby(); runDeal(); hostSnap(true); }
+function netRestart(){ if(!NET) return; netDealMatch(); }
+// ---- guest ----
+window.kzJoin=function(room){ if(!/^[a-z0-9]{6,16}$/.test(String(room||''))) return; try{ if(K&&NET&&NET.room===room) return; }catch(e){}
+ if(typeof sb==='undefined'||!sb){ setTimeout(()=>window.kzJoin(room),800); return; }
+ try{ window.openKozel(); }catch(e){ return; } netClose(false);
+ NET={role:'guest',room,me:myNetId(),seat:null,lobby:null,timers:[]}; K.phase='room'; K.remote=true;
+ NET.ch=netOpen(room,guestMsg); NET.onReady=()=>{ const hi=()=>netSend({t:'hello',name:myName(),av:myAv()}); hi(); NET.hello=setInterval(()=>{ if(!NET||NET.seat!=null&&NET.lobby) { clearInterval(NET&&NET.hello); return; } hi(); },1500); };
+ NET.wait=setTimeout(()=>{ if(NET&&NET.role==='guest'&&!NET.lobby){ netGone(); } },20000); paint(); };
+function guestMsg(p){ if(!NET||NET.role!=='guest') return; if(p.to&&p.to!==NET.me) return;
+ if(p.t==='seat'){ const ch=NET.seat!==p.seat; NET.seat=p.seat; NET.host=p.from; clearTimeout(NET.wait); if(ch&&K&&(K.phase==='room'||K.phase==='search')) paint(); return; }
+ if(p.t==='full'||p.t==='busy'){ netClose(false); const box=sH('div'); box.append(sH('p',null,p.t==='full'?NT('За цим столом уже немає вільних місць.','This table is full.'):NT('Гра за цим столом уже почалась.','The game at this table has already started.'))); modal(NT('Не вдалося сісти','Couldn’t join'),box); return; }
+ if(p.t==='bye'){ netGone(); return; }
+ if(p.t==='lobby'){ NET.host=p.from; NET.lobby=p; if(K&&(K.phase==='room'||K.phase==='search'||p.phase==='room'||p.phase==='search')){ if(p.phase==='search'&&!NET.sStart){ NET.sStart=Date.now()-Math.max(0,(15000-(p.sLeft||0))); clearInterval(NET.sTick); NET.sTick=setInterval(()=>{ if(!NET||!K||K.phase!=='search'){ clearInterval(NET&&NET.sTick); return; } const t=$('kzPg')&&$('kzPg').querySelector('.kzsrch .tm'); if(t) t.textContent=srchTime(); },500); } if(p.phase==='room'||p.phase==='search'){ K.phase=p.phase; paint(); } } return; }
+ if(p.t==='emo'){ if(NET.seat==null) return; const n=K.n||NET.lobby&&NET.lobby.n||2; const loc=(p.seat-NET.seat+n)%n; if(loc!==0) _kzEmote(loc,p.e); return; }
+ if(p.t==='st'){ if(NET.seat==null) return; const prev=K; const S=rot(deser(p.s),NET.seat); S.ui={sel:new Set()}; S.remote=true; if(prev&&prev.srv171) S.srv171=prev.srv171;
+  if(prev&&prev.ui&&prev.ui.sel){ const ids=new Set(S.pl[0].hand.map(c=>c.id)); prev.ui.sel.forEach(x=>{ if(ids.has(x)&&S.turn===0) S.ui.sel.add(x); }); }
+  if(S.msgK){ const mk=S.msgK; S.msg=T(mk.k,{p:pName2(S,mk.p),n:mk.n,c:nCards(mk.n)}); } else S.msg=null;
+  sortHand2(S); const wasRend=prev&&prev.phase==='rend'; K=S; if(K.phase==='rend'&&!wasRend){ try{ window.kzEv&&kzEv('round',{res:K.rres.res,eggs:K.rres.eggs,me:side(0),n:K.n,team:K.team,over:K.over,pen:K.pen.slice(),start:K.start}); }catch(e){} }
+  paint(); } }
+function pName2(S,p){ return p===0?T('you'):(S.pl[p]&&S.pl[p].name||''); }
+function sortHand2(S){ const keep=K; K=S; try{ sortHand(S.pl[0].hand); }catch(e){} K=keep; }
+// ---- the room and the search, drawn inside the Kozel page ----
+function paintRoom(st){ const host=NET&&NET.role==='host'; const lob=host?lobbyMsg():(NET&&NET.lobby); const w=el('kzroom'+(LAY.port?' port':''));
+ const hd=el('hd'); hd.append(sH('small',null,NT('Козел · гра з друзями','Kozel · play with friends')), sH('h1',null,K.phase==='search'?NT('Шукаємо гравців у корчмі','Looking for players in the tavern'):NT('Стіл у корчмі','A table in the tavern')));
+ const sub=K.phase==='search'?NT('Вільні місця займуть гравці, що зараз шукають гру.','Free seats go to players who are looking for a game right now.'):host?NT('Поклич друзів за посиланням. Вільні місця заповнимо гравцями з пошуку.','Invite friends with the link. We’ll fill the free seats from the search.'):NT('Ти за столом. Чекаємо, поки господар почне гру.','You’re at the table. Waiting for the host to start.');
+ hd.append(sH('p',null,sub)); w.appendChild(hd);
+ const tbl=el('tbl n'+(lob?lob.n:2)); tbl.appendChild(el('felt')); const seats=lob?lob.seats:[{kind:'me',name:myName(),av:myAv()}];
+ const myS=host?0:(NET&&NET.seat!=null?NET.seat:null); const n=seats.length;
+ seats.forEach((x,i)=>{ const loc=myS==null?i:(i-myS+n)%n; const s=el('seat p'+n+'-'+loc+' k-'+x.kind+(K.phase==='search'&&x.kind==='empty'?' look':'')); const a=sH('span','kzav'); a.style.setProperty('--s','58px');
+   if(x.kind==='empty'){ a.classList.add('emp'); a.textContent=K.phase==='search'?'…':'+'; } else { try{ avatarInto(a,x.av,x.name); }catch(e){} }
+   const nm=sH('b',null,x.kind==='empty'?(K.phase==='search'?NT('шукаємо…','searching…'):NT('вільне місце','free seat')):(i===myS?T('you'):x.name));
+   const tag=sH('small',null,x.kind==='me'?NT('господар столу','host'):x.kind==='friend'?NT('друг','friend'):x.kind==='bot'?NT('сідає за стіл','takes a seat'):(lob&&lob.n===4&&i===2?NT('твій партнер','your partner'):''));
+   s.append(a,nm,tag); tbl.appendChild(s); });
+ if(K.phase==='search'){ const sr=el('kzsrch'); sr.append(el('dice'), sH('b','tm',srchTime())); tbl.appendChild(sr); }
+ w.appendChild(tbl);
+ const side=el('side');
+ if(host&&K.phase==='room'){ side.append(sH('h3',null,T('players'))); const np=el('np'); [2,3,4].forEach(k=>{ const o=sH('button','kzopt'+(NET.n===k?' on':'')); o.type='button'; o.append(sH('b',null,String(k)), sH('small',null,T('p'+k))); o.onclick=()=>{ store.set('kz_n',k); K.n=k; netSeats(k); paint(); hostLobby(); }; np.appendChild(o); }); side.appendChild(np);
+  side.append(sH('h3',null,NT('Запросити','Invite'))); const link=roomLink(NET.room); const lk=el('link'); const inp=sH('input'); inp.readOnly=true; inp.value=link; const cp=sH('button','kzbtn',NT('Копіювати','Copy')); cp.type='button'; cp.onclick=()=>{ try{ navigator.clipboard.writeText(link); toast(NT('Посилання скопійовано','Link copied')); }catch(e){ inp.select(); } }; lk.append(inp,cp); side.appendChild(lk);
+  if(navigator.share){ const sh=sH('button','kzbtn',NT('Поділитися','Share')); sh.type='button'; sh.onclick=()=>{ navigator.share({text:NT('Сідай до мене за стіл у Козла','Join my Kozel table'),url:link}).catch(()=>{}); }; side.appendChild(sh); }
+  const fl=el('frl'); side.appendChild(fl); netFriends(fl);
+  const go=sH('button','kzbtn go big',NET.seats.some(x=>x.kind==='empty')?NT('Почати · знайти гравців','Start · find players'):NT('Почати гру','Start the game')); go.type='button'; go.onclick=netStart; side.appendChild(go);
+  const bk=sH('button','kzlink',NT('Грати з ботами','Play with bots')); bk.type='button'; bk.onclick=()=>{ netClose(true); K.phase='setup'; paint(); }; side.appendChild(bk); }
+ else if(K.phase==='search'){ side.append(sH('p','note',NT('Зазвичай пошук триває 10–15 секунд.','The search usually takes 10–15 seconds.'))); if(host){ const c=sH('button','kzlink',NT('Скасувати пошук','Cancel the search')); c.type='button'; c.onclick=()=>{ NET.timers.forEach(clearTimeout); NET.timers=[]; NET.sEnd=0; NET.seats.forEach((x,i)=>{ if(x.kind==='bot') NET.seats[i]={kind:'empty'}; }); K.phase='room'; paint(); hostLobby(); }; side.appendChild(c); } }
+ else { side.append(sH('p','note',NET&&NET.lobby?NT('Господар столу обирає кількість гравців і починає гру.','The host picks the number of players and starts.'):NT('Підключаємося до столу…','Connecting to the table…'))); const bk=sH('button','kzlink',NT('Вийти','Leave')); bk.type='button'; bk.onclick=()=>window.closeKozel(); side.appendChild(bk); }
+ w.appendChild(side); ($('kzPg')||st).appendChild(w); }
+async function netFriends(box){ try{ if(!frReg()) return; const rows=await frLoad(); const on=(rows||[]).filter(r=>frOnline(r.id)); if(!on.length||!NET) return; box.appendChild(sH('h4',null,NT('Друзі онлайн','Friends online')));
+  on.slice(0,6).forEach(r=>{ const row=el('fr'); const a=sH('span','kzav'); a.style.setProperty('--s','30px'); try{ avatarInto(a,r.av,r.name); }catch(e){} const b=sH('button','kzbtn',NT('Покликати','Invite')); b.type='button'; b.onclick=()=>{ try{ lobby&&lobby.send({type:'broadcast',event:'invite',payload:{to:r.id,from:uid,name:profile.name||'',av:avPub(),kind:'kz',room:NET.room}}); toast(NT('Запрошення надіслано','Invite sent')); b.disabled=true; }catch(e){} }; row.append(a,sH('b',null,r.name||''),b); box.appendChild(row); }); }catch(e){} }
+// an invite to a Kozel table while on the site
+try{ const _fi=frIncoming; frIncoming=function(p){ if(p&&p.kind==='kz'&&p.room){ try{ if(p.to!==uid) return; }catch(e){ return; } const box=sH('div'); box.append(sH('p',null,NT((p.name||'Друг')+' кличе тебе за свій стіл у Козла.',(p.name||'A friend')+' invites you to a Kozel table.'))); let ov=$('kzInv'); if(ov) ov.remove(); ov=sH('div','overlay'); ov.id='kzInv'; const m=sH('div','modal frinv'); const h=sH('h2',null,NT('Запрошення в Козла','Kozel invite')); const r=sH('div','r'); const ok=sH('button','cta',NT('Сісти за стіл','Join the table')); const no=sH('button','ghost',NT('Пізніше','Later')); ok.onclick=()=>{ ov.remove(); window.kzJoin(p.room); }; no.onclick=()=>ov.remove(); r.append(no,ok); m.append(h,box,r); ov.appendChild(m); document.body.appendChild(ov); return; } return _fi(p); }; }catch(e){}
+// open a room from the link (#kz-<id>, also the Telegram start parameter)
+function netHash(){ const m=/^#kz-([a-z0-9]{6,16})$/.exec(location.hash||''); if(!m) return; try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} window.kzJoin(m[1]); }
+addEventListener('hashchange',netHash); setTimeout(netHash,1400);
+window.__kzNet=()=>NET;
+
+const _kzEmote=kzEmote; kzEmote=function(p,e){ _kzEmote(p,e); try{ if(NET&&NET.role==='host') netSend({t:'emo',seat:p,e}); else if(NET&&NET.role==='guest'&&p===0) netSend({t:'emote',e}); }catch(_){} };
 // debug / test hooks
 window.__kzRules=()=>T('rulesTxt'); window.__kz=()=>K; window.__kzBot=botMove; window.__kzHuman=(k,c)=>human(k,c); window.__kzT={cover,covers,beats,act,resolveTrick,endRound,kzDeal,kzNewMatch:n=>kzNewMatch(n),canStop,side:p=>side(p)};
 // sim: full bot-vs-bot match without UI
