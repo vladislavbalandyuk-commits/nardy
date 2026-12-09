@@ -7634,6 +7634,10 @@ html body #radPill.rg .rvolp input{accent-color:#e0896f!important}
 #shopPg .shmodes{display:flex;gap:8px;justify-content:center;padding:8px 12px 0}
 #shopPg .shmodes button{padding:9px 18px;border-radius:999px;border:1.5px solid var(--line,rgba(255,255,255,.2));background:transparent;color:inherit;font:700 14px 'Onest';cursor:pointer}
 #shopPg .shmodes button.on{background:var(--ink,#f3ead8);color:var(--bg,#2a120b)}
+/* 0.186 voice emotes */
+#emoW .emor.vo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:6px;padding-top:6px;border-top:1px solid rgba(243,234,216,.14)}
+#emoW .emor.vo button{width:auto;height:36px;padding:0 10px;font:700 13px 'Onest',system-ui;color:#f3ead8;text-align:left;white-space:nowrap;background:rgba(243,234,216,.06)}
+#emoL .emob.vo{font:800 15px/1.2 'Onest',system-ui;color:#2a120b;padding:9px 14px;white-space:nowrap}
 /*SK171CEND*/
 /*SK172C*/.bri{font-style:normal;color:#d9634c}#boot b .bri{color:#d9634c}.bmark{width:40px;height:40px}/*SK172CEND*//*SK173C*/#hsHome .hsCorner{display:none!important}
 #hsHome .gpPick{position:absolute;inset:0;z-index:2;display:none;overflow:auto;padding:88px 28px 40px;color:#f3efe7}
@@ -11486,7 +11490,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.185.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.186.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13748,6 +13752,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.186.0',d:'09.12.2026',uk:['Голосові емоції — набір «Голоси корчми» в магазині: «Ме-е-е!», «Ха-ха-ха!», «А козир є!», «Бувай, козле!» та інші, зі звуком','Емоджі друга за столом тепер доходять завжди, навіть коли зв’язок підтуплює','Бульбашка емоції більше не вилазить за край екрана'],en:['Voice emotes — the Tavern voices pack in the shop: “Baa-a-a!”, “Ha-ha-ha!”, “Got a trump!”, “Bye-bye, goat!” and more, with sound','Your friend’s emoji at the table now always arrive, even on a shaky connection','The emote bubble no longer goes off the screen edge']},
 {v:'0.185.0',d:'09.12.2026',uk:['Козел: рамки на аватарах за столом тепер помітні — срібна, перлова й орнамент видно навіть на телефоні'],en:['Kozel: avatar frames at the table are now easy to see — silver, pearl and ornament show even on phones']},
 {v:'0.184.0',d:'09.12.2026',uk:['Козел: тепер «Знайти гру» — шукаємо суперників у корчмі, кілька секунд — і за стіл','«Грати з другом» — свій стіл, кличеш друга за посиланням, вільні місця займуть гравці з пошуку'],en:['Kozel: now Find a game — we look for opponents in the tavern, a few seconds and you’re at the table','Play with a friend — your own table, invite a friend by link, players from the search take the free seats']},
 {v:'0.183.2',d:'09.12.2026',uk:['Козел з друзями: кнопка «Надіслати» — у Telegram відкриває вибір чату, на телефоні — меню «Поділитися»','«Копіювати» тепер працює і в Telegram, і показує «Скопійовано ✓»','Список твоїх друзів за столом: тим, хто в мережі, — «Покликати», іншим — «Надіслати» посилання'],en:['Kozel with friends: a Send button — opens the chat picker in Telegram and the Share menu on phones','Copy now works in Telegram too and shows “Copied ✓”','Your friends list at the table: Invite those online, Send the link to the rest']},
@@ -14959,7 +14964,7 @@ async function boot(){
   route();
   if(!window.supabase) await new Promise(r=>{ const e=$('sbjs'); if(!e) return r(); e.addEventListener('load',r,{once:true}); e.addEventListener('error',r,{once:true}); setTimeout(r,12000); });
   if(!window.supabase){ bootState='none'; bootNote(); $('btnCreate').disabled=true; return; }
-  sb = window.supabase.createClient(SB_URL, SB_KEY, { auth:{ persistSession:true, autoRefreshToken:true } });
+  sb = window.supabase.createClient(SB_URL, SB_KEY, { auth:{ persistSession:true, autoRefreshToken:true }, realtime:{ params:{ eventsPerSecond:25 } } });
   // a call made with an expired session (a phone asleep, a tab in the background) is repeated once after refreshing the session
   { const inv=sb.functions.invoke.bind(sb.functions); sb.functions.invoke=async(n,o)=>{ let r=await inv(n,o); if(r && r.error && r.error.context && r.error.context.status===401 && authUser){ try{ await sb.auth.refreshSession(); }catch(e){} r=await inv(n,o); } return r; }; }
   // 0.88: reading calls (season, arena, friends list, rewards…) asked by several places at once at start-up went out 2–6 times each.
@@ -19868,8 +19873,11 @@ function hostMsg(p){ if(!NET||NET.role!=='host') return; const id=p.from;
   if(kind==='beat'&&(discd(si)||!cover(cards,K.trick.top.cards,K.trump))){ hostSnap(true); return; }
   if(kind!=='pass'&&(!cards.length||(K.trick&&cards.length!==K.trick.n))){ hostSnap(true); return; }
   doAct(si,kind,cards); return; }
- if(p.t==='emote'){ const e=String(p.e||'').slice(0,8); _kzEmote(si,e); netSend({t:'emo',seat:si,e}); return; }
+ if(p.t==='emote'){ const e=String(p.e||'').slice(0,8); const nk=si+':'+(p.n||Math.random()); NET.emoN=NET.emoN||{}; if(NET.emoN[nk]) return; NET.emoN[nk]=1; _kzEmote(si,e); hostEmo(si,e); return; }
  if(p.t==='bye'){ netLeft(id); } }
+// emotes go both as a message and inside the table snapshots, so a dropped message is not lost
+function hostEmo(seat,e){ if(!NET||NET.role!=='host'||!K) return; NET.emoId=(NET.emoId||0)+1; K.emo=(K.emo||[]).concat({id:NET.emoId,seat,e}).slice(-6); netSend({t:'emo',seat,e,id:NET.emoId}); hostSnap(false); }
+function guestEmo(list){ if(!NET||NET.seat==null||!K) return; const n=K.n||NET.lobby&&NET.lobby.n||2; (list||[]).forEach(x=>{ if(!x||x.id<=(NET.emoSeen||0)) return; NET.emoSeen=x.id; const loc=(x.seat-NET.seat+n)%n; if(loc!==0) _kzEmote(loc,x.e); }); }
 function netLeft(id){ if(!NET) return;
  if(NET.role==='host'){ const si=NET.byId[id]; if(si==null) return; const nm=NET.seats[si].name; delete NET.byId[id];
   if(K&&K.phase==='room'){ NET.seats[si]={kind:'empty'}; paint(); hostLobby(); return; }
@@ -19911,8 +19919,8 @@ function guestMsg(p){ if(!NET||NET.role!=='guest') return; if(p.to&&p.to!==NET.m
  if(p.t==='full'||p.t==='busy'){ netClose(false); const box=sH('div'); box.append(sH('p',null,p.t==='full'?NT('За цим столом уже немає вільних місць.','This table is full.'):NT('Гра за цим столом уже почалась.','The game at this table has already started.'))); modal(NT('Не вдалося сісти','Couldn’t join'),box); return; }
  if(p.t==='bye'){ netGone(); return; }
  if(p.t==='lobby'){ NET.host=p.from; NET.lobby=p; if(K&&(K.phase==='room'||K.phase==='search'||p.phase==='room'||p.phase==='search')){ if(p.phase==='search'&&!NET.sStart){ NET.sStart=Date.now()-Math.max(0,(15000-(p.sLeft||0))); clearInterval(NET.sTick); NET.sTick=setInterval(()=>{ if(!NET||!K||K.phase!=='search'){ clearInterval(NET&&NET.sTick); return; } const t=$('kzPg')&&$('kzPg').querySelector('.kzsrch .tm'); if(t) t.textContent=srchTime(); },500); } if(p.phase==='room'||p.phase==='search'){ K.phase=p.phase; paint(); } } return; }
- if(p.t==='emo'){ if(NET.seat==null) return; const n=K.n||NET.lobby&&NET.lobby.n||2; const loc=(p.seat-NET.seat+n)%n; if(loc!==0) _kzEmote(loc,p.e); return; }
- if(p.t==='st'){ if(NET.seat==null) return; const prev=K; const S=rot(deser(p.s),NET.seat); S.ui={sel:new Set()}; S.remote=true; if(prev&&prev.srv171) S.srv171=prev.srv171;
+ if(p.t==='emo'){ if(NET.seat==null) return; if(p.id!=null){ guestEmo([{id:p.id,seat:p.seat,e:String(p.e||'').slice(0,8)}]); return; } const n=K.n||NET.lobby&&NET.lobby.n||2; const loc=(p.seat-NET.seat+n)%n; if(loc!==0) _kzEmote(loc,p.e); return; }
+ if(p.t==='st'){ if(NET.seat==null) return; const prev=K; const S=rot(deser(p.s),NET.seat); try{ const em=S.emo||[]; if(NET.emoSeen==null) NET.emoSeen=em.reduce((m,x)=>Math.max(m,x.id|0),0); else setTimeout(()=>guestEmo(em),0); }catch(_){} S.ui={sel:new Set()}; S.remote=true; if(prev&&prev.srv171) S.srv171=prev.srv171;
   if(prev&&prev.ui&&prev.ui.sel){ const ids=new Set(S.pl[0].hand.map(c=>c.id)); prev.ui.sel.forEach(x=>{ if(ids.has(x)&&S.turn===0) S.ui.sel.add(x); }); }
   if(S.msgK){ const mk=S.msgK; S.msg=T(mk.k,{p:pName2(S,mk.p),n:mk.n,c:nCards(mk.n)}); } else S.msg=null;
   sortHand2(S); const wasRend=prev&&prev.phase==='rend'; K=S; if(K.phase==='rend'&&!wasRend){ try{ window.kzEv&&kzEv('round',{res:K.rres.res,eggs:K.rres.eggs,me:side(0),n:K.n,team:K.team,over:K.over,pen:K.pen.slice(),start:K.start}); }catch(e){} }
@@ -19960,7 +19968,7 @@ function netHash(){ const m=/^#kz-([a-z0-9]{6,16})$/.exec(location.hash||''); if
 addEventListener('hashchange',netHash); setTimeout(netHash,1400);
 window.__kzNet=()=>NET;
 
-const _kzEmote=kzEmote; kzEmote=function(p,e){ _kzEmote(p,e); try{ if(NET&&NET.role==='host') netSend({t:'emo',seat:p,e}); else if(NET&&NET.role==='guest'&&p===0) netSend({t:'emote',e}); }catch(_){} };
+const _kzEmote=kzEmote; kzEmote=function(p,e){ _kzEmote(p,e); try{ if(NET&&NET.role==='host') hostEmo(p,e); else if(NET&&NET.role==='guest'&&p===0){ const n=Date.now()%1e9+Math.floor(Math.random()*1000); netSend({t:'emote',e,n}); setTimeout(()=>{ try{ netSend({t:'emote',e,n}); }catch(_){} },700); } }catch(_){} };
 // debug / test hooks
 window.__kzRules=()=>T('rulesTxt'); window.__kz=()=>K; window.__kzBot=botMove; window.__kzHuman=(k,c)=>human(k,c); window.__kzT={cover,covers,beats,act,resolveTrick,endRound,kzDeal,kzNewMatch:n=>kzNewMatch(n),canStop,side:p=>side(p)};
 // sim: full bot-vs-bot match without UI
@@ -20204,23 +20212,50 @@ window.__kzSim=function(n,rounds,gh){ const keep=K; kzNewMatch(n); K.pl.forEach(
 (function(){
  const L=(u,e)=>lang==='en'?e:u;
  // ---------- shop catalog for the new modes (prices mirror the server) ----------
- Object.assign(SHOP_P,{kzd:{c:300,r:700,e:1400,l:2500},kzt:{c:200,r:500,e:1000},tvs:{r:600,e:1200},tve:{c:250,r:500,e:900}});
+ Object.assign(SHOP_P,{kzd:{c:300,r:700,e:1400,l:2500},kzt:{c:200,r:500,e:1000},tvs:{r:600,e:1200},tve:{c:250,r:500,e:900,l:1500}});
  Object.assign(SHOP_R,{kzd:{gunia:'r',type:'c',cosmos:'e',sea:'r',medieval:'e',prestige:'l'},kzt:{blue:'c',wine:'c',black:'r',wood:'r',night:'e'},
-  tvs:{hetman:'e',witch:'r',kobzar:'r',sultan:'r',diva:'r',voevoda:'r',borsch:'r',archmage:'e'},tve:{korchma:'c',cossack:'r',cats:'r',gg:'e'}});
+  tvs:{hetman:'e',witch:'r',kobzar:'r',sultan:'r',diva:'r',voevoda:'r',borsch:'r',archmage:'e'},tve:{korchma:'c',cossack:'r',cats:'r',gg:'e',voice:'l'}});
  Object.assign(SH_BASE,{kzd:'korchma',kzt:'green',tve:'base'});
  const NM={kzd:{korchma:['Корчма · Класик','Korchma · Classic'],gunia:['Гуцульська кахля','Hutsul tile'],type:['Шрифт','Typeface'],cosmos:['Нічне небо','Night sky'],sea:['Чайка','Seagull'],medieval:['Княжа','Princely'],prestige:['Золота корчма','Golden tavern']},
   kzt:{green:['Зелене сукно','Green felt'],blue:['Синє сукно','Blue felt'],wine:['Винне сукно','Wine felt'],black:['Чорне сукно','Black felt'],wood:['Дубовий стіл','Oak table'],night:['Зоряна ніч','Starry night']},
-  tve:{base:['Базові','Basic'],korchma:['Корчма','Tavern'],cossack:['Козацькі','Cossack'],cats:['Котики','Cats'],gg:['Для профі','For pros']}};
- const EMO={base:['😀','😂','😮','😡','👍','🍺'],korchma:['🥟','🍺','🎻','🪕','🐐','🔥'],cossack:['⚔️','🐎','🏹','🛡️','💪','🎉'],cats:['😺','😹','😼','🙀','😿','😻'],gg:['👑','🤡','💀','🫡','🤝','🥶']};
+  tve:{base:['Базові','Basic'],korchma:['Корчма','Tavern'],cossack:['Козацькі','Cossack'],cats:['Котики','Cats'],gg:['Для профі','For pros'],voice:['Голоси корчми','Tavern voices']}};
+ const EMO={base:['😀','😂','😮','😡','👍','🍺'],korchma:['🥟','🍺','🎻','🪕','🐐','🔥'],cossack:['⚔️','🐎','🏹','🛡️','💪','🎉'],cats:['😺','😹','😼','🙀','😿','😻'],gg:['👑','🤡','💀','🫡','🤝','🥶'],voice:['v:goat','v:laugh','v:wow','v:fast','v:trump','v:gg','v:luck','v:bye']};
  const nm=(c,k)=>{ if(c==='tvs'){ const d=TV_U.find(x=>x[0]===k); return d?tvL(d[1],d[2])+' · '+L('легенда','legend'):k; } const v=NM[c]&&NM[c][k]; return v?L(v[0],v[1]):k; };
  const myPacks=()=>Object.keys(EMO).filter(k=>owns('tve',k));
+ // ---------- voice emotes (0.186): a phrase in the bubble, a synthesized sound and, where the device has a Ukrainian voice, the phrase spoken ----------
+ const VO={goat:['🐐','Ме-е-е!','Baa-a-a!'],laugh:['😂','Ха-ха-ха!','Ha-ha-ha!'],wow:['😮','Оце так!','Whoa!'],fast:['⏰','Давай швидше!','Hurry up!'],trump:['🃏','А козир є!','Got a trump!'],gg:['🤝','Добра гра!','Good game!'],luck:['🍀','Ну й везе ж!','Lucky you!'],bye:['👋','Бувай, козле!','Bye-bye, goat!']};
+ const isV=e=>typeof e==='string'&&e.startsWith('v:')&&!!VO[e.slice(2)];
+ const vText=e=>{ const v=VO[e.slice(2)]; return v[0]+' '+L(v[1],v[2]); };
+ let AC=null; const ac=()=>{ try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(_){ AC=null; } return AC; };
+ const sndOn=()=>{ try{ if(typeof sfxMute!=='undefined'&&sfxMute) return false; if(!prefs.sound) return false; }catch(_){} return true; };
+ function tone(c,t0,{type='sine',f0=440,f1=null,dur=.3,vol=.18,vib=0,vibF=6,trem=0,tremF=8,bp=0,q=1}){ const o=c.createOscillator(), g=c.createGain(); o.type=type; o.frequency.setValueAtTime(f0,t0); if(f1) o.frequency.exponentialRampToValueAtTime(f1,t0+dur);
+  if(vib){ const l=c.createOscillator(), lg=c.createGain(); l.frequency.value=vibF; lg.gain.value=vib; l.connect(lg).connect(o.frequency); l.start(t0); l.stop(t0+dur); }
+  let node=o; if(bp){ const f=c.createBiquadFilter(); f.type='bandpass'; f.frequency.value=bp; f.Q.value=q; o.connect(f); node=f; }
+  g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(vol,t0+.02); g.gain.setValueAtTime(vol,t0+dur*.7); g.gain.exponentialRampToValueAtTime(.0005,t0+dur);
+  if(trem){ const l=c.createOscillator(), lg=c.createGain(); l.frequency.value=tremF; lg.gain.value=vol*trem; l.connect(lg).connect(g.gain); l.start(t0); l.stop(t0+dur); }
+  node.connect(g).connect(c.destination); o.start(t0); o.stop(t0+dur+.05); }
+ function noise(c,t0,dur,vol,bp){ const n=c.createBuffer(1,Math.floor(c.sampleRate*dur),c.sampleRate), d=n.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*(1-i/d.length); const s=c.createBufferSource(); s.buffer=n; const f=c.createBiquadFilter(); f.type='bandpass'; f.frequency.value=bp||1800; const g=c.createGain(); g.gain.value=vol; s.connect(f).connect(g).connect(c.destination); s.start(t0); }
+ const SY={
+  goat:(c,t,p)=>{ tone(c,t,{type:'sawtooth',f0:430*p,f1:390*p,dur:.75,vol:.16,vib:28,vibF:7,trem:.7,tremF:11,bp:1300,q:1.6}); tone(c,t,{type:'square',f0:215*p,f1:200*p,dur:.75,vol:.05,trem:.7,tremF:11,bp:700,q:2}); },
+  laugh:(c,t,p)=>{ for(let i=0;i<5;i++) tone(c,t+i*.15,{type:'sawtooth',f0:(330-i*18)*p,f1:(250-i*15)*p,dur:.11,vol:.14,bp:950,q:2.2}); },
+  wow:(c,t,p)=>{ tone(c,t,{type:'triangle',f0:260*p,f1:620*p,dur:.28,vol:.16,bp:900,q:1}); tone(c,t+.27,{type:'triangle',f0:620*p,f1:300*p,dur:.4,vol:.16,bp:900,q:1}); },
+  fast:(c,t)=>{ for(let i=0;i<6;i++){ noise(c,t+i*.12,.03,.45,i%2?3200:2400); } tone(c,t+.74,{type:'sine',f0:1320,dur:.18,vol:.12}); },
+  trump:(c,t)=>{ noise(c,t,.12,.8,1400); tone(c,t,{type:'sine',f0:120,f1:60,dur:.25,vol:.35}); tone(c,t+.14,{type:'triangle',f0:784,dur:.18,vol:.12}); tone(c,t+.3,{type:'triangle',f0:1047,dur:.3,vol:.12}); },
+  gg:(c,t)=>{ [523,659,784].forEach((f,i)=>tone(c,t+i*.11,{type:'sine',f0:f,dur:.55-i*.08,vol:.13})); },
+  luck:(c,t)=>{ [784,988,1175,1568,1976].forEach((f,i)=>tone(c,t+i*.06,{type:'sine',f0:f,dur:.22,vol:.09})); },
+  bye:(c,t,p)=>{ tone(c,t,{type:'sawtooth',f0:300*p,f1:250*p,dur:.35,vol:.13,bp:600,q:1.4,vib:8,vibF:5}); tone(c,t+.38,{type:'sawtooth',f0:240*p,f1:150*p,dur:.6,vol:.13,bp:500,q:1.4,vib:10,vibF:5}); } };
+ let VOICES=null; const voice=()=>{ try{ if(!window.speechSynthesis) return null; if(!VOICES||!VOICES.length) VOICES=speechSynthesis.getVoices(); const want=lang==='en'?/^en/i:/^uk/i; return (VOICES||[]).find(v=>want.test(v.lang))||null; }catch(_){ return null; } };
+ try{ if(window.speechSynthesis) speechSynthesis.onvoiceschanged=()=>{ VOICES=speechSynthesis.getVoices(); }; }catch(_){}
+ function vPlay(e,seed){ if(!sndOn()) return; const k=e.slice(2); const p=.85+((seed|0)%5)*.08; const c=ac(); if(c&&SY[k]) try{ SY[k](c,c.currentTime+.02,p); }catch(_){}
+  const v=voice(); if(v&&k!=='goat'&&k!=='laugh'){ try{ const u=new SpeechSynthesisUtterance(L(VO[k][1],VO[k][2])); u.voice=v; u.lang=v.lang; u.pitch=.7+((seed|0)%5)*.15; u.rate=1.05; u.volume=.9; setTimeout(()=>{ try{ speechSynthesis.speak(u); }catch(_){} },k==='trump'?250:120); }catch(_){} } }
+ window.__vo={isV,vText,vPlay};
  // ---------- emotes ----------
  let lay=null; const layer=()=>{ if(!lay||!lay.isConnected){ lay=document.createElement('div'); lay.id='emoL'; document.body.appendChild(lay); } return lay; };
- window.emoShow=function(el,e){ try{ const r=el.getBoundingClientRect(); const b=document.createElement('div'); b.className='emob'; b.textContent=e; b.style.left=(r.left+r.width/2)+'px'; b.style.top=(r.top-6)+'px'; layer().appendChild(b); setTimeout(()=>b.classList.add('out'),1900); setTimeout(()=>b.remove(),2400); }catch(_){} };
- window.emoBotPick=function(kind){ const P={win:['👑','🔥','💪','🎉','😹','😼','🐐','⚔️','🫡','🍺','🥟','🎻','😂'],lose:['💀','🤡','🙀','😿','🥶','😡','🛡️','😮','🐎']}; const A=P[kind]||Object.values(EMO).flat(); return A[Math.floor(Math.random()*A.length)]; };
+ window.emoShow=function(el,e){ try{ const r=el.getBoundingClientRect(); const vv=isV(e); const b=document.createElement('div'); b.className='emob'+(vv?' vo':''); b.textContent=vv?vText(e):e; if(vv){ let sd=0; try{ sd=Math.round(r.left/37)+Math.round(r.top/53); }catch(_){} vPlay(e,sd); } b.style.left=(r.left+r.width/2)+'px'; b.style.top=(r.top-6)+'px'; layer().appendChild(b); try{ const w=b.offsetWidth, hh=b.offsetHeight, W=innerWidth, x0=parseFloat(b.style.left), y0=parseFloat(b.style.top); const lo=x0-w/2, hi=x0+w/2; if(lo<6) b.style.left=(x0+6-lo)+'px'; else if(hi>W-6) b.style.left=(x0-(hi-W+6))+'px'; if(y0-hh<6) b.style.top=(hh+6)+'px'; }catch(_){} setTimeout(()=>b.classList.add('out'),vv?2600:1900); setTimeout(()=>b.remove(),vv?3100:2400); }catch(_){} };
+ window.emoBotPick=function(kind){ const P={win:['👑','🔥','💪','🎉','😹','😼','🐐','⚔️','🫡','🍺','🥟','🎻','😂'],lose:['💀','🤡','🙀','😿','🥶','😡','🛡️','😮','🐎']}; if(Math.random()<.22){ const V={win:['v:laugh','v:goat','v:trump','v:luck','v:bye'],lose:['v:wow','v:luck','v:fast','v:gg']}; const a=V[kind]||EMO.voice; return a[Math.floor(Math.random()*a.length)]; } const A=P[kind]||Object.values(EMO).flat().filter(x=>!isV(x)); return A[Math.floor(Math.random()*A.length)]; };
  window.emoBtn=function(cls,onPick){ const b=document.createElement('button'); b.type='button'; b.className=cls+' emobtn'; b.title=L('Емоджі','Emoji'); b.setAttribute('aria-label',b.title); b.textContent='😊';
   b.onclick=ev=>{ ev.stopPropagation(); let w=$('emoW'); if(w){ w.remove(); return; } w=document.createElement('div'); w.id='emoW';
-   myPacks().forEach(k=>{ const row=document.createElement('div'); row.className='emor'; EMO[k].forEach(e=>{ const x=document.createElement('button'); x.type='button'; x.textContent=e; x.onclick=()=>{ w.remove(); try{ onPick(e); }catch(_){} }; row.appendChild(x); }); w.appendChild(row); });
+   myPacks().forEach(k=>{ const row=document.createElement('div'); row.className='emor'; if(k==='voice') row.classList.add('vo'); EMO[k].forEach(e=>{ const x=document.createElement('button'); x.type='button'; x.textContent=isV(e)?vText(e):e; x.onclick=()=>{ w.remove(); try{ onPick(e); }catch(_){} }; row.appendChild(x); }); w.appendChild(row); });
    const more=document.createElement('button'); more.type='button'; more.className='emomore'; more.textContent=L('Більше емоджі в магазині','More emoji in the shop'); more.onclick=()=>{ w.remove(); openHub(document.getElementById('kzPg')?'kz':'tav','shop'); }; w.appendChild(more);
    document.body.appendChild(w); const r=b.getBoundingClientRect(); w.style.left=Math.max(8,Math.min(innerWidth-w.offsetWidth-8,r.left))+'px'; w.style.top=(r.bottom+8+w.offsetHeight>innerHeight?Math.max(8,r.top-8-w.offsetHeight):r.bottom+8)+'px';
    setTimeout(()=>{ const off=e=>{ if(!w.isConnected) return removeEventListener('pointerdown',off,true); if(!w.contains(e.target)&&e.target!==b){ w.remove(); removeEventListener('pointerdown',off,true); } }; addEventListener('pointerdown',off,true); },0); };
@@ -20306,7 +20341,7 @@ window.__kzSim=function(n,rounds,gh){ const keep=K; kzNewMatch(n); K.pl.forEach(
   if(c==='kzd'){ const g=window.__kzDeckSVG; if(g){ const a=el('span','cd b'); a.innerHTML=g(k,null,null); const b=el('span','cd'); b.innerHTML=g(k,'K','h'); const d=el('span','cd'); d.innerHTML=g(k,'A','s'); w.append(a,b,d); } }
   else if(c==='kzt'){ const f=el('span','felt'); f.dataset.tb=k; w.appendChild(f); }
   else if(c==='tvs'){ const a=el('span','av'); a.innerHTML=AVATARS[SK.K[k]]||''; w.appendChild(a); }
-  else if(c==='tve'){ w.appendChild(el('span','emos',EMO[k].join(' '))); }
+  else if(c==='tve'){ w.appendChild(el('span','emos',k==='voice'?'🔊 🐐 😂 🃏':EMO[k].join(' '))); if(k==='voice'){ w.style.cursor='pointer'; w.title=L('Послухати','Listen'); w.onclick=ev=>{ ev.stopPropagation(); const a=EMO.voice; vPlay(a[Math.floor(Math.random()*a.length)],Math.floor(Math.random()*5)); }; } }
   return w; }
  function hubShop(body,m){ const cats=m==='tav'?[['tvs',L('Скіни героїв','Hero skins')],['tve',L('Емоджі','Emoji')]]:[['kzd',L('Колоди','Decks')],['kzt',L('Столи','Tables')],['tve',L('Емоджі','Emoji')]];
   body.appendChild(el('p','mhnote',L('Монети спільні для всіх режимів. Скіни лише змінюють вигляд і не дають переваги.','Coins are shared across all modes. Skins only change the look and give no advantage.')));
