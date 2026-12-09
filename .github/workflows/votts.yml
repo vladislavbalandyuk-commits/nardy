@@ -1,0 +1,32 @@
+name: votts
+# Voice emotes for Kozel: speaks the phrases with ukrainian-tts (MIT, github.com/robinhad/ukrainian-tts) in its five voices,
+# trims and normalises them, pushes mp3 files to the "voraw" branch to copy into sfx/vo/.
+on: workflow_dispatch
+permissions: { contents: write }
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get -qq install -y ffmpeg >/dev/null 2>&1 || true
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q ukrainian-tts
+      - run: |
+          mkdir -p work out && cd work
+          cat > gen.py <<'EOF'
+          from ukrainian_tts.tts import TTS, Voices, Stress
+          import soundfile as sf
+          P = {'goat':'Ме-е-е-е!', 'laugh':'Ха-ха-ха-ха!', 'wow':'Оце так!', 'fast':'Давай швидше!', 'trump':'А козир є!', 'gg':'Добра гра!', 'luck':'Ну й везе ж!', 'bye':'Бувай, козле!'}
+          tts = TTS(device='cpu')
+          for v in Voices:
+              for k, t in P.items():
+                  with open(f'{k}_{v.name.lower()}.wav', mode='wb') as f:
+                      _, acc = tts.tts(t, v.value, Stress.Dictionary.value, f)
+                  print(v.name, k, acc)
+          EOF
+          python gen.py
+          for f in *.wav; do ffmpeg -loglevel error -y -i "$f" -af "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-1.5" -ac 1 -ar 32000 -b:a 56k "../out/${f%.wav}.mp3"; done
+          cd ../out && ls -la
+          git init -q && git checkout -qb voraw && git add . && git -c user.name=ci -c user.email=ci@x commit -qm "voice emotes (ukrainian-tts, MIT)" && git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" voraw
