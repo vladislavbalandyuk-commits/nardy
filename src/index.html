@@ -7985,6 +7985,71 @@ header .hdr-r>button,header .hdr-r>a{height:40px;min-height:40px;display:inline-
 .emor button>*{display:block;margin:0!important}
 .emor button img,.emor button svg{width:28px;height:28px}
 /*SK178CEND*/
+/*SK183C*//* ---- 0.183 Kozel rating ---- */
+.krb{--c:#a39b91;position:relative;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;flex:none;color:var(--c);background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--c) 22%,#221c18),#15110e);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 70%,transparent)}
+.krb svg{width:62%;height:62%}
+.krb i{position:absolute;right:-3px;bottom:-3px;min-width:15px;height:15px;border-radius:8px;background:var(--c);color:#15110e;font:800 9px/15px 'Unbounded',system-ui;font-style:normal;text-align:center;padding:0 3px}
+.krb.big{width:92px;height:92px}.krb.big i{min-width:28px;height:28px;border-radius:14px;font-size:13px;line-height:28px;right:-2px;bottom:-2px}
+/* setup chip */
+#kzPg .kzsetup .hrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#kzPg .kzrkchip{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;border:2px solid rgba(42,18,11,.2);background:#2a120b;color:#f3efe7;cursor:pointer;text-align:left;font:inherit}
+#kzPg .kzrkchip:hover{border-color:#e0896f}
+#kzPg .kzrkchip b{display:block;font:800 12px 'Unbounded',system-ui;white-space:nowrap}#kzPg .kzrkchip small{display:block;font:600 11px 'Onest',system-ui;color:#cfc6ba}
+#kzPg>.kzsetup.port .kzrkchip{padding:4px 10px 4px 4px}#kzPg>.kzsetup.port .kzrkchip .krb{width:30px;height:30px}
+/* round end */
+#kzPg .kzmodal .kzrk{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:16px;background:#2a120b;color:#f3efe7}
+#kzPg .kzmodal .kzrk.up{box-shadow:0 0 0 3px #e0896f,0 0 30px rgba(224,137,111,.4);animation:krUp .6s cubic-bezier(.3,1.4,.5,1)}
+@keyframes krUp{0%{transform:scale(.9)}100%{transform:none}}
+#kzPg .kzmodal .kzrk .krb{width:44px;height:44px}
+#kzPg .kzmodal .kzrk .tx{flex:1;min-width:0;text-align:left}
+#kzPg .kzmodal .kzrk .tx b{display:block;font:800 16px 'Unbounded',system-ui}
+#kzPg .kzmodal .kzrk .tx small{display:block;font:600 12px 'Onest',system-ui;color:#cfc6ba;margin-top:2px}
+#kzPg .kzmodal .kzrk .tx em{display:block;font:700 11px 'Onest',system-ui;font-style:normal;color:#e0896f;margin-top:3px}
+#kzPg .kzmodal .kzrk .kzbtn{height:38px;padding:0 14px;font-size:13px;flex:none}
+/* hub tab */
+#mhPg .krhero{--c:#a39b91;display:flex;align-items:center;gap:22px;padding:22px;border-radius:22px;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--c) 18%,transparent),transparent 60%),var(--k-s1);border:1px solid var(--k-ln);margin-bottom:12px}
+#mhPg .krhero .hx{flex:1;min-width:0}
+#mhPg .krhero small{font:700 12px 'Onest',system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--k-mu)}
+#mhPg .krhero h2{margin:4px 0 2px;font:800 clamp(24px,3.4vw,34px)/1.05 'Unbounded',system-ui;letter-spacing:-.02em;color:var(--k-tx)}
+#mhPg .krhero .pts{font:800 15px 'Unbounded',system-ui;color:var(--c)}
+#mhPg .krhero .bar{height:8px;border-radius:5px;background:rgba(243,239,231,.08);margin:12px 0 6px;overflow:hidden}
+#mhPg .krhero .bar i{display:block;height:100%;border-radius:5px;background:var(--c)}
+#mhPg .krhero .nx{margin:0;font-size:13px;color:var(--k-mu)}
+#mhPg .krstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+#mhPg .krstats .s{padding:14px 10px;border-radius:16px;background:var(--k-s1);border:1px solid var(--k-ln);text-align:center}
+#mhPg .krstats .s b{display:block;font:800 22px 'Unbounded',system-ui;color:var(--k-tx)}
+#mhPg .krstats .s small{display:block;font-size:12px;color:var(--k-mu);margin-top:4px}
+#mhPg .krstats .s.goat b{color:#e0896f}
+#mhPg .krform{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+#mhPg .krform .l{font-size:13px;color:var(--k-mu);margin-right:6px}
+#mhPg .krform i{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;font:800 12px 'Unbounded',system-ui;font-style:normal}
+#mhPg .krform .fW{background:rgba(93,202,165,.18);color:#5DCAA5}#mhPg .krform .fM{background:rgba(243,239,231,.08);color:var(--k-mu)}#mhPg .krform .fG{background:rgba(224,137,111,.16);font-size:14px}
+#mhPg .krhow h3,#mhPg .krlb h3{font:800 15px 'Unbounded',system-ui;margin:6px 0 10px;color:var(--k-tx)}
+#mhPg .krhow .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-bottom:18px}
+#mhPg .krhow .it{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--k-s1);border:1px solid var(--k-ln)}
+#mhPg .krhow .it .v{grid-row:1/3;min-width:54px;text-align:center;font:800 15px 'Unbounded',system-ui;color:#5DCAA5}
+#mhPg .krhow .it:last-child .v{color:#e0896f}
+#mhPg .krhow .it span{font-weight:700;font-size:14px;color:var(--k-tx)}#mhPg .krhow .it small{font-size:12px;color:var(--k-mu)}
+#mhPg .krtiers{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:12px;scrollbar-width:thin}
+#mhPg .krtiers .t{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:104px;padding:14px 6px;border-radius:16px;background:var(--k-s1);border:1px solid var(--k-ln);text-align:center;opacity:.55}
+#mhPg .krtiers .t.done{opacity:.85}#mhPg .krtiers .t.on{opacity:1;border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
+#mhPg .krtiers .t b{font:700 12px 'Onest',system-ui;color:var(--k-tx);line-height:1.2}#mhPg .krtiers .t small{font-size:11px;color:var(--k-mu)}
+#mhPg .krlb .rows{display:flex;flex-direction:column;gap:6px}
+#mhPg .krlb .kr{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--k-s1);border:1px solid var(--k-ln)}
+#mhPg .krlb .kr.me{border-color:#e0896f;background:linear-gradient(90deg,rgba(224,137,111,.14),var(--k-s1))}
+#mhPg .krlb .kr .pl{width:28px;text-align:center;font:800 14px 'Unbounded',system-ui;color:var(--k-mu)}
+#mhPg .krlb .kr.p1 .pl{color:#f3efe7}#mhPg .krlb .kr.p1{background:linear-gradient(90deg,rgba(243,239,231,.1),var(--k-s1))}
+#mhPg .krlb .kr.p2 .pl,#mhPg .krlb .kr.p3 .pl{color:#e0896f}
+#mhPg .krlb .kr .nm{flex:1;min-width:0}
+#mhPg .krlb .kr .nm b{display:block;font-weight:700;font-size:14px;color:var(--k-tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mhPg .krlb .kr .nm small{display:block;font-size:12px;color:var(--k-mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mhPg .krlb .kr .v{min-width:48px;text-align:right;font:800 15px 'Unbounded',system-ui;color:var(--k-tx)}
+#mhPg .krlb .gap{text-align:center;color:var(--k-mu)}
+#mhPg .krnote{color:var(--k-mu);font-size:13px;margin:6px 2px}
+#mhPg .krlb .kzbtn.go{align-self:flex-start;height:46px;padding:0 22px;border-radius:999px;border:0;background:#f3efe7;color:#15110e;font:800 14px 'Unbounded',system-ui;cursor:pointer}
+@media (max-width:640px){ #mhPg .krhero{gap:14px;padding:16px} #mhPg .krhero .krb.big{width:68px;height:68px} #mhPg .krstats{grid-template-columns:repeat(2,minmax(0,1fr))} #mhPg .krlb .kr{gap:8px;padding:9px 10px} #mhPg .krlb .kr .krb{display:none} }
+#mhPg .krhero .bar{display:block;width:100%;max-width:440px;flex:none}
+/*SK183CEND*/
 </style>
 </head>
 <body>
@@ -11405,7 +11470,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.182.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.183.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13667,6 +13732,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.183.0',d:'09.12.2026',uk:['Рейтинг у Козлі — «Слава корчми»: вісім рангів від Козеняти до Гетьмана корчми, ранг не згорає','Слава за перемогу, серію перемог, сухий матч; за перемогу за столом з друзями — ×1.5','Нова вкладка «Рейтинг» у Козлі: твій ранг, останні матчі, скільки разів був козлом і таблиця корчми'],en:['Kozel rating — Tavern glory: eight ranks from Kid to Hetman of the tavern, and you never lose a rank','Glory for a win, a win streak, a clean match; a win at the friends table gives ×1.5','A new Rating tab in Kozel: your rank, last matches, how many times you were the goat and the tavern table']},
 {v:'0.182.0',d:'09.12.2026',uk:['Козел з друзями: гравці з пошуку тепер грають на рівні майстрів — обіграти їх дуже важко, тож тримайтеся з другом разом'],en:['Kozel with friends: players from the search now play at master level — they are very hard to beat, so stick together with your friend']},
 {v:'0.181.0',d:'09.12.2026',uk:['Козел: прибрали «скоро» біля «З друзями». Вибір «З ботами / З друзями» тепер — дві зрозумілі картки з підписом','На телефоні Козел став більшим і зручнішим: великі кнопки й підказки, екран вибору гри на весь екран, суперники не залазять під верхню панель і за край, колода не обрізається','Стіл з друзями на телефоні: панель більше не вилазить за екран, кнопка «Копіювати» видна повністю','Підказка тепер пише «перебив», коли карта на столі вже перебита'],en:['Kozel: removed “soon” next to Friends. Bots / Friends is now two clear cards with a subtitle','On phones Kozel is bigger and easier to use: large buttons and hints, a full-screen setup, opponents no longer hide under the top bar or past the edge, the deck isn’t cut off','Friends table on phones: the panel no longer spills off the screen, Copy is fully visible','The hint now says “beat” when the card on the table has already been beaten']},
 {v:'0.180.0',d:'09.12.2026',uk:['Козел з друзями: «З друзями» відкриває твій стіл у корчмі — кидай другові посилання або клич друзів онлайн','На чотирьох друг сідає навпроти — ви в парі. Вільні місця заповнюються після пошуку гравців (10–15 секунд)','Якщо друг вийде посеред гри, його карти візьме бот, і партія продовжиться'],en:['Kozel with friends: «Friends» opens your table in the tavern — send a friend the link or invite friends who are online','With four players your friend sits opposite — you’re a pair. Free seats fill after a player search (10–15 seconds)','If a friend leaves mid-game, a bot takes their cards and the game goes on'],ru:['Козёл с друзьями: «С друзьями» открывает твой стол в корчме — кинь другу ссылку или позови друзей онлайн','На четверых друг садится напротив — вы в паре. Свободные места заполняются после поиска игроков (10–15 секунд)','Если друг выйдет посреди игры, его карты возьмёт бот']},
@@ -19667,7 +19733,7 @@ function tilt(c){ if(matchMedia('(hover:none)').matches) return; c.addEventListe
 
 // ---------- setup ----------
 function paintSetup(st){ const L=LAY; const w=el('kzsetup'+(L.port?' port':'')); const a=el('col'); const b=el('col r');
- a.append(sH('h1',null,T('title')), sH('p','lead',T('intro')), sH('h3',null,T('players')));
+ const hr=el('hrow'); hr.append(sH('h1',null,T('title'))); try{ if(window.__kzRankChip) hr.append(window.__kzRankChip()); }catch(e){} a.append(hr, sH('p','lead',T('intro')), sH('h3',null,T('players')));
  const np=el('np'); [2,3,4].forEach(n=>{ const o=sH('button','kzopt'+(K.n===n?' on':'')); o.type='button'; const seats=el('seats s'+n); for(let i=0;i<n;i++){ const d=sH('i'); if(n===4&&i%2===0) d.className='m'; seats.appendChild(d); } o.append(seats, sH('b',null,String(n)), sH('small',null,T('p'+n))); o.onclick=()=>{ K.n=n; kzNewMatch(n); K.n=n; paint(); }; np.appendChild(o); }); a.appendChild(np);
  a.append(sH('h3',null,T('with'))); const wf=el('kzwith'); const b1=sH('button','kzchip on'); b1.type='button'; b1.append(sH('b',null,T('bots')),sH('small',null,T('botsS'))); const b2=sH('button','kzchip'); b2.type='button'; b2.append(sH('b',null,T('friends')),sH('small',null,T('friendsS'))); b2.onclick=()=>{ try{ vib('tap'); }catch(e){} netHost(); }; wf.append(b1,b2); a.appendChild(wf);
  const go=sH('button','kzbtn go big',T('go')); go.type='button'; go.onclick=startMatch; a.appendChild(go);
@@ -19702,7 +19768,7 @@ function paintRoundEnd(st){ const R=K.rres; const ov=el('kzmodal'); const bx=el(
  if(R.stop) bx.append(sH('p','sub',T('stopBy',{p:pName(R.stop.p),w:T(R.stop.why)}))); if(R.eggs) bx.append(sH('p','sub eggs',T('eggs')));
  const tb=el('tbl'); const hd=el('row hd'); hd.append(sH('span'),sH('span',null,T('rWin')),sH('span',null,T('rPen')),sH('span',null,T('rTot'))); tb.appendChild(hd);
  R.res.forEach(r=>{ const row=el('row'+(r.s===side(0)?' me':'')+(r.tot>=12?' lost':'')); const nm=el('nm'); sideOf(r.s).forEach(p=>nm.appendChild(avEl(p,26))); nm.append(sH('b',null,K.team?(r.s===side(0)?T('sideUs'):T('sideThem')):pName(r.s)));
-  row.append(nm, sH('span',null,String(r.pts)), sH('span','add'+(r.add?'':' z'),r.add?'+'+r.add:'0'), sH('span','tot',r.tot+' / 12')); tb.appendChild(row); }); bx.appendChild(tb);
+  row.append(nm, sH('span',null,String(r.pts)), sH('span','add'+(r.add?'':' z'),r.add?'+'+r.add:'0'), sH('span','tot',r.tot+' / 12')); tb.appendChild(row); }); bx.appendChild(tb); try{ if(K.over&&window.__kzRkRow){ const rk=window.__kzRkRow(); if(rk) bx.appendChild(rk); } }catch(e){}
  const ac=el('acts'); if(K.remote){ ac.appendChild(sH('p','sub',isEn()?'The host starts the next round.':'Наступний раунд почне господар столу.')); bx.appendChild(ac); ov.appendChild(bx); st.appendChild(ov); return; } if(K.over){ const a=sH('button','kzbtn go',T('again')); a.type='button'; a.onclick=()=>{ if(NET&&NET.role==='host'){ netRestart(); return; } const n=K.n; kzNewMatch(n); K.start=Date.now(); kzDeal(); paint(); runDeal(); }; const e=sH('button','kzbtn',T('exit')); e.type='button'; e.onclick=closeKozel; ac.append(e,a); }
  else { const a=sH('button','kzbtn go',T('next')); a.type='button'; a.onclick=()=>{ kzDeal(); paint(); runDeal(); }; ac.append(a); }
  bx.appendChild(ac); ov.appendChild(bx); st.appendChild(ov); }
@@ -20167,7 +20233,7 @@ window.__kzSim=function(n,rounds,gh){ const keep=K; kzNewMatch(n); K.pl.forEach(
    if(d.over){ const lost=d.pen.map((v,i)=>v>=12?i:-1).filter(i=>i>=0); const meLost=lost.includes(d.me); const best=Math.min(...d.pen); const won=!meLost&&d.pen[d.me]===best;
     qAdd('kz','match',1); if(won){ qAdd('kz','win',1); aAdd('kz','first',1); if(d.team){ qAdd('kz','team',1); aAdd('kz','team',1); } }
     let st=store.get('a171kzSt',0); st=meLost?0:st+1; store.set('a171kzSt',st); aAdd('kz','streak5',st,true);
-    srvCall('kz',{op:'end',res:meLost?'goat':won?'win':'mid',n:d.n}).then(x=>{ const g=x&&x.ok?x.got:(!coinsOnline()?(meLost?0:won?150:75):0); if(!coinsOnline()&&g) store.set('coins',coinsNow()+g); if(g){ try{ coinsPaint(); coinFly(g); }catch(e){} toast('🪙 +'+g); } }); } } };
+    const rres=meLost?'goat':won?'win':'mid', rclean=won&&d.pen[d.me]===0, rfr=!!(window.__kzNet&&window.__kzNet()); srvCall('kz',{op:'end',res:rres,n:d.n,clean:rclean,fr:rfr}).then(x=>{ try{ window.__kzRkGot&&__kzRkGot(x,{res:rres,n:d.n,clean:rclean,fr:rfr,start:d.start}); }catch(e){} const g=x&&x.ok?x.got:(!coinsOnline()?(meLost?0:won?150:75):0); if(!coinsOnline()&&g) store.set('coins',coinsNow()+g); if(g){ try{ coinsPaint(); coinFly(g); }catch(e){} toast('🪙 +'+g); } }); } } };
  // beats by me
  setInterval(()=>{ try{ const K=window.__kz&&window.__kz(); if(!K||!K.trick) return; const n=K.trick.plays.filter(x=>x.p===0&&x.kind==='beat').length; const id=K.trick.plays[0].id; if(n&&kzRound.id===id&&n>kzRound.n){ qAdd('kz','beats',n-kzRound.n); } if(kzRound.id!==id||n>kzRound.n){ kzRound={id,n}; } }catch(e){} },400);
  // a Kozel game started → tell the server (for the coin check)
@@ -20192,10 +20258,10 @@ window.__kzSim=function(n,rounds,gh){ const keep=K; kzNewMatch(n); K.pl.forEach(
   const top=el('div','mhtop'); const bk=el('button','mhb','‹'); bk.type='button'; bk.setAttribute('aria-label',L('Назад','Back')); bk.onclick=closeHub; const co=el('div','mhc'); co.innerHTML='<i class="coin"></i><b></b>'; co.querySelector('b').textContent=coinsNow().toLocaleString('uk-UA'); top.append(bk,el('b','mht',tav?L('Таверна','Tavern'):L('Козел','Kozel')),co); pg.appendChild(top);
   const hero=el('div','mhhero'); hero.style.backgroundImage=`url("tb/${tav?'tavern':'kozel'}.webp")`; const hx=el('div','mhhx'); hx.append(el('h1',null,tav?L('Таверна','Tavern'):L('Козел','Kozel')), el('p',null,tav?L('Збирай загін героїв, перемагай сімох суперників','Build a band of heroes and beat seven rivals'):L('Могилівська карткова гра на 2–4 гравці','A card game from Mohyliv for 2–4 players')));
   const play=el('button','mhplay',L('Грати','Play')); play.type='button'; play.onclick=()=>{ if(tav){ try{ openTavern(); }catch(e){} } else { try{ window.openKozel(); }catch(e){} } }; hx.appendChild(play); hero.appendChild(hx); pg.appendChild(hero);
-  const tabs=el('div','mhtabs'); const T=[['quests',L('Завдання','Quests'),qReady(m)],['ach',L('Досягнення','Achievements'),aReady(m)],['shop',L('Магазин','Shop'),0],['how',L('Як грати','How to play'),0]].concat(tav?[['prog',L('Мій прогрес','My progress'),0]]:[]);
+  const tabs=el('div','mhtabs'); const T=[['quests',L('Завдання','Quests'),qReady(m)]].concat(tav?[]:[['rank',L('Рейтинг','Rating'),0]]).concat([['ach',L('Досягнення','Achievements'),aReady(m)],['shop',L('Магазин','Shop'),0],['how',L('Як грати','How to play'),0]]).concat(tav?[['prog',L('Мій прогрес','My progress'),0]]:[]);
   T.forEach(([k,l,n])=>{ const b=el('button',k===HUB.tab?'on':'',l); b.type='button'; if(n) b.appendChild(el('i','dot',String(n))); b.onclick=()=>{ if(k==='prog'){ hubProg(); return; } HUB.tab=k; hubPaint(); }; tabs.appendChild(b); }); pg.appendChild(tabs);
   const body=el('div','mhbody'); pg.appendChild(body);
-  ({quests:hubQuests,ach:hubAch,shop:hubShop,how:hubHow}[HUB.tab]||hubQuests)(body,m); pg.scrollTop=sc; }
+  ({quests:hubQuests,ach:hubAch,shop:hubShop,how:hubHow,rank:(b,mm)=>{ try{ window.__kzRankTab(b,mm); }catch(e){ console.warn(e); } }}[HUB.tab]||hubQuests)(body,m); pg.scrollTop=sc; }
  function hubQuests(body,m){ const q=qState(m); body.appendChild(el('p','mhnote',L('Три завдання на день, оновлюються опівночі за Києвом. За кожне — 150 монет.','Three quests a day, refreshed at midnight Kyiv time. 150 coins each.')));
   q.ks.forEach((k,i)=>{ const d=QD[m][k], p=Math.min(q.p[k]||0,d[0]), ok=p>=d[0]; const c=el('div','mhq'+(ok?' ok':'')+(q.c[k]?' got':'')); const tx=el('div','tx'); tx.append(el('b',null,L(d[1],d[2]))); const bar=el('div','bar'); const f=el('i'); f.style.width=(p/d[0]*100)+'%'; bar.appendChild(f); tx.append(bar, el('small',null,p+' / '+d[0]));
    const btn=el('button','mhclaim',q.c[k]?L('Отримано','Claimed'):ok?L('Забрати 150','Claim 150'):'150'); btn.type='button'; btn.disabled=!ok||!!q.c[k]; btn.onclick=async()=>{ btn.disabled=true; if(await claim(m,'q3','q'+i,150)){ const s=qState(m); s.c[k]=1; store.set('q171'+m,s); hubPaint(true); } else btn.disabled=false; };
@@ -20233,7 +20299,7 @@ window.__kzSim=function(n,rounds,gh){ const keep=K; kzNewMatch(n); K.pl.forEach(
  /* the old «Нарди / Таверна / Козел» row is replaced by the game tabs of 0.175 */
  // quieter tavern background: softer fire, almost no crowd
  try{ CP_AMB[120]=[['fire',.22],['cafe',.06]]; CP_AMB[121]=[['hall',.14],['fire',.1]]; CP_AMB[122]=[['hall',.18]]; }catch(e){}
- window.__q171={qState:m=>qState(m),QD,AD,aState:m=>aState(m),claim:(m,k,i,n)=>claim(m,k,i,n),shopIn:(b,m)=>hubShop(b,m)};
+ window.__q171={qState:m=>qState(m),QD,AD,aState:m=>aState(m),claim:(m,k,i,n)=>claim(m,k,i,n),shopIn:(b,m)=>hubShop(b,m),srv:(a,b)=>srvCall(a,b),online:()=>coinsOnline()};
 })();
 /*SK171JEND*/
 /*SK171T*//* 0.171.0 Tavern: new units, spells and a hero */
@@ -20474,6 +20540,67 @@ function build(){ const home=$('hsHome'); if(!home) return; const st=home.queryS
 setInterval(()=>{ try{ build(); }catch(e){} },400);
 })();
 /*SK177JEND*/
+/*SK183J*/// ---- 0.183: Kozel rating «Слава корчми» ----
+(function(){
+ const L=(u,e)=>lang==='en'?e:u;
+ const TIERS=[[0,'Козеня','Kid'],[100,'Козлик','Young goat'],[250,'Цап','Billy goat'],[450,'Старий цап','Old billy'],[700,'Ватажок','Ringleader'],[1000,'Отаман','Ataman'],[1400,'Пан корчми','Lord of the tavern'],[1900,'Гетьман корчми','Hetman of the tavern']];
+ const COL=['#a39b91','#c9b79c','#8fbf9f','#5DCAA5','#7fb2e5','#b49cf0','#e0896f','#f3efe7'];
+ const tierI=r=>{ let i=0; TIERS.forEach((t,k)=>{ if(r>=t[0]) i=k; }); return i; };
+ const tierName=i=>L(TIERS[i][1],TIERS[i][2]);
+ // same formula as the server (supabase/functions/game kzRate) — used when playing offline / as a guest
+ function rate(R0,res,n,clean,fr){ const R=Object.assign({r:0,g:0,w:0,goat:0,st:0,bs:0,pk:0,h:''},R0||{}); const old=R.r|0; let d=0;
+  if(res==='win'){ d=(n===3?26:22)+Math.min(15,(R.st|0)*5)+(clean?10:0); if(fr) d=Math.round(d*1.5); R.w++; R.st++; R.bs=Math.max(R.bs|0,R.st); }
+  else if(res==='mid'){ d=6; R.st=0; } else { d=-(n===3?14:12); R.goat++; R.st=0; }
+  R.r=Math.max(TIERS[tierI(old)][0],old+d); R.g++; R.pk=Math.max(R.pk|0,R.r); R.h=(String(R.h||'')+(res==='win'?'W':res==='mid'?'M':'G')).slice(-10); return {R,d:R.r-old}; }
+ const mine=()=>{ const q=window.__q171; const on=q&&q.online&&q.online(); const R=on?((profile&&profile.ach&&profile.ach.kzR)||store.get('kzRsrv',null)):store.get('kzR',null); return R||{r:0,g:0,w:0,goat:0,st:0,bs:0,pk:0,h:''}; };
+ const el=(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; };
+ function badge(r,big){ const i=tierI(r); const b=el('span','krb'+(big?' big':'')); b.style.setProperty('--c',COL[i]);
+  b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 27c-1-8 0-15 6-19M23 27c1-8 0-15-6-19" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M15 8c-3-2-7-2-9 0M17 8c3-2 7-2 9 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><i>'+(i+1)+'</i>'; return b; }
+ window.__kzTier={tierI,tierName,badge,mine};
+
+ // a finished match → apply the rating (from the server when signed in, locally otherwise)
+ window.__kzRkGot=function(x,o){ const before=mine(); let R, d;
+  if(x&&x.ok&&x.kzR){ R=x.kzR; d=x.d|0; try{ profile.ach=Object.assign({},profile.ach||{},{kzR:R}); }catch(e){} store.set('kzRsrv',R); }
+  else if(x&&x.ok){ R=before; d=0; }
+  else { const z=rate(store.get('kzR',null),o.res,o.n,o.clean,o.fr); R=z.R; d=z.d; store.set('kzR',R); }
+  const up=tierI(R.r)>tierI(before.r|0);
+  window.__kzRk={start:o.start,R,d,up,res:o.res,clean:o.clean,fr:o.fr,streak:R.st|0};
+  if(up) setTimeout(()=>{ try{ toast(L('Новий ранг: ','New rank: ')+tierName(tierI(R.r))); sfx&&sfx('win'); }catch(e){} },900);
+  inject(); };
+ function rkRow(){ const k=window.__kzRk; const K=window.__kz&&window.__kz(); if(!k||!K||k.start!==K.start) return null; const w=el('div','kzrk'+(k.up?' up':''));
+  const i=tierI(k.R.r); w.append(badge(k.R.r)); const tx=el('div','tx'); tx.append(el('b',null,(k.d>0?'+':k.d<0?'−':'±')+Math.abs(k.d)+' '+L('слави','glory')), el('small',null,(k.up?L('Новий ранг · ','New rank · '):'')+tierName(i)+' · '+k.R.r));
+  const tags=[]; if(k.res==='win'&&k.streak>1) tags.push(L('серія ×','streak ×')+k.streak); if(k.clean) tags.push(L('сухий матч','clean match')); if(k.fr&&k.res==='win') tags.push(L('стіл з друзями ×1.5','friends table ×1.5')); if(k.res==='goat'&&k.d===0) tags.push(L('ранг не згорає','rank protected'));
+  if(tags.length) tx.append(el('em',null,tags.join(' · '))); w.append(tx); const b=el('button','kzbtn',L('Рейтинг','Rating')); b.type='button'; b.onclick=()=>{ try{ closeKozel(); }catch(e){} setTimeout(()=>{ try{ openHub('kz','rank'); }catch(e){} },60); }; w.append(b); return w; }
+ window.__kzRkRow=rkRow;
+ function inject(){ const bx=document.querySelector('#kzPg .kzmodal .box'); if(!bx||bx.querySelector('.kzrk')) return; const r=rkRow(); if(!r) return; const tb=bx.querySelector('.tbl'); if(tb) tb.after(r); else bx.append(r); }
+ setInterval(inject,500);
+
+ // chip on the Kozel setup screen
+ window.__kzRankChip=function(){ const R=mine(); const c=el('button','kzrkchip'); c.type='button'; c.append(badge(R.r|0)); const t=el('span'); t.append(el('b',null,tierName(tierI(R.r|0))), el('small',null,(R.r|0)+' '+L('слави','glory'))); c.append(t); c.onclick=()=>{ try{ closeKozel(); }catch(e){} setTimeout(()=>{ try{ openHub('kz','rank'); }catch(e){} },60); }; return c; };
+
+ // hub tab
+ let TOP=null, TOPAT=0;
+ window.__kzRankTab=function(body){ const R=mine(); const r=R.r|0, i=tierI(r); const nx=TIERS[i+1];
+  const hero=el('div','krhero'); hero.style.setProperty('--c',COL[i]); hero.append(badge(r,true)); const hx=el('div','hx'); hx.append(el('small',null,L('Слава корчми','Tavern glory')), el('h2',null,tierName(i)), el('b','pts',r+' '+L('слави','glory')));
+  const bar=el('div','bar'); const f=el('i'); const lo=TIERS[i][0]; f.style.width=(nx?Math.round((r-lo)/(nx[0]-lo)*100):100)+'%'; bar.appendChild(f); hx.append(bar, el('p','nx',nx?L('Ще '+(nx[0]-r)+' до «'+nx[1]+'»','Another '+(nx[0]-r)+' to “'+nx[2]+'”'):L('Найвищий ранг. Ти — легенда корчми','Top rank. You are a tavern legend')));
+  hero.append(hx); body.append(hero);
+  const st=el('div','krstats'); [[R.g|0,L('матчів','matches')],[R.w|0,L('перемог','wins')],[R.bs|0,L('найкраща серія','best streak')],[R.goat|0,L('разів козлом','times the goat')]].forEach(([v,l],k)=>{ const c=el('div','s'+(k===3?' goat':'')); c.append(el('b',null,String(v)), el('small',null,l)); st.append(c); }); body.append(st);
+  if(R.h){ const fm=el('div','krform'); fm.append(el('span','l',L('Останні матчі','Last matches'))); [...R.h].forEach(ch=>{ const s=el('i','f'+ch,ch==='W'?L('П','W'):ch==='M'?'·':'🐐'); s.title=ch==='W'?L('перемога','win'):ch==='M'?L('без програшу','no loss'):L('козел','goat'); fm.append(s); }); body.append(fm); }
+  const how=el('div','krhow'); how.append(el('h3',null,L('Як заробляти славу','How to earn glory'))); const g=el('div','g');
+  [[L('Перемога','Win'),'+22',L('на трьох — +26','three players — +26')],[L('Серія перемог','Win streak'),L('до +15','up to +15'),L('+5 за кожну попередню перемогу','+5 for each previous win')],[L('Сухий матч','Clean match'),'+10',L('виграти без жодного штрафу','win with zero penalties')],[L('Стіл з друзями','Friends table'),'×1.5',L('за перемогу над сильними гравцями з пошуку','for beating the strong players from the search')],[L('Без програшу','No loss'),'+6',L('на трьох, коли козел — хтось інший','three players, someone else is the goat')],[L('Ти козел','You’re the goat'),'−12',L('але ранг не згорає: нижче його порогу не впадеш','but your rank is safe: you never drop below its threshold')]].forEach(([a,b,c])=>{ const x=el('div','it'); x.append(el('b','v',b), el('span',null,a), el('small',null,c)); g.append(x); }); how.append(g); body.append(how);
+  const ranks=el('div','krtiers'); TIERS.forEach((t,k)=>{ const x=el('div','t'+(k===i?' on':k<i?' done':'')); x.style.setProperty('--c',COL[k]); x.append(badge(t[0]), el('b',null,L(t[1],t[2])), el('small',null,String(t[0]))); ranks.append(x); }); body.append(ranks);
+  const lb=el('div','krlb'); lb.append(el('h3',null,L('Таблиця корчми','Tavern table'))); const box=el('div','rows'); lb.append(box); body.append(lb);
+  const q=window.__q171; const on=q&&q.online&&q.online();
+  if(!on){ box.append(el('p','krnote',L('Таблиця — для гравців з акаунтом. Увійди, і твоя слава піде в загальний залік (зіграна тут слава лишиться на цьому пристрої).','The table is for players with an account. Log in and your glory counts in the standings (glory earned here stays on this device).'))); const b=el('button','kzbtn go',L('Увійти','Log in')); b.type='button'; b.onclick=()=>{ try{ openProfile(); }catch(e){} }; box.append(b); return; }
+  const paintTop=d=>{ box.innerHTML=''; if(!d||!d.top){ box.append(el('p','krnote',L('Не вдалося завантажити таблицю. Спробуй пізніше.','Couldn’t load the table. Try again later.'))); return; }
+   if(!d.top.length){ box.append(el('p','krnote',L('Поки що порожньо — зіграй матч і стань першим у таблиці.','Empty so far — play a match and be the first in the table.'))); return; }
+   const meId=(typeof uid!=='undefined')?uid:null;
+   const row=(x,pl)=>{ const r=el('div','kr'+(x.id===meId?' me':'')+(pl<=3?' p'+pl:'')); r.append(el('span','pl',String(pl))); const a=el('span','kzav'); a.style.setProperty('--s','34px'); try{ avatarInto(a,x.av,x.n); }catch(e){} r.append(a); const nm=el('div','nm'); nm.append(el('b',null,x.id===meId?L('Ти','You'):(x.n||L('Гравець','Player'))), el('small',null,tierName(tierI(x.r))+' · '+x.w+' '+L('перем.','wins')+(x.goat?' · 🐐 '+x.goat:''))); r.append(nm, badge(x.r), el('b','v',String(x.r))); return r; };
+   d.top.forEach((x,k)=>box.append(row(x,k+1))); if(d.me&&d.me.place>d.top.length){ box.append(el('div','gap','…')); box.append(row(d.me,d.me.place)); }
+   box.append(el('p','krnote',L('Гравців у таблиці: ','Players in the table: ')+d.total)); };
+  if(TOP&&Date.now()-TOPAT<60e3) paintTop(TOP); else { box.append(el('p','krnote',L('Завантажуємо…','Loading…'))); q.srv('kz',{op:'top'}).then(d=>{ if(d&&d.top){ TOP=d; TOPAT=Date.now(); if(d.kzR){ try{ profile.ach=Object.assign({},profile.ach||{},{kzR:d.kzR}); }catch(e){} store.set('kzRsrv',d.kzR); } } if(box.isConnected) paintTop(d); }); } };
+})();
+/*SK183JEND*/
 </script>
 </body>
 </html>

@@ -322,6 +322,15 @@ const CAMP_MINI: any[] = [null,
   { name: 'Учень Майстра', av: 'n10', board: () => RACE(EVEN, EVEN), t: 10, noise: 0, lvl: 3 },
   { name: 'Права рука Влада', av: 'm7', board: () => BLOCK(4), t: 20, noise: 0, lvl: 3 }];
 const TAV_ACH: any = { first: 300, top10: 500, gold5: 600, t6: 300, magic: 700, sp15: 500, tr3: 500, heroes5: 1000 };
+// Kozel rating «Слава корчми» (0.183): points for a finished match; the rank never drops below its floor
+const KZ_TIERS = [0, 100, 250, 450, 700, 1000, 1400, 1900];
+function kzFloor(r: number) { let f = 0; for (const t of KZ_TIERS) if (r >= t) f = t; return f; }
+function kzRate(R0: any, res: string, n: number, clean: boolean, fr: boolean) { const R = { r: 0, g: 0, w: 0, goat: 0, st: 0, bs: 0, pk: 0, h: '', ...(R0 || {}) }; const old = R.r | 0; let d = 0;
+  if (res === 'win') { d = (n === 3 ? 26 : 22) + Math.min(15, (R.st | 0) * 5) + (clean ? 10 : 0); if (fr) d = Math.round(d * 1.5); R.w++; R.st++; R.bs = Math.max(R.bs | 0, R.st); }
+  else if (res === 'mid') { d = 6; R.st = 0; }
+  else { d = -(n === 3 ? 14 : 12); R.goat++; R.st = 0; }
+  R.r = Math.max(kzFloor(old), old + d); R.g++; R.pk = Math.max(R.pk | 0, R.r); R.h = (String(R.h || '') + (res === 'win' ? 'W' : res === 'mid' ? 'M' : 'G')).slice(-10); R.at = Date.now();
+  return { R, d: R.r - old }; }
 const KZ_ACH: any = { first: 300, letter: 500, stop: 300, eggs: 400, clean5: 500, team: 400, streak5: 800, big40: 600 };
 const SHOP_OPEN = Date.UTC(2026, 10, 7, 10, 0);   // accounts made before the shop opened get 3000 coins once, for the skins that became paid
 // ---- daily gift (7-day streak) and quests of the day; quest progress is counted on the server in rate() ----
@@ -922,7 +931,11 @@ const handle = async (req: Request): Promise<Response> => {
       if (op === 'start') { A.kz = { at: Date.now(), st: 'on' }; await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true }); }
       if (op === 'end') { const T = A.kz; if (!T || T.st !== 'on') return json({ error: 'no_run' }, 400); const res = String(args?.res || 'goat'); let n = KZ_PAY[res] | 0; if (Date.now() - T.at < 120e3) n = 0;
         const td = A.kzDay && A.kzDay.d === day ? A.kzDay : { d: day, n: 0 }; n = Math.max(0, Math.min(n, KZ_CAP - td.n)); td.n += n; A.kzDay = td; A.coins = (A.coins ?? COIN_START) + n; A.kz = { ...T, st: 'done' };
-        await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, coins: A.coins, got: n }); }
+        let rk: any = null; if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) { const np = Math.max(2, Math.min(4, Number(args?.n) | 0)); rk = kzRate(A.kzR, res, np, !!args?.clean && res === 'win', !!args?.fr); A.kzR = rk.R; }
+        await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, coins: A.coins, got: n, kzR: A.kzR || null, d: rk ? rk.d : 0 }); }
+      if (op === 'top') { const { data: rows } = await db.from('profiles').select('id,name,av,kzR:ach->kzR').not('ach->kzR', 'is', null).limit(3000);
+        const L = (rows || []).filter((x: any) => x.kzR && (x.kzR.g | 0) > 0).map((x: any) => ({ id: x.id, n: x.name || '', av: x.av || '', r: x.kzR.r | 0, w: x.kzR.w | 0, g: x.kzR.g | 0, goat: x.kzR.goat | 0, h: String(x.kzR.h || '') })).sort((a: any, b: any) => b.r - a.r || b.w - a.w || a.g - b.g);
+        const i = L.findIndex((x: any) => x.id === user.id); return json({ ok: true, top: L.slice(0, 50), me: i >= 0 ? { place: i + 1, ...L[i] } : null, total: L.length, kzR: A.kzR || null }); }
       if (op === 'reward') { const kind = String(args?.kind || ''), key = String(args?.key || '').replace(/[^a-z0-9]/g, '').slice(0, 12);
         if (kind === 'q3') { const i = ['q0', 'q1', 'q2'].indexOf(key); if (i < 0) return json({ error: 'key' }, 400); const Q = A.kzQ3 && A.kzQ3.d === day ? A.kzQ3 : { d: day, got: [] }; if (Q.got.includes(i)) return json({ error: 'done' }, 400); Q.got = [...Q.got, i]; A.kzQ3 = Q; A.coins = (A.coins ?? COIN_START) + 150; }
         else if (kind === 'ach') { const n = KZ_ACH[key]; if (!n) return json({ error: 'key' }, 400); const got = A.kzAch || []; if (got.includes(key)) return json({ error: 'done' }, 400); A.kzAch = [...got, key]; A.coins = (A.coins ?? COIN_START) + n; }
