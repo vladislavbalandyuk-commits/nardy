@@ -8070,6 +8070,172 @@ header .hdr-r>button,header .hdr-r>a{height:40px;min-height:40px;display:inline-
 @media (max-width:640px){ #mhPg .krhero{gap:14px;padding:16px} #mhPg .krhero .krb.big{width:68px;height:68px} #mhPg .krstats{grid-template-columns:repeat(2,minmax(0,1fr))} #mhPg .krlb .kr{gap:8px;padding:9px 10px} #mhPg .krlb .kr .krb{display:none} }
 #mhPg .krhero .bar{display:block;width:100%;max-width:440px;flex:none}
 /*SK183CEND*/
+/*SK188C*//* ---- 0.188: top bar instead of the left menu (desktop) ---- */
+@media (min-width:1024px){
+ html body #gpNav{top:12px;bottom:auto;left:50%;right:auto;width:auto;height:44px;transform:translateX(-50%);flex-direction:row;align-items:center;gap:2px;padding:4px;background:#1a1512!important;border:1px solid var(--k-ln);border-radius:999px}
+ html body #gpNav .gpLogo,html body #gpNav .gpFlex{display:none}
+ html body #gpNav .gpN{height:34px;padding:0 14px;border-radius:999px;gap:8px;font-size:13.5px;white-space:nowrap}
+ html body #gpNav .gpN .hsi{width:18px;height:18px}
+ html body #gpNav .gpN.on{background:#f3efe7;color:#15110e}
+ html body #gpNav .gpN.on .hsi{filter:brightness(.25)}
+ body.gpNavOn #hsHome .hsTop,body.gpNavOn #hsHome .hsStage,body.gpNavOn #hsHome .gpPick{left:0!important}
+ body.gpNavOn #hsHome .hsLogo{visibility:visible!important}
+ body.gpNavOn #hsHome .hsStage,body.gpNavOn #hsHome .gpPick{top:68px}
+ body.gpNavOn.gpPage #achPg,body.gpNavOn.gpPage #evPg,body.gpNavOn.gpPage #shopPg,body.gpNavOn.gpPage #rankPg,body.gpNavOn.gpPage #mhPg{left:0!important;top:68px!important}
+ body.gpNavOn.gpPage::before{content:'';position:fixed;left:0;right:0;top:0;height:68px;background:#110d0b;border-bottom:1px solid var(--k-ln);z-index:44}
+ body.gpNavOn.gpPage .rpme{left:0!important}
+}
+@media (min-width:1024px) and (max-width:1359px){ html body #gpNav .gpN{padding:0 11px} html body #gpNav .gpN span{display:none} }
+
+/* ---- 0.188: new Kozel screen ---- */
+#mhPg.nh{background:var(--k-bg)!important;padding:0!important}
+#mhPg.nh .nhwrap{display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:18px;padding:18px 22px 22px;min-height:calc(100vh - 68px);box-sizing:border-box}
+#mhPg.nh .nhstage{position:relative;border-radius:24px;background:var(--k-s1);border:1px solid var(--k-ln);overflow:hidden;min-height:520px}
+#mhPg.nh .nhside{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:24px;background:var(--k-s1);border:1px solid var(--k-ln)}
+#mhPg.nh .nhhd{display:flex;align-items:center;gap:10px}
+#mhPg.nh .nhbk{width:40px;height:40px;border-radius:12px;border:1px solid var(--k-ln);background:transparent;color:var(--k-tx);font:600 22px/1 'Onest',system-ui;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+#mhPg.nh .nhbk:hover{background:var(--k-s2)}
+#mhPg.nh .nhtt{flex:1;min-width:0}
+#mhPg.nh .nhtt b{display:block;font:800 20px/1.1 'Unbounded',system-ui;color:var(--k-tx)}
+#mhPg.nh .nhtt small{display:block;font-size:12.5px;color:var(--k-mu);margin-top:3px}
+#mhPg.nh .nhic{display:flex;gap:6px}
+#mhPg.nh .nhi{position:relative;width:40px;height:40px;border-radius:12px;border:1px solid var(--k-ln);background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+#mhPg.nh .nhi .hsi{width:20px;height:20px}
+#mhPg.nh .nhi:hover,#mhPg.nh .nhi.on{background:var(--k-s2);border-color:var(--k-ln2)}
+#mhPg.nh .nhi .dot{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:#e0896f;color:#15110e;font:800 10px/18px 'Onest',system-ui;font-style:normal;text-align:center;padding:0 4px}
+#mhPg.nh .nhmodes{display:flex;flex-direction:column;gap:8px}
+#mhPg.nh .nhm{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border-radius:16px;border:1px solid transparent;background:var(--k-s2);color:var(--k-tx);cursor:pointer;text-align:left;font:inherit}
+#mhPg.nh .nhm:hover{border-color:var(--k-ln2)}
+#mhPg.nh .nhm .hsi{width:26px;height:26px;flex:none}
+#mhPg.nh .nhm .num{display:none}
+#mhPg.nh .nhm .tx{flex:1;min-width:0}
+#mhPg.nh .nhm .tx b{display:block;font:700 15px 'Onest',system-ui}
+#mhPg.nh .nhm .tx small{display:block;font-size:12.5px;color:var(--k-mu);margin-top:2px;line-height:1.3}
+#mhPg.nh .nhm.on{border-color:#e0896f;background:#2a201b}
+#mhPg.nh .nhpl{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 12px;margin-top:auto;padding-top:6px}
+#mhPg.nh .nhpl .l{font-size:13px;color:var(--k-mu)}
+#mhPg.nh .nhpl .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--k-bg);border:1px solid var(--k-ln)}
+#mhPg.nh .nhpl .seg button{height:38px;border:0;border-radius:10px;background:transparent;color:var(--k-mu);font:800 15px 'Unbounded',system-ui;cursor:pointer}
+#mhPg.nh .nhpl .seg button.on{background:var(--k-s2);color:var(--k-tx);box-shadow:inset 0 0 0 1px var(--k-ln2)}
+#mhPg.nh .nhpl .h{grid-column:2;font-size:12px;color:var(--k-mu)}
+#mhPg.nh .nhplay{height:64px;border:0;border-radius:18px;background:#f3efe7;color:#15110e;font:800 18px 'Unbounded',system-ui;cursor:pointer;transition:transform .12s}
+#mhPg.nh .nhplay:hover{transform:translateY(-1px)}#mhPg.nh .nhplay:active{transform:translateY(1px)}
+/* stage: table */
+#mhPg.nh .nhtbl{position:absolute;inset:0;display:grid;place-items:center;padding:40px 40px 150px}
+#mhPg.nh .nhtbl .felt{position:relative;width:min(88%,760px);aspect-ratio:16/10;border-radius:50%;background:#1d3a31;box-shadow:inset 0 0 0 12px #3a2418,inset 0 0 0 14px #24160d,inset 0 0 90px rgba(0,0,0,.45)}
+#mhPg.nh .nhtbl .kzc{position:absolute;width:clamp(56px,7vw,92px);aspect-ratio:200/290;border-radius:8px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+#mhPg.nh .nhtbl .kzc svg{display:block;width:100%;height:100%}
+#mhPg.nh .nhtbl .kzc .sh{display:none}
+#mhPg.nh .nhtbl .hand{position:absolute;left:50%;bottom:-6%;width:0;height:0}
+#mhPg.nh .nhtbl .hand .kzc{left:calc(var(--i) * clamp(34px,4.2vw,56px) - clamp(28px,3.5vw,46px));bottom:0;transform:rotate(calc(var(--i) * 7deg));transform-origin:50% 140%}
+#mhPg.nh .nhtbl .deck{position:absolute;left:14%;top:50%;width:0;height:0}
+#mhPg.nh .nhtbl .deck .kzc{transform:translate(calc(var(--i) * 2px),calc(-50% - var(--i) * 2px))}
+#mhPg.nh .nhtbl .seats i{position:absolute;width:44px;height:44px;border-radius:50%;background:var(--k-s2);border:2px solid var(--k-ln2);transform:translate(-50%,-50%)}
+#mhPg.nh .nhtbl .seats.s2 i{left:50%;top:-2%}
+#mhPg.nh .nhtbl .seats.s3 i:nth-child(1){left:14%;top:10%}#mhPg.nh .nhtbl .seats.s3 i:nth-child(2){left:86%;top:10%}
+#mhPg.nh .nhtbl .seats.s4 i:nth-child(1){left:-2%;top:50%}#mhPg.nh .nhtbl .seats.s4 i:nth-child(2){left:50%;top:-2%;border-color:#5DCAA5}#mhPg.nh .nhtbl .seats.s4 i:nth-child(3){left:102%;top:50%}
+#mhPg.nh .nhinfo{position:absolute;left:28px;right:28px;bottom:26px}
+#mhPg.nh .nhinfo small{font:700 12px 'Onest',system-ui;color:var(--k-mu)}
+#mhPg.nh .nhinfo h2{margin:4px 0 4px;font:800 clamp(24px,2.6vw,34px)/1.05 'Unbounded',system-ui;color:var(--k-tx);letter-spacing:-.01em}
+#mhPg.nh .nhinfo p{margin:0 0 14px;font-size:14px;color:var(--k-mu);max-width:460px}
+#mhPg.nh .nhfacts{display:flex;gap:8px;flex-wrap:wrap}
+#mhPg.nh .nhfacts .f{padding:8px 12px;border-radius:12px;background:rgba(17,13,11,.6);border:1px solid var(--k-ln)}
+#mhPg.nh .nhfacts .f b{font:800 14px 'Unbounded',system-ui;color:var(--k-tx);margin-right:6px}
+#mhPg.nh .nhfacts .f span{font-size:12.5px;color:var(--k-mu)}
+#mhPg.nh .nhstreak{position:absolute;top:18px;right:18px;padding:7px 12px;border-radius:999px;background:rgba(17,13,11,.7);border:1px solid var(--k-ln);font:700 12.5px 'Onest',system-ui;color:#5DCAA5}
+/* stage: panels (quests, achievements, shop, rating, rules) */
+#mhPg.nh .nhstage:has(.nhpb){overflow:auto}
+#mhPg.nh .nhph{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--k-s1);border-bottom:1px solid var(--k-ln)}
+#mhPg.nh .nhph b{font:800 16px 'Unbounded',system-ui;color:var(--k-tx)}
+#mhPg.nh .nhx{height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--k-ln);background:transparent;color:var(--k-tx);font:600 13px 'Onest',system-ui;cursor:pointer}
+#mhPg.nh .nhpb{padding:18px 20px 24px!important;max-width:none!important;margin:0!important}
+/* review switcher */
+#mhPg .nhvsw{position:fixed;left:16px;bottom:16px;z-index:50;display:flex;gap:4px;padding:4px;border-radius:999px;background:#1a1512;border:1px solid var(--k-ln2)}
+#mhPg .nhvsw button{width:34px;height:30px;border:0;border-radius:999px;background:transparent;color:var(--k-mu);font:800 12px 'Unbounded',system-ui;cursor:pointer}
+#mhPg .nhvsw button.on{background:#f3efe7;color:#15110e}
+
+/* B — «Афіша»: the game's art fills the stage, the modes are cards */
+#mhPg.nh[data-v="b"] .nhart{position:absolute;inset:0;background-size:cover;background-position:center 30%}
+#mhPg.nh[data-v="b"] .nhart::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,13,11,.1) 30%,rgba(17,13,11,.92) 85%)}
+#mhPg.nh[data-v="b"] .nhinfo h2{font-size:clamp(30px,3.6vw,48px)}
+#mhPg.nh[data-v="b"] .nhmodes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#mhPg.nh[data-v="b"] .nhm{position:relative;flex-direction:column;align-items:flex-start;gap:8px;min-height:132px;padding:14px;border-radius:14px;background:#f3efe7;color:#15110e;border:2px solid transparent}
+#mhPg.nh[data-v="b"] .nhm .hsi{width:30px;height:30px;filter:brightness(.3) sepia(.4)}
+#mhPg.nh[data-v="b"] .nhm .num{display:block;position:absolute;top:10px;right:12px;font:800 12px 'Unbounded',system-ui;font-style:normal;color:#b0402f}
+#mhPg.nh[data-v="b"] .nhm .tx small{color:#6b5f55}
+#mhPg.nh[data-v="b"] .nhm.on{border-color:#e0896f;box-shadow:0 0 0 3px rgba(224,137,111,.35);transform:translateY(-2px)}
+#mhPg.nh[data-v="b"] .nhm:hover{border-color:#c9b79c}
+#mhPg.nh[data-v="b"] .nhplay{background:#e0896f}
+
+/* C — «Колона»: numbered list, the stage tells about the chosen mode */
+#mhPg.nh[data-v="c"] .nhmodes{gap:0}
+#mhPg.nh[data-v="c"] .nhm{background:transparent;border:0;border-radius:0;border-bottom:1px solid var(--k-ln);padding:16px 6px;gap:14px}
+#mhPg.nh[data-v="c"] .nhm .hsi{display:none}
+#mhPg.nh[data-v="c"] .nhm .num{display:block;width:42px;font:800 24px 'Unbounded',system-ui;font-style:normal;color:#4a3f38}
+#mhPg.nh[data-v="c"] .nhm .tx b{font-size:16px;color:var(--k-mu)}
+#mhPg.nh[data-v="c"] .nhm.on{background:transparent;box-shadow:inset 3px 0 0 #e0896f}
+#mhPg.nh[data-v="c"] .nhm.on .num{color:#e0896f}#mhPg.nh[data-v="c"] .nhm.on .tx b{color:var(--k-tx)}
+#mhPg.nh[data-v="c"] .nhm:hover .tx b{color:var(--k-tx)}
+#mhPg.nh[data-v="c"] .nhtbl{inset:0 0 0 38%;padding:40px 30px}
+#mhPg.nh[data-v="c"] .nhtbl .felt{width:100%}
+#mhPg.nh[data-v="c"] .nhinfo{top:40px;bottom:auto;left:40px;right:auto;width:36%}
+#mhPg.nh[data-v="c"] .nhinfo h2{font-size:clamp(30px,3.4vw,46px);margin:10px 0 12px}
+#mhPg.nh[data-v="c"] .nhinfo p{font-size:15px;line-height:1.5}
+#mhPg.nh[data-v="c"] .nhfacts{flex-direction:column;align-items:flex-start}
+#mhPg.nh[data-v="c"] .nhfacts .f{background:transparent;border:0;border-left:2px solid var(--k-ln2);border-radius:0;padding:4px 0 4px 12px}
+#mhPg.nh[data-v="c"] .nhplay{border-radius:12px}
+
+/* phones and tablets: one column, Play stays at the bottom */
+@media (max-width:1023px){
+ #mhPg.nh .nhwrap{display:flex;flex-direction:column;gap:12px;padding:12px 12px 0;min-height:0}
+ #mhPg.nh .nhside{display:contents}
+ #mhPg.nh .nhhd{order:0;padding:4px 2px}
+ #mhPg.nh .nhstage{order:1;min-height:0;height:clamp(260px,46vh,420px);border-radius:20px}
+ #mhPg.nh .nhstage:has(.nhpb){height:auto;max-height:none;overflow:visible}
+ #mhPg.nh .nhmodes{order:2}
+ #mhPg.nh .nhpl{order:3;margin:0;padding:4px 2px}
+ #mhPg.nh .nhplay{order:4;position:sticky;bottom:10px;z-index:5;margin:2px 0 12px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+ #mhPg.nh .nhtbl{padding:20px 18px 110px}
+ #mhPg.nh .nhtbl .felt{width:94%}
+ #mhPg.nh .nhtbl .seats i{width:30px;height:30px}
+ #mhPg.nh .nhinfo{left:16px;right:16px;bottom:14px}
+ #mhPg.nh .nhinfo h2{font-size:22px}
+ #mhPg.nh .nhinfo p{font-size:13px;margin-bottom:10px}
+ #mhPg.nh .nhfacts .f{padding:6px 10px}
+ #mhPg.nh .nhm{padding:12px}
+ #mhPg.nh[data-v="b"] .nhm{min-height:112px}
+ #mhPg.nh[data-v="c"] .nhtbl{inset:auto 0 0 0;height:62%;padding:10px 20px 14px}
+ #mhPg.nh[data-v="c"] .nhinfo{top:16px;left:16px;right:16px;width:auto}
+ #mhPg.nh[data-v="c"] .nhinfo h2{margin:4px 0}
+ #mhPg.nh[data-v="c"] .nhinfo p,#mhPg.nh[data-v="c"] .nhfacts{display:none}
+ #mhPg .nhvsw{bottom:auto;top:12px;left:auto;right:12px}
+}
+@media (min-width:1024px){ html body #gpNav .gpN[data-k="col"] span{display:none} html body #gpNav > .gpN.desk:last-child{display:none} }
+@media (min-width:1024px){ #mhPg .nhvsw{left:auto;right:430px;bottom:auto;top:96px} }
+#mhPg.nh .nhpl .seg button::before,#mhPg.nh .nhpl .seg button::after{content:none!important;display:none!important}
+#mhPg.nh .nhpl .seg button{text-decoration:none!important}
+#mhPg.nh .nhtbl .seats i{overflow:hidden;display:grid;place-items:center}
+#mhPg.nh .nhtbl .seats .kzav{width:100%;height:100%;--s:44px}
+#mhPg.nh .nhtbl .seats .kzav img,#mhPg.nh .nhtbl .seats .kzav svg{width:100%;height:100%;object-fit:cover;display:block}
+#mhPg.nh .nhq{display:flex;flex-direction:column;gap:9px;width:100%;margin-top:auto;padding:14px;border-radius:16px;border:1px solid var(--k-ln);background:transparent;color:var(--k-tx);text-align:left;cursor:pointer;font:inherit}
+#mhPg.nh .nhq:hover{border-color:var(--k-ln2)}
+#mhPg.nh .nhq .qh{display:flex;justify-content:space-between;align-items:baseline}
+#mhPg.nh .nhq .qh b{font:700 13px 'Onest',system-ui}#mhPg.nh .nhq .qh span{font-size:12px;color:var(--k-mu)}
+#mhPg.nh .nhq .qr{display:grid;grid-template-columns:1fr 64px;align-items:center;gap:10px}
+#mhPg.nh .nhq .qr .t{font-size:12.5px;color:var(--k-mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mhPg.nh .nhq .qr .bar{display:block;height:5px;border-radius:3px;background:var(--k-s2);overflow:hidden}
+#mhPg.nh .nhq .qr .bar i{display:block;height:100%;background:#5DCAA5;border-radius:3px}
+#mhPg.nh .nhq .qr.ok .t{color:var(--k-tx)}
+#mhPg.nh .nhq ~ .nhpl{margin-top:0}
+@media (max-width:1023px){
+ #mhPg .nhvsw{position:static;margin:0 auto 18px;width:max-content}
+ #mhPg.nh .nhfacts{display:none}
+ #mhPg.nh .nhtbl{padding-bottom:96px}
+ #mhPg.nh .nhq{order:3;margin:0}
+ #mhPg.nh .nhtbl .seats .kzav{--s:30px}
+}
+#mhPg.nh .nhq .qr .bar{background:rgba(243,239,231,.12)}
+/*SK188CEND*/
 </style>
 </head>
 <body>
@@ -11490,7 +11656,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.187.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.188.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13752,6 +13918,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.188.0',d:'12.12.2026',uk:['Нове меню зверху замість бічного — більше місця для гри','Новий екран Козла: стіл ліворуч, праворуч режими, завдання дня, кількість гравців і велика кнопка «Грати»'],en:['A new menu at the top instead of the side — more room for the game','A new Kozel screen: the table on the left, modes, daily quests, players and a big Play button on the right']},
 {v:'0.187.0',d:'09.12.2026',uk:['Голосові емоції тепер озвучені справжніми голосами — п’ять різних, у кожного гравця за столом свій','Гравці в Козлі різні за характером: хтось кидає емоції постійно, хтось майже ніколи; балакучі підганяють, якщо довго думаєш'],en:['Voice emotes are now spoken by real voices — five of them, each player at the table has their own','Kozel players differ in temper: some emote all the time, some almost never; the chatty ones hurry you if you think too long']},
 {v:'0.186.0',d:'09.12.2026',uk:['Голосові емоції — набір «Голоси корчми» в магазині: «Ме-е-е!», «Ха-ха-ха!», «А козир є!», «Бувай, козле!» та інші, зі звуком','Емоджі друга за столом тепер доходять завжди, навіть коли зв’язок підтуплює','Бульбашка емоції більше не вилазить за край екрана'],en:['Voice emotes — the Tavern voices pack in the shop: “Baa-a-a!”, “Ha-ha-ha!”, “Got a trump!”, “Bye-bye, goat!” and more, with sound','Your friend’s emoji at the table now always arrive, even on a shaky connection','The emote bubble no longer goes off the screen edge']},
 {v:'0.185.0',d:'09.12.2026',uk:['Козел: рамки на аватарах за столом тепер помітні — срібна, перлова й орнамент видно навіть на телефоні'],en:['Kozel: avatar frames at the table are now easy to see — silver, pearl and ornament show even on phones']},
@@ -19825,11 +19992,14 @@ setInterval(()=>{ try{ if(!K||K.remote||K.phase!=='play') return; const key=K.tu
 // ---------- open / close ----------
 window.openKozel=function(){ try{ $('shopPg')&&closeShopPg(); }catch(e){} try{ if($('tavPg')) closeTavern(); }catch(e){}
  kzNewMatch(store.get('kz_n',2)); let pg=$('kzPg'); if(!pg){ pg=sH('div'); pg.id='kzPg'; document.body.appendChild(pg);
-  const defs=document.createElementNS('http://www.w3.org/2000/svg','svg'); defs.setAttribute('width','0'); defs.setAttribute('height','0'); defs.style.position='absolute'; defs.innerHTML='<defs><linearGradient id="kzPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf3e3"/><stop offset="1" stop-color="#efe1c6"/></linearGradient></defs>'; document.body.appendChild(defs); defs.id='kzDefs'; }
+  if(!document.getElementById('kzDefs')){ const defs=document.createElementNS('http://www.w3.org/2000/svg','svg'); defs.setAttribute('width','0'); defs.setAttribute('height','0'); defs.style.position='absolute'; defs.innerHTML='<defs><linearGradient id="kzPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf3e3"/><stop offset="1" stop-color="#efe1c6"/></linearGradient></defs>'; document.body.appendChild(defs); defs.id='kzDefs'; } }
  paint(); try{ hsSync(); }catch(e){} };
 window.closeKozel=function(){ try{ netClose(true); }catch(e){} if(K) clearTimeout(K._t); K=null; const pg=$('kzPg'); if(pg) pg.remove(); try{ hsSync(); }catch(e){} try{ route(); }catch(e){} };
 try{ UI_PAGES.unshift('kzPg'); }catch(e){}
 window.addEventListener('resize',()=>{ if(K&&$('kzPg')){ clearTimeout(window._kzRs); window._kzRs=setTimeout(paint,150); } });
+window.__kzCardEl=(c,cls)=>{ if(!document.getElementById('kzDefs')){ const defs=document.createElementNS('http://www.w3.org/2000/svg','svg'); defs.setAttribute('width','0'); defs.setAttribute('height','0'); defs.style.position='absolute'; defs.innerHTML='<defs><linearGradient id="kzPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf3e3"/><stop offset="1" stop-color="#efe1c6"/></linearGradient></defs>'; defs.id='kzDefs'; document.body.appendChild(defs); } return cardEl(c,cls); };
+// start Kozel straight from the hub: mode 'find' (search) or 'friend' (own table), n players
+window.kzLaunch=function(mode,n){ try{ store.set('kz_n',n|0||2); }catch(e){} window.openKozel(); try{ K.n=n|0||K.n; }catch(e){} if(mode==='find') netHost(true); else if(mode==='friend') netHost(); };
 const _snm=kzNewMatch; kzNewMatch=function(n){ try{ store.set('kz_n',n); }catch(e){} return _snm(n); };
 // ---------- play with friends ----------
 // A room is a Supabase broadcast channel «kz-<id>». The host runs the whole game (engine + bots) and sends the table
@@ -20329,14 +20499,14 @@ window.__kzSim=function(n,rounds,gh){ const keep=K; kzNewMatch(n); K.pl.forEach(
 
  // ---------- hubs ----------
  let HUB=null;
- window.openHub=function(mode,tab){ HUB={m:mode,tab:tab||HUB&&HUB.m===mode&&HUB.tab||'quests'}; let pg=$('mhPg'); if(!pg){ pg=document.createElement('div'); pg.id='mhPg'; document.body.appendChild(pg); } pg.dataset.m=mode; hubPaint(); try{ hsSync(); }catch(e){} };
+ window.openHub=function(mode,tab){ HUB={m:mode,tab:tab||HUB&&HUB.m===mode&&HUB.tab||'quests'}; if(mode==='kz'){ try{ if(['quests','ach','shop'].includes(tab)) NH.view=tab; else { NH.view=null; if(['rank','how'].includes(tab)) NH.mode=tab; } }catch(e){} } let pg=$('mhPg'); if(!pg){ pg=document.createElement('div'); pg.id='mhPg'; document.body.appendChild(pg); } pg.dataset.m=mode; hubPaint(); try{ hsSync(); }catch(e){} };
  window.closeHub=function(){ const pg=$('mhPg'); if(pg) pg.remove(); HUB=null; try{ hsSync(); }catch(e){} try{ route(); }catch(e){} };
  try{ UI_PAGES.unshift('mhPg'); }catch(e){}
  function hubDots(){ if(HUB&&$('mhPg')) hubPaint(true); }
  const qReady=m=>{ const q=qState(m); return q.ks.filter(k=>(q.p[k]||0)>=QD[m][k][0]&&!q.c[k]).length; };
  const aReady=m=>{ const a=aState(m); return Object.keys(AD[m]).filter(k=>(a.p[k]||0)>=AD[m][k][0]&&!a.c[k]).length; };
  function el(tag,cls,txt){ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
- function hubPaint(keep){ const pg=$('mhPg'); if(!pg||!HUB) return; const sc=keep?pg.scrollTop:0; pg.innerHTML=''; const m=HUB.m, tav=m==='tav';
+ function hubPaint(keep){ const pg=$('mhPg'); if(!pg||!HUB) return; const sc=keep?pg.scrollTop:0; pg.innerHTML=''; const m=HUB.m, tav=m==='tav'; pg.classList.remove('nh'); if(m==='kz'&&NHV()!=='old'){ nhPaint(pg,keep); return; }
   const top=el('div','mhtop'); const bk=el('button','mhb','‹'); bk.type='button'; bk.setAttribute('aria-label',L('Назад','Back')); bk.onclick=closeHub; const co=el('div','mhc'); co.innerHTML='<i class="coin"></i><b></b>'; co.querySelector('b').textContent=coinsNow().toLocaleString('uk-UA'); top.append(bk,el('b','mht',tav?L('Таверна','Tavern'):L('Козел','Kozel')),co); pg.appendChild(top);
   const hero=el('div','mhhero'); hero.style.backgroundImage=`url("tb/${tav?'tavern':'kozel'}.webp")`; const hx=el('div','mhhx'); hx.append(el('h1',null,tav?L('Таверна','Tavern'):L('Козел','Kozel')), el('p',null,tav?L('Збирай загін героїв, перемагай сімох суперників','Build a band of heroes and beat seven rivals'):L('Могилівська карткова гра на 2–4 гравці','A card game from Mohyliv for 2–4 players')));
   const play=el('button','mhplay',L('Грати','Play')); play.type='button'; play.onclick=()=>{ if(tav){ try{ openTavern(); }catch(e){} } else { try{ window.openKozel(); }catch(e){} } }; hx.appendChild(play); hero.appendChild(hx); pg.appendChild(hero);
@@ -20344,6 +20514,39 @@ window.__kzSim=function(n,rounds,gh){ const keep=K; kzNewMatch(n); K.pl.forEach(
   T.forEach(([k,l,n])=>{ const b=el('button',k===HUB.tab?'on':'',l); b.type='button'; if(n) b.appendChild(el('i','dot',String(n))); b.onclick=()=>{ if(k==='prog'){ hubProg(); return; } HUB.tab=k; hubPaint(); }; tabs.appendChild(b); }); pg.appendChild(tabs);
   const body=el('div','mhbody'); pg.appendChild(body);
   ({quests:hubQuests,ach:hubAch,shop:hubShop,how:hubHow,rank:(b,mm)=>{ try{ window.__kzRankTab(b,mm); }catch(e){ console.warn(e); } }}[HUB.tab]||hubQuests)(body,m); pg.scrollTop=sc; }
+ // ---------- 0.188: new game screen — the game on the left, a column of modes on the right (Kozel first) ----------
+ const NHV=(()=>{ try{ const q=new URLSearchParams(location.search).get('hub'); if(q&&/^(a|b|c|old)$/.test(q)) store.set('hubv',q); }catch(e){} return ()=>store.get('hubv','a'); })();
+ const NH={mode:'quick',view:null};
+ const nhModes=()=>[
+  {k:'quick',ic:'dice',t:L('Швидка гра','Quick game'),s:L('Суперники з корчми, пошук кілька секунд','Rivals from the tavern, a few seconds to find'),num:'01'},
+  {k:'friend',ic:'link',t:L('З другом','With a friend'),s:L('Свій стіл, друг заходить за посиланням','Your own table, a friend joins by link'),num:'02'},
+  {k:'rank',ic:'trophy',t:L('Рейтинг','Rating'),s:(()=>{ try{ const T=window.__kzTier; const R=T.mine(); return T.tierName(T.tierI(R.r|0))+' · '+(R.r|0)+' '+L('слави','glory'); }catch(e){ return ''; } })(),num:'03'},
+  {k:'how',ic:'book',t:L('Правила','Rules'),s:L('Козирі, очки, стоп-гра','Trumps, points, the stop game'),num:'04'}];
+ function nhTable(n){ const w=el('div','nhtbl'); const f=el('div','felt'); w.appendChild(f); const mk=window.__kzCardEl; const hand=el('div','hand');
+  if(mk){ [{r:'A',s:'h'},{r:'10',s:'s'},{r:'K',s:'d'},{r:'J',s:'c'},{r:'A',s:'s'}].forEach((c,i)=>{ const d=mk(Object.assign({id:'nh'+i},c)); d.style.setProperty('--i',i-2); hand.appendChild(d); }); const dk=el('div','deck'); for(let i=0;i<3;i++){ const b=mk(null); b.style.setProperty('--i',i); dk.appendChild(b); } f.appendChild(dk); }
+  f.appendChild(hand); const seats=el('div','seats s'+n); const AV=['pt18','m7','pt41','n4','ze4','m11']; for(let i=1;i<n;i++){ const s=el('i'); try{ const a=el('span','kzav'); avatarInto(a,AV[(i*2+n)%AV.length],''); s.appendChild(a); }catch(e){} seats.appendChild(s); } f.appendChild(seats); return w; }
+ function nhStage(stage,m){ stage.innerHTML=''; const v=NH.view; const vv=NHV();
+  if(v){ const hd=el('div','nhph'); const x=el('button','nhx','‹ '+L('Назад','Back')); x.type='button'; x.onclick=()=>{ NH.view=null; hubPaint(true); }; hd.append(x, el('b',null,{quests:L('Завдання дня','Daily quests'),ach:L('Досягнення','Achievements'),shop:L('Магазин Козла','Kozel shop')}[v]||'')); stage.appendChild(hd); const body=el('div','nhpb mhbody'); stage.appendChild(body); ({quests:hubQuests,ach:hubAch,shop:hubShop}[v])(body,m); return; }
+  const md=nhModes().find(x=>x.k===NH.mode)||nhModes()[0]; const n=store.get('kz_n',2);
+  if(NH.mode==='rank'){ const body=el('div','nhpb mhbody'); stage.appendChild(body); try{ window.__kzRankTab(body,m); }catch(e){} return; }
+  if(NH.mode==='how'){ const body=el('div','nhpb mhbody'); stage.appendChild(body); hubHow(body,m); return; }
+  const info=el('div','nhinfo'); info.append(el('small',null,L('Козел','Kozel')+' · '+md.num), el('h2',null,md.t), el('p',null,md.s));
+  const facts=el('div','nhfacts'); (NH.mode==='friend'?[[L('2–4','2–4'),L('гравці','players')],[L('×1.5','×1.5'),L('слави за перемогу','glory for a win')],[L('пари','pairs'),L('на чотирьох','with four')]]:[[String(n),L('гравці','players')],[L('5–10 с','5–10 s'),L('пошук','search')],[L('до 12','to 12'),L('штрафних','penalty points')]]).forEach(([a,b])=>{ const f=el('div','f'); f.append(el('b',null,a), el('span',null,b)); facts.appendChild(f); }); info.appendChild(facts);
+  if(vv==='b'){ const art=el('div','nhart'); art.style.backgroundImage='url("tb/kozel.webp")'; stage.append(art, info); }
+  else { stage.append(nhTable(n), info); }
+  try{ const R=window.__kzTier&&window.__kzTier.mine(); if(R&&R.st>1){ const st=el('div','nhstreak',L('Серія перемог: ','Win streak: ')+R.st); stage.appendChild(st); } }catch(e){} }
+ function nhPaint(pg,keep){ const m='kz', vv=NHV(); pg.classList.add('nh'); pg.dataset.v=vv; const wrap=el('div','nhwrap'); const stage=el('section','nhstage'); const side=el('aside','nhside');
+  const hd=el('div','nhhd'); const bk=el('button','nhbk','‹'); bk.type='button'; bk.setAttribute('aria-label',L('До ігор','To games')); bk.onclick=closeHub; const tt=el('div','nhtt'); tt.append(el('b',null,L('Козел','Kozel')), el('small',null,L('Карти на 2–4 гравці','Cards for 2–4 players')));
+  const ic=el('div','nhic'); [['quests','tasks',L('Завдання','Quests'),qReady(m)],['ach','trophy',L('Досягнення','Achievements'),aReady(m)],['shop','shop',L('Магазин','Shop'),0]].forEach(([k,i,t,n])=>{ const b=el('button','nhi'+(NH.view===k?' on':'')); b.type='button'; b.title=t; b.setAttribute('aria-label',t); b.innerHTML=hsI(i); if(n) b.appendChild(el('i','dot',String(n))); b.onclick=()=>{ NH.view=NH.view===k?null:k; hubPaint(true); }; ic.appendChild(b); });
+  hd.append(bk,tt,ic); side.appendChild(hd);
+  const ml=el('div','nhmodes'); nhModes().forEach(x=>{ const b=el('button','nhm'+(x.k===NH.mode?' on':'')); b.type='button'; b.dataset.k=x.k; b.innerHTML=hsI(x.ic); b.appendChild(el('em','num',x.num)); const tx=el('span','tx'); tx.append(el('b',null,x.t), el('small',null,x.s)); b.appendChild(tx); b.onclick=()=>{ try{ vib('tap'); }catch(e){} NH.mode=x.k; NH.view=null; hubPaint(true); }; ml.appendChild(b); }); side.appendChild(ml);
+  try{ const q=qState(m); const qq=el('button','nhq'); qq.type='button'; qq.onclick=()=>{ NH.view='quests'; hubPaint(true); }; const hh=el('div','qh'); hh.append(el('b',null,L('Завдання дня','Daily quests')), el('span',null,q.ks.filter(k=>q.c[k]).length+' / '+q.ks.length)); qq.appendChild(hh);
+   q.ks.forEach(k=>{ const d=QD[m][k], p=Math.min(q.p[k]||0,d[0]); const r=el('div','qr'+(p>=d[0]?' ok':'')); r.appendChild(el('span','t',L(d[1],d[2]))); const bar=el('i','bar'); const f=el('i'); f.style.width=(p/d[0]*100)+'%'; bar.appendChild(f); r.appendChild(bar); qq.appendChild(r); }); side.appendChild(qq); }catch(e){}
+  const pl=el('div','nhpl'); pl.appendChild(el('span','l',L('Гравців','Players'))); const seg=el('div','seg'); const n=store.get('kz_n',2); [2,3,4].forEach(k=>{ const b=el('button',k===n?'on':'',String(k)); b.type='button'; b.onclick=()=>{ store.set('kz_n',k); hubPaint(true); }; seg.appendChild(b); }); pl.appendChild(seg); pl.appendChild(el('small','h',n===4?L('пари: партнер навпроти','pairs: partner opposite'):L('кожен сам за себе','each for themselves'))); side.appendChild(pl);
+  const go=el('button','nhplay',NH.mode==='friend'?L('Створити стіл','Create a table'):L('Грати','Play')); go.type='button'; go.onclick=()=>{ try{ vib('tap'); }catch(e){} const mode=NH.mode==='friend'?'friend':'find'; const k=store.get('kz_n',2); closeHub(); setTimeout(()=>{ try{ window.kzLaunch(mode,k); }catch(e){ try{ window.openKozel(); }catch(_){} } },30); }; side.appendChild(go);
+  wrap.append(stage,side); pg.appendChild(wrap); nhStage(stage,m);
+  if(store.get('hubvShow',false)||/[?&]hub=/.test(location.search)){ const sw=el('div','nhvsw'); ['a','b','c'].forEach(k=>{ const b=el('button',k===vv?'on':'',k.toUpperCase()); b.type='button'; b.onclick=()=>{ store.set('hubv',k); store.set('hubvShow',true); hubPaint(); }; sw.appendChild(b); }); pg.appendChild(sw); }
+  if(!keep) pg.scrollTop=0; }
  function hubQuests(body,m){ const q=qState(m); body.appendChild(el('p','mhnote',L('Три завдання на день, оновлюються опівночі за Києвом. За кожне — 150 монет.','Three quests a day, refreshed at midnight Kyiv time. 150 coins each.')));
   q.ks.forEach((k,i)=>{ const d=QD[m][k], p=Math.min(q.p[k]||0,d[0]), ok=p>=d[0]; const c=el('div','mhq'+(ok?' ok':'')+(q.c[k]?' got':'')); const tx=el('div','tx'); tx.append(el('b',null,L(d[1],d[2]))); const bar=el('div','bar'); const f=el('i'); f.style.width=(p/d[0]*100)+'%'; bar.appendChild(f); tx.append(bar, el('small',null,p+' / '+d[0]));
    const btn=el('button','mhclaim',q.c[k]?L('Отримано','Claimed'):ok?L('Забрати 150','Claim 150'):'150'); btn.type='button'; btn.disabled=!ok||!!q.c[k]; btn.onclick=async()=>{ btn.disabled=true; if(await claim(m,'q3','q'+i,150)){ const s=qState(m); s.c[k]=1; store.set('q171'+m,s); hubPaint(true); } else btn.disabled=false; };
