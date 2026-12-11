@@ -315,9 +315,9 @@ const LVIC={1:'dice',2:'duo',3:'mug',4:'list',5:'chest',6:'frame',7:'podium',8:'
 /* ---------- sound ---------- */
 const SFX={roll1:'roll1',roll2:'roll2',roll3:'roll3',step1:'step1',step2:'step2',step3:'step3',tab:'ui/tab',pick:'ui/pick',toggle:'ui/toggle',error:'ui/error',levelup:'ui/levelup',win:'ui/win',lose:'ui/lose',turn:'ui/yourturn',notify:'ui/notify',claim:'ui/claim',chest:'ui/caseopen',coins:'case_coins',card:'tav/play',trick:'tav/swing',buy:'tav/buy',sell:'tav/sell',refresh:'tav/refresh',freeze:'tav/freeze',up:'tav/up',hit1:'tav/hit1',hit2:'tav/hit2',hit3:'tav/hit3',death:'tav/death',triple:'tav/triple',start:'tav/start'};
 const AUD={};
-function sfx(k,vol=.6){if(!S.set.snd||!SFX[k])return;try{let a=AUD[k];if(!a){a=AUD[k]=new Audio('../sfx/'+SFX[k]+'.mp3');a.preload='auto'}const c=a.paused?a:a.cloneNode();c.volume=vol;c.currentTime=0;const p=c.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function sfx(k,vol=.6){return;/* sounds off in the beta */if(!S.set.snd||!SFX[k])return;try{let a=AUD[k];if(!a){a=AUD[k]=new Audio('../sfx/'+SFX[k]+'.mp3');a.preload='auto'}const c=a.paused?a:a.cloneNode();c.volume=vol;c.currentTime=0;const p=c.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 let MUS=null;
-function music(){try{if(S.set.mus){if(!MUS){MUS=new Audio('../snd/cafe.mp3');MUS.loop=true;MUS.volume=.25}const p=MUS.play();if(p&&p.catch)p.catch(()=>{})}else if(MUS)MUS.pause()}catch(e){}}
+function music(){return;try{if(S.set.mus){if(!MUS){MUS=new Audio('../snd/cafe.mp3');MUS.loop=true;MUS.volume=.25}const p=MUS.play();if(p&&p.catch)p.catch(()=>{})}else if(MUS)MUS.pause()}catch(e){}}
 function yourTurn(){sfx('turn',.5);if(S.set.vib&&navigator.vibrate)try{navigator.vibrate(30)}catch(e){}}
 
 /* ---------- toast / xp ---------- */
@@ -722,7 +722,7 @@ function vProfile(){
   <div class="grid4">${[['партій',S.games,'cards'],['перемог',S.wins,'star'],['відсоток',S.games?Math.round(S.wins/S.games*100)+'%':'—','podium'],['монет',sp(S.coins),'chest']].map(([k,v,i])=>`<div class="col card" style="padding:16px;gap:8px">${ic(i,22,'#9A9188')}<span class="d" style="font-size:28px">${v}</span><span class="mu" style="font-size:14px">${k}</span></div>`).join('')}</div>
  </section>
  <section class="col" style="flex:1;min-width:300px"><h1 class="h1" style="font-size:34px;margin-bottom:8px">НАЛАШТУВАННЯ</h1>
-  ${T2('snd','Звук ходів','Кидок кубиків, карти, шашки')}${T2('mus','Атмосфера корчми','Тихий гомін залу на фоні')}${T2('emo','Емоції суперників','Показувати жести за столом')}${T2('rude','Приховувати грубі ніки','Замість лайливих імен — «Гравець»')}${T2('vib','Вібрація','На телефоні, коли твій хід')}
+  ${T2('emo','Емоції суперників','Показувати жести за столом')}${T2('rude','Приховувати грубі ніки','Замість лайливих імен — «Гравець»')}${T2('vib','Вібрація','На телефоні, коли твій хід')}
   <div class="set"><b style="flex:1;font-size:17px">Мова</b><div class="tabs"><button class="on">Українська</button><button data-act="noen">English</button></div></div>
   <a href="#levels" class="set" style="justify-content:space-between"><b style="font-size:17px">Рівні й нагороди</b><span class="mu">→</span></a>
  </section></div>`);
