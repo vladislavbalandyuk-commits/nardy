@@ -8235,6 +8235,36 @@ header .hdr-r>button,header .hdr-r>a{height:40px;min-height:40px;display:inline-
  #mhPg.nh .nhtbl .seats .kzav{--s:30px}
 }
 #mhPg.nh .nhq .qr .bar{background:rgba(243,239,231,.12)}
+/* 0.188.1 — the table shows a moment of a real game */
+#mhPg.nh[data-v="a"] .nhstage{background:#1a120d url("tb/fwood.webp") center/cover}
+#mhPg.nh[data-v="a"] .nhstage::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,13,11,.35),rgba(17,13,11,.15) 40%,rgba(17,13,11,.88) 88%)}
+#mhPg.nh .nhtbl .felt .kzc{position:absolute;width:9.5%;aspect-ratio:200/290;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+#mhPg.nh .nhtbl .deck{position:absolute;left:13%;top:50%;width:0;height:0}
+#mhPg.nh .nhtbl .felt .deck .kzc{width:auto;height:clamp(48px,7.2vw,96px);transform:translate(calc(-50% + var(--i) * 2px),calc(-50% - var(--i) * 2px))}
+#mhPg.nh .nhtbl .felt .deck .kzc.trump{transform:translate(-20%,-50%) rotate(90deg)}
+#mhPg.nh .nhtbl .trick{position:absolute;left:50%;top:48%;width:0;height:0}
+#mhPg.nh .nhtbl .felt .trick .kzc{width:auto;height:clamp(54px,8vw,106px);transform:translate(-50%,-50%)}
+#mhPg.nh .nhtbl .felt .trick .t1{transform:translate(-78%,-56%) rotate(-10deg)}
+#mhPg.nh .nhtbl .felt .trick .t2{transform:translate(-22%,-44%) rotate(9deg)}
+#mhPg.nh .nhtbl .hand{left:50%;bottom:-4%}
+#mhPg.nh .nhtbl .felt .hand .kzc{width:auto;height:clamp(60px,9vw,120px);left:0;bottom:0;transform:translateX(calc(-50% + var(--i) * 62%)) rotate(calc(var(--i) * 6deg));transform-origin:50% 150%}
+#mhPg.nh .nhtbl .opp{position:absolute;width:0;height:0}
+#mhPg.nh .nhtbl .opp.top{left:50%;top:6%}#mhPg.nh .nhtbl .opp.tl{left:24%;top:10%}#mhPg.nh .nhtbl .opp.tr{left:76%;top:10%}
+#mhPg.nh .nhtbl .opp.left{left:4%;top:46%}#mhPg.nh .nhtbl .opp.right{left:96%;top:46%}
+#mhPg.nh .nhtbl .opp .fan{position:absolute;left:0;top:0;width:0;height:0}
+#mhPg.nh .nhtbl .felt .opp .fan .kzc{width:auto;height:clamp(34px,4.6vw,62px);transform:translate(calc(-50% + var(--i) * 34%),-30%) rotate(calc(var(--i) * 8deg));transform-origin:50% 120%}
+#mhPg.nh .nhtbl .opp.left .fan{transform:rotate(90deg)}#mhPg.nh .nhtbl .opp.right .fan{transform:rotate(-90deg)}
+#mhPg.nh .nhtbl .opp .who{position:absolute;left:0;top:0;transform:translate(-50%,-115%);display:flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:999px;background:rgba(17,13,11,.82);border:1px solid var(--k-ln);white-space:nowrap}
+#mhPg.nh .nhtbl .opp.left .who{transform:translate(-10%,-150%)}#mhPg.nh .nhtbl .opp.right .who{transform:translate(-90%,-150%)}
+#mhPg.nh .nhtbl .opp .who .kzav{width:26px;height:26px;border-radius:50%;overflow:hidden;--s:26px;flex:none}
+#mhPg.nh .nhtbl .opp .who .kzav img,#mhPg.nh .nhtbl .opp .who .kzav svg{width:100%;height:100%;display:block;object-fit:cover}
+#mhPg.nh .nhtbl .opp .who b{font:700 12px 'Onest',system-ui;color:var(--k-tx)}
+#mhPg.nh .nhtbl .opp.mate .who{border-color:#5DCAA5}
+#mhPg.nh .nhtbl .seats{display:none}
+@media (max-width:1023px){ #mhPg.nh .nhtbl .opp .who b{display:none} #mhPg.nh .nhtbl .opp .who{padding:2px} #mhPg.nh .nhtbl .opp .who .kzav{width:22px;height:22px} }
+@media (min-width:1024px){ html body #gpNav.fitIc .gpN span{display:none} html body #gpNav.fitIc .gpN{padding:0 11px} html body #gpNav.fitMin .gpN.desk{display:none} }
+#mhPg.nh .nhtbl .deck{left:24%;top:64%}
+#mhPg.nh[data-v="a"] .nhstage::before{background:linear-gradient(180deg,rgba(17,13,11,.55),rgba(17,13,11,.35) 40%,rgba(17,13,11,.9) 88%)}
 /*SK188CEND*/
 </style>
 </head>
@@ -11656,7 +11686,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.188.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.188.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13918,6 +13948,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'0.188.1',d:'12.12.2026',uk:['Верхнє меню більше не налазить на монети, радіо й профіль: стає між логотипом і кнопками, на вужчих екранах — лише іконки','На екрані Козла — живий стіл: колода з козирем, взятка посередині, суперники з картами в руках'],en:['The top menu no longer overlaps coins, radio and profile: it sits between the logo and the buttons, icons only on narrower screens','The Kozel screen shows a live table: the deck with the trump, a trick in the middle, rivals holding their cards']},
 {v:'0.188.0',d:'12.12.2026',uk:['Нове меню зверху замість бічного — більше місця для гри','Новий екран Козла: стіл ліворуч, праворуч режими, завдання дня, кількість гравців і велика кнопка «Грати»'],en:['A new menu at the top instead of the side — more room for the game','A new Kozel screen: the table on the left, modes, daily quests, players and a big Play button on the right']},
 {v:'0.187.0',d:'09.12.2026',uk:['Голосові емоції тепер озвучені справжніми голосами — п’ять різних, у кожного гравця за столом свій','Гравці в Козлі різні за характером: хтось кидає емоції постійно, хтось майже ніколи; балакучі підганяють, якщо довго думаєш'],en:['Voice emotes are now spoken by real voices — five of them, each player at the table has their own','Kozel players differ in temper: some emote all the time, some almost never; the chatty ones hurry you if you think too long']},
 {v:'0.186.0',d:'09.12.2026',uk:['Голосові емоції — набір «Голоси корчми» в магазині: «Ме-е-е!», «Ха-ха-ха!», «А козир є!», «Бувай, козле!» та інші, зі звуком','Емоджі друга за столом тепер доходять завжди, навіть коли зв’язок підтуплює','Бульбашка емоції більше не вилазить за край екрана'],en:['Voice emotes — the Tavern voices pack in the shop: “Baa-a-a!”, “Ha-ha-ha!”, “Got a trump!”, “Bye-bye, goat!” and more, with sound','Your friend’s emoji at the table now always arrive, even on a shaky connection','The emote bubble no longer goes off the screen edge']},
@@ -20522,9 +20553,15 @@ window.__kzSim=function(n,rounds,gh){ const keep=K; kzNewMatch(n); K.pl.forEach(
   {k:'friend',ic:'link',t:L('З другом','With a friend'),s:L('Свій стіл, друг заходить за посиланням','Your own table, a friend joins by link'),num:'02'},
   {k:'rank',ic:'trophy',t:L('Рейтинг','Rating'),s:(()=>{ try{ const T=window.__kzTier; const R=T.mine(); return T.tierName(T.tierI(R.r|0))+' · '+(R.r|0)+' '+L('слави','glory'); }catch(e){ return ''; } })(),num:'03'},
   {k:'how',ic:'book',t:L('Правила','Rules'),s:L('Козирі, очки, стоп-гра','Trumps, points, the stop game'),num:'04'}];
- function nhTable(n){ const w=el('div','nhtbl'); const f=el('div','felt'); w.appendChild(f); const mk=window.__kzCardEl; const hand=el('div','hand');
-  if(mk){ [{r:'A',s:'h'},{r:'10',s:'s'},{r:'K',s:'d'},{r:'J',s:'c'},{r:'A',s:'s'}].forEach((c,i)=>{ const d=mk(Object.assign({id:'nh'+i},c)); d.style.setProperty('--i',i-2); hand.appendChild(d); }); const dk=el('div','deck'); for(let i=0;i<3;i++){ const b=mk(null); b.style.setProperty('--i',i); dk.appendChild(b); } f.appendChild(dk); }
-  f.appendChild(hand); const seats=el('div','seats s'+n); const AV=['pt18','m7','pt41','n4','ze4','m11']; for(let i=1;i<n;i++){ const s=el('i'); try{ const a=el('span','kzav'); avatarInto(a,AV[(i*2+n)%AV.length],''); s.appendChild(a); }catch(e){} seats.appendChild(s); } f.appendChild(seats); return w; }
+ function nhTable(n){ const w=el('div','nhtbl'); const f=el('div','felt'); w.appendChild(f); const mk=window.__kzCardEl; if(!mk) return w;
+  const C=(c,cls)=>mk(c?Object.assign({id:'nh'+Math.random()},c):null,cls);
+  // a moment of a real game: the deck with the trump under it, a trick in the middle, rivals holding their cards, your hand
+  const dk=el('div','deck'); const tr=C({r:'9',s:'h'}); tr.classList.add('trump'); dk.appendChild(tr); for(let i=0;i<3;i++){ const b=C(null); b.style.setProperty('--i',i); dk.appendChild(b); } f.appendChild(dk);
+  const tk=el('div','trick'); const a=C({r:'10',s:'s'}); a.classList.add('t1'); const b=C({r:'A',s:'s'}); b.classList.add('t2'); tk.append(a,b); f.appendChild(tk);
+  const hand=el('div','hand'); [{r:'K',s:'h'},{r:'Q',s:'c'},{r:'A',s:'h'},{r:'J',s:'d'}].forEach((c,i)=>{ const d=C(c); d.style.setProperty('--i',i-1.5); hand.appendChild(d); }); f.appendChild(hand);
+  const POS={2:['top'],3:['tl','tr'],4:['left','top','right']}[n]||['top']; const NM=['Оксана_К','taras1987','Сашко з Житомира']; const AV=['pt18','m7','pt41'];
+  POS.forEach((pz,i)=>{ const sp=el('div','opp '+pz+(n===4&&pz==='top'?' mate':'')); const fan=el('div','fan'); for(let k=0;k<4;k++){ const bk=C(null); bk.style.setProperty('--i',k-1.5); fan.appendChild(bk); } const who=el('div','who'); const av=el('span','kzav'); try{ avatarInto(av,AV[i],NM[i]); }catch(e){} who.append(av, el('b',null,n===4&&pz==='top'?L('Партнер','Partner'):NM[i])); sp.append(fan,who); f.appendChild(sp); });
+  return w; }
  function nhStage(stage,m){ stage.innerHTML=''; const v=NH.view; const vv=NHV();
   if(v){ const hd=el('div','nhph'); const x=el('button','nhx','‹ '+L('Назад','Back')); x.type='button'; x.onclick=()=>{ NH.view=null; hubPaint(true); }; hd.append(x, el('b',null,{quests:L('Завдання дня','Daily quests'),ach:L('Досягнення','Achievements'),shop:L('Магазин Козла','Kozel shop')}[v]||'')); stage.appendChild(hd); const body=el('div','nhpb mhbody'); stage.appendChild(body); ({quests:hubQuests,ach:hubAch,shop:hubShop}[v])(body,m); return; }
   const md=nhModes().find(x=>x.k===NH.mode)||nhModes()[0]; const n=store.get('kz_n',2);
@@ -20886,6 +20923,18 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   if(TOP&&Date.now()-TOPAT<60e3) paintTop(TOP); else { box.append(el('p','krnote',L('Завантажуємо…','Loading…'))); q.srv('kz',{op:'top'}).then(d=>{ if(d&&d.top){ TOP=d; TOPAT=Date.now(); if(d.kzR){ try{ profile.ach=Object.assign({},profile.ach||{},{kzR:d.kzR}); }catch(e){} store.set('kzRsrv',d.kzR); } } if(box.isConnected) paintTop(d); }); } };
 })();
 /*SK183JEND*/
+/*SK188J*/// ---- 0.188.1: the top menu fits between the logo and the right-hand buttons (coins, radio, bell, profile) ----
+(function(){
+ function fit(){ try{ const n=document.getElementById('gpNav'); if(!n) return; n.classList.remove('fitIc','fitMin'); n.style.left=''; if(innerWidth<1024||!document.body.classList.contains('gpNavOn')) return;
+  const top=document.querySelector('#hsHome .hsTop'); const page=document.body.classList.contains('gpPage'); if(!top||page) return;
+  const tr=top.getBoundingClientRect(); const kids=[...top.children].filter(e=>{ const r=e.getBoundingClientRect(); return r.width>0&&r.height>0; });
+  const logo=top.querySelector('.hsLogo'); const L=logo?logo.getBoundingClientRect().right:tr.left+220;
+  let R=tr.right; kids.forEach(e=>{ const r=e.getBoundingClientRect(); if(r.left>L+40&&r.left<R) R=r.left; });
+  const gap=16, room=R-L-gap*2; const place=()=>{ const w=n.getBoundingClientRect().width; n.style.left=(L+gap+Math.max(0,(room-w)/2)+w/2)+'px'; return w<=room; };
+  if(place()) return; n.classList.add('fitIc'); if(place()) return; n.classList.add('fitMin'); place(); }catch(e){} }
+ window.gpFit=fit; addEventListener('resize',()=>requestAnimationFrame(fit)); setInterval(fit,1200); setTimeout(fit,300);
+})();
+/*SK188JEND*/
 </script>
 </body>
 </html>
