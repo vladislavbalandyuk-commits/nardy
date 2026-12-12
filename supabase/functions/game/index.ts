@@ -206,6 +206,7 @@ const CASE_R: any = { 'ck:dnister': 'r', 'dice:vfount': 'c', 'dice:rainyc': 'r',
 // 0.48: 30 achievements with rewards. The server checks each one against the profile before paying; the two it cannot see
 // (a phrase in an online game, watching a replay) are flags the site sets and pay only coins.
 const ACH_X = ['board:inei', 'board:triumph', 'board:yard', 'ck:veteran', 'ck:champ', 'dice:laurel', 'dice:scholar', 'ph:vo:gong', 'ph:vo:harp', 'ph:vo:bell'];
+const ownN = (A: any, pre: string) => (A.owned || []).filter((x: string) => String(x).startsWith(pre)).length;
 const ACH2: any = {
   first: [{ coins: 50 }, (P: any, A: any) => (A.c?.won | 0) >= 1], ten: [{ coins: 150 }, (P: any, A: any) => (A.c?.won | 0) >= 10],
   wins50: [{ item: 'dice:laurel' }, (P: any, A: any) => (A.c?.won | 0) >= 50], wins100: [{ item: 'board:triumph' }, (P: any, A: any) => (A.c?.won | 0) >= 100],
@@ -223,6 +224,9 @@ const ACH2: any = {
   chat: [{ coins: 50 }, (P: any, A: any) => !!A.fl?.chat], own1: [{ coins: 50 }, (P: any, A: any) => (A.owned || []).length >= 1],
   case1: [{ coins: 100 }, (P: any, A: any) => (A.cases | 0) >= 1], col20: [{ item: 'ph:vo:bell' }, (P: any, A: any) => (A.owned || []).length >= 20],
   replay: [{ coins: 50 }, (P: any, A: any) => !!A.fl?.replay],
+  boards3: [{ coins: 300 }, (P: any, A: any) => ownN(A, 'board:') >= 3], boards6: [{ coins: 700 }, (P: any, A: any) => ownN(A, 'board:') >= 6],
+  cks5: [{ coins: 500 }, (P: any, A: any) => ownN(A, 'ck:') >= 5], dice5: [{ coins: 500 }, (P: any, A: any) => ownN(A, 'dice:') >= 5],
+  lv5: [{ coins: 300 }, (P: any, A: any) => lvOf(lvXp(P, A)) >= 5], lv10: [{ coins: 700 }, (P: any, A: any) => lvOf(lvXp(P, A)) >= 10], lv20: [{ coins: 1500 }, (P: any, A: any) => lvOf(lvXp(P, A)) >= 20],
   week7: [{ item: 'board:inei' }, (P: any, A: any) => (A.dmax | 0) >= 7],
   wins250: [{ item: 'med:laurel' }, (P: any, A: any) => (A.c?.won | 0) >= 250], games500: [{ coins: 1000 }, (P: any, A: any) => (A.c?.games | 0) >= 500], mars20: [{ item: 'med:bolt' }, (P: any, A: any) => (A.c?.mars | 0) >= 20], streak10: [{ coins: 1000 }, (P: any, A: any) => (A.c?.bestStreak | 0) >= 10], comeback5: [{ coins: 400 }, (P: any, A: any) => (A.c?.comeback | 0) >= 5], giant10: [{ coins: 500 }, (P: any, A: any) => (A.c?.giant | 0) >= 10], tour5: [{ coins: 500 }, (P: any, A: any) => (A.tp || []).length >= 5], friend5: [{ coins: 200 }, (P: any, A: any) => (A.friends || []).length >= 5], days30: [{ coins: 500 }, (P: any, A: any) => (A.days || []).length >= 30], case10: [{ coins: 300 }, (P: any, A: any) => (A.cases | 0) >= 10], col50: [{ coins: 600 }, (P: any, A: any) => (A.owned || []).length >= 50], zodiac12: [{ item: 'med:star' }, (P: any, A: any) => (A.owned || []).filter((x: string) => /^av:ze\d+$/.test(x)).length >= 12] };
 const CASES: any = {
@@ -1262,7 +1266,7 @@ const handle = async (req: Request): Promise<Response> => {
       A.g200 = Date.now(); A.coins = (A.coins ?? COIN_START) + 200; await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, got: 200, coins: A.coins }); }
     if (action === 'ach') {   // 0.48: claim an achievement's reward, or set one of the two flags the site reports
       const op = String(args?.op || ''), k = String(args?.k || '');
-      const { data: p } = await db.from('profiles').select('ach,rating,rgames').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
+      const { data: p } = await db.from('profiles').select('ach,rating,rgames,played,won').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
       const A = { ...(p.ach || {}) }; A.owned = Array.isArray(A.owned) ? A.owned : []; const G = { ...(A.ach2 || {}) };
       if (op === 'flag') { if (!['chat', 'replay'].includes(k)) return json({ error: 'bad_flag' }, 400); const F = { ...(A.fl || {}) }; if (!F[k]) { F[k] = Date.now(); A.fl = F; await db.from('profiles').update({ ach: A }).eq('id', user.id); } return json({ ok: true, fl: A.fl }); }
       if (op === 'claim') { const D = ACH2[k]; if (!D) return json({ error: 'bad_ach' }, 400); if (G[k]) return json({ ok: true, already: true, ach2: G, coins: A.coins ?? COIN_START, owned: A.owned });

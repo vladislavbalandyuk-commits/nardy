@@ -8690,6 +8690,44 @@ body.yar #mhPg .krhero h2,body.yar #mhPg .krhow h3,body.yar #mhPg .krlb h3{font-
 body.yar #mhPg .krtiers .t.on{background:#F4EAD7!important;color:#121212}
 body.yar #mhPg .krstats .s b{font-family:'Dela Gothic One',sans-serif;font-weight:400}
 body.yar #mhPg .kzbtn.go{background:#E2412C!important;color:#fff!important;border:0!important}
+#yaApp .yrk{display:flex;gap:14px;align-items:center;padding:14px 16px;background:#1E1E1E}
+#yaApp .yrk.big{padding:18px;background:#F4EAD7;color:#121212}
+#yaApp .yrk .yrki{width:48px;height:48px;flex:none;display:grid;place-items:center;background:#E2412C;color:#fff}
+#yaApp .yrk.big .yrki{width:56px;height:56px;background:#121212;color:#F4EAD7}
+#yaApp .yrk .yc{gap:3px;min-width:0;flex:1}
+#yaApp .yrk .ysm{font:700 11px 'Rubik',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9A9188}
+#yaApp .yrk.big .ysm,#yaApp .yrk.big .ymu{color:#5a534c}
+#yaApp .yrk .yh2{font-size:18px}
+#yaApp .yrk .ybar{height:6px;background:#2C2C2C;margin-top:6px;display:block}
+#yaApp .yrk.big .ybar{background:#d8cdb8}
+#yaApp .yrk .ybar i{display:block;height:100%;background:#E2412C}
+#yaApp .yrks{display:grid;grid-template-columns:1fr;gap:8px}
+#yaApp .yachh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px;padding-bottom:10px;border-bottom:3px solid #F4EAD7}
+#yaApp #yaLv .lv57{display:block!important;margin:0 0 16px}
+#yaApp .yacg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+#yaApp .yacx{display:flex;gap:14px;align-items:flex-start;padding:16px;background:#1E1E1E;flex-wrap:wrap}
+#yaApp .yacx .yaci{width:44px;height:44px;flex:none;display:grid;place-items:center;background:#2C2C2C;font-size:22px;filter:grayscale(.7)}
+#yaApp .yacx .yc{flex:1;min-width:150px;gap:3px}
+#yaApp .yacx .yc b{font-size:15px}
+#yaApp .yacx .ymu{font-size:13px}
+#yaApp .yacx .ybar{height:6px;background:#2C2C2C;margin-top:8px;display:block}
+#yaApp .yacx .ybar i{display:block;height:100%;background:#E2412C}
+#yaApp .yacx .ysm{font-size:12px;color:#9A9188}
+#yaApp .yacx .yacr{width:100%;display:flex;justify-content:flex-end}
+#yaApp .yacx.ready{background:#E2412C;color:#fff}
+#yaApp .yacx.ready .ymu{color:#fff;opacity:.85}
+#yaApp .yacx.ready .yaci{background:#121212;filter:none}
+#yaApp .yacx.ready .yrpp{background:#F4EAD7!important;color:#121212!important}
+#yaApp .yacx.got{background:#F4EAD7;color:#121212}
+#yaApp .yacx.got .ymu{color:#5a534c}
+#yaApp .yacx.got .yaci{background:#121212;filter:none}
+#yaApp .ybadge{font-style:normal;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:6px;background:#E2412C;color:#fff;font-size:12px}
+#yaApp .yrgt.on .ybadge{background:#121212;color:#F4EAD7}
+#yaApp #yaLv .lv57,#yaApp #yaLv .lv57 *{background-image:none!important;box-shadow:none!important;border-color:#2C2C2C!important}
+#yaApp #yaLv .lv57{background:#1E1E1E!important;padding:18px!important;border:0!important}
+#yaApp #yaLv .lvm{background:#2C2C2C!important}
+#yaApp #yaLv .lvbar{background:#2C2C2C!important}#yaApp #yaLv .lvbar>*{background:#E2412C!important}
+#yaApp #yaLv .lvn{background:#E2412C!important;color:#fff!important;border:0!important}
 /*YACEND*/
 </style>
 </head>
@@ -12111,7 +12149,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.0.13';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.0.14';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -21436,6 +21474,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  const locked=(n,what)=>`<div class="ylockp"><span class="ylk">${ic('lock',40)}</span><h1>${what}</h1><p>${L('Відкриється на','Opens at level')} ${n}${L('-му рівні. Зараз у тебе','. You are level')} ${lv().L}${L('-й.','.')}</p><button class="ybtn cr" data-ya="go" data-t="levels">${L('Як підняти рівень','How to level up')}</button></div>`;
  // ---- pages ----
 
+ try{ const _oh=window.openHub; window.openHub=openHub=function(m,tab){ if(m!=='kz') return _oh.apply(this,arguments); if(tab==='rank'){ Y.rg='kz'; yaOpen('rating'); } else if(tab==='ach'){ Y.ag='kz'; yaOpen('events'); } else if(tab==='shop'){ yaOpen('shop'); } else yaOpen('kozel'); }; }catch(e){}
  try{ store.set('hubvShow',false); store.set('hubv','a'); }catch(e){}
  // ---- online per mode ----
  function gNow(){ return $y('tavPg')?'tv':$y('kzPg')?'kz':'nd'; }
@@ -21468,7 +21507,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  function vKozel(){ const n=Y.kzN; const tiles=[[2,'ДВОЄ','TWO','один на один','one on one'],[3,'ТРОЄ','THREE','кожен за себе','every man for himself'],[4,'ЧЕТВЕРО','FOUR','пари навхрест','pairs across']].map(([k,a,b,c,d])=>`<button class="ytile ${n===k?'on':''}" data-ya="kzn" data-n="${k}">${seats(k,n===k)}<span class="yc"><span class="yh2 big">${L(a,b)}</span><span>${L(c,d)}</span></span></button>`).join('');
   const fr=has(2)?`<button class="ybtn cr big" data-ya="kz" data-m="friend">${L('ГРАТИ З ДРУГОМ','PLAY WITH A FRIEND')}</button>`:`<div class="ycard ylkrow"><span class="yh2">${L('ГРАТИ З ДРУГОМ','PLAY WITH A FRIEND')}</span>${lockC(2)}</div>`;
   return `<div class="ypage">${gtop(L('КОЗЕЛ','KOZEL'),`<span class="ychip">${COIN}${kn(coins())}</span>`)}<div class="ysetup"><section class="yc"><span class="yh2 big">${L('СКІЛЬКИ ГРАВЦІВ?','HOW MANY PLAYERS?')}</span>${tiles}</section>
-  <section class="yc ynarrow"><button class="ybtn huge" data-ya="kz" data-m="find">${L('ЗНАЙТИ ГРУ','FIND A GAME')}</button><span class="ymu" style="text-align:center">${L('Суперники знайдуться за кілька секунд','Rivals are found in a few seconds')}</span>${fr}
+  <section class="yc ynarrow">${rkCard(rkKz(),true)}<button class="ybtn huge" data-ya="kz" data-m="find">${L('ЗНАЙТИ ГРУ','FIND A GAME')}</button><span class="ymu" style="text-align:center">${L('Суперники знайдуться за кілька секунд','Rivals are found in a few seconds')}</span>${fr}
   <div class="ycard yp"><b>${L('Гра до 12 очок','Game to 12 points')}</b><span class="ymu">${L('Хто першим набере 12 штрафних — той козел. Правила — кнопка «?» за столом.','First to 12 penalty points is the goat. Rules: the «?» button at the table.')}</span></div></section></div></div>`; }
  function vNardy(){ const opts=[['find','dice',L('ЗНАЙТИ СУПЕРНИКА','FIND A RIVAL'),L('Рейтингова гра онлайн','Rated online game'),1],['bot','star',L('З БОТОМ','WITH A BOT'),L('Тренування без поспіху','Practice at your own pace'),1],['friend','duo',L('З ДРУГОМ','WITH A FRIEND'),L('Свій стіл і посилання для друга','Your own table and a link for a friend'),2],['local','frame',L('НА ОДНОМУ ПРИСТРОЇ','ON ONE DEVICE'),L('Двоє за одним екраном','Two at one screen'),1]];
   const tiles=opts.map(([k,i,a,b,l])=>has(l)?`<button class="ytile ${k==='find'?'on':''}" data-ya="nd" data-m="${k}"><span class="yti">${ic(i,40)}</span><span class="yc"><span class="yh2 big">${a}</span><span>${b}</span></span></button>`:`<div class="ytile dis"><span class="yti">${ic(i,40)}</span><span class="yc"><span class="yh2 big">${a}</span>${lockC(l)}</span></div>`).join('');
@@ -21487,8 +21526,34 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   return `<div class="yhead"><h1>${L('КОЛЕКЦІЯ','COLLECTION')}</h1></div><div class="ytabs">${cats.map(([k,n])=>`<button class="${Y.col===k?'on':''}" data-ya="col" data-k="${k}">${n}</button>`).join('')}</div><div class="ygrid ${Y.col==='avatar'?'yavg':''}">${grid}</div>`; }
  function vLevels(){ const I=lv(); const cards=LEVELS.map(([n,i,u,e])=>{ const now=n===I.L||(n<I.L&&!LEVELS.some(x=>x[0]>n&&x[0]<=I.L)&&false), done=n<=I.L; return `<div class="ylv ${n===I.L?'now':done?'done':''}"><span class="yrow" style="justify-content:space-between"><span class="yn">${n}</span>${ic(i,30)}</span><b>${L(u,e)}</b><span class="ysm">${done?L('ВІДКРИТО','OPEN'):''}</span></div>`; }).join('');
   return `<div class="yhead"><h1>${L('РІВЕНЬ','LEVEL')} ${I.L}</h1><span class="ymu">${L('Досвід дають партії, перемоги, завдання й досягнення','XP comes from games, wins, quests and achievements')}</span></div><div class="ybar big"><i style="width:${Math.round(I.xp/I.need*100)}%"></i></div><span class="ymu">${I.xp} / ${I.need}</span><div class="ylvls">${cards}</div>`; }
- function vEvents(){ return `<div class="yhead"><h1>${L('ПОДІЇ','EVENTS')}</h1></div><div class="yev">
-  <div class="yevc"><div id="yaAch"></div></div></div>`; }
+
+ // ---- 1.0.14: ranks per game + achievements by tab ----
+ function rkNd(){ const P=profile||{}; let name='—', sub=''; try{ const cal=(P.rgames|0)<(typeof CALIB!=='undefined'?CALIB:10); if(cal){ name=L('Калібрування','Calibration'); sub=(P.rgames|0)+' / '+(typeof CALIB!=='undefined'?CALIB:10)+' '+L('партій','games'); } else { const i=tierIdx(P.rating||1000); name=t('tier_'+TIERS[i].k); const nx=TIERS[i+1]; sub=sp(P.rating||1000)+' '+L('рейтингу','rating')+(nx?' · '+L('до наступного','to next')+' '+sp(nx.min-(P.rating||1000)):''); } }catch(e){} return {g:L('Нарди','Nardy'),name,sub,ic:'dice'}; }
+ const KZT=[[0,'Козеня','Kid'],[100,'Козлик','Young goat'],[250,'Цап','Billy goat'],[450,'Старий цап','Old billy'],[700,'Ватажок','Ringleader'],[1000,'Отаман','Ataman'],[1400,'Пан корчми','Lord of the tavern'],[1900,'Гетьман корчми','Hetman of the tavern']];
+ const TVT=[[0,'Новачок','Newcomer'],[60,'Гість','Guest'],[150,'Завсідник','Regular'],[300,'Найманець','Mercenary'],[500,'Ветеран','Veteran'],[800,'Майстер бою','Battle master'],[1200,'Легенда таверни','Tavern legend']];
+ function tierOf(T,r){ let i=0; T.forEach((x,k)=>{ if(r>=x[0]) i=k; }); return i; }
+ function rkGen(T,r,unit,g,ic){ const i=tierOf(T,r), nx=T[i+1]; return {g,name:L(T[i][1],T[i][2]),sub:sp(r)+' '+unit+(nx?' · '+L('до','to')+' «'+L(nx[1],nx[2])+'» '+sp(nx[0]-r):''),pct:nx?Math.round((r-T[i][0])/(nx[0]-T[i][0])*100):100,ic}; }
+ function rkKz(){ let r=0; try{ r=(window.__kzTier.mine().r|0); }catch(e){} return rkGen(KZT,r,L('слави','glory'),L('Козел','Kozel'),'cards'); }
+ function rkTv(){ let r=0; try{ r=((profile.ach&&profile.ach.tvR&&profile.ach.tvR.r)|0)||(store.get('tvRr',0)|0); }catch(e){} return rkGen(TVT,r,L('очок','points'),L('Таверна','Tavern'),'mug'); }
+ function rkCard(R,big){ return `<div class="yrk ${big?'big':''}"><span class="yrki">${ic(R.ic,big?30:24)}</span><span class="yc"><span class="ysm">${esc(R.g)}</span><span class="yh2">${esc(R.name.toUpperCase())}</span><span class="ymu">${esc(R.sub)}</span>${R.pct!=null?`<span class="ybar"><i style="width:${R.pct}%"></i></span>`:''}</span></div>`; }
+ // account achievements (server checks them too)
+ try{ if(!A2.some(a=>a[1]==='boards3')){ const own=p=>{ try{ return myOwned().filter(x=>String(x).startsWith(p)).length; }catch(e){ return 0; } };
+   A2.push(['acc','boards3','▦',3,()=>own('board:'),{coins:300}],['acc','boards6','▦',6,()=>own('board:'),{coins:700}],['acc','cks5','●',5,()=>own('ck:'),{coins:500}],['acc','dice5','⚂',5,()=>own('dice:'),{coins:500}],['acc','lv5','⭐',5,()=>lv().L,{coins:300}],['acc','lv10','🌟',10,()=>lv().L,{coins:700}],['acc','lv20','🏆',20,()=>lv().L,{coins:1500}]);
+   const U={a2_boards3:'Три дошки',a2D_boards3:'Май 3 дошки з магазину',a2_boards6:'Колекціонер дошок',a2D_boards6:'Май 6 дошок',a2_cks5:'Повна жменя',a2D_cks5:'Май 5 наборів шашок',a2_dice5:'Кубикова скринька',a2D_dice5:'Май 5 наборів кубиків',a2_lv5:'Рівень 5',a2D_lv5:'Досягни 5-го рівня',a2_lv10:'Рівень 10',a2D_lv10:'Досягни 10-го рівня',a2_lv20:'Рівень 20',a2D_lv20:'Досягни 20-го рівня'};
+   const E={a2_boards3:'Three boards',a2D_boards3:'Own 3 boards from the shop',a2_boards6:'Board collector',a2D_boards6:'Own 6 boards',a2_cks5:'A full hand',a2D_cks5:'Own 5 checker sets',a2_dice5:'Dice box',a2D_dice5:'Own 5 dice sets',a2_lv5:'Level 5',a2D_lv5:'Reach level 5',a2_lv10:'Level 10',a2D_lv10:'Reach level 10',a2_lv20:'Level 20',a2D_lv20:'Reach level 20'};
+   Object.assign(T.uk,U); Object.assign(T.en,E); if(T.ru) Object.assign(T.ru,U); } }catch(e){}
+ const AG={acc:['acc','social','col'],nd:['game','learn','camp','contest','arena']};
+ function achItems(g){ const out=[];
+  if(g==='kz'||g==='tv'){ const m=g==='kz'?'kz':'tav'; try{ const Q=window.__q171, a=Q.aState(m); Object.entries(Q.AD[m]).forEach(([k,d])=>{ const p=Math.min(a.p[k]||0,d[0]); out.push({id:m+':'+k,t:L(d[3],d[4]),d:L(d[5],d[6]),p,n:d[0],got:!!a.c[k],ok:p>=d[0],rw:`${COIN}${sp(d[1])}`,ic:d[2],take:async()=>{ if(await Q.claim(m,'ach',k,d[1])){ const s=Q.aState(m); s.c[k]=1; store.set('a171'+m,s); return true; } return false; }}); }); }catch(e){} return out; }
+  try{ const G=achGot(); A2.filter(a=>AG[g].includes(a[0])).forEach(a=>{ const v=achVal(a); const R=a[5]||{}; out.push({id:a[1],t:t('a2_'+a[1]),d:t('a2D_'+a[1]),p:Math.min(v,a[3]),n:a[3],got:!!G[a[1]],ok:v>=a[3],rw:R.coins?`${COIN}${sp(R.coins)}`:esc((()=>{ try{ return achRwLabel(R); }catch(e){ return '🏅'; } })()),ic:a[2],take:async()=>!!(await achClaim(a))}); }); }catch(e){}
+  return out; }
+ function vAch(){ const g=Y.ag||'acc'; const L2=achItems(g); const ready=L2.filter(x=>x.ok&&!x.got), done=L2.filter(x=>x.got).length;
+  const tabs=[['acc',L('Акаунт','Account')],['nd',L('Нарди','Nardy')],['kz',L('Козел','Kozel')],['tv',L('Таверна','Tavern')]].map(([k,n])=>{ const r=achItems(k).filter(x=>x.ok&&!x.got).length; return `<button class="yrgt ${k===g?'on':''}" data-ya="ag" data-g="${k}">${n}${r?` <em class="ybadge">${r}</em>`:''}</button>`; }).join('');
+  const lvCard=g==='acc'?'<div id="yaLv"></div>':'';
+  const cards=L2.sort((a,b)=>(b.ok&&!b.got)-(a.ok&&!a.got)||a.got-b.got).map(x=>`<div class="yacx ${x.got?'got':x.ok?'ready':''}"><span class="yaci">${esc(x.ic||'')}</span><span class="yc"><b>${esc(x.t)}</b><span class="ymu">${esc(x.d)}</span>${!x.got&&x.n>1?`<span class="ybar"><i style="width:${Math.round(x.p/x.n*100)}%"></i></span><span class="ysm">${x.p} / ${x.n}</span>`:''}</span><span class="yacr">${x.got?`<span class="ybtn sm yon">✓ ${L('Отримано','Claimed')}</span>`:x.ok?`<button class="ybtn sm yrpp" data-ya="acht" data-id="${esc(x.id)}">${L('Забрати','Claim')} ${x.rw}</button>`:`<span class="ybtn sm yach">${x.rw}</span>`}</span></div>`).join('')||`<div class="ymu">${L('Тут поки порожньо','Nothing here yet')}</div>`;
+  return `<div class="yhead"><h1>${L('ПОДІЇ','EVENTS')}</h1><span class="ymu">${L('Досягнення','Achievements')} · ${done} / ${L2.length}</span></div><div class="ytabs">${tabs}</div>
+   <div class="yachh"><span class="yh2">${L('ДОСЯГНЕННЯ','ACHIEVEMENTS')}</span>${ready.length>1?`<button class="ybtn cr" data-ya="achall">${L('Забрати все','Claim all')} (${ready.length})</button>`:''}</div>${lvCard}<div class="yacg">${cards}</div>`; }
+ function vEvents(){ return vAch(); }
  function vRating(){ if(!has(7)) return locked(7,L('РЕЙТИНГ','RATING'));
   const g=Y.rg||'nd', LB=(Y.lbs=Y.lbs||{}), cur=LB[g]; let body='';
   const unit={nd:L('рейтинг','rating'),kz:L('слави','glory'),tv:L('очок','points')}[g];
@@ -21510,7 +21575,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  function vProfile(){ const P=profile||{}; const reg=(typeof isReg==='function')&&isReg();
   const T=(k,l,s,on)=>`<div class="yset"><div class="yc"><b>${l}</b><span class="ymu">${s}</span></div><button class="ytog ${on?'on':''}" role="switch" aria-checked="${!!on}" aria-label="${esc(l)}" data-ya="tog" data-k="${k}"><i></i></button></div>`;
   return `<div class="yprof"><section class="yc"><div class="yrow" style="gap:22px;flex-wrap:wrap"><div class="ybigav">${myAv()}</div><div class="yc"><span class="yh2 big">${esc((P.name||L('ГРАВЕЦЬ','PLAYER')).toUpperCase())}</span><span class="ymu">${L('Рівень','Level')} ${lv().L} · ${L('рейтинг','rating')} ${sp(P.rating||1000)}</span><div class="yrow" style="gap:8px;flex-wrap:wrap"><button class="ybtn cr sm" data-ya="acc">${reg?L('Акаунт','Account'):L('Увійти або створити акаунт','Sign in or create an account')}</button><button class="ybtn dk sm" data-ya="go" data-t="col">${L('Аватар','Avatar')}</button></div></div></div>
-   <div class="ystats">${[[L('партій','games'),P.played||0],[L('перемог','wins'),P.won||0],[L('відсоток','win rate'),P.played?Math.round((P.won||0)/P.played*100)+'%':'—'],[L('монет','coins'),kn(coins())]].map(([k,v])=>`<div class="ycard yp"><span class="yh2 big${String(v).length>4?' yfit':''}">${v}</span><span class="ymu">${k}</span></div>`).join('')}</div></section>
+   <div class="ystats">${[[L('партій','games'),P.played||0],[L('перемог','wins'),P.won||0],[L('відсоток','win rate'),P.played?Math.round((P.won||0)/P.played*100)+'%':'—'],[L('монет','coins'),kn(coins())]].map(([k,v])=>`<div class="ycard yp"><span class="yh2 big${String(v).length>4?' yfit':''}">${v}</span><span class="ymu">${k}</span></div>`).join('')}</div><span class="yh2" style="margin-top:10px">${L('РАНГИ','RANKS')}</span><div class="yrks">${rkCard(rkNd())}${rkCard(rkKz())}${rkCard(rkTv())}</div></section>
    <section class="yc"><h1>${L('НАЛАШТУВАННЯ','SETTINGS')}</h1>${T('sound',L('Звук','Sound'),L('Кубики, карти, шашки','Dice, cards, checkers'),prefs.sound)}${T('rude',L('Приховувати грубі ніки','Hide rude nicknames'),L('Замість лайливих імен — «Гравець»','Shows «Player» instead of rude names'),store.get('noRude',0))}
    <div class="yset"><b style="flex:1">${L('Мова','Language')}</b><div class="ytabs">${[['uk','Українська'],['en','English']].map(([k,n])=>`<button class="${(typeof lang!=='undefined'?lang:'uk')===k?'on':''}" data-ya="lang" data-k="${k}">${n}</button>`).join('')}</div></div>
    <button class="yset ylink" data-ya="go" data-t="levels"><b>${L('Рівні й нагороди','Levels and rewards')}</b><span>→</span></button><a class="yset ylink" href="licenses/"><b>${L('Ліцензії','Licenses')}</b><span>→</span></a></section></div>`; }
@@ -21541,7 +21606,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   const t=Y.tab; if(t==='kozel') return vKozel(); if(t==='nardy') return vNardy();
   const body=t==='events'?vEvents():t==='shop'?vShop():t==='col'?vCol():t==='rating'?vRating():t==='levels'?vLevels():t==='profile'?vProfile():t==='acc'?vAcc():vHome();
   return header()+`<main class="ymain">${body}</main>`+tabbar(); }
- function render(){ ensureApp(); const sy=app.scrollTop; app.innerHTML=view(); app.scrollTop=sy; if(Y.tab==='events'){ const h=$y('yaAch'); if(h) try{ achList(h); }catch(e){} } const tg=$y('yaTg'); if(tg) try{ if(!TG) tg.appendChild(tgButton('login',$y('yaMsg'))); }catch(e){} }
+ function render(){ ensureApp(); const sy=app.scrollTop; app.innerHTML=view(); app.scrollTop=sy; if(Y.tab==='events'){ const h=$y('yaLv'); if(h) try{ h.appendChild(lv57Card()); }catch(e){} } const tg=$y('yaTg'); if(tg) try{ if(!TG) tg.appendChild(tgButton('login',$y('yaMsg'))); }catch(e){} }
  window.__yaRender=render;
  // ---- show only when no game or search is on screen ----
  function wanted(){ const b=document.body; if(Y.over) return true; if(b.classList.contains('ingame')) return false; if($y('kzPg')||$y('tavPg')) return false; try{ if(searching) return false; }catch(e){} return true; }
@@ -21562,6 +21627,9 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   if(a==='radpp'){ Y._radT=Date.now(); try{ if(!radOn) radSet(true); else if(radA&&!radA.paused) radA.pause(); else radPlay(); }catch(_){ } setTimeout(radRepaint,300); return; }
   if(a==='radnx'){ Y._radT=Date.now(); try{ radNext(1); }catch(_){ } setTimeout(radRepaint,300); return; }
   if(a==='radoff'){ try{ radSet(false); }catch(_){ } Y.radOpen=false; radRepaint(); return; }
+  if(a==='ag'){ Y.ag=d.g; render(); return; }
+  if(a==='acht'){ el.disabled=true; const x=achItems(Y.ag||'acc').find(z=>z.id===d.id); if(x){ try{ await x.take(); }catch(_){ } } render(); return; }
+  if(a==='achall'){ el.disabled=true; const L2=achItems(Y.ag||'acc').filter(x=>x.ok&&!x.got); for(const x of L2){ try{ await x.take(); }catch(_){ } } render(); return; }
   if(a==='rg'){ Y.rg=d.g; render(); return; }
   if(a==='go'){ Y.tab=d.t; if(d.s){ Y.shop=d.s; } if(d.t==='rating') Y.lbs={}; app.scrollTop=0; render(); return; }
   if(a==='kzn'){ Y.kzN=+d.n; store.set('kz_n',Y.kzN); render(); return; }
