@@ -8483,6 +8483,10 @@ body.yar .overlay>.modal .x{background:#2c2c2c!important;color:#F4EAD7!important
 body.yar .overlay>.modal .x:hover{background:#E2412C!important}
 body.yar .overlay>.modal button.primary,body.yar .overlay>.modal .btn.primary{background:#E2412C!important;color:#fff!important;border:0!important;box-shadow:none!important;transform:skewX(-8deg)}
 body.yar .overlay>.modal small,body.yar .overlay>.modal .rkd{color:#9A9188}
+#yaApp .ystats .yh2.big{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block}
+#yaApp .ystats .ycard{min-width:0}
+#yaApp .ystats .yh2.big.yfit{font-size:24px}
+body.yar:not(.ingame) #hsHome,body.yar:not(.ingame) #snow54,body.yar:not(.ingame) #vHome{display:none!important}
 /*YACEND*/
 </style>
 </head>
@@ -11904,7 +11908,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.0.2';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.0.3';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -21168,7 +21172,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  const L=(u,e)=>{ try{ return lang==='en'?e:u; }catch(_){ return u; } };
  const $y=id=>document.getElementById(id);
  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const sp=n=>Number(n||0).toLocaleString('uk-UA');
+ const sp=n=>Number(n||0).toLocaleString('uk-UA'), kn=n=>{ n=Number(n||0); const en=(typeof lang!=='undefined'&&lang==='en'); const f=(v,u)=>(v>=100?Math.floor(v):Math.floor(v*10)/10).toLocaleString(en?'en-US':'uk-UA')+(en?u[0]:u[1]); if(n<10000) return sp(n); if(n<1e6) return f(n/1e3,['K','К']); if(n<1e9) return f(n/1e6,['M','М']); return f(n/1e9,['B','Млрд']); };
  // ---- what stays from the old content ----
  const YB=['tri','azulejo','oak','ocean','terrazzo','garland','tealx','sultan','cobalt','rosewood','tavla','beech'];
  const YCK=['flat','contrast','retro','vyshyvanka','metro','sultanic','tealx','nar','lapis','brick','crown','sea','jade'];
@@ -21205,7 +21209,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  const myAv=()=>psImg(psOf((profile&&profile.av)||'',myName()));
  function header(){ return `<header class="ytop"><button class="ylogo" data-ya="go" data-t="home">КУБИК<i>/</i>КОЗИР</button>
   <nav class="ynav">${NAV.map(([k,i,n,l])=>`<button data-ya="go" data-t="${k}" class="${Y.tab===k?'on':''} ${has(l)?'':'lk'}"><span>${n}</span>${has(l)?'':ic('lock',12)}</button>`).join('')}</nav>
-  <div class="ytr">${Y.over?`<button class="ybtn dk sm" data-ya="close">${L('До гри','Back to game')} ✕</button>`:''}<span class="ymoney">${COIN}${sp(coins())}</span><button class="yme" data-ya="go" data-t="profile" aria-label="${L('Профіль','Profile')}">${myAv()}</button></div></header>`; }
+  <div class="ytr">${Y.over?`<button class="ybtn dk sm" data-ya="close">${L('До гри','Back to game')} ✕</button>`:''}<span class="ymoney">${COIN}${kn(coins())}</span><button class="yme" data-ya="go" data-t="profile" aria-label="${L('Профіль','Profile')}">${myAv()}</button></div></header>`; }
  function tabbar(){ return `<nav class="ytab">${NAV.map(([k,i,n])=>`<button data-ya="go" data-t="${k}" class="${Y.tab===k?'on':''}">${ic(i,22)}<span>${n}</span></button>`).join('')}</nav>`; }
  function gtop(title,right){ return `<header class="ygtop"><button class="yback" data-ya="go" data-t="home" aria-label="${L('Назад','Back')}">${ic('back',18,'#121212')}</button><span class="yttl">${title}</span><div class="yr">${right||''}</div></header>`; }
  const locked=(n,what)=>`<div class="ylockp"><span class="ylk">${ic('lock',40)}</span><h1>${what}</h1><p>${L('Відкриється на','Opens at level')} ${n}${L('-му рівні. Зараз у тебе','. You are level')} ${lv().L}${L('-й.','.')}</p><button class="ybtn cr" data-ya="go" data-t="levels">${L('Як підняти рівень','How to level up')}</button></div>`;
@@ -21229,13 +21233,13 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  function seats(n,on){ const P={2:[[60,14],[60,106]],3:[[60,14],[14,78],[106,78]],4:[[60,14],[14,60],[106,60],[60,106]]}[n]; return `<svg width="96" height="96" viewBox="0 0 120 120" aria-hidden="true"><rect x="28" y="28" width="64" height="64" fill="#1F8A7A"/>${P.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="11" fill="${i===P.length-1||(n===4&&i===0)?'#E2412C':(on?'#121212':'#F4EAD7')}"/>`).join('')}</svg>`; }
  function vKozel(){ const n=Y.kzN; const tiles=[[2,'ДВОЄ','TWO','один на один','one on one'],[3,'ТРОЄ','THREE','кожен за себе','every man for himself'],[4,'ЧЕТВЕРО','FOUR','пари навхрест','pairs across']].map(([k,a,b,c,d])=>`<button class="ytile ${n===k?'on':''}" data-ya="kzn" data-n="${k}">${seats(k,n===k)}<span class="yc"><span class="yh2 big">${L(a,b)}</span><span>${L(c,d)}</span></span></button>`).join('');
   const fr=has(2)?`<button class="ybtn cr big" data-ya="kz" data-m="friend">${L('ГРАТИ З ДРУГОМ','PLAY WITH A FRIEND')}</button>`:`<div class="ycard ylkrow"><span class="yh2">${L('ГРАТИ З ДРУГОМ','PLAY WITH A FRIEND')}</span>${lockC(2)}</div>`;
-  return `<div class="ypage">${gtop(L('КОЗЕЛ','KOZEL'),`<span class="ychip">${COIN}${sp(coins())}</span>`)}<div class="ysetup"><section class="yc"><span class="yh2 big">${L('СКІЛЬКИ ГРАВЦІВ?','HOW MANY PLAYERS?')}</span>${tiles}</section>
+  return `<div class="ypage">${gtop(L('КОЗЕЛ','KOZEL'),`<span class="ychip">${COIN}${kn(coins())}</span>`)}<div class="ysetup"><section class="yc"><span class="yh2 big">${L('СКІЛЬКИ ГРАВЦІВ?','HOW MANY PLAYERS?')}</span>${tiles}</section>
   <section class="yc ynarrow"><button class="ybtn huge" data-ya="kz" data-m="find">${L('ЗНАЙТИ ГРУ','FIND A GAME')}</button><span class="ymu" style="text-align:center">${L('Суперники знайдуться за кілька секунд','Rivals are found in a few seconds')}</span>${fr}
   <div class="ycard yp"><b>${L('Гра до 12 очок','Game to 12 points')}</b><span class="ymu">${L('Хто першим набере 12 штрафних — той козел. Правила — кнопка «?» за столом.','First to 12 penalty points is the goat. Rules: the «?» button at the table.')}</span></div></section></div></div>`; }
  function vNardy(){ const opts=[['find','dice',L('ЗНАЙТИ СУПЕРНИКА','FIND A RIVAL'),L('Рейтингова гра онлайн','Rated online game'),1],['bot','star',L('З БОТОМ','WITH A BOT'),L('Тренування без поспіху','Practice at your own pace'),1],['friend','duo',L('З ДРУГОМ','WITH A FRIEND'),L('Свій стіл і посилання для друга','Your own table and a link for a friend'),2],['local','frame',L('НА ОДНОМУ ПРИСТРОЇ','ON ONE DEVICE'),L('Двоє за одним екраном','Two at one screen'),1]];
   const tiles=opts.map(([k,i,a,b,l])=>has(l)?`<button class="ytile ${k==='find'?'on':''}" data-ya="nd" data-m="${k}"><span class="yti">${ic(i,40)}</span><span class="yc"><span class="yh2 big">${a}</span><span>${b}</span></span></button>`:`<div class="ytile dis"><span class="yti">${ic(i,40)}</span><span class="yc"><span class="yh2 big">${a}</span>${lockC(l)}</span></div>`).join('');
   const pk=(c)=>YL[c].filter(k=>owns(c,k)).map(k=>`<button class="ysw ${prefs[c]===k?'on':''}" data-ya="put" data-c="${c}" data-k="${k}" title="${esc(L(YN[c][k][0],YN[c][k][1]))}">${thumb(c,k)}</button>`).join('');
-  return `<div class="ypage">${gtop(L('НАРДИ','NARDY'),`<span class="ychip">${COIN}${sp(coins())}</span>`)}<div class="ysetup"><section class="yc">${tiles}</section>
+  return `<div class="ypage">${gtop(L('НАРДИ','NARDY'),`<span class="ychip">${COIN}${kn(coins())}</span>`)}<div class="ysetup"><section class="yc">${tiles}</section>
   <aside class="yc ynarrow"><span class="yh2">${L('ДОШКА','BOARD')}</span><div class="yswr">${pk('board')}</div><span class="yh2">${L('ШАШКИ','CHECKERS')}</span><div class="yswr">${pk('ck')}</div><span class="yh2">${L('КУБИКИ','DICE')}</span><div class="yswr">${pk('dice')}</div><button class="ybtn dk sm" data-ya="go" data-t="shop">${L('Більше — у магазині','More in the shop')}</button></aside></div></div>`; }
  function thumb(c,k){ const w=document.createElement('div'); try{ w.appendChild(shThumb(c,k)); }catch(e){} return w.innerHTML; }
  function vShop(){ const tabs=[['board',L('Дошки','Boards')],['ck',L('Шашки','Checkers')],['dice',L('Кубики','Dice')]];
@@ -21262,7 +21266,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  function vProfile(){ const P=profile||{}; const reg=(typeof isReg==='function')&&isReg();
   const T=(k,l,s,on)=>`<div class="yset"><div class="yc"><b>${l}</b><span class="ymu">${s}</span></div><button class="ytog ${on?'on':''}" role="switch" aria-checked="${!!on}" aria-label="${esc(l)}" data-ya="tog" data-k="${k}"><i></i></button></div>`;
   return `<div class="yprof"><section class="yc"><div class="yrow" style="gap:22px;flex-wrap:wrap"><div class="ybigav">${myAv()}</div><div class="yc"><span class="yh2 big">${esc((P.name||L('ГРАВЕЦЬ','PLAYER')).toUpperCase())}</span><span class="ymu">${L('Рівень','Level')} ${lv().L} · ${L('рейтинг','rating')} ${sp(P.rating||1000)}</span><div class="yrow" style="gap:8px;flex-wrap:wrap"><button class="ybtn cr sm" data-ya="acc">${reg?L('Акаунт','Account'):L('Увійти або створити акаунт','Sign in or create an account')}</button><button class="ybtn dk sm" data-ya="go" data-t="col">${L('Аватар','Avatar')}</button></div></div></div>
-   <div class="ystats">${[[L('партій','games'),P.played||0],[L('перемог','wins'),P.won||0],[L('відсоток','win rate'),P.played?Math.round((P.won||0)/P.played*100)+'%':'—'],[L('монет','coins'),sp(coins())]].map(([k,v])=>`<div class="ycard yp"><span class="yh2 big">${v}</span><span class="ymu">${k}</span></div>`).join('')}</div></section>
+   <div class="ystats">${[[L('партій','games'),P.played||0],[L('перемог','wins'),P.won||0],[L('відсоток','win rate'),P.played?Math.round((P.won||0)/P.played*100)+'%':'—'],[L('монет','coins'),kn(coins())]].map(([k,v])=>`<div class="ycard yp"><span class="yh2 big${String(v).length>4?' yfit':''}">${v}</span><span class="ymu">${k}</span></div>`).join('')}</div></section>
    <section class="yc"><h1>${L('НАЛАШТУВАННЯ','SETTINGS')}</h1>${T('sound',L('Звук','Sound'),L('Кубики, карти, шашки','Dice, cards, checkers'),prefs.sound)}${T('rude',L('Приховувати грубі ніки','Hide rude nicknames'),L('Замість лайливих імен — «Гравець»','Shows «Player» instead of rude names'),store.get('noRude',0))}
    <div class="yset"><b style="flex:1">${L('Мова','Language')}</b><div class="ytabs">${[['uk','Українська'],['en','English']].map(([k,n])=>`<button class="${(typeof lang!=='undefined'?lang:'uk')===k?'on':''}" data-ya="lang" data-k="${k}">${n}</button>`).join('')}</div></div>
    <button class="yset ylink" data-ya="go" data-t="levels"><b>${L('Рівні й нагороди','Levels and rewards')}</b><span>→</span></button><a class="yset ylink" href="licenses/"><b>${L('Ліцензії','Licenses')}</b><span>→</span></a></section></div>`; }
@@ -21276,7 +21280,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
    <section class="yc ycard yp"><span class="yh2">${L('АБО ЯК ГІСТЬ','OR AS A GUEST')}</span><span class="ymu">${L('Можна грати онлайн без пароля. Прогрес збережеться лише на цьому пристрої.','Play online without a password. Progress stays on this device only.')}</span><button class="ybtn cr" data-ya="gu">${L('Грати як гість','Play as a guest')}</button></section></div>`;
   return `<div class="yhead"><h1>${L('АКАУНТ','ACCOUNT')}</h1><span class="ymu">${P.guest?L('Гостьовий акаунт','Guest account'):L('Акаунт збережено','Account saved')}</span></div>
   <div class="yacc"><section class="yc"><span class="yh2">${L('НІК','NICKNAME')}</span><div class="yrow" style="gap:10px"><input id="yaN" class="yfld" maxlength="16" value="${esc(P.name||'')}"><button class="ybtn sm" data-ya="nick">${L('Зберегти','Save')}</button></div><p id="yaMsg" class="ymsg"></p>
-   <div class="ystats">${[[L('рейтинг','rating'),sp(P.rating||1000)],[L('партій','games'),P.played||0],[L('перемог','wins'),P.won||0],[L('рівень','level'),lv().L]].map(([k,v])=>`<div class="ycard yp"><span class="yh2 big">${v}</span><span class="ymu">${k}</span></div>`).join('')}</div></section>
+   <div class="ystats">${[[L('рейтинг','rating'),sp(P.rating||1000)],[L('партій','games'),P.played||0],[L('перемог','wins'),P.won||0],[L('рівень','level'),lv().L]].map(([k,v])=>`<div class="ycard yp"><span class="yh2 big${String(v).length>4?' yfit':''}">${v}</span><span class="ymu">${k}</span></div>`).join('')}</div></section>
    <section class="yc">${P.guest?`<div class="ycard yp"><b>${L('Збережи прогрес','Keep your progress')}</b><span class="ymu">${L('Прив’яжи Telegram, щоб не втратити монети й рейтинг','Link Telegram so you never lose coins and rating')}</span><div id="yaTg"></div></div>`:''}<button class="ybtn dk" data-ya="out">${L('Вийти з акаунта','Sign out')}</button></section></div>`; }
  // ---- first launch ----
  const F={step:1,av:0};
@@ -21303,7 +21307,9 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  function yaOpen(tab){ Y.tab=tab; Y.over=gameOn(); last=null; tick(); render(); }
  window.__yaOpen=yaOpen;
  setInterval(tick,300);
+ try{ let qd=0; new MutationObserver(()=>{ if(qd) return; qd=1; requestAnimationFrame(()=>{ qd=0; tick(); }); }).observe(document.body,{childList:true,attributes:true,attributeFilter:['class']}); }catch(e){}
  // ---- actions ----
+ document.addEventListener('pointerdown',()=>{ window.__yaAsk=Date.now(); },true);
  async function onClick(e){ const el=e.target.closest('[data-ya]'); if(!el) return; window.__yaAsk=Date.now(); const a=el.dataset.ya, d=el.dataset;
   try{ ui('pick',.3); }catch(_){}
   if(a==='go'){ Y.tab=d.t; if(d.s){ Y.shop=d.s; } if(d.t==='rating') Y.lb=null; app.scrollTop=0; render(); return; }
@@ -21338,7 +21344,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   if(a==='fdone'){ store.set('yaOn',1); try{ store.set('tutDone',1); }catch(_){ } Y.tab=d.t||'home'; render(); return; }
  }
  // old pages open only when a button of ours asks for them (sign-in for online play, account)
-  try{ const _op=openProfile; openProfile=function(){ try{ if(PORTAL||!sb) return _op.apply(this,arguments); }catch(_){ } yaOpen('acc'); }; }catch(e){}
+  try{ const _op=openProfile; openProfile=function(){ try{ if(PORTAL||!sb) return _op.apply(this,arguments); }catch(_){ } if(Date.now()-(window.__yaAsk||0)>2500 && !document.body.classList.contains('ingame')) return; yaOpen('acc'); }; }catch(e){}
  try{ openShopPg=function(){ yaOpen('shop'); }; }catch(e){}
  try{ openEvents=function(){ yaOpen('events'); }; openAch=function(){ yaOpen('events'); }; }catch(e){}
  try{ openLeaderboard=function(){ yaOpen('rating'); }; openRankPage=function(){ yaOpen('rating'); }; }catch(e){}
