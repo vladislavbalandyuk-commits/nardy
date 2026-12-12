@@ -56,7 +56,7 @@ if(ch){var qs=q.toString();history.replaceState(null,'',location.pathname+(qs?'?
 
 
 <link rel="preconnect" href="https://zndzvicklrkxkrpmkybg.supabase.co" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/rubik.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/rubik.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/dela.woff2" crossorigin>
 <script async id="sbjs" src="lib/supabase-2.118.0.js"></script>
 <style>
 @font-face{font-family:"Jost";font-style:normal;font-display:swap;font-weight:300 900;src:url(fonts/rubik.woff2) format("woff2")}
@@ -8751,11 +8751,22 @@ html[lang=en] #yaHub .mhit.ynew::after{content:"NEW"}
 #yaHub .mhbuy{align-self:flex-start;height:36px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;background:#E2412C!important;color:#fff!important;border:0!important;box-shadow:none!important;font:700 14px 'Rubik',sans-serif!important;transform:skewX(-8deg);cursor:pointer}
 #yaHub .mhbuy:disabled{background:#36B5A0!important;color:#121212!important;opacity:1}
 #yaHub .mhit:not(.on) .mhbuy:not(:has(.coin)){background:#F4EAD7!important;color:#121212!important}
+#boot{background:#121212!important}
+#boot b{font:400 17px 'Dela Gothic One',system-ui,sans-serif!important;color:#F4EAD7!important;opacity:1!important;letter-spacing:.01em;text-transform:uppercase}
+#boot b span{color:#E2412C!important}
+#boot i{border-radius:0!important;background:#2C2C2C!important}#boot i::after{border-radius:0!important}
+#yaApp .yrad .yrico{flex:none}
+#yaApp .ylkrow{flex-wrap:wrap;height:auto;min-height:72px;padding:10px 14px;text-align:center}
+@media (max-width:860px){ #yaApp .mkz .d{max-width:62%} #yaApp .mkz .art.fkz{transform:scale(.36)!important} #yaApp .mnd .d{max-width:60%} }
+body.yar #kzPg .felt:not([data-tb]),body.yar #kzPg .felt[data-tb="green"]{background:#1F8A7A!important;box-shadow:none!important;border:0!important}
+body.yar #kzPg .felt{box-shadow:none!important;border:0!important;clip-path:polygon(3% 0,100% 0,97% 100%,0 100%)}
+body.yar #kzPg h1{text-transform:uppercase;letter-spacing:.01em}
+body.yar #kzPg .side{background:#1E1E1E!important;backdrop-filter:none!important}
 /*YACEND*/
 </style>
 </head>
 <body>
-<div id="boot" aria-hidden="true"><div><svg viewBox="0 0 64 64" style="width:46px;height:46px"><g transform="translate(0 0) scale(1)"><rect x="6" y="6" width="52" height="52" rx="13" fill="#f4ead7" stroke="#161616" stroke-width="2.5"/><path d="M32 16.5 L44 32 L32 47.5 L20 32 Z" fill="#d9634c"/><circle cx="17.5" cy="17.5" r="4.2" fill="#161616"/><circle cx="46.5" cy="46.5" r="4.2" fill="#161616"/></g></svg><b style="white-space:nowrap">Кубик <span style="color:#d9634c">і</span> Козир</b><i></i></div></div>
+<div id="boot" aria-hidden="true"><div><svg viewBox="0 0 64 64" style="width:46px;height:46px"><g transform="translate(0 0) scale(1)"><rect x="6" y="6" width="52" height="52" rx="0" fill="#f4ead7" stroke="#161616" stroke-width="2.5"/><path d="M32 16.5 L44 32 L32 47.5 L20 32 Z" fill="#e2412c"/><circle cx="17.5" cy="17.5" r="4.2" fill="#161616"/><circle cx="46.5" cy="46.5" r="4.2" fill="#161616"/></g></svg><b style="white-space:nowrap">Кубик<span style="color:#e2412c">/</span>Козир</b><i></i></div></div>
 <svg width="0" height="0" style="position:absolute">
   <symbol id="i-link" viewBox="0 0 256 256"><g fill="currentColor" stroke="none"><path d="M218.34,119.6,183.6,154.34a46.58,46.58,0,0,1-44.31,12.26c-.31.34-.62.67-.95,1L103.6,202.34A46.63,46.63,0,1,1,37.66,136.4L72.4,101.66A46.6,46.6,0,0,1,116.71,89.4c.31-.34.62-.67,1-1L152.4,53.66a46.63,46.63,0,0,1,65.94,65.94Z" opacity="0.2"/><path d="M240,88.23a54.43,54.43,0,0,1-16,37L189.25,160a54.27,54.27,0,0,1-38.63,16h-.05A54.63,54.63,0,0,1,96,119.84a8,8,0,0,1,16,.45A38.62,38.62,0,0,0,150.58,160h0a38.39,38.39,0,0,0,27.31-11.31l34.75-34.75a38.63,38.63,0,0,0-54.63-54.63l-11,11A8,8,0,0,1,135.7,59l11-11A54.65,54.65,0,0,1,224,48,54.86,54.86,0,0,1,240,88.23ZM109,185.66l-11,11A38.41,38.41,0,0,1,70.6,208h0a38.63,38.63,0,0,1-27.29-65.94L78,107.31A38.63,38.63,0,0,1,144,135.71a8,8,0,0,0,7.78,8.22H152a8,8,0,0,0,8-7.78A54.86,54.86,0,0,0,144,96a54.65,54.65,0,0,0-77.27,0L32,130.75A54.62,54.62,0,0,0,70.56,224h0a54.28,54.28,0,0,0,38.64-16l11-11A8,8,0,0,0,109,185.66Z"/></g></symbol>
   <symbol id="i-undo" viewBox="0 0 256 256"><g fill="currentColor" stroke="none"><path d="M216,128a88,88,0,1,1-88-88A88,88,0,0,1,216,128Z" opacity="0.2"/><path d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z"/></g></symbol>
@@ -8772,7 +8783,7 @@ html[lang=en] #yaHub .mhit.ynew::after{content:"NEW"}
 
 <div class="app">
   <header>
-    <div class="brand" id="brand"><svg class="bmark" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(0 0) scale(1)"><rect x="6" y="6" width="52" height="52" rx="13" fill="#f4ead7" stroke="#161616" stroke-width="2.5"/><path d="M32 16.5 L44 32 L32 47.5 L20 32 Z" fill="#d9634c"/><circle cx="17.5" cy="17.5" r="4.2" fill="#161616"/><circle cx="46.5" cy="46.5" r="4.2" fill="#161616"/></g></svg><b data-t="brandName"></b><small data-t="tagline"></small></div>
+    <div class="brand" id="brand"><svg class="bmark" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(0 0) scale(1)"><rect x="6" y="6" width="52" height="52" rx="0" fill="#f4ead7" stroke="#161616" stroke-width="2.5"/><path d="M32 16.5 L44 32 L32 47.5 L20 32 Z" fill="#e2412c"/><circle cx="17.5" cy="17.5" r="4.2" fill="#161616"/><circle cx="46.5" cy="46.5" r="4.2" fill="#161616"/></g></svg><b data-t="brandName"></b><small data-t="tagline"></small></div>
     <div class="hdr-r"><span class="onl hdr" id="onlineCnt"></span>
       <button class="gear bell57" id="btnBell" type="button" aria-label="Notifications"><svg class="ph i" viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor" stroke="none"><path d="M208,192H48a8,8,0,0,1-6.88-12C47.71,168.6,56,139.81,56,104a72,72,0,0,1,144,0c0,35.82,8.3,64.6,14.9,76A8,8,0,0,1,208,192Z" opacity="0.2"/><path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"/></g></svg><i class="bn"></i></button><button class="coinpill" id="coinPill" type="button"><i class="coin"></i><b>1000</b><i class="gdot"></i></button><button class="gear" id="btnLearn" title="Learn" type="button"><svg class="i"><use href="#i-book"/></svg></button><button class="gear" id="btnLb" title="Leaderboard"><svg class="i"><use href="#i-trophy"/></svg></button><button class="gear" id="btnSet" title="Settings"><svg class="i"><use href="#i-gear"/></svg></button><button class="me" id="btnMe"></button>
     </div>
@@ -12172,7 +12183,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.0.15';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.0.16';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -12992,7 +13003,7 @@ function h1Extras(){ const home=$('vHome'); if(!home) return null; const box=uxH
   ['.lbcard:not(.h38none)','.sshome','.aw55','.ev55','.instcard','.gscard','.todayrow .tdt.ny','.todayrow .tdt.pt65'].forEach(sel=>{ home.querySelectorAll(sel).forEach(el=>{ if(el.offsetParent===null && getComputedStyle(el).display==='none') return; if(!el.textContent.trim()) return; box.appendChild(el); }); });
   return box.children.length ? box : null; }
 // ---- the page ----
-var M_BRAND='<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(0 0) scale(1)"><rect x="6" y="6" width="52" height="52" rx="13" fill="#f4ead7" stroke="#161616" stroke-width="2.5"/><path d="M32 16.5 L44 32 L32 47.5 L20 32 Z" fill="#d9634c"/><circle cx="17.5" cy="17.5" r="4.2" fill="#161616"/><circle cx="46.5" cy="46.5" r="4.2" fill="#161616"/></g></svg>';
+var M_BRAND='<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(0 0) scale(1)"><rect x="6" y="6" width="52" height="52" rx="0" fill="#f4ead7" stroke="#161616" stroke-width="2.5"/><path d="M32 16.5 L44 32 L32 47.5 L20 32 Z" fill="#e2412c"/><circle cx="17.5" cy="17.5" r="4.2" fill="#161616"/><circle cx="46.5" cy="46.5" r="4.2" fill="#161616"/></g></svg>';
 function brandHTML(){ return String(t('brandName')).replace(/ (і|и|&) /,' <i class="bri">$1</i> ').replace(/&(?![a-z#]+;)/g,'&amp;'); }
 function h1Head(title){ const h=uxH('header','h1top'); const br=uxH('div','h1brand'); br.innerHTML=M_BRAND+'<span>'+brandHTML()+'</span>';
   h.append(br, uxH('h1','h1title',title), uxH('div','h1sp'), h1Acts()); return h; }
@@ -21479,7 +21490,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  function radTrack(){ try{ if(RADIO.live) return ''; const x=RADIO.list[radI]; return x?x[1]:''; }catch(e){ return ''; } }
  function radChip(){ let ok=true; try{ RAD_ST; }catch(e){ ok=false; } if(!ok) return '';
   const c=radCur(), nm=radOn?(c.s||c.by||L('Радіо','Radio')):L('Радіо','Radio'), pl=radPlaying();
-  const eq=`<span class="yeq ${pl?'on':''}"><i></i><i></i><i></i></span>`;
+  const eq=pl?`<span class="yeq on"><i></i><i></i><i></i></span>`:`<svg class="yrico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="8" width="18" height="12"/><path d="M7 8l9-5"/><circle cx="15" cy="14" r="2.5"/><path d="M6 12h4M6 16h4"/></svg>`;
   let pop='';
   if(Y.radOpen){ const tr=radTrack(); let v=70; try{ v=Math.round(radVol()*100); }catch(e){}
    pop=`<div class="yradp" data-stop="1"><div class="yradh"><b>${esc(radOn?(c.s||c.by||''):L('Радіо вимкнене','Radio is off'))}</b><span class="ymu">${esc(radOn?(tr||(()=>{ try{ return t('rgen_'+c.k); }catch(e){ return ''; } })()):L('Обери станцію','Pick a station'))}</span></div>
@@ -21487,7 +21498,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
     <div class="yradf"><button class="ybtn sm yrpp" data-ya="radpp" aria-label="${pl?L('Пауза','Pause'):L('Грати','Play')}">${pl?'❚❚':'▶'}</button>${radOn&&!RADIO.live?`<button class="ybtn dk sm" data-ya="radnx" aria-label="${L('Наступний трек','Next track')}">⏭</button>`:''}<input type="range" min="0" max="100" step="5" value="${v}" class="yrvol" aria-label="${L('Гучність','Volume')}"><button class="ybtn dk sm" data-ya="radoff" aria-label="${L('Вимкнути','Turn off')}">✕</button></div></div>`; }
   return `<span class="yradw"><button class="yrad ${radOn?'live':''}" data-ya="rad" aria-expanded="${Y.radOpen?'true':'false'}">${eq}<span class="yrn">${esc(nm)}</span><span class="ychev">▾</span></button>${pop}</span>`; }
  function radRepaint(){ const w=document.querySelector('#yaApp .yradw'); if(!w) return; const tmp=document.createElement('div'); tmp.innerHTML=radChip(); const n=tmp.firstElementChild; if(n) w.replaceWith(n); }
- setInterval(()=>{ try{ const w=document.querySelector('#yaApp .yrad'); if(!w) return; const pl=radPlaying(); const e=w.querySelector('.yeq'); if(e&&e.classList.contains('on')!==pl) radRepaint(); }catch(e){} },1000);
+ setInterval(()=>{ try{ const w=document.querySelector('#yaApp .yrad'); if(!w) return; const pl=radPlaying(); if(!!w.querySelector('.yeq.on')!==pl) radRepaint(); }catch(e){} },1000);
  document.addEventListener('input',e=>{ if(e.target&&e.target.classList&&e.target.classList.contains('yrvol')){ try{ store.set('radVol',(+e.target.value)/100); radApplyVol(); }catch(_){} } });
  document.addEventListener('click',e=>{ if(Date.now()-(Y._radT||0)<80) return; if(Y.radOpen && !(e.target.isConnected && e.target.closest('.yradw'))){ Y.radOpen=false; radRepaint(); } });
  function header(){ return `<header class="ytop"><button class="ylogo" data-ya="go" data-t="home">КУБИК<i>/</i>КОЗИР</button>
@@ -21517,15 +21528,15 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   else quests=`<div class="ycard yp"><span class="yh2">${L('ЗАВДАННЯ ДНЯ','DAILY QUESTS')}</span><span class="ymu">${L('Відкриються на 4-му рівні','Open at level 4')}</span>${lockC(4)}</div>`;
   const tour=has(10)?`<button class="ytour" data-ya="tour"><span class="ysm">${L('ЩОСУБОТИ','EVERY SATURDAY')}</span><span class="yrow" style="justify-content:space-between;align-items:flex-start"><span class="yh2 big">${L('ТУРНІР','TOURNAMENT')}</span>${ic('cup',36,'#E2412C')}</span><span>${L('Відкрити розклад і запис','Schedule and sign-up')}</span></button>`:`<div class="ycard yp"><span class="yh2">${L('ТУРНІРИ','TOURNAMENTS')}</span><span class="ymu">${L('З 10-го рівня','From level 10')}</span>${lockC(10)}</div>`;
   return `<div class="yhome">
-  <button class="ymode mkz" data-ya="go" data-t="kozel">${onlTag('kz')}<span class="art fx fkz" aria-hidden="true"><img class="a1" src="img/fx/spade_suit.png" alt=""><img class="a2" src="img/fx/heart_suit.png" alt=""><img class="a0" src="img/fx/goat.png" alt=""></span>
+  <button class="ymode mkz" data-ya="go" data-t="kozel">${onlTag('kz')}<span class="art fx fkz" aria-hidden="true"><img decoding="async" class="a1" src="img/fx/spade_suit.webp" alt=""><img decoding="async" class="a2" src="img/fx/heart_suit.webp" alt=""><img decoding="async" class="a0" src="img/fx/goat.webp" alt=""></span>
    <span class="t">${L('КОЗЕЛ','KOZEL')}</span><span class="d">${L('Двоє, троє або парами. Гра до 12 очок.','Two, three or in pairs. Game to 12.')}</span><span class="ybtn ink">${L('Грати','Play')} →</span></button>
   <div class="ycol">
-   <button class="ymode mnd" data-ya="go" data-t="nardy">${onlTag('nd')}<span class="art fx fnd" aria-hidden="true"><img class="a1" src="img/fx/game_die.png" alt=""><img class="a0" src="img/fx/game_die.png" alt=""></span><span class="t">${L('НАРДИ','NARDY')}</span><span class="d">${L('Довгі нарди онлайн, з ботом або другом','Long nardy online, with a bot or a friend')}</span></button>
-   <button class="ymode mtv ${tvOff?'off':''}" data-ya="${tvOff?'go':'tavern'}" data-t="levels">${tvOff?'':onlTag('tv')}<span class="art fx ftv" aria-hidden="true"><img class="a1" src="img/fx/shield.png" alt=""><img class="a0" src="img/fx/crossed_swords.png" alt=""></span><span class="t">${L('ТАВЕРНА','TAVERN')}</span><span class="d">${L('Вісім гравців, герої й бійці','Eight players, heroes and fighters')}</span>${tvOff?`<span class="ylockbig">${lockC(3)}</span>`:''}</button>
+   <button class="ymode mnd" data-ya="go" data-t="nardy">${onlTag('nd')}<span class="art fx fnd" aria-hidden="true"><img decoding="async" class="a1" src="img/fx/game_die.webp" alt=""><img decoding="async" class="a0" src="img/fx/game_die.webp" alt=""></span><span class="t">${L('НАРДИ','NARDY')}</span><span class="d">${L('Довгі нарди онлайн, з ботом або другом','Long nardy online, with a bot or a friend')}</span></button>
+   <button class="ymode mtv ${tvOff?'off':''}" data-ya="${tvOff?'go':'tavern'}" data-t="levels">${tvOff?'':onlTag('tv')}<span class="art fx ftv" aria-hidden="true"><img decoding="async" class="a1" src="img/fx/shield.webp" alt=""><img decoding="async" class="a0" src="img/fx/crossed_swords.webp" alt=""></span><span class="t">${L('ТАВЕРНА','TAVERN')}</span><span class="d">${L('Вісім гравців, герої й бійці','Eight players, heroes and fighters')}</span>${tvOff?`<span class="ylockbig">${lockC(3)}</span>`:''}</button>
   </div>
   <aside class="ycol">${quests}
-   <a class="ydruzi" href="https://druzi-menu.vercel.app" target="_blank" rel="noopener"><span class="ysm">${L('РЕКЛАМА · МОГИЛІВ-ПОДІЛЬСЬКИЙ','AD · MOHYLIV-PODILSKYI')}</span><span class="ydt">DRUZI <em>${L('бар','bar')}</em></span><span class="ymu">${L('Подивись меню й замов наперед','See the menu and order ahead')}</span><span class="ybtn cr sm">${L('Приходь','Come over')} →</span><img class="i1" src="img/fx/teapot.png" alt=""></a>
-   <button class="ylvl" data-ya="go" data-t="levels"><span class="yrow" style="justify-content:space-between;align-items:baseline"><span class="yh2 big">${I.L}</span><span class="ymu">${I.xp} / ${I.need} ${L('до','to')} ${I.L+1}-${L('го','')}</span></span><span class="ybar"><i style="width:${Math.round(I.xp/I.need*100)}%"></i></span><span class="ymu">${next?L(`${next[0]}-й рівень відкриває: ${next[2]}`,`Level ${next[0]} opens: ${next[3]}`):L('Усе відкрито','Everything is open')}</span></button>
+   <a class="ydruzi" href="https://druzi-menu.vercel.app" target="_blank" rel="noopener"><span class="ysm">${L('РЕКЛАМА · МОГИЛІВ-ПОДІЛЬСЬКИЙ','AD · MOHYLIV-PODILSKYI')}</span><span class="ydt">DRUZI <em>${L('бар','bar')}</em></span><span class="ymu">${L('Подивись меню й замов наперед','See the menu and order ahead')}</span><span class="ybtn cr sm">${L('Приходь','Come over')} →</span><img class="i1" src="img/fx/teapot.webp" alt=""></a>
+   <button class="ylvl" data-ya="go" data-t="levels"><span class="yrow" style="justify-content:space-between;align-items:baseline"><span class="yh2 big">${I.L}</span><span class="ymu">${I.xp} / ${I.need} ${L('до '+(I.L+1)+'-го рівня','to level '+(I.L+1))}</span></span><span class="ybar"><i style="width:${Math.round(I.xp/I.need*100)}%"></i></span><span class="ymu">${next?L(`${next[0]}-й рівень відкриває: ${next[2]}`,`Level ${next[0]} opens: ${next[3]}`):L('Усе відкрито','Everything is open')}</span></button>
   </aside></div>`; }
  function seats(n,on){ const P={2:[[60,14],[60,106]],3:[[60,14],[14,78],[106,78]],4:[[60,14],[14,60],[106,60],[60,106]]}[n]; return `<svg width="96" height="96" viewBox="0 0 120 120" aria-hidden="true"><rect x="28" y="28" width="64" height="64" fill="#1F8A7A"/>${P.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="11" fill="${i===P.length-1||(n===4&&i===0)?'#E2412C':(on?'#121212':'#F4EAD7')}"/>`).join('')}</svg>`; }
  function vKozel(){ const n=Y.kzN; const tiles=[[2,'ДВОЄ','TWO','один на один','one on one'],[3,'ТРОЄ','THREE','кожен за себе','every man for himself'],[4,'ЧЕТВЕРО','FOUR','пари навхрест','pairs across']].map(([k,a,b,c,d])=>`<button class="ytile ${n===k?'on':''}" data-ya="kzn" data-n="${k}">${seats(k,n===k)}<span class="yc"><span class="yh2 big">${L(a,b)}</span><span>${L(c,d)}</span></span></button>`).join('');
@@ -21576,7 +21587,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
    A2.push(['acc','boards3','▦',3,()=>own('board:'),{coins:300}],['acc','boards6','▦',6,()=>own('board:'),{coins:700}],['acc','cks5','●',5,()=>own('ck:'),{coins:500}],['acc','dice5','⚂',5,()=>own('dice:'),{coins:500}],['acc','lv5','⭐',5,()=>lv().L,{coins:300}],['acc','lv10','🌟',10,()=>lv().L,{coins:700}],['acc','lv20','🏆',20,()=>lv().L,{coins:1500}]);
    const U={a2_boards3:'Три дошки',a2D_boards3:'Май 3 дошки з магазину',a2_boards6:'Колекціонер дошок',a2D_boards6:'Май 6 дошок',a2_cks5:'Повна жменя',a2D_cks5:'Май 5 наборів шашок',a2_dice5:'Кубикова скринька',a2D_dice5:'Май 5 наборів кубиків',a2_lv5:'Рівень 5',a2D_lv5:'Досягни 5-го рівня',a2_lv10:'Рівень 10',a2D_lv10:'Досягни 10-го рівня',a2_lv20:'Рівень 20',a2D_lv20:'Досягни 20-го рівня'};
    const E={a2_boards3:'Three boards',a2D_boards3:'Own 3 boards from the shop',a2_boards6:'Board collector',a2D_boards6:'Own 6 boards',a2_cks5:'A full hand',a2D_cks5:'Own 5 checker sets',a2_dice5:'Dice box',a2D_dice5:'Own 5 dice sets',a2_lv5:'Level 5',a2D_lv5:'Reach level 5',a2_lv10:'Level 10',a2D_lv10:'Reach level 10',a2_lv20:'Level 20',a2D_lv20:'Reach level 20'};
-   Object.assign(T.uk,U); Object.assign(T.en,E); if(T.ru) Object.assign(T.ru,U); } }catch(e){}
+   Object.assign(T.uk,U,{achReadyT:'Досягнення «{n}»: заберіть нагороду в «Подіях»'}); Object.assign(T.en,E,{achReadyT:'Achievement «{n}». Take the reward in Events'}); if(T.ru) Object.assign(T.ru,U); } }catch(e){}
  const AG={acc:['acc','social','col'],nd:['game','learn','camp','contest','arena']};
  function achItems(g){ const out=[];
   if(g==='kz'||g==='tv'){ const m=g==='kz'?'kz':'tav'; try{ const Q=window.__q171, a=Q.aState(m); Object.entries(Q.AD[m]).forEach(([k,d])=>{ const p=Math.min(a.p[k]||0,d[0]); out.push({id:m+':'+k,t:L(d[3],d[4]),d:L(d[5],d[6]),p,n:d[0],got:!!a.c[k],ok:p>=d[0],rw:`${COIN}${sp(d[1])}`,ic:d[2],take:async()=>{ if(await Q.claim(m,'ach',k,d[1])){ const s=Q.aState(m); s.c[k]=1; store.set('a171'+m,s); return true; } return false; }}); }); }catch(e){} return out; }
@@ -21651,7 +21662,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  function gameOn(){ const b=document.body; try{ if(searching) return true; }catch(e){} return b.classList.contains('ingame')||!!$y('kzPg')||!!$y('tavPg'); }
  function yaOpen(tab){ Y.tab=tab; Y.over=gameOn(); last=null; tick(); render(); }
  window.__yaOpen=yaOpen;
- setInterval(tick,300);
+ setInterval(tick,300); try{ tick(); }catch(e){}
  try{ let qd=0; new MutationObserver(()=>{ if(qd) return; qd=1; requestAnimationFrame(()=>{ qd=0; tick(); }); }).observe(document.body,{childList:true,attributes:true,attributeFilter:['class']}); }catch(e){}
  // ---- actions ----
  document.addEventListener('pointerdown',()=>{ window.__yaAsk=Date.now(); },true);
