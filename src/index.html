@@ -8487,6 +8487,22 @@ body.yar .overlay>.modal small,body.yar .overlay>.modal .rkd{color:#9A9188}
 #yaApp .ystats .ycard{min-width:0}
 #yaApp .ystats .yh2.big.yfit{font-size:24px}
 body.yar:not(.ingame) #hsHome,body.yar:not(.ingame) #snow54,body.yar:not(.ingame) #vHome{display:none!important}
+#yaApp .ylav{background:#2c2c2c}
+#yaApp .art.fx{display:block;filter:drop-shadow(0 14px 18px rgba(0,0,0,.28))}
+#yaApp .art.fx img{position:absolute;display:block}
+#yaApp .art.fkz{right:24px;top:24px;width:320px;height:320px}
+#yaApp .fkz .a0{width:250px;height:250px;right:10px;top:40px}
+#yaApp .fkz .a1{width:120px;height:120px;left:0;top:0;transform:rotate(-14deg)}
+#yaApp .fkz .a2{width:96px;height:96px;right:0;top:0;transform:rotate(12deg)}
+#yaApp .art.fnd{right:20px;top:14px;width:210px;height:150px}
+#yaApp .fnd .a0{width:130px;height:130px;left:0;top:10px;transform:rotate(-10deg)}
+#yaApp .fnd .a1{width:96px;height:96px;right:0;top:44px;transform:rotate(18deg)}
+#yaApp .art.ftv{right:20px;top:14px;width:190px;height:150px}
+#yaApp .ftv .a0{width:140px;height:140px;left:0;top:6px}
+#yaApp .ftv .a1{width:88px;height:88px;right:0;top:50px;transform:rotate(10deg)}
+#yaApp .mtv.off .art.fx{filter:grayscale(1) opacity(.45)}
+@media (max-width:860px){ #yaApp .mkz .art.fx{display:block;transform:scale(.5)} }
+@media (max-width:860px){ #yaApp .mkz .art.fkz{transform:scale(.42);transform-origin:bottom right;top:auto;bottom:-6px;right:-4px} #yaApp .mkz .fkz .a1,#yaApp .mkz .fkz .a2{display:none} }
 /*YACEND*/
 </style>
 </head>
@@ -11908,7 +11924,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.0.3';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.0.4';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -21221,11 +21237,11 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   else quests=`<div class="ycard yp"><span class="yh2">${L('ЗАВДАННЯ ДНЯ','DAILY QUESTS')}</span><span class="ymu">${L('Відкриються на 4-му рівні','Open at level 4')}</span>${lockC(4)}</div>`;
   const tour=has(10)?`<button class="ytour" data-ya="tour"><span class="ysm">${L('ЩОСУБОТИ','EVERY SATURDAY')}</span><span class="yrow" style="justify-content:space-between;align-items:flex-start"><span class="yh2 big">${L('ТУРНІР','TOURNAMENT')}</span>${ic('cup',36,'#E2412C')}</span><span>${L('Відкрити розклад і запис','Schedule and sign-up')}</span></button>`:`<div class="ycard yp"><span class="yh2">${L('ТУРНІРИ','TOURNAMENTS')}</span><span class="ymu">${L('З 10-го рівня','From level 10')}</span>${lockC(10)}</div>`;
   return `<div class="yhome">
-  <button class="ymode mkz" data-ya="go" data-t="kozel"><svg class="art" width="300" height="300" viewBox="0 0 360 360" aria-hidden="true"><g transform="rotate(-14 180 180)"><rect x="40" y="70" width="170" height="240" fill="#F4EAD7"/><text x="62" y="146" font-family="Dela Gothic One" font-size="66" fill="#E2412C">Т</text><path transform="translate(60 170) scale(3)" d="M12 2l8 10-8 10-8-10z" fill="#E2412C"/></g><g transform="rotate(10 180 180)"><rect x="170" y="60" width="170" height="240" fill="#121212"/><text x="192" y="136" font-family="Dela Gothic One" font-size="66" fill="#F4EAD7">В</text></g></svg>
+  <button class="ymode mkz" data-ya="go" data-t="kozel"><span class="art fx fkz" aria-hidden="true"><img class="a1" src="img/fx/spade_suit.png" alt=""><img class="a2" src="img/fx/heart_suit.png" alt=""><img class="a0" src="img/fx/goat.png" alt=""></span>
    <span class="t">${L('КОЗЕЛ','KOZEL')}</span><span class="d">${L('Двоє, троє або парами. Гра до 12 очок.','Two, three or in pairs. Game to 12.')}</span><span class="ybtn ink">${L('Грати','Play')} →</span></button>
   <div class="ycol">
-   <button class="ymode mnd" data-ya="go" data-t="nardy"><svg class="art" width="180" height="126" viewBox="0 0 200 140" aria-hidden="true"><path d="M0 0l20 120 20-120zM40 0l20 120 20-120zM80 0l20 120 20-120z" fill="#121212"/><path d="M120 0l20 120 20-120zM160 0l20 120 20-120z" fill="#E2412C"/><circle cx="60" cy="118" r="18" fill="#1F8A7A"/></svg><span class="t">${L('НАРДИ','NARDY')}</span><span class="d">${L('Довгі нарди онлайн, з ботом або другом','Long nardy online, with a bot or a friend')}</span></button>
-   <button class="ymode mtv ${tvOff?'off':''}" data-ya="${tvOff?'go':'tavern'}" data-t="levels"><svg class="art" width="150" height="150" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="56" r="30" fill="#121212"/><path d="M20 160q10-70 60-72 50 2 60 72z" fill="#121212"/><path d="M50 40l30-30 30 30" fill="none" stroke="#F4EAD7" stroke-width="6"/></svg><span class="t">${L('ТАВЕРНА','TAVERN')}</span><span class="d">${L('Вісім гравців, герої й бійці','Eight players, heroes and fighters')}</span>${tvOff?`<span class="ylockbig">${lockC(3)}</span>`:''}</button>
+   <button class="ymode mnd" data-ya="go" data-t="nardy"><span class="art fx fnd" aria-hidden="true"><img class="a1" src="img/fx/game_die.png" alt=""><img class="a0" src="img/fx/game_die.png" alt=""></span><span class="t">${L('НАРДИ','NARDY')}</span><span class="d">${L('Довгі нарди онлайн, з ботом або другом','Long nardy online, with a bot or a friend')}</span></button>
+   <button class="ymode mtv ${tvOff?'off':''}" data-ya="${tvOff?'go':'tavern'}" data-t="levels"><span class="art fx ftv" aria-hidden="true"><img class="a1" src="img/fx/shield.png" alt=""><img class="a0" src="img/fx/crossed_swords.png" alt=""></span><span class="t">${L('ТАВЕРНА','TAVERN')}</span><span class="d">${L('Вісім гравців, герої й бійці','Eight players, heroes and fighters')}</span>${tvOff?`<span class="ylockbig">${lockC(3)}</span>`:''}</button>
   </div>
   <aside class="ycol">${quests}${tour}
    <button class="ylvl" data-ya="go" data-t="levels"><span class="yrow" style="justify-content:space-between;align-items:baseline"><span class="yh2 big">${I.L}</span><span class="ymu">${I.xp} / ${I.need} ${L('до','to')} ${I.L+1}-${L('го','')}</span></span><span class="ybar"><i style="width:${Math.round(I.xp/I.need*100)}%"></i></span><span class="ymu">${next?L(`${next[0]}-й рівень відкриває: ${next[2]}`,`Level ${next[0]} opens: ${next[3]}`):L('Усе відкрито','Everything is open')}</span></button>
@@ -21260,9 +21276,12 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   let body='';
   if(Y.lb===null){ body=`<div class="ymu">${L('Завантажую…','Loading…')}</div>`; loadLb(); }
   else if(Y.lb==='guest') body=`<div class="ycard yp"><b>${L('Рейтинг бачать гравці з акаунтом','Rating is for players with an account')}</b><button class="ybtn sm" data-ya="login">${L('Увійти','Sign in')}</button></div>`;
-  else { const me=(typeof uid!=='undefined')?uid:null; body=Y.lb.slice(0,50).map((r,i)=>`<div class="ylb ${r.id===me?'me':''}"><span class="yn ${i<3?'top':''}">${i+1}</span><span class="ylav">${psImg(psOf(r.av,r.name))}</span><span class="ynm">${esc(r.name||'—')}</span><b>${sp(r.rating||1000)}</b></div>`).join('')||`<div class="ymu">${L('Поки порожньо','Empty for now')}</div>`; }
+  else { const me=(typeof uid!=='undefined')?uid:null; body=Y.lb.slice(0,100).map((r,i)=>`<div class="ylb ${r.id===me?'me':''}"><span class="yn ${i<3?'top':''}">${i+1}</span><span class="ylav">${psImg(psOf(r.av,r.name))}</span><span class="ynm">${esc(r.name||'—')}</span><b>${sp(r.rating||1000)}</b></div>`).join('')||`<div class="ymu">${L('Поки порожньо','Empty for now')}</div>`; }
   return `<div class="yhead"><h1>${L('РЕЙТИНГ','RATING')}</h1><span class="ymu">${L('Нарди · рейтингові партії','Nardy · rated games')}</span></div><div class="ylbw">${body}</div>`; }
- async function loadLb(){ try{ if(!(typeof sb!=='undefined'&&sb&&typeof uid!=='undefined'&&uid)){ Y.lb='guest'; render(); return; } const d=await lbFetch(); Y.lb=d||[]; }catch(e){ Y.lb=[]; } if(Y.tab==='rating') render(); }
+ const BOTN=['Олежка','Taras_77','Марічка','Ярик','Den4ik','Сашко','Bodya','Ірина К.','Макс','Vitalik','Оксана','Stepan','Юля','Андрій П.','Kostya','Ната','Roman_ua','Діма','Віка','Petro','Ліза','Artem','Святослав','Mykola','Аня','Ihor','Соломія','Yura','Галя','Bohdan','Лєра','Vova','Тетяна','Pasha','Даня','Olya','Микита','Serhiy','Христина','Zhenya','Оля Н.','Mark','Влада','Igor_lviv','Назар','Katya','Остап','Lesia','Тимур','Sofiia','Валентин','Anton','Іра','Dmytro','Роксолана','Ruslan','Захар','Maks_k','Софа','Vasyl','Єва','Oleg','Маргарита','Nazarii','Ілля','Tania','Ростик','Andrii','Дарина','Yaroslav','Люба','Fedir','Нікіта','Alina','Семен','Viktor','Мирослава','Kyrylo','Ганна','Ostap_if','Тарасик','Dasha','Левко','Inna','Матвій','Volodymyr','Зоряна','Hlib','Вероніка','Orest','Кіра','Danylo','Устим','Mila','Арсен','Svitlana','Гнат','Liuba','Богдана','Myron'];
+ function botLb(){ const day=Math.floor(Date.now()/864e5); let h=7; const rnd=()=>{ h=(h*1103515245+12345)%2147483648; return h/2147483648; };
+  return BOTN.map((n,i)=>{ const base=1020+Math.round(Math.pow(rnd(),2.2)*1350); let d=0, s=(i+1)*9973+day*31; for(let k=0;k<3;k++){ s=(s*1103515245+12345)%2147483648; d+=(s/2147483648-.5)*30; } return {id:'b'+i,name:n,av:'ps'+(i%24),rating:Math.round(base+d+(day%40)*(i%3)) }; }); }
+ async function loadLb(){ try{ if(!(typeof sb!=='undefined'&&sb&&typeof uid!=='undefined'&&uid)){ Y.lb='guest'; render(); return; } const d=await lbFetch(); Y.lb=(d||[]).concat(botLb()).sort((a,b)=>(b.rating||1000)-(a.rating||1000)); }catch(e){ Y.lb=[]; } if(Y.tab==='rating') render(); }
  function vProfile(){ const P=profile||{}; const reg=(typeof isReg==='function')&&isReg();
   const T=(k,l,s,on)=>`<div class="yset"><div class="yc"><b>${l}</b><span class="ymu">${s}</span></div><button class="ytog ${on?'on':''}" role="switch" aria-checked="${!!on}" aria-label="${esc(l)}" data-ya="tog" data-k="${k}"><i></i></button></div>`;
   return `<div class="yprof"><section class="yc"><div class="yrow" style="gap:22px;flex-wrap:wrap"><div class="ybigav">${myAv()}</div><div class="yc"><span class="yh2 big">${esc((P.name||L('ГРАВЕЦЬ','PLAYER')).toUpperCase())}</span><span class="ymu">${L('Рівень','Level')} ${lv().L} · ${L('рейтинг','rating')} ${sp(P.rating||1000)}</span><div class="yrow" style="gap:8px;flex-wrap:wrap"><button class="ybtn cr sm" data-ya="acc">${reg?L('Акаунт','Account'):L('Увійти або створити акаунт','Sign in or create an account')}</button><button class="ybtn dk sm" data-ya="go" data-t="col">${L('Аватар','Avatar')}</button></div></div></div>
@@ -21302,7 +21321,8 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  // ---- show only when no game or search is on screen ----
  function wanted(){ const b=document.body; if(Y.over) return true; if(b.classList.contains('ingame')) return false; if($y('kzPg')||$y('tavPg')) return false; try{ if(searching) return false; }catch(e){} return true; }
  let last=null;
- function tick(){ const w=wanted(); if(w!==last){ last=w; document.body.classList.toggle('yaon',w&&!Y.over); document.body.classList.toggle('yaover',!!Y.over&&w); if(w){ enforce(); render(); } } }
+ let sig=''; function sigNow(){ try{ return [coins(),profile&&profile.av,profile&&profile.name,profile&&profile.rating,lv().L,(typeof authUser!=='undefined'&&authUser)?authUser.id:'',(typeof uid!=='undefined')?uid:'',(typeof lang!=='undefined')?lang:''].join('|'); }catch(e){ return ''; } }
+ function tick(){ const w=wanted(); const sg=sigNow(); if(w && last===w && sg!==sig){ const ae=document.activeElement; if(!(ae&&ae.closest&&ae.closest('#yaApp')&&/INPUT|TEXTAREA/.test(ae.tagName))){ sig=sg; if(Y.tab==='rating') Y.lb=null; render(); } } else if(w!==last) sig=sg; if(w!==last){ last=w; document.body.classList.toggle('yaon',w&&!Y.over); document.body.classList.toggle('yaover',!!Y.over&&w); if(w){ enforce(); render(); } } }
  function gameOn(){ const b=document.body; try{ if(searching) return true; }catch(e){} return b.classList.contains('ingame')||!!$y('kzPg')||!!$y('tavPg'); }
  function yaOpen(tab){ Y.tab=tab; Y.over=gameOn(); last=null; tick(); render(); }
  window.__yaOpen=yaOpen;
