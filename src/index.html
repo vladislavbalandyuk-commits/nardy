@@ -8596,6 +8596,19 @@ body.yar #yaApp #yaAch .acg h3 span{font-family:'Rubik',sans-serif!important;fon
 #yaApp .ymode,#yaApp .ybnr{transition:transform .2s}
 #yaApp .ybnr:hover{transform:translateY(-3px)}
 @media (prefers-reduced-motion:reduce){ #yaApp .art.fx img,#yaApp .ybnr img{animation:none!important} }
+#yaApp .ydruzi{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:20px;min-height:200px;background:#1E1E1E;color:#F4EAD7;text-decoration:none;overflow:hidden;box-shadow:inset 0 0 0 2px #2C2C2C}
+#yaApp .ydruzi .ysm{font:700 11px 'Rubik',sans-serif;letter-spacing:.1em;color:#9A9188}
+#yaApp .ydruzi .ydt{font:400 34px/1 'Dela Gothic One',sans-serif;letter-spacing:.01em}
+#yaApp .ydruzi .ydt em{font-style:normal;color:#E2412C;font-family:'Rubik',sans-serif;font-weight:700;font-size:26px}
+#yaApp .ydruzi .ymu{max-width:58%;font-size:14px}
+#yaApp .ydruzi .ybtn{margin-top:auto;position:relative;z-index:2}
+#yaApp .ydruzi img{position:absolute;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));transition:transform .4s cubic-bezier(.2,.9,.3,1.3)}
+#yaApp .ydruzi .i1{width:112px;height:112px;right:-6px;bottom:18px;transform:rotate(-8deg)}
+#yaApp .ydruzi .i2{width:78px;height:78px;right:92px;bottom:-4px;animation:ytea 3.5s ease-in-out infinite}
+@keyframes ytea{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#yaApp .ydruzi:hover .i1{transform:rotate(-24deg) translate(-8px,-6px)}
+#yaApp .ydruzi:hover .ybtn{background:#E2412C!important;color:#fff!important}
+#yaApp .ydruzi:hover{box-shadow:inset 0 0 0 2px #E2412C}
 /*YACEND*/
 </style>
 </head>
@@ -12017,7 +12030,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.0.8';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.0.9';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -21350,6 +21363,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   <aside class="ycol">${quests}
    <button class="ybnr bred" data-ya="go" data-t="shop"><span class="ybt"><span class="ysm">${L('МАГАЗИН','SHOP')}</span><span class="yh2">${L('ДОШКИ, ШАШКИ Й КУБИКИ','BOARDS, CHECKERS & DICE')}</span><span class="ybl">${L('Дивитись','Have a look')} →</span></span><img src="img/fx/cart.png" alt=""></button>
    <button class="ybnr bteal" data-ya="go" data-t="rating"><span class="ybt"><span class="ysm">${L('РЕЙТИНГ','RATING')}</span><span class="yh2">${L('НАРДИ, КОЗЕЛ І ТАВЕРНА','NARDY, KOZEL & TAVERN')}</span><span class="ybl">${has(7)?L('Хто в топі?','Who is on top?')+' →':L('З 7-го рівня','From level 7')}</span></span><img src="img/fx/chart.png" alt=""></button>
+   <a class="ydruzi" href="https://druzi-menu.vercel.app" target="_blank" rel="noopener"><span class="ysm">${L('РЕКЛАМА · ВІННИЦЯ','AD · VINNYTSIA')}</span><span class="ydt">DRUZI <em>${L('бар','bar')}</em></span><span class="ymu">${L('Подивись меню й замов наперед','See the menu and order ahead')}</span><span class="ybtn cr sm">${L('Приходь','Come over')} →</span><img class="i1" src="img/fx/teapot.png" alt=""><img class="i2" src="img/fx/teacup.png" alt=""></a>
    <button class="ylvl" data-ya="go" data-t="levels"><span class="yrow" style="justify-content:space-between;align-items:baseline"><span class="yh2 big">${I.L}</span><span class="ymu">${I.xp} / ${I.need} ${L('до','to')} ${I.L+1}-${L('го','')}</span></span><span class="ybar"><i style="width:${Math.round(I.xp/I.need*100)}%"></i></span><span class="ymu">${next?L(`${next[0]}-й рівень відкриває: ${next[2]}`,`Level ${next[0]} opens: ${next[3]}`):L('Усе відкрито','Everything is open')}</span></button>
   </aside></div>`; }
  function seats(n,on){ const P={2:[[60,14],[60,106]],3:[[60,14],[14,78],[106,78]],4:[[60,14],[14,60],[106,60],[60,106]]}[n]; return `<svg width="96" height="96" viewBox="0 0 120 120" aria-hidden="true"><rect x="28" y="28" width="64" height="64" fill="#1F8A7A"/>${P.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="11" fill="${i===P.length-1||(n===4&&i===0)?'#E2412C':(on?'#121212':'#F4EAD7')}"/>`).join('')}</svg>`; }
