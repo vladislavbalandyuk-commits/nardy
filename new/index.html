@@ -265,8 +265,9 @@ let S=load();
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 
 /* ---------- catalog ---------- */
-const AVC=['#F4EAD7','#E2412C','#1F8A7A','#F4EAD7','#1F8A7A','#E2412C','#3A5BA8','#C8643C','#2F5D3A','#B33522'];
-const AVLV=[1,1,1,1,1,1,6,6,8,10];
+const AVC=Array.from({length:24},(_,i)=>['#E2412C','#1F8A7A','#F4EAD7','#3A5BA8','#C8643C','#2C2C2C'][i%6]);
+const AVLV=[1,1,1,1,1,1,2,4,6,8,10,12,7,7,7,7,7,7,7,7,7,7,7,7];
+const avI=i=>`<img src="av/${(+i||0)%24}.svg" alt="" style="width:100%;height:100%;display:block;object-fit:cover">`;
 const CLOTH=[{id:'tq',n:'Бірюза',c:'#1F8A7A',p:0,l:1},{id:'brick',n:'Цегла',c:'#B33522',p:600,l:1},{id:'graph',n:'Графіт',c:'#3A3A3A',p:500,l:2},{id:'night',n:'Ніч',c:'#24305E',p:900,l:4},{id:'spruce',n:'Смерека',c:'#2F5D3A',p:900,l:6}];
 const DECK=[{id:'yar',n:'Ярмарок',c:'#E2412C',p:0,l:1},{id:'clay',n:'Глина',c:'#C8643C',p:1200,l:3},{id:'ink',n:'Чорнило',c:'#3A3A3A',p:800,l:5},{id:'blue',n:'Синька',c:'#3A5BA8',p:1200,l:8}];
 const BOARD=[{id:'pl',n:'Плакат',a:'#E2412C',b:'#121212',bg:'#F4EAD7',p:0,l:1},{id:'sea',n:'Море',a:'#1F8A7A',b:'#121212',bg:'#F4EAD7',p:1500,l:4},{id:'night',n:'Нічна',a:'#E2412C',b:'#F4EAD7',bg:'#24305E',p:2000,l:7}];
@@ -330,7 +331,7 @@ function shell(route,body){
  const nav=NAV.map(([r,n,l])=>`<a href="#${r}" class="${route===r?'on':''} ${has(l)?'':'lk'}"><span>${n}</span>${has(l)?'':LOCKI.replace('<svg','<svg width="13" height="13"')}</a>`).join('');
  const tb=NAV.map(([r,n])=>`<a href="#${r}" class="${route===r?'on':''}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${TABI[r]}"/></svg>${n}</a>`).join('');
  return `<header class="top"><a class="logo" href="#home">КУБИК<i>/</i>КОЗИР</a><nav class="nav" aria-label="Головне меню">${nav}</nav>
- <div class="topr"><button class="betab" data-act="beta" aria-label="Бета-панель"><i></i><span class="bl">Бета · </span>рів. ${S.lvl}</button><span class="money">${COIN}${sp(S.coins)}</span><a class="me" href="#profile" aria-label="Профіль" style="background:${AVC[S.av]}">${sil('#121212',44)}</a></div></header>
+ <div class="topr"><button class="betab" data-act="beta" aria-label="Бета-панель"><i></i><span class="bl">Бета · </span>рів. ${S.lvl}</button><span class="money">${COIN}${sp(S.coins)}</span><a class="me" href="#profile" aria-label="Профіль" style="background:${AVC[S.av]}">${avI(S.av)}</a></div></header>
  <main class="page">${body}</main><nav class="tabbar" aria-label="Меню">${tb}</nav>`;
 }
 function gameTop(title,right,backTo='#home'){return `<header class="gtop"><a class="back" href="${backTo}" aria-label="Назад">${BACKI}</a><span class="ttl">${title}</span><div class="r">${right}</div></header>`}
@@ -362,7 +363,7 @@ function vFirst(){
  const st=['Ім\'я','Гра','Навчання'].map((n,i)=>`<span class="${F.step===i+1?'on':''}">${i+1} ${n}</span>`).join('');
  let r='';
  if(F.step===1)r=`<div class="col" style="gap:12px"><label for="nick" class="h2">ЯК ТЕБЕ ЗВАТИ?</label><input id="nick" class="tx" maxlength="16" value="${(S.name||'').replace(/"/g,'')}" placeholder="Твоє ім'я" autocomplete="nickname"><span class="mu" style="font-size:15px">Ім'я бачать інші гравці. Змінити можна в профілі.</span></div>
-  <div class="col" style="gap:14px"><span class="h2">ОБЕРИ ОБЛИЧЧЯ</span><div class="row" style="gap:12px;flex-wrap:wrap">${AVC.slice(0,6).map((c,i)=>`<button class="avb ${S.av===i?'on':''}" style="background:${c}" data-act="fav" data-i="${i}" aria-label="Аватар ${i+1}">${sil()}</button>`).join('')}</div><span class="mu" style="font-size:15px">Нові обличчя відкриваються з рівнями</span></div>
+  <div class="col" style="gap:14px"><span class="h2">ОБЕРИ ОБЛИЧЧЯ</span><div class="row" style="gap:12px;flex-wrap:wrap">${AVC.slice(0,6).map((c,i)=>`<button class="avb ${S.av===i?'on':''}" style="background:${c}" data-act="fav" data-i="${i}" aria-label="Аватар ${i+1}">${avI(i)}</button>`).join('')}</div><span class="mu" style="font-size:15px">Нові обличчя відкриваються з рівнями</span></div>
   <div class="row" style="gap:20px;margin-top:auto"><button class="btn" data-act="fnext">Далі →</button></div>`;
  if(F.step===2)r=`<div class="col" style="gap:14px"><span class="h2">З ЧОГО ПОЧНЕМО?</span><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:760px">
   <button class="mpick ${F.mode==='nardy'?'on':''}" data-act="fmode" data-m="nardy">НАРДИ</button><button class="mpick ${F.mode==='kozel'?'on':''}" data-act="fmode" data-m="kozel">КОЗЕЛ</button><div class="mpick" style="cursor:default;color:#6F6860">ТАВЕРНА<small>з 3-го рівня</small></div></div>
@@ -398,7 +399,7 @@ let K=null;
 const EMO=['Тримай козиря!','Ого!','Швидше 🙂'.replace(' 🙂',''),'Гарна гра','Ха-ха','Удачі','Ну ти даєш','Дякую, напарнику'];
 function kzStart(n,friend){
  const names=shuffle(NAMES.slice());
- const pl=[{name:S.name||'Ти',av:S.av,me:true}];for(let i=1;i<n;i++)pl.push({name:names[i],av:rnd(6)});
+ const pl=[{name:S.name||'Ти',av:S.av,me:true}];for(let i=1;i<n;i++)pl.push({name:names[i],av:6+rnd(18)});
  pl.forEach((p,i)=>p.team=n===4?i%2:i);
  K={n,pl,score:pl.map(()=>0),round:0,friend,phase:'search',say:{}};
  if(n===4)K.score=[0,0];
@@ -457,12 +458,12 @@ function vKozelPlay(){
  if(!K)return vKozelSetup();
  const n=K.n,myT=teamOf(0);
  if(K.phase==='search'){
-  return `<div class="col" style="min-height:100vh">${gameTop('КОЗЕЛ · ПОШУК','<span class="chip">'+n+' гравці</span>','#kozel')}<div class="col" style="flex:1;align-items:center;justify-content:center;gap:24px;padding:20px;text-align:center"><span class="d" style="font-size:44px">${K.friend?'ЧЕКАЄМО ДРУГА':'ШУКАЄМО ГРАВЦІВ'}</span><div class="row" style="gap:14px">${K.pl.map((p,i)=>`<div class="col" style="align-items:center;gap:8px"><div style="width:72px;height:72px;background:${AVC[p.av]};display:flex;align-items:flex-end;justify-content:center;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);animation:pop .3s ${i*.5}s backwards">${sil('#121212',64)}</div><span style="font-weight:700;animation:fade .3s ${i*.5}s backwards">${p.name}</span></div>`).join('')}</div><span class="mu">${K.friend?'Посилання скопійовано — надішли його другу':'Зазвичай 10–20 секунд'}</span><a class="btn dk" href="#kozel" data-act="kzquit">Скасувати</a></div></div>`;
+  return `<div class="col" style="min-height:100vh">${gameTop('КОЗЕЛ · ПОШУК','<span class="chip">'+n+' гравці</span>','#kozel')}<div class="col" style="flex:1;align-items:center;justify-content:center;gap:24px;padding:20px;text-align:center"><span class="d" style="font-size:44px">${K.friend?'ЧЕКАЄМО ДРУГА':'ШУКАЄМО ГРАВЦІВ'}</span><div class="row" style="gap:14px">${K.pl.map((p,i)=>`<div class="col" style="align-items:center;gap:8px"><div style="width:72px;height:72px;background:${AVC[p.av]};display:flex;align-items:flex-end;justify-content:center;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);animation:pop .3s ${i*.5}s backwards">${avI(p.av)}</div><span style="font-weight:700;animation:fade .3s ${i*.5}s backwards">${p.name}</span></div>`).join('')}</div><span class="mu">${K.friend?'Посилання скопійовано — надішли його другу':'Зазвичай 10–20 секунд'}</span><a class="btn dk" href="#kozel" data-act="kzquit">Скасувати</a></div></div>`;
  }
  const pos=n===2?['bottom','top']:n===3?['bottom','left','right']:['bottom','left','top','right'];
  const sty={top:'left:50%;top:22px;transform:translateX(-50%)',left:'left:3%;top:42%;transform:translateY(-50%)',right:'right:3%;top:42%;transform:translateY(-50%)'};
  const seats=K.pl.map((p,i)=>{if(i===0)return '';const ps=pos[i];const mate=n===4&&teamOf(i)===myT;
-  return `<div class="seat ${ps} ${K.turn===i&&K.phase==='play'?'turn':''}" style="${sty[ps]}">${K.say[i]&&S.set.emo?`<div class="bub">${K.say[i]}</div>`:''}<div class="av" style="background:${AVC[p.av]};${mate?'outline:3px solid #F4EAD7;outline-offset:-3px':''}">${sil('#121212',58)}</div><span class="nm">${p.name}${mate?' · напарник':''}</span><div class="fan">${K.hands[i].slice(0,6).map(()=>backH(34)).join('')}</div></div>`}).join('');
+  return `<div class="seat ${ps} ${K.turn===i&&K.phase==='play'?'turn':''}" style="${sty[ps]}">${K.say[i]&&S.set.emo?`<div class="bub">${K.say[i]}</div>`:''}<div class="av" style="background:${AVC[p.av]};${mate?'outline:3px solid #F4EAD7;outline-offset:-3px':''}">${avI(p.av)}</div><span class="nm">${p.name}${mate?' · напарник':''}</span><div class="fan">${K.hands[i].slice(0,6).map(()=>backH(34)).join('')}</div></div>`}).join('');
  const L=K.phase==='play'&&K.turn===0?legal(0):[];
  const hand=K.hands[0].map((c,j)=>{const ok=L.includes(c);const mid=(K.hands[0].length-1)/2;const rot=(j-mid)*4;return `<div style="transform:rotate(${rot}deg) translateY(${Math.abs(j-mid)*4}px)" ${ok?`data-act="kzc" data-j="${j}"`:''}>${cardH(c,92,ok?'ok':(K.turn===0&&K.phase==='play'?'no':''))}</div>`}).join('');
  const trick=K.trick.map(t=>`<div style="display:flex;flex-direction:column;align-items:center;gap:6px">${cardH(t.c,80)}<span class="chip ink" style="height:24px;font-size:12px">${K.pl[t.p].name}</span></div>`).join('');
@@ -553,13 +554,13 @@ function vNardy(){
  else if(N.roll)mid=`<div class="dc">${N.roll.map(v=>dieH(v,N.turn==='w'&&N.phase==='move'&&!N.dice.includes(v),N.turn==='b')).join('')}</div>`;
  const slot=(c)=>{const n=N.off[c];return `<div class="slot ${c==='b'?'top':'bot'} ${c==='w'&&tg.has('off')?'tg':''}" ${c==='w'?'data-act="ndoff"':''}>${Array.from({length:n},()=>'<i></i>').join('')}<span>${n}</span></div>`};
  const board=`<div class="ndb" style="--field:${B.bg};--orn:${B.bg==='#F4EAD7'?'rgba(18,18,18,.07)':'rgba(244,234,215,.08)'}">${L}<div class="bar"></div>${R}${mid}</div><div class="tray">${slot('b')}${slot('w')}</div></div>`;
- const pl=(nm,c,on,bg,sub)=>`<div class="ndp ${on?'on':''}">${on?'<span class="tag">ХІД</span>':''}<div class="avs" style="background:${bg}">${sil('#121212',52)}</div><div class="col" style="gap:4px;min-width:0"><span class="d" style="font-size:19px">${nm}</span><span style="font-size:13px;opacity:.8">${sub}</span></div><span class="sc">${N.off[c]}</span></div>`;
+ const pl=(nm,c,on,bg,sub)=>`<div class="ndp ${on?'on':''}">${on?'<span class="tag">ХІД</span>':''}<div class="avs">${avI(bg)}</div><div class="col" style="gap:4px;min-width:0"><span class="d" style="font-size:19px">${nm}</span><span style="font-size:13px;opacity:.8">${sub}</span></div><span class="sc">${N.off[c]}</span></div>`;
  const hist=N.hist.slice().reverse().slice(0,14).map(h=>`<div class="hrow"><b>${h.who==='w'?'Ти':'Оксана'} ${h.r[0]}-${h.r[1]}</b><span class="mu">${h.m.join(' ')||'—'}</span></div>`).join('')||'<span class="mu">Ще не було ходів</span>';
  const ov=N.phase==='over'?`<div class="ovl"><div class="modal"><span class="d" style="font-size:40px;color:${N.off.w===15?'var(--tq)':'var(--rd)'}">${N.off.w===15?(N.mars?'МАРС!':'ПЕРЕМОГА'):'ПОРАЗКА'}</span><span>${N.off.w===15?`+${N.mars?200:120} монет · +40 досвіду`:'+15 досвіду'}</span><div class="row" style="gap:10px"><button class="btn" data-act="ndagain">Ще раз</button><a class="btn dk" href="#home" data-act="ndquit">У меню</a></div></div></div>`:'';
  const status=N.phase==='first'?'Хто перший — вирішить кубик':N.phase==='firstShow'?'Більше очок — ходить першим':N.turn==='b'?'Ходить суперник…':(N.msg||(N.phase==='move'?'Обери шашку, потім пункт':''));
  return `<div class="col" style="min-height:100vh">${gameTop('НАРДИ',status?`<span class="chip">${status}</span>`:'','#home')}
  <div class="nd"><div class="ndwrap">${board}
- <aside class="ndside">${pl('ОКСАНА','b',N.turn==='b','#1F8A7A','Чорні · пунктів '+pips('b'))}${pl((S.name||'ТИ').toUpperCase(),'w',N.turn==='w','var(--av)','Білі · пунктів '+pips('w'))}
+ <aside class="ndside">${pl('ОКСАНА','b',N.turn==='b',4,'Чорні · пунктів '+pips('b'))}${pl((S.name||'ТИ').toUpperCase(),'w',N.turn==='w',S.av,'Білі · пунктів '+pips('w'))}
   <button class="btn dk" data-act="ndundo" ${N.undo.length&&N.turn==='w'?'':'disabled'} style="height:52px">${ic('undo',20,'currentColor')}Скасувати хід</button>
   <div class="row" style="gap:8px">${['Удачі','Ого!','Гарна гра'].map(e=>`<button class="btn dk sm" style="flex:1;padding:0 8px" data-act="ndemo" data-e="${e}">${e}</button>`).join('')}</div>
   ${N.say?`<div class="chip cr" style="align-self:flex-start">${N.say}</div>`:''}
@@ -674,7 +675,7 @@ function vCollection(){
  const cats=[['cloth','Сукна'],['deck','Колоди'],['board','Дошки'],['av','Аватари']];
  const cnt=k=>k==='av'?`${S.owned.av.length}/${AVC.length}`:`${S.owned[k].length}/${CAT[k].length}`;
  let grid;
- if(CO.k==='av')grid=AVC.map((c,i)=>{const own=S.owned.av.includes(i)||has(AVLV[i]);return `<button class="avb ${S.av===i?'on':''}" style="width:100%;height:150px;background:${own?c:'var(--s1)'}" ${own?`data-act="setav" data-i="${i}"`:''}>${own?sil('#121212',120):`<span style="position:absolute;left:10px;top:10px">${lock(AVLV[i])}</span>`}</button>`}).join('');
+ if(CO.k==='av')grid=AVC.map((c,i)=>{const own=S.owned.av.includes(i)||has(AVLV[i]);return `<button class="avb ${S.av===i?'on':''}" style="width:100%;height:150px;background:${own?c:'var(--s1)'}" ${own?`data-act="setav" data-i="${i}"`:''}>${own?avI(i):`<span style="position:absolute;left:10px;top:10px">${lock(AVLV[i])}</span>`}</button>`}).join('');
  else grid=CAT[CO.k].map(it=>{const own=S.owned[CO.k].includes(it.id);return `<div class="item" style="${own?'':'opacity:.5'}">${prevH(CO.k,it)}<div class="bd"><span class="d" style="font-size:16px">${it.n.toUpperCase()}</span>${own?(S.sel[CO.k]===it.id?'<span class="chip tq" style="align-self:flex-start">Вибрано</span>':`<button class="btn cr sm" style="align-self:flex-start" data-act="selc" data-k="${CO.k}" data-id="${it.id}">Вибрати</button>`):(has(it.l)?`<a class="btn sm" style="align-self:flex-start" href="#shop">У магазин</a>`:lock(it.l))}</div></div>`}).join('');
  const total=S.owned.cloth.length+S.owned.deck.length+S.owned.board.length+S.owned.av.length,all=CLOTH.length+DECK.length+BOARD.length+AVC.length;
  return shell('collection',`<div class="row" style="gap:36px;align-items:flex-start;flex-wrap:wrap">
@@ -698,7 +699,7 @@ function vRating(){
  const base={kz:['Голова корчми','Шинкар','Майстер'],nd:['Гросмейстер','Майстер','Знавець'],tv:['Отаман','Сотник','Козак'],fr:['Друг','Друг','Друг']}[RT.t];
  const rows=[['Ірина',2940,0],['Максим',2810,0],['Оксана',2455,1],['Богдан',2300,1],['Тарас',1990,2],['Соломія',1870,2]];
  const me=[S.name||'Ти',1240,18];
- const lb=rows.map(([n,p,ti],i)=>`<div class="lb"><span class="d" style="width:36px;font-size:20px;color:${i<3?'var(--rd)':'inherit'}">${i+1}</span><span style="width:36px;height:36px;background:${AVC[i%6]};display:flex;align-items:flex-end;justify-content:center">${sil('#121212',34)}</span><span style="flex:1">${n}</span><span class="mu" style="width:150px;font-size:14px">${base[ti]}</span><b style="width:70px;text-align:right">${sp(p)}</b></div>`).join('')+`<div class="lb mine"><span class="d" style="width:36px;font-size:20px">18</span><span style="width:36px;height:36px;background:${AVC[S.av]};display:flex;align-items:flex-end;justify-content:center">${sil('#121212',34)}</span><span style="flex:1">${me[0]}</span><span style="width:150px;font-size:14px">Підмайстер II</span><b style="width:70px;text-align:right">1 240</b></div>`;
+ const lb=rows.map(([n,p,ti],i)=>`<div class="lb"><span class="d" style="width:36px;font-size:20px;color:${i<3?'var(--rd)':'inherit'}">${i+1}</span><span style="width:36px;height:36px;background:${AVC[i%6]};display:flex;overflow:hidden">${avI(i*3+1)}</span><span style="flex:1">${n}</span><span class="mu" style="width:150px;font-size:14px">${base[ti]}</span><b style="width:70px;text-align:right">${sp(p)}</b></div>`).join('')+`<div class="lb mine"><span class="d" style="width:36px;font-size:20px">18</span><span style="width:36px;height:36px;background:${AVC[S.av]};display:flex;overflow:hidden">${avI(S.av)}</span><span style="flex:1">${me[0]}</span><span style="width:150px;font-size:14px">Підмайстер II</span><b style="width:70px;text-align:right">1 240</b></div>`;
  return shell('rating',`<div class="row" style="gap:20px;align-items:baseline;flex-wrap:wrap"><h1 class="h1">СЛАВА КОРЧМИ</h1><span class="mu">Сезон грудня · оновлюється щогодини</span></div>
  <div class="tabs">${[['kz','Козел'],['nd','Нарди'],['tv','Таверна'],['fr','Друзі']].map(([k,n])=>`<button class="${RT.t===k?'on':''}" data-act="rttab" data-k="${k}">${n}</button>`).join('')}</div>
  <div class="col" style="max-width:900px">${lb}</div><span class="mu">Твоє місце 18 · до Майстра ще 260 очок</span>`);
@@ -718,7 +719,7 @@ function vProfile(){
  const T2=(k,l,s)=>`<div class="set"><div class="col" style="flex:1;gap:4px"><b style="font-size:17px">${l}</b><span class="mu" style="font-size:14px">${s}</span></div><button class="tog ${S.set[k]?'on':''}" role="switch" aria-checked="${!!S.set[k]}" aria-label="${l}" data-act="tog" data-k="${k}"><i></i></button></div>`;
  return shell('',`<div class="row" style="gap:48px;align-items:flex-start;flex-wrap:wrap">
  <section class="col" style="width:min(560px,100%);gap:20px">
-  <div class="row" style="gap:24px;flex-wrap:wrap"><div style="width:140px;height:140px;background:${AVC[S.av]};outline:6px solid var(--cr);display:flex;align-items:flex-end;justify-content:center">${sil('#121212',130)}</div>
+  <div class="row" style="gap:24px;flex-wrap:wrap"><div style="width:140px;height:140px;background:${AVC[S.av]};outline:6px solid var(--cr);display:flex;overflow:hidden">${avI(S.av)}</div>
    <div class="col" style="gap:10px"><span class="d" style="font-size:36px">${(S.name||'ГРАВЕЦЬ').toUpperCase()}</span><span class="mu">Рівень ${S.lvl}${has(7)?' · Підмайстер II':''}</span><div class="row" style="gap:8px"><button class="btn cr sm" data-act="rename">Змінити ім'я</button><a class="btn dk sm" href="#collection" data-act="cotab" data-k="av">Аватар</a></div></div></div>
   <div class="grid4">${[['партій',S.games,'cards'],['перемог',S.wins,'star'],['відсоток',S.games?Math.round(S.wins/S.games*100)+'%':'—','podium'],['монет',sp(S.coins),'chest']].map(([k,v,i])=>`<div class="col card" style="padding:16px;gap:8px">${ic(i,22,'#9A9188')}<span class="d" style="font-size:28px">${v}</span><span class="mu" style="font-size:14px">${k}</span></div>`).join('')}</div>
  </section>
