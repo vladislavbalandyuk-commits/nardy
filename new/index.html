@@ -549,6 +549,7 @@ function vNardy(){
  let mid='';
  if(N.phase==='first')mid=`<div class="firstb"><button class="btn cr" data-act="ndfirst">Кинути на перший хід</button></div>`;
  else if(N.phase==='firstShow')mid=`<div class="dc">${dieH(N.fr[1],false,true)}${dieH(N.fr[0],false,false)}</div>`;
+ else if(N.turn==='w'&&N.phase==='roll')mid=`<div class="firstb"><button class="btn" data-act="ndroll" style="height:60px;padding:0 36px;font-size:18px">Кинути кубики</button></div>`;
  else if(N.roll)mid=`<div class="dc">${N.roll.map(v=>dieH(v,N.turn==='w'&&N.phase==='move'&&!N.dice.includes(v),N.turn==='b')).join('')}</div>`;
  const slot=(c)=>{const n=N.off[c];return `<div class="slot ${c==='b'?'top':'bot'} ${c==='w'&&tg.has('off')?'tg':''}" ${c==='w'?'data-act="ndoff"':''}>${Array.from({length:n},()=>'<i></i>').join('')}<span>${n}</span></div>`};
  const board=`<div class="ndb" style="--field:${B.bg};--orn:${B.bg==='#F4EAD7'?'rgba(18,18,18,.07)':'rgba(244,234,215,.08)'}">${L}<div class="bar"></div>${R}${mid}</div><div class="tray">${slot('b')}${slot('w')}</div></div>`;
@@ -556,10 +557,10 @@ function vNardy(){
  const hist=N.hist.slice().reverse().slice(0,14).map(h=>`<div class="hrow"><b>${h.who==='w'?'Ти':'Оксана'} ${h.r[0]}-${h.r[1]}</b><span class="mu">${h.m.join(' ')||'—'}</span></div>`).join('')||'<span class="mu">Ще не було ходів</span>';
  const ov=N.phase==='over'?`<div class="ovl"><div class="modal"><span class="d" style="font-size:40px;color:${N.off.w===15?'var(--tq)':'var(--rd)'}">${N.off.w===15?(N.mars?'МАРС!':'ПЕРЕМОГА'):'ПОРАЗКА'}</span><span>${N.off.w===15?`+${N.mars?200:120} монет · +40 досвіду`:'+15 досвіду'}</span><div class="row" style="gap:10px"><button class="btn" data-act="ndagain">Ще раз</button><a class="btn dk" href="#home" data-act="ndquit">У меню</a></div></div></div>`:'';
  const status=N.phase==='first'?'Хто перший — вирішить кубик':N.phase==='firstShow'?'Більше очок — ходить першим':N.turn==='b'?'Ходить суперник…':(N.msg||(N.phase==='move'?'Обери шашку, потім пункт':''));
- return `<div class="col" style="min-height:100vh">${gameTop('НАРДИ',`<span class="chip">${status}</span>`,'#home')}
+ return `<div class="col" style="min-height:100vh">${gameTop('НАРДИ',status?`<span class="chip">${status}</span>`:'','#home')}
  <div class="nd"><div class="ndwrap">${board}
  <aside class="ndside">${pl('ОКСАНА','b',N.turn==='b','#1F8A7A','Чорні · пунктів '+pips('b'))}${pl((S.name||'ТИ').toUpperCase(),'w',N.turn==='w','var(--av)','Білі · пунктів '+pips('w'))}
-  <div class="row" style="gap:8px"><button class="btn big" data-act="ndroll" ${N.turn==='w'&&N.phase==='roll'?'':'disabled'} style="flex:1;height:60px;font-size:20px">КИНУТИ</button><button class="btn dk" data-act="ndundo" aria-label="Скасувати хід" ${N.undo.length&&N.turn==='w'?'':'disabled'} style="height:60px;padding:0 18px">${ic('undo',22,'currentColor')}</button></div>
+  <button class="btn dk" data-act="ndundo" ${N.undo.length&&N.turn==='w'?'':'disabled'} style="height:52px">${ic('undo',20,'currentColor')}Скасувати хід</button>
   <div class="row" style="gap:8px">${['Удачі','Ого!','Гарна гра'].map(e=>`<button class="btn dk sm" style="flex:1;padding:0 8px" data-act="ndemo" data-e="${e}">${e}</button>`).join('')}</div>
   ${N.say?`<div class="chip cr" style="align-self:flex-start">${N.say}</div>`:''}
   <details class="acc" open><summary>ХІД ГРИ</summary><div class="in">${hist}</div></details>
