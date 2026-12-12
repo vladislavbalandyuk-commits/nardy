@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.0.10 — 12.12.2026
+- Прибрано банери магазину й рейтингу; великий банер Druzi бар з чайником
+
 ## 1.0.9 — 12.12.2026
 - Банер Druzi бар на головній (посилання на druzi-menu.vercel.app)
 
