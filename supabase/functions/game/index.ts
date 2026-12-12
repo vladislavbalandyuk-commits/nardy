@@ -914,8 +914,13 @@ const handle = async (req: Request): Promise<Response> => {
         const place = Math.max(1, Math.min(8, Number(args?.place) | 0 || 8)), rounds = Math.max(1, Math.min(60, Number(args?.rounds) | 0)), dur = Date.now() - T.at;
         let n = TAV_PAY[place] | 0; if (dur < Math.max(90e3, rounds * 18e3)) n = 0; if (place <= 3 && rounds < 6) n = 0;
         const td = A.tavDay && A.tavDay.d === day ? A.tavDay : { d: day, n: 0 }; n = Math.max(0, Math.min(n, TAV_CAP - td.n)); td.n += n; A.tavDay = td;
-        A.coins = (A.coins ?? COIN_START) + n; A.tav = { ...T, st: 'done', place }; await db.from('profiles').update({ ach: A }).eq('id', user.id);
-        return json({ ok: true, coins: A.coins, got: n, left: TAV_CAP - td.n }); }
+        A.coins = (A.coins ?? COIN_START) + n; A.tav = { ...T, st: 'done', place };
+        let tvd = 0; if (dur >= Math.max(90e3, rounds * 18e3) && rounds >= 6) { const R0 = A.tvR || { r: 0, g: 0, w: 0, t3: 0 }; tvd = [0, 30, 20, 12, 6, 0, -4, -6, -8][place] | 0; const R = { r: Math.max(0, (R0.r | 0) + tvd), g: (R0.g | 0) + 1, w: (R0.w | 0) + (place === 1 ? 1 : 0), t3: (R0.t3 | 0) + (place <= 3 ? 1 : 0) }; A.tvR = R; }
+        await db.from('profiles').update({ ach: A }).eq('id', user.id);
+        return json({ ok: true, coins: A.coins, got: n, left: TAV_CAP - td.n, tvR: A.tvR || null, d: tvd }); }
+      if (op === 'top') { const { data: rows } = await db.from('profiles').select('id,name,av,tvR:ach->tvR').not('ach->tvR', 'is', null).limit(3000);
+        const L = (rows || []).filter((x: any) => x.tvR && (x.tvR.g | 0) > 0).map((x: any) => ({ id: x.id, n: x.name || '', av: x.av || '', r: x.tvR.r | 0, w: x.tvR.w | 0, g: x.tvR.g | 0, t3: x.tvR.t3 | 0 })).sort((a: any, b: any) => b.r - a.r || b.w - a.w);
+        const i = L.findIndex((x: any) => x.id === user.id); return json({ ok: true, top: L.slice(0, 100), me: i >= 0 ? { place: i + 1, ...L[i] } : null, total: L.length, tvR: A.tvR || null }); }
       if (op === 'reward') { const kind = String(args?.kind || ''), key = String(args?.key || '').replace(/[^a-z0-9]/g, '').slice(0, 12);
         if (kind === 'quest') { if (A.tavQ === day) return json({ error: 'done' }, 400); A.tavQ = day; A.coins = (A.coins ?? COIN_START) + 250; }
         else if (kind === 'q3') { const i = ['q0', 'q1', 'q2'].indexOf(key); if (i < 0) return json({ error: 'key' }, 400); const Q = A.tavQ3 && A.tavQ3.d === day ? A.tavQ3 : { d: day, got: [] }; if (Q.got.includes(i)) return json({ error: 'done' }, 400); Q.got = [...Q.got, i]; A.tavQ3 = Q; A.coins = (A.coins ?? COIN_START) + 150; }
@@ -936,7 +941,7 @@ const handle = async (req: Request): Promise<Response> => {
         await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, coins: A.coins, got: n, kzR: A.kzR || null, d: rk ? rk.d : 0 }); }
       if (op === 'top') { const { data: rows } = await db.from('profiles').select('id,name,av,kzR:ach->kzR').not('ach->kzR', 'is', null).limit(3000);
         const L = (rows || []).filter((x: any) => x.kzR && (x.kzR.g | 0) > 0).map((x: any) => ({ id: x.id, n: x.name || '', av: x.av || '', r: x.kzR.r | 0, w: x.kzR.w | 0, g: x.kzR.g | 0, goat: x.kzR.goat | 0, h: String(x.kzR.h || '') })).sort((a: any, b: any) => b.r - a.r || b.w - a.w || a.g - b.g);
-        const i = L.findIndex((x: any) => x.id === user.id); return json({ ok: true, top: L.slice(0, 50), me: i >= 0 ? { place: i + 1, ...L[i] } : null, total: L.length, kzR: A.kzR || null }); }
+        const i = L.findIndex((x: any) => x.id === user.id); return json({ ok: true, top: L.slice(0, 100), me: i >= 0 ? { place: i + 1, ...L[i] } : null, total: L.length, kzR: A.kzR || null }); }
       if (op === 'reward') { const kind = String(args?.kind || ''), key = String(args?.key || '').replace(/[^a-z0-9]/g, '').slice(0, 12);
         if (kind === 'q3') { const i = ['q0', 'q1', 'q2'].indexOf(key); if (i < 0) return json({ error: 'key' }, 400); const Q = A.kzQ3 && A.kzQ3.d === day ? A.kzQ3 : { d: day, got: [] }; if (Q.got.includes(i)) return json({ error: 'done' }, 400); Q.got = [...Q.got, i]; A.kzQ3 = Q; A.coins = (A.coins ?? COIN_START) + 150; }
         else if (kind === 'ach') { const n = KZ_ACH[key]; if (!n) return json({ error: 'key' }, 400); const got = A.kzAch || []; if (got.includes(key)) return json({ error: 'done' }, 400); A.kzAch = [...got, key]; A.coins = (A.coins ?? COIN_START) + n; }
