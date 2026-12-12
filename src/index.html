@@ -8266,6 +8266,42 @@ header .hdr-r>button,header .hdr-r>a{height:40px;min-height:40px;display:inline-
 #mhPg.nh .nhtbl .deck{left:24%;top:64%}
 #mhPg.nh[data-v="a"] .nhstage::before{background:linear-gradient(180deg,rgba(17,13,11,.55),rgba(17,13,11,.35) 40%,rgba(17,13,11,.9) 88%)}
 /*SK188CEND*/
+/*YARC*//* ---- 0.189: «Ярмарок» look (behind ?yar=1 while in review) ---- */
+@font-face{font-family:'Dela Gothic One';src:url(fonts/dela.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Rubik';src:url(fonts/rubik.woff2) format('woff2');font-weight:300 900;font-display:swap}
+body.yar #kzPg{background:#121212;font-family:'Rubik',system-ui,sans-serif;color:#F4EAD7;font-variant-numeric:tabular-nums lining-nums}
+body.yar #kzPg *{border-radius:0!important}
+body.yar #kzPg :is(.kzpill b,.kzsc .s,.kzopp .who b,.kzlab,.kzme b,.kzpile b,.kzbtn,.kzhint,.kzbanner b,h1,h2,h3){font-family:'Dela Gothic One','Rubik',system-ui!important;font-weight:400!important;letter-spacing:.01em}
+body.yar #kzPg :is(.kzpill small,.kzopp .who small,.kzme small,.kzpile small,.kzbanner small){font-family:'Rubik',system-ui!important}
+body.yar #kzPg .kzfelt{background:#1F8A7A;box-shadow:none;clip-path:polygon(3% 0,100% 0,97% 100%,0 100%)}
+body.yar #kzPg .kzfelt::after{border:2px dashed rgba(244,234,215,.22)}
+body.yar #kzPg .kzib{border:0;background:#1E1E1E;color:#F4EAD7}
+body.yar #kzPg .kzib:first-child{background:#F4EAD7;color:#121212;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%)}
+body.yar #kzPg .kzpill{background:#F4EAD7;color:#121212;padding:10px 16px;align-items:center}
+body.yar #kzPg .kzsc .s{background:#2C2C2C;border:0;padding:4px 12px 4px 4px;height:36px;align-items:center}
+body.yar #kzPg .kzsc .s.me{background:#1F8A7A}
+body.yar #kzPg .kzsc .s.to{background:#F4EAD7;color:#121212}
+body.yar #kzPg .kzav{box-shadow:none;background:#E2412C;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%)}
+body.yar #kzPg :is(.kzopp .who,.kzme .box,.kzpile .t){background:#121212;border:0}
+body.yar #kzPg .kzopp.turn .who,body.yar #kzPg .kzme.turn .box{background:#F4EAD7;color:#121212;box-shadow:none}
+body.yar #kzPg .kzopp.mate .who{background:#17695D}
+body.yar #kzPg .kzopp.mate.turn .who{background:#F4EAD7}
+body.yar #kzPg .kzlab{background:#121212}
+body.yar #kzPg .kzlab.beat{background:#E2412C;color:#F4EAD7}
+body.yar #kzPg .kzlab.big,body.yar #kzPg .kzhint{background:#F4EAD7;color:#121212;border:0;box-shadow:none}
+body.yar #kzPg .kzhint.soft{background:#121212;color:#F4EAD7}
+body.yar #kzPg .kzbtn{border:0;box-shadow:none;background:#F4EAD7;color:#121212;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);padding:15px 28px}
+body.yar #kzPg .kzbtn:active{box-shadow:none}
+body.yar #kzPg .kzbtn.go{background:#E2412C;color:#F4EAD7}
+body.yar #kzPg .kzbtn.stop{background:#121212;color:#F4EAD7;outline:3px solid #F4EAD7;outline-offset:-3px}
+body.yar #kzPg .kzbanner{background:#F4EAD7;color:#121212;border:0;box-shadow:none}
+body.yar #kzPg .kzbanner.r{background:#E2412C;color:#F4EAD7}
+body.yar #kzPg .kzpile .stack.empty{border-color:#3A3A3A}
+body.yar #kzPg .kzc{filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+body.yar #kzPg .kzmodal,body.yar #kzPg .kzmodal *{border-color:#3A3A3A}
+body.yar #kzPg .kzib:first-child,body.yar #kzPg .kzib:first-child *{color:#121212!important;stroke:#121212}
+body.yar.dark::after{display:none}
+/*YARCEND*/
 </style>
 </head>
 <body>
@@ -11686,7 +11722,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='0.188.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='0.189.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -19687,8 +19723,9 @@ const DECKS={
  medieval:{paper:'#efe2c2',ink:'#3a2414',red:'#8e1f1f',blk:'#2a2a2a',font:'Playfair Display,Georgia,serif',fw:900,frame:'gothic',orn:'double',faces:KF.medieval},
  prestige:{paper:'#151312',ink:'#f3e6d2',red:'#e8644c',blk:'#e9dcc6',font:'Playfair Display,Georgia,serif',fw:900,frame:'rect',orn:'filigree',faces:KF.prestige,dark:1,metal:'#c8794a'}};
 const DECK_K=Object.keys(DECKS);
+DECKS.yar={paper:'#F4EAD7',ink:'#121212',red:'#E2412C',blk:'#121212',font:'Dela Gothic One,Unbounded,system-ui',fw:400,frame:'rect',orn:'thin',faces:FACE}; // 0.189 «Ярмарок»: the base deck, slightly reworked
 let deckNow='korchma';
-function curDeck(){ let k=deckNow; try{ k=store.get('kzDeck','korchma'); if(!DECKS[k]||!owns('kzd',k)) k='korchma'; }catch(e){} deckNow=k; return k; }
+function curDeck(){ let k=deckNow; try{ k=store.get('kzDeck','korchma'); if(!DECKS[k]||!owns('kzd',k)) k='korchma'; if(k==='korchma'&&document.body.classList.contains('yar')) k='yar'; }catch(e){} deckNow=k; return k; }
 function frameShape(f,x,y,w,h){ if(f==='circle'){ const r=Math.min(w,h)/2, cx=x+w/2, cy=y+h/2; return `<circle cx="${cx}" cy="${cy}" r="${r}"/>`; }
  if(f==='arch') return `<path d="M${x} ${y+h} V${y+w/2} A${w/2} ${w/2} 0 0 1 ${x+w} ${y+w/2} V${y+h}Z"/>`;
  if(f==='gothic') return `<path d="M${x} ${y+h} V${y+h*.42} Q${x} ${y+h*.12} ${x+w/2} ${y} Q${x+w} ${y+h*.12} ${x+w} ${y+h*.42} V${y+h}Z"/>`;
@@ -19699,6 +19736,7 @@ function deckOrn(D,col,dk){ const o=[]; const ink=D.metal||D.ink;
  if(D.orn==='corner'){ o.push(`<rect x="11" y="11" width="178" height="268" rx="9" fill="none" stroke="${col}" stroke-opacity=".35" stroke-width="1.5"/>`); [[11,11,0],[189,11,90],[189,279,180],[11,279,270]].forEach(([x,y,a])=>o.push(`<path transform="translate(${x} ${y}) rotate(${a})" d="M0 22 Q0 0 22 0 M6 22 Q6 6 22 6" fill="none" stroke="${col}" stroke-opacity=".5" stroke-width="1.4"/>`)); }
  if(D.orn==='zigzag'){ o.push(`<rect x="10" y="10" width="180" height="270" rx="8" fill="none" stroke="${D.acc}" stroke-width="2"/>`); let z=''; for(let x=16;x<184;x+=8) z+=`L${x+4} 16 L${x+8} 20 `; o.push(`<path d="M16 20 ${z}" fill="none" stroke="${D.red}" stroke-width="1.6"/>`, `<path d="M16 270 ${z.replace(/ 16 /g,' 274 ').replace(/ 20 /g,' 270 ')}" fill="none" stroke="${D.red}" stroke-width="1.6"/>`); }
  if(D.orn==='stars'){ let h=7; for(let i=0;i<22;i++){ h=(h*9301+49297)%233280; const x=14+h%172; h=(h*9301+49297)%233280; const y=14+h%262; o.push(`<circle cx="${x}" cy="${y}" r="${(h%3)*.4+.5}" fill="#f1e9d8" fill-opacity="${.25+(h%5)*.1}"/>`); } o.push(`<rect x="10" y="10" width="180" height="270" rx="9" fill="none" stroke="#c9c7ff" stroke-opacity=".3"/>`); }
+ if(D.orn==='thin') o.push(`<rect x="10" y="10" width="180" height="270" rx="3" fill="none" stroke="${col}" stroke-opacity=".3" stroke-width="1.5"/>`);
  if(D.orn==='rope') o.push(`<rect x="11" y="11" width="178" height="268" rx="10" fill="none" stroke="${D.ink}" stroke-width="2.4" stroke-dasharray="5 3" stroke-opacity=".55"/>`);
  if(D.orn==='double') o.push(`<rect x="9" y="9" width="182" height="272" rx="6" fill="none" stroke="${D.ink}" stroke-width="2"/><rect x="14" y="14" width="172" height="262" rx="4" fill="none" stroke="${D.red}" stroke-width="1"/>`);
  if(D.orn==='filigree'){ o.push(`<rect x="9" y="9" width="182" height="272" rx="9" fill="none" stroke="${D.metal}" stroke-width="1.6"/><rect x="14" y="14" width="172" height="262" rx="6" fill="none" stroke="${D.metal}" stroke-width=".8" stroke-opacity=".7"/>`); [[14,14],[186,14],[186,276],[14,276]].forEach(([x,y])=>o.push(`<path transform="translate(${x} ${y})" d="M0 -6 L6 0 L0 6 L-6 0Z" fill="${D.metal}"/>`)); }
@@ -19706,7 +19744,7 @@ function deckOrn(D,col,dk){ const o=[]; const ink=D.metal||D.ink;
 function cardSVG(r,s){ const dk=curDeck(), D=DECKS[dk], L=isEn()?'en':'uk', key=dk+L+r+s; if(CACHE[key]) return CACHE[key];
  const LBL=L==='en'?{J:'J',Q:'Q',K:'K',A:'A'}:{J:'В',Q:'Д',K:'К',A:'Т'}, NAME=L==='en'?{J:'JACK',Q:'QUEEN',K:'KING'}:{J:'ВАЛЕТ',Q:'ДАМА',K:'КОРОЛЬ'};
  const ink=D.ink, col=red(s)?D.red:D.blk, id='kz'+dk+r+s, pap=D.dark?D.paper:'#fbf3e3';
- let o=`<svg viewBox="0 0 200 290" aria-hidden="true"><rect x="2" y="2" width="196" height="286" rx="14" fill="${D.paper}" stroke="${D.metal||(D.dark?'#000':ink)}" stroke-width="4"/>`+deckOrn(D,col,dk);
+ let o=`<svg viewBox="0 0 200 290" aria-hidden="true"><rect x="2" y="2" width="196" height="286" rx="${dk==='yar'?6:14}" fill="${D.paper}" stroke="${D.metal||(D.dark?'#000':ink)}" stroke-width="${dk==='yar'?3:4}"/>`+deckOrn(D,col,dk);
  const lb=LBL[r]||r, pp=PTS[r];
  [['',0],['rotate(180 100 145)',1]].forEach(([t])=>{ o+=`<g transform="${t}"><text x="27" y="44" text-anchor="middle" font-family="${D.font}" font-weight="${D.fw}" font-size="${lb.length>1?21:26}" fill="${col}">${lb}</text>${gl(s,27,62,.62,col)}${pp?`<circle cx="27" cy="90" r="12" fill="${col}"/><text x="27" y="94.5" text-anchor="middle" font-family="Unbounded,system-ui" font-weight="800" font-size="${pp>9?10.5:12}" fill="${D.dark?D.paper:'#fbf3e3'}">${pp}</text>`:''}</g>`; });
  const plate=(txt)=>`<g transform="translate(100 224)"><rect x="-44" y="-12" width="88" height="24" rx="12" fill="${D.metal||ink}"/><text y="5" text-anchor="middle" font-family="Unbounded,system-ui" font-weight="800" font-size="10.5" letter-spacing="1.5" fill="${D.dark?'#151312':'#f3ead8'}">${txt}</text></g>`;
@@ -19719,6 +19757,7 @@ function cardSVG(r,s){ const dk=curDeck(), D=DECKS[dk], L=isEn()?'en':'uk', key=
 function backSVG(dk0){ const dk=dk0||curDeck(); const key='back'+dk; if(CACHE[key]) return CACHE[key]; let o='<svg viewBox="0 0 200 290" aria-hidden="true">'; const ink='#2a120b';
  if(dk==='gunia'){ o+=`<rect x="2" y="2" width="196" height="286" rx="14" fill="#b5532f" stroke="#2b1d14" stroke-width="4"/><rect x="11" y="11" width="178" height="268" rx="8" fill="none" stroke="#f6ead2" stroke-width="2"/>`;
   for(let y=34;y<270;y+=44) for(let x=34;x<180;x+=44){ o+=`<g transform="translate(${x} ${y})"><circle r="15" fill="#f6ead2"/><path d="M0 -12 Q5 -5 0 0 Q-5 -5 0 -12M12 0 Q5 5 0 0 Q5 -5 12 0M0 12 Q-5 5 0 0 Q5 5 0 12M-12 0 Q-5 -5 0 0 Q-5 5 -12 0" fill="#2f6b4f"/><circle r="3" fill="#c0392b"/></g>`; } }
+ else if(dk==='yar'){ o+=`<rect x="2" y="2" width="196" height="286" rx="6" fill="#E2412C" stroke="#121212" stroke-width="3"/><rect x="12" y="12" width="176" height="266" rx="2" fill="none" stroke="#121212" stroke-width="2"/>`; for(let y=26;y<270;y+=18) for(let x=22;x<184;x+=18) o+=`<path d="M${x} ${y-6} L${x+6} ${y} L${x} ${y+6} L${x-6} ${y}Z" fill="#121212" fill-opacity="${((x+y)/18)%2?.06:.12}"/>`; o+=`<circle cx="100" cy="145" r="38" fill="#F4EAD7" stroke="#121212" stroke-width="3"/><text x="100" y="154" text-anchor="middle" font-family="Dela Gothic One,Unbounded,system-ui" font-size="25" fill="#121212">К/К</text>`; }
  else if(dk==='type'){ o+=`<rect x="2" y="2" width="196" height="286" rx="14" fill="#111" stroke="#000" stroke-width="4"/><rect x="12" y="12" width="176" height="266" rx="8" fill="none" stroke="#fbfaf7" stroke-opacity=".5"/><text x="100" y="196" text-anchor="middle" font-family="Unbounded,system-ui" font-weight="800" font-size="150" fill="#fbfaf7">K</text><circle cx="150" cy="70" r="12" fill="#e2372b"/>`; }
  else if(dk==='cosmos'){ o+=`<rect x="2" y="2" width="196" height="286" rx="14" fill="#0b1026" stroke="#000" stroke-width="4"/>`; let h=3; for(let i=0;i<60;i++){ h=(h*9301+49297)%233280; const x=8+h%184; h=(h*9301+49297)%233280; const y=8+h%274; o+=`<circle cx="${x}" cy="${y}" r="${(h%3)*.45+.4}" fill="#f1e9d8" fill-opacity="${.35+(h%5)*.12}"/>`; }
   o+=`<circle cx="100" cy="145" r="40" fill="#f1e9d8"/><circle cx="116" cy="135" r="36" fill="#0b1026"/><rect x="12" y="12" width="176" height="266" rx="9" fill="none" stroke="#c9c7ff" stroke-opacity=".35"/>`; }
@@ -20935,6 +20974,9 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  window.gpFit=fit; addEventListener('resize',()=>requestAnimationFrame(fit)); setInterval(fit,1200); setTimeout(fit,300);
 })();
 /*SK188JEND*/
+/*YARJ*//* 0.189: «Ярмарок» look switch — ?yar=1 turns it on for this browser, ?yar=0 off */
+(function(){ try{ const q=new URLSearchParams(location.search).get('yar'); if(q==='1') localStorage.setItem('nardy_yar','1'); if(q==='0') localStorage.removeItem('nardy_yar'); if(localStorage.getItem('nardy_yar')==='1') document.body.classList.add('yar'); }catch(e){} })();
+/*YARJEND*/
 </script>
 </body>
 </html>
