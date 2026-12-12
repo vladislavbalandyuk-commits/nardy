@@ -8465,6 +8465,24 @@ body.yar .ptip{display:none!important}
 #yaApp .ysw .shck{--cs:22px}#yaApp .ysw .shdc{--cs:22px}
 #yaApp .ygrid.yavg>.yav{width:100%;height:auto}
 #yaApp .ytile .ylock svg{width:13px!important;height:13px!important}
+body.yaover #yaApp{display:flex;z-index:60}
+#yaApp .yacc{display:grid;grid-template-columns:minmax(0,520px) minmax(0,420px);gap:40px;align-items:start}
+#yaApp .yfld{height:56px;width:100%;box-sizing:border-box;border:0;border-bottom:3px solid #F4EAD7;background:#1E1E1E;color:#F4EAD7;font:400 18px/1 'Rubik',sans-serif;padding:0 14px;outline:none}
+#yaApp .yfld:focus{border-color:#E2412C}
+#yaApp .ymsg{margin:0;min-height:20px;color:#EC6A52;font-size:15px}
+#yaApp .ylinkb{color:#9A9188;text-decoration:underline;font-size:14px;align-self:flex-start}
+#yaApp .tgwrap{max-width:100%}
+@media (max-width:860px){ #yaApp .yacc{grid-template-columns:1fr} }
+body.yar .rkrow .frl{width:48px!important;height:48px!important;margin:0!important;flex:0 0 48px}
+body.yar .rkrow{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid #2c2c2c}
+body.yar .rkrow.cur{background:#1e1e1e;box-shadow:inset 4px 0 #E2412C;padding-left:12px}
+body.yar .overlay:not(#tavPg *){background:rgba(10,10,10,.82)!important;backdrop-filter:none!important}
+body.yar .overlay>.modal{background:#121212!important;border:2px solid #F4EAD7!important;box-shadow:8px 8px 0 #E2412C!important;color:#F4EAD7;font-family:'Rubik',sans-serif}
+body.yar .overlay>.modal h2,body.yar .overlay>.modal h3{font-family:'Dela Gothic One',sans-serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.01em;color:#F4EAD7}
+body.yar .overlay>.modal .x{background:#2c2c2c!important;color:#F4EAD7!important;border:0!important}
+body.yar .overlay>.modal .x:hover{background:#E2412C!important}
+body.yar .overlay>.modal button.primary,body.yar .overlay>.modal .btn.primary{background:#E2412C!important;color:#fff!important;border:0!important;box-shadow:none!important;transform:skewX(-8deg)}
+body.yar .overlay>.modal small,body.yar .overlay>.modal .rkd{color:#9A9188}
 /*YACEND*/
 </style>
 </head>
@@ -11886,7 +11904,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.0.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.0.2';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -21187,7 +21205,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  const myAv=()=>psImg(psOf((profile&&profile.av)||'',myName()));
  function header(){ return `<header class="ytop"><button class="ylogo" data-ya="go" data-t="home">КУБИК<i>/</i>КОЗИР</button>
   <nav class="ynav">${NAV.map(([k,i,n,l])=>`<button data-ya="go" data-t="${k}" class="${Y.tab===k?'on':''} ${has(l)?'':'lk'}"><span>${n}</span>${has(l)?'':ic('lock',12)}</button>`).join('')}</nav>
-  <div class="ytr"><span class="ymoney">${COIN}${sp(coins())}</span><button class="yme" data-ya="go" data-t="profile" aria-label="${L('Профіль','Profile')}">${myAv()}</button></div></header>`; }
+  <div class="ytr">${Y.over?`<button class="ybtn dk sm" data-ya="close">${L('До гри','Back to game')} ✕</button>`:''}<span class="ymoney">${COIN}${sp(coins())}</span><button class="yme" data-ya="go" data-t="profile" aria-label="${L('Профіль','Profile')}">${myAv()}</button></div></header>`; }
  function tabbar(){ return `<nav class="ytab">${NAV.map(([k,i,n])=>`<button data-ya="go" data-t="${k}" class="${Y.tab===k?'on':''}">${ic(i,22)}<span>${n}</span></button>`).join('')}</nav>`; }
  function gtop(title,right){ return `<header class="ygtop"><button class="yback" data-ya="go" data-t="home" aria-label="${L('Назад','Back')}">${ic('back',18,'#121212')}</button><span class="yttl">${title}</span><div class="yr">${right||''}</div></header>`; }
  const locked=(n,what)=>`<div class="ylockp"><span class="ylk">${ic('lock',40)}</span><h1>${what}</h1><p>${L('Відкриється на','Opens at level')} ${n}${L('-му рівні. Зараз у тебе','. You are level')} ${lv().L}${L('-й.','.')}</p><button class="ybtn cr" data-ya="go" data-t="levels">${L('Як підняти рівень','How to level up')}</button></div>`;
@@ -21248,6 +21266,18 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
    <section class="yc"><h1>${L('НАЛАШТУВАННЯ','SETTINGS')}</h1>${T('sound',L('Звук','Sound'),L('Кубики, карти, шашки','Dice, cards, checkers'),prefs.sound)}${T('rude',L('Приховувати грубі ніки','Hide rude nicknames'),L('Замість лайливих імен — «Гравець»','Shows «Player» instead of rude names'),store.get('noRude',0))}
    <div class="yset"><b style="flex:1">${L('Мова','Language')}</b><div class="ytabs">${[['uk','Українська'],['en','English']].map(([k,n])=>`<button class="${(typeof lang!=='undefined'?lang:'uk')===k?'on':''}" data-ya="lang" data-k="${k}">${n}</button>`).join('')}</div></div>
    <button class="yset ylink" data-ya="go" data-t="levels"><b>${L('Рівні й нагороди','Levels and rewards')}</b><span>→</span></button><a class="yset ylink" href="licenses/"><b>${L('Ліцензії','Licenses')}</b><span>→</span></a></section></div>`; }
+
+ function vAcc(){ const guest=(typeof isGuestNow==='function')?isGuestNow():true; const P=profile||{};
+  if(guest) return `<div class="yhead"><h1>${L('АКАУНТ','ACCOUNT')}</h1><span class="ymu">${L('Акаунт зберігає монети, рівень, рейтинг і речі на всіх пристроях','An account keeps coins, level, rating and items on every device')}</span></div>
+  <div class="yacc"><section class="yc"><div id="yaTg"></div><span class="ymu">${L('або ніком і паролем','or with a nickname and password')}</span>
+   <input id="yaN" class="yfld" maxlength="16" placeholder="${L('Нік, напр. Влад','Nickname, e.g. Vlad')}" value="${esc(P.name||'')}" autocomplete="username"><input id="yaP" class="yfld" type="password" placeholder="${L('Пароль (6+ символів)','Password (6+ characters)')}" autocomplete="current-password">
+   <div class="yrow" style="gap:10px"><button class="ybtn dk" data-ya="si" style="flex:1">${L('Увійти','Sign in')}</button><button class="ybtn" data-ya="su" style="flex:1">${L('Створити акаунт','Create account')}</button></div>
+   <button class="ylinkb" data-ya="pw">${L('Забув пароль?','Forgot password?')}</button><p id="yaMsg" class="ymsg"></p></section>
+   <section class="yc ycard yp"><span class="yh2">${L('АБО ЯК ГІСТЬ','OR AS A GUEST')}</span><span class="ymu">${L('Можна грати онлайн без пароля. Прогрес збережеться лише на цьому пристрої.','Play online without a password. Progress stays on this device only.')}</span><button class="ybtn cr" data-ya="gu">${L('Грати як гість','Play as a guest')}</button></section></div>`;
+  return `<div class="yhead"><h1>${L('АКАУНТ','ACCOUNT')}</h1><span class="ymu">${P.guest?L('Гостьовий акаунт','Guest account'):L('Акаунт збережено','Account saved')}</span></div>
+  <div class="yacc"><section class="yc"><span class="yh2">${L('НІК','NICKNAME')}</span><div class="yrow" style="gap:10px"><input id="yaN" class="yfld" maxlength="16" value="${esc(P.name||'')}"><button class="ybtn sm" data-ya="nick">${L('Зберегти','Save')}</button></div><p id="yaMsg" class="ymsg"></p>
+   <div class="ystats">${[[L('рейтинг','rating'),sp(P.rating||1000)],[L('партій','games'),P.played||0],[L('перемог','wins'),P.won||0],[L('рівень','level'),lv().L]].map(([k,v])=>`<div class="ycard yp"><span class="yh2 big">${v}</span><span class="ymu">${k}</span></div>`).join('')}</div></section>
+   <section class="yc">${P.guest?`<div class="ycard yp"><b>${L('Збережи прогрес','Keep your progress')}</b><span class="ymu">${L('Прив’яжи Telegram, щоб не втратити монети й рейтинг','Link Telegram so you never lose coins and rating')}</span><div id="yaTg"></div></div>`:''}<button class="ybtn dk" data-ya="out">${L('Вийти з акаунта','Sign out')}</button></section></div>`; }
  // ---- first launch ----
  const F={step:1,av:0};
  function vFirst(){ const st=[L("Ім'я",'Name'),L('Гра','Game')].map((n,i)=>`<span class="${F.step===i+1?'on':''}">${i+1} ${n}</span>`).join('');
@@ -21261,14 +21291,17 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  // ---- render ----
  function view(){ if(!store.get('yaOn',0)) return vFirst();
   const t=Y.tab; if(t==='kozel') return vKozel(); if(t==='nardy') return vNardy();
-  const body=t==='events'?vEvents():t==='shop'?vShop():t==='col'?vCol():t==='rating'?vRating():t==='levels'?vLevels():t==='profile'?vProfile():vHome();
+  const body=t==='events'?vEvents():t==='shop'?vShop():t==='col'?vCol():t==='rating'?vRating():t==='levels'?vLevels():t==='profile'?vProfile():t==='acc'?vAcc():vHome();
   return header()+`<main class="ymain">${body}</main>`+tabbar(); }
- function render(){ ensureApp(); const sy=app.scrollTop; app.innerHTML=view(); app.scrollTop=sy; if(Y.tab==='events'){ const h=$y('yaAch'); if(h) try{ achList(h); }catch(e){} } }
+ function render(){ ensureApp(); const sy=app.scrollTop; app.innerHTML=view(); app.scrollTop=sy; if(Y.tab==='events'){ const h=$y('yaAch'); if(h) try{ achList(h); }catch(e){} } const tg=$y('yaTg'); if(tg) try{ if(!TG) tg.appendChild(tgButton('login',$y('yaMsg'))); }catch(e){} }
  window.__yaRender=render;
  // ---- show only when no game or search is on screen ----
- function wanted(){ const b=document.body; if(b.classList.contains('ingame')) return false; if($y('kzPg')||$y('tavPg')) return false; try{ if(searching) return false; }catch(e){} return true; }
+ function wanted(){ const b=document.body; if(Y.over) return true; if(b.classList.contains('ingame')) return false; if($y('kzPg')||$y('tavPg')) return false; try{ if(searching) return false; }catch(e){} return true; }
  let last=null;
- function tick(){ const w=wanted(); if(w!==last){ last=w; document.body.classList.toggle('yaon',w); if(w){ enforce(); render(); } } }
+ function tick(){ const w=wanted(); if(w!==last){ last=w; document.body.classList.toggle('yaon',w&&!Y.over); document.body.classList.toggle('yaover',!!Y.over&&w); if(w){ enforce(); render(); } } }
+ function gameOn(){ const b=document.body; try{ if(searching) return true; }catch(e){} return b.classList.contains('ingame')||!!$y('kzPg')||!!$y('tavPg'); }
+ function yaOpen(tab){ Y.tab=tab; Y.over=gameOn(); last=null; tick(); render(); }
+ window.__yaOpen=yaOpen;
  setInterval(tick,300);
  // ---- actions ----
  async function onClick(e){ const el=e.target.closest('[data-ya]'); if(!el) return; window.__yaAsk=Date.now(); const a=el.dataset.ya, d=el.dataset;
@@ -21287,14 +21320,29 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   if(a==='claim'){ const Q=window.__q171; if(await Q.claim(d.m,'q3','q'+d.i,150)){ const s=Q.qState(d.m); s.c[d.k]=1; store.set('q171'+d.m,s); } render(); return; }
   if(a==='tog'){ if(d.k==='sound'){ prefs.sound=!prefs.sound; store.set('sound',prefs.sound); } if(d.k==='rude'){ store.set('noRude',store.get('noRude',0)?0:1); } render(); return; }
   if(a==='lang'){ try{ if(d.k==='en') await ensureEn(); lang=d.k; store.set('lang',d.k); applyLang(); }catch(_){ } render(); return; }
-  if(a==='acc'||a==='login'){ openProfile(); return; }
+  if(a==='acc'||a==='login'){ Y.tab='acc'; render(); return; }
+  if(a==='close'){ Y.over=false; last=null; tick(); return; }
+  const msg=t=>{ const m=$y('yaMsg'); if(m) m.textContent=t; };
+  const nv=()=>{ const v=($y('yaN')||{}).value; return (v||'').trim(); };
+  if(a==='si'||a==='su'){ const v=nv(), pw=($y('yaP')||{}).value||''; if(!NICK_RE.test(v)){ msg(t('nickRule')); return; } if(pw.length<6){ msg(t('passShort')); return; }
+   const r= a==='si' ? await sb.auth.signInWithPassword({email:nickEmail(v),password:pw}) : await sb.auth.signUp({email:nickEmail(v),password:pw,options:{data:{nick:v}}});
+   if(r.error){ const m=r.error.message||''; msg(/already registered|already exists/i.test(m)?t('nickTaken'):/invalid login credentials/i.test(m)?t('badLogin'):(m||t('authErr'))); return; }
+   if(!r.data.session&&a==='su'){ msg(t('authErr')); return; } await onSignedIn(r.data.user,v); Y.tab='profile'; render(); return; }
+  if(a==='gu'){ const v=nv()||myName(); if(!v){ msg(t('needNick')); return; } const r=await sb.auth.signInAnonymously(); if(r.error){ msg(r.error.message||t('authErr')); return; } await onSignedIn(r.data.user,v); Y.tab='profile'; render(); return; }
+  if(a==='pw'){ try{ pwForgot(nv()); }catch(_){ } return; }
+  if(a==='nick'){ const v=nv(); if(!v){ msg(t('needNick')); return; } if(v!==profile.name){ const ck=await nameOk(v); if(!ck.ok){ msg(ck.suggest?t('nickTakenS',{s:ck.suggest}):t('nickTaken')); return; } } profile.name=v; await saveProfile(); msg(L('Збережено','Saved')); render(); return; }
+  if(a==='out'){ try{ await sb.auth.signOut(); leave(); authUser=null; uid=null; db=null; user=null; profile={name:'',guest:true,played:0,won:0,av:'',rating:1000,rgames:0}; bootState='nologin'; bootNote(); }catch(_){ } Y.tab='home'; render(); return; }
   if(a==='fav'){ const v=$y('yaNick'); if(v) profile.name=v.value.trim(); F.av=+d.i; render(); return; }
   if(a==='fnext'){ const v=$y('yaNick'); const n=v?v.value.trim():''; if(!n){ toast(L("Напиши ім'я","Type a name")); return; } profile.name=n; profile.av='ps'+F.av; try{ store.set('av',profile.av); store.set('name',n); await saveProfile(); }catch(_){ } F.step=2; render(); return; }
   if(a==='fback'){ F.step=1; render(); return; }
   if(a==='fdone'){ store.set('yaOn',1); try{ store.set('tutDone',1); }catch(_){ } Y.tab=d.t||'home'; render(); return; }
  }
  // old pages open only when a button of ours asks for them (sign-in for online play, account)
- try{ const _op=openProfile; openProfile=function(){ if(document.body.classList.contains('yaon') && !(Date.now()-(window.__yaAsk||0)<1500)) return; return _op.apply(this,arguments); }; }catch(e){}
+  try{ const _op=openProfile; openProfile=function(){ try{ if(PORTAL||!sb) return _op.apply(this,arguments); }catch(_){ } yaOpen('acc'); }; }catch(e){}
+ try{ openShopPg=function(){ yaOpen('shop'); }; }catch(e){}
+ try{ openEvents=function(){ yaOpen('events'); }; openAch=function(){ yaOpen('events'); }; }catch(e){}
+ try{ openLeaderboard=function(){ yaOpen('rating'); }; openRankPage=function(){ yaOpen('rating'); }; }catch(e){}
+ setTimeout(()=>{ try{ const bs=$y('btnSet'); if(bs) bs.onclick=()=>yaOpen('profile'); }catch(e){} },1500);
  // returning players skip the first screen
  try{ if(!store.get('yaOn',0) && ((profile&&profile.played>0)||store.get('tutDone',0)||store.get('name',''))) store.set('yaOn',1); }catch(e){}
  tick();
