@@ -3,6 +3,10 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.0.8 — 12.12.2026
+- Онлайн на кожен режим (presence з полем g: nd/kz/tv)
+- Анімації 3D-картинок на наведення й легкий рух банерів
+
 ## 1.0.7 — 12.12.2026
 - Рейтинг: вкладки Нарди / Козел / Таверна, по 100 рядків, на всю ширину
 - Сервер: рейтинг Таверни (tvR, op top), топ Козла до 100
