@@ -8503,6 +8503,38 @@ body.yar:not(.ingame) #hsHome,body.yar:not(.ingame) #snow54,body.yar:not(.ingame
 #yaApp .mtv.off .art.fx{filter:grayscale(1) opacity(.45)}
 @media (max-width:860px){ #yaApp .mkz .art.fx{display:block;transform:scale(.5)} }
 @media (max-width:860px){ #yaApp .mkz .art.fkz{transform:scale(.42);transform-origin:bottom right;top:auto;bottom:-6px;right:-4px} #yaApp .mkz .fkz .a1,#yaApp .mkz .fkz .a2{display:none} }
+#yaAch .lv57{display:none!important}
+#yaAch .achd{display:flex;align-items:center;gap:18px;padding:20px;background:#F4EAD7!important;color:#121212;border:0!important;margin:0 0 24px}
+#yaAch .achd b{font:400 24px/1.1 'Dela Gothic One',sans-serif;text-transform:uppercase;display:block}
+#yaAch .achd small{color:#5a534c;font-size:14px}
+#yaAch .acring{width:72px;height:72px;flex:none;background:#121212!important;display:grid;place-items:center;box-shadow:inset 0 -6px 0 #E2412C}
+#yaAch .acring::before,#yaAch .acring::after{display:none!important}
+#yaAch .acring b{color:#F4EAD7;font-size:17px}
+#yaAch .acg{margin:0 0 28px}
+#yaAch .acg h3{display:flex;justify-content:space-between;align-items:baseline;font:400 20px/1 'Dela Gothic One',sans-serif!important;text-transform:uppercase;color:#F4EAD7!important;margin:0 0 12px;padding-bottom:10px;border-bottom:3px solid #F4EAD7}
+#yaAch .acg h3 span{font:700 14px 'Rubik',sans-serif;color:#9A9188}
+#yaAch .acgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+#yaAch .acc{display:flex;gap:14px;align-items:flex-start;padding:16px!important;background:#1E1E1E!important;border:0!important;box-shadow:none!important;position:relative;color:#F4EAD7}
+#yaAch .acc .acic{width:44px;height:44px;flex:none;display:grid;place-items:center;background:#2C2C2C!important;color:#9A9188!important;border:0!important}
+#yaAch .acc .acic svg{width:24px;height:24px}
+#yaAch .acc .acm{flex:1;min-width:0;font-weight:700;font-size:15px}
+#yaAch .acc .acs{color:#9A9188;font-weight:400;font-size:13px;margin-top:3px}
+#yaAch .acrw{display:inline-flex;align-items:center;gap:5px;background:#2C2C2C!important;color:#F4EAD7!important;border:0!important;padding:4px 8px;font:700 12px 'Rubik',sans-serif;transform:skewX(-8deg)}
+#yaAch .acrw.item{background:#36B5A0!important;color:#121212!important}
+#yaAch .acpr{color:#9A9188;font-size:12px}
+#yaAch .acbar{height:6px;background:#2C2C2C!important;margin-top:8px;border:0!important}
+#yaAch .acbar>*,#yaAch .acbar i,#yaAch .acbar::before{background:#E2412C!important}
+#yaAch .acc.ready{background:#E2412C!important;color:#fff}
+#yaAch .acc.ready .acs,#yaAch .acc.ready .acpr{color:#fff}
+#yaAch .acc.ready .acic{background:#121212!important;color:#F4EAD7!important}
+#yaAch .acc.got{background:#F4EAD7!important;color:#121212}
+#yaAch .acc.got .acic{background:#121212!important;color:#F4EAD7!important}
+#yaAch .acc.got .acs,#yaAch .acc.got .acpr{color:#5a534c}
+#yaAch .acfoot{color:#9A9188;font-size:13px}
+#yaApp .yevc:has(#yaAch){background:transparent!important;padding:0!important}
+#yaApp .yev{display:block!important;max-width:1100px}
+body.yar #yaApp #yaAch .acg h3{font-family:'Dela Gothic One',sans-serif!important;font-weight:400!important;font-size:20px!important;text-transform:uppercase}
+body.yar #yaApp #yaAch .acg h3 span{font-family:'Rubik',sans-serif!important;font-size:14px!important}
 /*YACEND*/
 </style>
 </head>
@@ -11924,7 +11956,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.0.5';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.0.6';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -20105,7 +20137,7 @@ function paint(){ try{ if(NET&&NET.role==='host') hostSnap(false); }catch(e){} c
  const fe=el('kzfelt'); Object.assign(fe.style,{left:L.felt[0]+'px',top:L.felt[1]+'px',width:L.felt[2]+'px',height:L.felt[3]+'px'}); st.appendChild(fe);
  // top bar
  const tb=el('kztop'); const bk=sH('button','kzib','‹'); bk.type='button'; bk.title=T('back'); bk.onclick=()=>{ if((K.phase==='setup'||K.phase==='room'||K.phase==='search')||K.phase==='mend'||confirm(T('confirmExit'))) closeKozel(); };
- const hp=sH('button','kzib','?'); hp.type='button'; hp.onclick=rulesBox; tb.append(bk,hp); try{ if(window.sndBtn) tb.append(sndBtn('kzib')); }catch(e){} try{ if(window.emoBtn&&!(K.phase==='setup'||K.phase==='room'||K.phase==='search')) tb.append(emoBtn('kzib',e=>kzEmote(0,e))); }catch(e){}
+ const hp=sH('button','kzib','?'); hp.type='button'; hp.onclick=rulesBox; tb.append(bk,hp); try{ if(window.sndBtn) tb.append(sndBtn('kzib')); }catch(e){} 
  if(!(K.phase==='setup'||K.phase==='room'||K.phase==='search')){ const pill=el('kzpill'); pill.append(sH('b',null,T('round',{n:K.round}))); if(K.lastTrump) pill.append(sH('small',null,T('trumpCh',{s:sName(K.trump)}))); else pill.append(sH('small',null,T('trump')+' '+sName(K.trump))); tb.appendChild(pill);
   const sc=el('kzsc'); for(let s=0;s<nSides();s++){ const b=el('s'+(side(0)===s?' me':'')); const ps=sideOf(s); ps.forEach(p=>b.appendChild(avEl(p,24))); b.append(sH('span',null,(K.team?(s===side(0)?T('sideUs'):T('sideThem')):pName(ps[0]))+' · '+K.pen[s])); sc.appendChild(b); } sc.appendChild(el('s to',T('to'))); tb.appendChild(sc); }
  st.appendChild(tb);
@@ -20254,8 +20286,8 @@ function pickChatty(){ const b=botSeatsE(); if(!b.length) return -1; const t=b.r
 const bPick=(p,kind)=>window.emoBotPick?emoBotPick(kind,(K.pl[p]&&K.pl[p].vo)||.15):'😄';
 const pr=(p,x)=>Math.random()<Math.min(.95,x*chatOf(p));
 function botSay(p,kind,ms){ if(p<1||!K||!K.pl[p]||K.pl[p].remote) return; const now=Date.now(); K._emoAt=K._emoAt||{}; if(now-(K._emoAt[p]||0)<4500) return; K._emoAt[p]=now; setTimeout(()=>{ if(K&&K.pl[p]) kzEmote(p,bPick(p,kind)); },ms); }
-function kzEmote(p,e){ if(!K) return; const el=seatEl(p); if(el&&window.emoShow) emoShow(el,e); if(p===0){ try{ window.kzEv&&kzEv('emote',{}); }catch(_){}; if(!K.remote){ const b=pickChatty(); if(b>0&&pr(b,.6)) botSay(b,(typeof e==='string'&&/😡|🤡|💀|😮|v:bye|v:laugh/.test(e))?'win':e,900+Math.random()*1400); } } }
-window.kzEmoteBot=function(kind,data){ if(!K||!window.emoBotPick||K.remote) return;
+function kzEmote(p,e){ return; if(!K) return; const el=seatEl(p); if(el&&window.emoShow) emoShow(el,e); if(p===0){ try{ window.kzEv&&kzEv('emote',{}); }catch(_){}; if(!K.remote){ const b=pickChatty(); if(b>0&&pr(b,.6)) botSay(b,(typeof e==='string'&&/😡|🤡|💀|😮|v:bye|v:laugh/.test(e))?'win':e,900+Math.random()*1400); } } }
+window.kzEmoteBot=function(kind,data){ return; if(!K||!window.emoBotPick||K.remote) return;
  if(kind==='trick'&&data.p>0&&!K.pl[data.p].remote&&data.v>=15&&pr(data.p,.45)) botSay(data.p,'win',500+Math.random()*700);
  if(kind==='trick'&&side(data.p)!==side(0)){ /* a bot whose side lost a big trick may grumble */ }
  if(kind==='trick'&&data.p===0&&data.v>=25){ const b=pickChatty(); if(b>0&&side(b)!==side(0)&&pr(b,.4)) botSay(b,'lose',700+Math.random()*900); }
@@ -21270,7 +21302,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  function vLevels(){ const I=lv(); const cards=LEVELS.map(([n,i,u,e])=>{ const now=n===I.L||(n<I.L&&!LEVELS.some(x=>x[0]>n&&x[0]<=I.L)&&false), done=n<=I.L; return `<div class="ylv ${n===I.L?'now':done?'done':''}"><span class="yrow" style="justify-content:space-between"><span class="yn">${n}</span>${ic(i,30)}</span><b>${L(u,e)}</b><span class="ysm">${done?L('ВІДКРИТО','OPEN'):''}</span></div>`; }).join('');
   return `<div class="yhead"><h1>${L('РІВЕНЬ','LEVEL')} ${I.L}</h1><span class="ymu">${L('Досвід дають партії, перемоги, завдання й досягнення','XP comes from games, wins, quests and achievements')}</span></div><div class="ybar big"><i style="width:${Math.round(I.xp/I.need*100)}%"></i></div><span class="ymu">${I.xp} / ${I.need}</span><div class="ylvls">${cards}</div>`; }
  function vEvents(){ return `<div class="yhead"><h1>${L('ПОДІЇ','EVENTS')}</h1></div><div class="yev">
-  <div class="yevc"><span class="yh2">${L('ДОСЯГНЕННЯ','ACHIEVEMENTS')}</span><div id="yaAch"></div></div></div>`; }
+  <div class="yevc"><div id="yaAch"></div></div></div>`; }
  function vRating(){ if(!has(7)) return locked(7,L('РЕЙТИНГ','RATING'));
   let body='';
   if(Y.lb===null){ body=`<div class="ymu">${L('Завантажую…','Loading…')}</div>`; loadLb(); }
