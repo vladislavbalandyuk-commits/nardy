@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.0.5 — 12.12.2026
+- Прибрано турнір: плитка на головній, картка в подіях, рівень 10
+
 ## 1.0.4 — 12.12.2026
 - Картинки режимів: Microsoft Fluent Emoji 3D (MIT)
 - Головна перемальовується, коли завантажився профіль (монети, аватар, рівень)
