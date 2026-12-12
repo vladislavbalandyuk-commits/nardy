@@ -12043,7 +12043,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.0.10';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.0.11';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -21374,7 +21374,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
    <button class="ymode mtv ${tvOff?'off':''}" data-ya="${tvOff?'go':'tavern'}" data-t="levels">${tvOff?'':onlTag('tv')}<span class="art fx ftv" aria-hidden="true"><img class="a1" src="img/fx/shield.png" alt=""><img class="a0" src="img/fx/crossed_swords.png" alt=""></span><span class="t">${L('ТАВЕРНА','TAVERN')}</span><span class="d">${L('Вісім гравців, герої й бійці','Eight players, heroes and fighters')}</span>${tvOff?`<span class="ylockbig">${lockC(3)}</span>`:''}</button>
   </div>
   <aside class="ycol">${quests}
-   <a class="ydruzi" href="https://druzi-menu.vercel.app" target="_blank" rel="noopener"><span class="ysm">${L('РЕКЛАМА · ВІННИЦЯ','AD · VINNYTSIA')}</span><span class="ydt">DRUZI <em>${L('бар','bar')}</em></span><span class="ymu">${L('Подивись меню й замов наперед','See the menu and order ahead')}</span><span class="ybtn cr sm">${L('Приходь','Come over')} →</span><img class="i1" src="img/fx/teapot.png" alt=""></a>
+   <a class="ydruzi" href="https://druzi-menu.vercel.app" target="_blank" rel="noopener"><span class="ysm">${L('РЕКЛАМА · МОГИЛІВ-ПОДІЛЬСЬКИЙ','AD · MOHYLIV-PODILSKYI')}</span><span class="ydt">DRUZI <em>${L('бар','bar')}</em></span><span class="ymu">${L('Подивись меню й замов наперед','See the menu and order ahead')}</span><span class="ybtn cr sm">${L('Приходь','Come over')} →</span><img class="i1" src="img/fx/teapot.png" alt=""></a>
    <button class="ylvl" data-ya="go" data-t="levels"><span class="yrow" style="justify-content:space-between;align-items:baseline"><span class="yh2 big">${I.L}</span><span class="ymu">${I.xp} / ${I.need} ${L('до','to')} ${I.L+1}-${L('го','')}</span></span><span class="ybar"><i style="width:${Math.round(I.xp/I.need*100)}%"></i></span><span class="ymu">${next?L(`${next[0]}-й рівень відкриває: ${next[2]}`,`Level ${next[0]} opens: ${next[3]}`):L('Усе відкрито','Everything is open')}</span></button>
   </aside></div>`; }
  function seats(n,on){ const P={2:[[60,14],[60,106]],3:[[60,14],[14,78],[106,78]],4:[[60,14],[14,60],[106,60],[60,106]]}[n]; return `<svg width="96" height="96" viewBox="0 0 120 120" aria-hidden="true"><rect x="28" y="28" width="64" height="64" fill="#1F8A7A"/>${P.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="11" fill="${i===P.length-1||(n===4&&i===0)?'#E2412C':(on?'#121212':'#F4EAD7')}"/>`).join('')}</svg>`; }
