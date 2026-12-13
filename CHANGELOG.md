@@ -3,6 +3,10 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.1.1 — 14.12.2026
+- Козел: hintWait прибрано (хід показує центр столу)
+- Події: без картки рівня; «Рівні»: кнопки «Забрати скриню» на 5, 10 … 50
+
 ## 1.1.0 — 14.12.2026
 - Столи Козла з текстур Poly Haven (CC0): rtavern, rlomber, rrustic, rmarble, rleather, rwine — img/tb/*.webp, заокруглення 28px
 - Колоди з бібліотек: classic (@letele/playing-cards, CC0), casino (Vectorized Playing Cards, LGPL-3.0), french (SVG-cards, LGPL-2.1) — img/cd/*/; рушій карт підтримує колоди-картинки

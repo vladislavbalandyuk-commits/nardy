@@ -8810,6 +8810,10 @@ body.yar #kzPg .kzlab.kzturn.me{background:#E2412C!important;color:#fff!importan
 #yaApp .yacx.got .ymu{color:#6E675F}
 #yaApp .yacx.got .yaci{background:#1F3A35;filter:grayscale(.3);opacity:.85}
 #yaApp .yacx.got .ybtn.yon{background:transparent!important;color:#36B5A0!important;padding:0}
+#yaApp .ylv .ylvc{margin-top:auto;font:700 12px 'Rubik',sans-serif;color:#9A9188}
+#yaApp .ylv .ylvc.got{color:#36B5A0}
+#yaApp .ylv.now .ylvc{color:#5a534c}
+#yaApp .ylv .ylvb{margin-top:auto;align-self:flex-start}
 /*YACEND*/
 </style>
 </head>
@@ -12231,7 +12235,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.1.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.1.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -20469,7 +20473,7 @@ function paintMe(st){ const L=LAY; const me=el('kzme'+(K.turn===0?' turn':'')); 
    const pl=played(0); const db=pl?btn(T('pass'),'',true,()=>human('pass')):btn(T('disc',{n}),'',okD,()=>human('disc',sel)); ac.appendChild(db);
    const re=pl;
    hint.textContent=dd?T('hintDisc',{n}):s&&!sel.length?T('hintLeadStop',{w:T(s)}):sel.length===n&&!okB&&can?T('noBeat'):!can&&pl?T('hintCantP'):!can?T('hintCant',{n,c:nAcc(n)}):re?T('hintRe',{p:pName(t.top.p),n}):T((t.plays.filter(x=>x.kind==='lead'||x.kind==='beat').pop()||{}).kind==='beat'?'hintBeat2':'hintBeat',{p:pName(t.top.p),n,c:nCards(n)}); } }
- else if(K.phase==='play'&&K.turn>0){ hint.textContent=T('hintWait',{p:pName(K.turn)}); hint.classList.add('soft'); }
+ else if(K.phase==='play'&&K.turn>0){ hint.style.display='none'; }
  else hint.style.display='none';
  if(K.msg){ hint.textContent=K.msg; hint.style.display=''; hint.classList.remove('soft'); }
  st.append(ac,hint); }
@@ -21524,7 +21528,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  // ---- level gates ----
  const lv=()=>{ try{ return lvInfo(); }catch(e){ return {L:1,xp:0,need:100}; } };
  const has=n=>lv().L>=n;
- const LEVELS=[[1,'dice','Нарди й Козел','Nardy & Kozel'],[2,'duo','Гра з другом','Play with a friend'],[3,'mug','Таверна','Tavern'],[4,'list','Завдання дня','Daily quests'],[5,'chest','Щоденна скриня','Daily chest'],[6,'frame','Нові обличчя','New faces'],[7,'podium','Рейтинг','Rating'],[8,'cards','Нові колоди','New decks'],[12,'key','Свій стіл','Private tables'],[15,'chest','Скриня 500–1000 монет','Chest of 500–1000 coins'],[20,'frame','Аватар «Пудель» і скриня','Poodle avatar and a chest'],[25,'cup','Велика скриня 1000–2000','Big chest of 1000–2000'],[30,'frame','Аватар «Хом’ячок» і скриня','Hamster avatar and a chest'],[35,'chest','Скриня 500–1000 монет','Chest of 500–1000 coins'],[40,'frame','Аватар «Козак» і скриня','Cossack avatar and a chest'],[45,'chest','Скриня 500–1000 монет','Chest of 500–1000 coins'],[50,'cup','Велика скриня 1000–2000','Big chest of 1000–2000']];
+ const LEVELS=[[1,'dice','Нарди й Козел','Nardy & Kozel'],[2,'duo','Гра з другом','Play with a friend'],[3,'mug','Таверна','Tavern'],[4,'list','Завдання дня','Daily quests'],[5,'chest','Щоденна скриня','Daily chest'],[6,'frame','Нові обличчя','New faces'],[7,'podium','Рейтинг','Rating'],[8,'cards','Нові колоди','New decks'],[10,'chest','Скриня 500–1000 монет','Chest of 500–1000 coins'],[12,'key','Свій стіл','Private tables'],[15,'chest','Скриня 500–1000 монет','Chest of 500–1000 coins'],[20,'frame','Аватар «Пудель» і скриня','Poodle avatar and a chest'],[25,'cup','Велика скриня 1000–2000','Big chest of 1000–2000'],[30,'frame','Аватар «Хом’ячок» і скриня','Hamster avatar and a chest'],[35,'chest','Скриня 500–1000 монет','Chest of 500–1000 coins'],[40,'frame','Аватар «Козак» і скриня','Cossack avatar and a chest'],[45,'chest','Скриня 500–1000 монет','Chest of 500–1000 coins'],[50,'cup','Велика скриня 1000–2000','Big chest of 1000–2000']];
  // ---- icons (own set) ----
  const cc=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0z`;
  const ICP={cup:'M7 3h10v5a5 5 0 01-10 0zM3 4h3v4a3 3 0 01-3-3zM21 4h-3v4a3 3 0 003-3zM10.5 13h3v4h-3zM7 18h10v3H7z',cards:'M3 8.5l8-2.6 3.6 11-8 2.6zM10 4h9v14h-9z',star:'M12 2l3 7h7l-5.6 4.6 2.1 7.4L12 16.8 5.5 21l2.1-7.4L2 9h7z',lvl:'M3 13l9-7 9 7v4l-9-7-9 7zM3 7l9-6 9 6v3l-9-6-9 6z',dice:'M3 3h18v18H3z'+cc(8,8,1.8)+cc(16,16,1.8)+cc(12,12,1.8),duo:cc(8,7,3.3)+'M2 21q1-8 6-8t6 8z'+cc(16.5,8,3)+'M15 13.6q.8-.4 1.5-.4 5 0 5.5 7.8h-5.5q-.2-4-1.5-7.4z',mug:'M4 6h12v15H4zM16 9h4v8h-4v-2.5h1.5v-3H16zM4 3h12v2H4z',list:'M5 2h14v20H5zM8 7h8v2H8zM8 11h8v2H8zM8 15h5v2H8z',chest:'M2 10h20v11H2zM3 4h18v5H3zM10.5 11h3v5h-3z',frame:'M3 3h18v18H3zM7 7v10h10V7z',podium:'M9 5h6v16H9zM2 11h6v10H2zM16 14h6v7h-6z',key:cc(8,12,5)+cc(8,12,1.8)+'M12.5 10.8H22v2.4h-2.5V17h-2.6v-3.8h-4.4z',bolt:'M13 2L4 14h6l-2 8 10-13h-6z',lock:'M5 10h14v11H5zM8 10V7a4 4 0 018 0v3h-2.4V7a1.6 1.6 0 00-3.2 0v3z',back:'M15 4l-8 8 8 8-2 2-10-10L13 2z',play:'M6 3l15 9-15 9z',cal:'M3 5h18v16H3zM3 9h18M8 2v5M16 2v5',bag:'M4 8h16l-1.5 13h-13zM8.5 8V6a3.5 3.5 0 017 0v2h-2V6a1.5 1.5 0 00-3 0v2z',box:'M2 9h20v12H2zM3 9l3-5h12l3 5zM9.5 12h5v2h-5z',bars:'M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7z',gear:cc(12,12,3.2)+'M10.5 2h3l.5 3 2.3 1 2.5-1.8 2.1 2.1L19.1 9l1 2.3 2.9.6v3l-2.9.6-1 2.3 1.8 2.5-2.1 2.1-2.5-1.8-2.3 1-.5 3h-3l-.5-3-2.3-1-2.5 1.8-2.1-2.1L4.9 15l-1-2.3L1 12.1v-3l2.9-.6 1-2.3-1.8-2.5 2.1-2.1L7.7 6l2.3-1z',flag:'M5 2h2v20H5zM8 3h12l-3 4.5L20 12H8z'};
@@ -21650,7 +21654,8 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   if(Y.col==='avatar'){ const cur=psOf(profile.av,myName()); grid=Array.from({length:PSN},(_,i)=>{ const ok=has(PSLV[i]); return `<button class="yav ${cur===i&&/^ps/.test(profile.av||'')?'on':''} ${ok?'':'lk'}" ${ok?`data-ya="av" data-i="${i}"`:''}>${psImg(i)}${ok?'':lockC(PSLV[i])}</button>`; }).join(''); }
   else grid=YL[Y.col].map(k=>{ const c=Y.col, own=owns(c,k); return `<div class="yitem ${own?'':'dim'}"><div class="ypv">${thumb(c,k)}</div><div class="ybd"><span class="yh2 sm">${esc(L(YN[c][k][0],YN[c][k][1])).toUpperCase()}</span>${own?(prefs[c]===k?`<span class="ybtn sm yon">✓ ${L('Вибрано','Selected')}</span>`:`<button class="ybtn cr sm" data-ya="put" data-c="${c}" data-k="${k}">${L('Вибрати','Use')}</button>`):`<button class="ybtn dk sm" data-ya="go" data-t="shop" data-s="${c}">${L('У магазин','To the shop')}</button>`}</div></div>`; }).join('');
   return `<div class="yhead"><h1>${L('КОЛЕКЦІЯ','COLLECTION')}</h1></div><div class="ytabs">${cats.map(([k,n])=>`<button class="${Y.col===k?'on':''}" data-ya="col" data-k="${k}">${n}</button>`).join('')}</div><div class="ygrid ${Y.col==='avatar'?'yavg':''}">${grid}</div>`; }
- function vLevels(){ const I=lv(); const cards=LEVELS.map(([n,i,u,e])=>{ const now=n===I.L||(n<I.L&&!LEVELS.some(x=>x[0]>n&&x[0]<=I.L)&&false), done=n<=I.L; return `<div class="ylv ${n===I.L?'now':done?'done':''}"><span class="yrow" style="justify-content:space-between"><span class="yn">${n}</span>${ic(i,30)}</span><b>${L(u,e)}</b><span class="ysm">${done?L('ВІДКРИТО','OPEN'):''}</span></div>`; }).join('');
+ function lvChest(m,done){ let cl=[]; try{ cl=lvClaimed(); }catch(e){} const on=(()=>{ try{ return coinsOnline(); }catch(e){ return false; } })(); if(cl.includes(m)) return `<span class="ylvc got">✓ ${L('Скриню забрано','Chest claimed')}</span>`; if(!done) return `<span class="ylvc">${L('Скриня','Chest')} ${m===25||m===50?'1000–2000':'500–1000'}</span>`; if(!on) return `<span class="ylvc">${L('Увійди, щоб забрати','Sign in to claim')}</span>`; return `<button class="ybtn sm yrpp ylvb" data-ya="lvc" data-m="${m}">${L('Забрати скриню','Claim chest')}</button>`; }
+ function vLevels(){ const I=lv(); const cards=LEVELS.map(([n,i,u,e])=>{ const now=n===I.L||(n<I.L&&!LEVELS.some(x=>x[0]>n&&x[0]<=I.L)&&false), done=n<=I.L; return `<div class="ylv ${n===I.L?'now':done?'done':''}"><span class="yrow" style="justify-content:space-between"><span class="yn">${n}</span>${ic(i,30)}</span><b>${L(u,e)}</b><span class="ysm">${done?L('ВІДКРИТО','OPEN'):''}</span>${n%5===0?lvChest(n,done):''}</div>`; }).join('');
   return `<div class="yhead"><h1>${L('РІВЕНЬ','LEVEL')} ${I.L}</h1><span class="ymu">${L('Досвід дають партії, перемоги, завдання й досягнення','XP comes from games, wins, quests and achievements')}</span></div><div class="ybar big"><i style="width:${Math.round(I.xp/I.need*100)}%"></i></div><span class="ymu">${I.xp} / ${I.need}</span><div class="ylvls">${cards}</div>`; }
 
  // ---- 1.0.14: ranks per game + achievements by tab ----
@@ -21675,7 +21680,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   return out; }
  function vAch(){ const g=Y.ag||'acc'; const L2=achItems(g); const ready=L2.filter(x=>x.ok&&!x.got), done=L2.filter(x=>x.got).length;
   const tabs=[['acc',L('Акаунт','Account')],['nd',L('Нарди','Nardy')],['kz',L('Козел','Kozel')],['tv',L('Таверна','Tavern')]].map(([k,n])=>{ const r=achItems(k).filter(x=>x.ok&&!x.got).length; return `<button class="yrgt ${k===g?'on':''}" data-ya="ag" data-g="${k}">${n}${r?` <em class="ybadge">${r}</em>`:''}</button>`; }).join('');
-  const lvCard=g==='acc'?'<div id="yaLv"></div>':'';
+  const lvCard='';
   const cards=L2.sort((a,b)=>(b.ok&&!b.got)-(a.ok&&!a.got)||a.got-b.got).map(x=>`<div class="yacx ${x.got?'got':x.ok?'ready':''}"><span class="yaci">${esc(x.ic||'')}</span><span class="yc"><b>${esc(x.t)}</b><span class="ymu">${esc(x.d)}</span>${!x.got&&x.n>1?`<span class="ybar"><i style="width:${Math.round(x.p/x.n*100)}%"></i></span><span class="ysm">${x.p} / ${x.n}</span>`:''}</span><span class="yacr">${x.got?`<span class="ybtn sm yon">✓ ${L('Отримано','Claimed')}</span>`:x.ok?`<button class="ybtn sm yrpp" data-ya="acht" data-id="${esc(x.id)}">${L('Забрати','Claim')} ${x.rw}</button>`:`<span class="ybtn sm yach">${x.rw}</span>`}</span></div>`).join('')||`<div class="ymu">${L('Тут поки порожньо','Nothing here yet')}</div>`;
   return `<div class="yhead"><h1>${L('ПОДІЇ','EVENTS')}</h1><span class="ymu">${L('Досягнення','Achievements')} · ${done} / ${L2.length}</span></div><div class="ytabs">${tabs}</div>
    <div class="yachh"><span class="yh2">${L('ДОСЯГНЕННЯ','ACHIEVEMENTS')}</span>${ready.length>1?`<button class="ybtn cr" data-ya="achall">${L('Забрати все','Claim all')} (${ready.length})</button>`:''}</div>${lvCard}<div class="yacg">${cards}</div>`; }
@@ -21763,6 +21768,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   if(a==='frkz'){ const r=(Y.frRows||[]).find(x=>x.id===d.id); if(!r) return; Y.frKz=r; try{ window.kzLaunch('friend',2); }catch(_){ } setTimeout(()=>{ try{ const room=(typeof NET!=='undefined'&&NET&&NET.room)||(window.__kzRoom&&window.__kzRoom()); if(room&&frOnline(r.id)){ lobby.send({type:'broadcast',event:'invite',payload:{to:r.id,from:uid,name:profile.name||'',av:avPub(),kind:'kz',room}}); toast(L('Запрошення надіслано','Invite sent')); } else toast(L('Друг не в мережі — надішли йому посилання на стіл','Your friend is offline — send them the table link')); }catch(_){ } },1500); return; }
   if(a==='frlink'){ try{ frShareLink(); }catch(_){ } return; }
   if(a==='kzback'){ const rm=kzBack(); if(rm){ try{ window.kzJoin(rm); }catch(_){ } } return; }
+  if(a==='lvc'){ el.disabled=true; try{ await lvClaim(+d.m); }catch(_){ } render(); return; }
   if(a==='rg'){ Y.rg=d.g; render(); return; }
   if(a==='go'){ Y.tab=d.t; if(d.s){ Y.shop=d.s; } if(d.t==='rating') Y.lbs={}; if(d.t==='friends'){ Y.frRows=null; Y.frFound=null; } app.scrollTop=0; render(); return; }
   if(a==='kzn'){ Y.kzN=+d.n; store.set('kz_n',Y.kzN); render(); return; }
