@@ -12193,7 +12193,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.0.18';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.0.19';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -21475,8 +21475,8 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  try{ SH_BASE.board='tri'; SH_BASE.ck='flat'; SH_BASE.dice='ivory'; SH_BASE.table='auto'; }catch(e){}
  function enforce(){ try{ let ch=false; [['board','board2'],['ck','ck'],['dice','dice']].forEach(([c,key])=>{ if(!YL[c].includes(prefs[c])||!owns(c,prefs[c])){ prefs[c]=SH_BASE[c]; store.set(key,SH_BASE[c]); ch=true; } }); if(prefs.table!=='auto'){ prefs.table='auto'; store.set('table','auto'); ch=true; } if(ch) window._applyTheme&&window._applyTheme(); }catch(e){} }
  // ---- avatars: only the Personas set (Draftbit, CC BY 4.0); any other key shows a stable face from the set ----
- const PSN=24, PSLV=[1,1,1,1,1,1,2,4,6,8,10,12,7,7,7,7,7,7,7,7,7,7,7,7];
- const psOf=(key,name)=>{ const k=String(key||'').split('~')[0].split('@')[0]; if(/^ps\d+$/.test(k)) return +k.slice(2)%PSN; let h=7; for(const c of (k||'')+'|'+(name||'')) h=(h*31+c.charCodeAt(0))>>>0; return h%PSN; };
+ const PSN=36, PSLV=[1,1,1,1,1,1,2,4,6,8,10,12,7,7,7,7,7,7,7,7,7,7,7,7,3,5,9,11,13,15,2,4,6,8,10,14];
+ const psOf=(key,name)=>{ const k=String(key||'').split('~')[0].split('@')[0]; if(/^ps\d+$/.test(k)) return +k.slice(2)%PSN; let h=7; for(const c of (k||'')+'|'+(name||'')) h=(h*31+c.charCodeAt(0))>>>0; return h%24; };
  const psImg=i=>'<img src="img/ps/'+i+'.svg" alt="" draggable="false" style="width:100%;height:100%;display:block;object-fit:cover">';
  try{ const _a=avatarSVG; avatarSVG=function(key,name){ try{ if(document.getElementById('tavPg')) return _a(key,name); return psImg(psOf(key,name)); }catch(e){ return _a(key,name); } }; }catch(e){}
  window.__yaAv=(key,name)=>psImg(psOf(key,name));

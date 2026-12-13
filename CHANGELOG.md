@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.0.19 — 13.12.2026
+- Аватари 24–29 (Personas, нові люди) і 30–35 (Fluent Emoji 3D: песик, лис, панда, кролик, коала, вовк); PSN 36; хеш старих ключів лишився %24
+
 ## 1.0.18 — 13.12.2026
 - Козел: «N +?» → «N+» у купці та вікні купки
 
