@@ -8762,6 +8762,16 @@ body.yar #kzPg .felt:not([data-tb]),body.yar #kzPg .felt[data-tb="green"]{backgr
 body.yar #kzPg .felt{box-shadow:none!important;border:0!important;clip-path:polygon(3% 0,100% 0,97% 100%,0 100%)}
 body.yar #kzPg h1{text-transform:uppercase;letter-spacing:.01em}
 body.yar #kzPg .side{background:#1E1E1E!important;backdrop-filter:none!important}
+#yaApp .yfrw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;align-items:start}
+#yaApp .yfr{display:flex;align-items:center;gap:12px;padding:12px;background:#1E1E1E;flex-wrap:wrap}
+#yaApp .yfr .ylav{width:48px;height:48px;flex:none;overflow:hidden;background:#2C2C2C;position:relative}
+#yaApp .yfr .ylav img{position:absolute;inset:0;width:100%;height:100%}
+#yaApp .yfr .yc{flex:1;min-width:120px;gap:2px}
+#yaApp .yfr .yc b{font-size:16px}
+#yaApp .yfr .dot{display:inline-block;width:8px;height:8px;border-radius:50%!important;background:#36B5A0;vertical-align:1px}
+#yaApp .yfr.on{box-shadow:inset 4px 0 #36B5A0}
+#yaApp .yfr .ybtn.sm{height:36px}
+@media (max-width:860px){ #yaApp .yfrw{grid-template-columns:1fr} }
 /*YACEND*/
 </style>
 </head>
@@ -12183,7 +12193,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.0.16';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.0.17';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -20582,7 +20592,8 @@ function netSeats(n){ const old=NET.seats||[]; NET.n=n; NET.seats=new Array(n).f
 function lobbyMsg(){ return {t:'lobby',n:NET.n,seats:NET.seats.map(x=>({kind:x.kind,name:x.name||'',av:x.av||''})),phase:K?K.phase:'room',sLeft:NET.sEnd?Math.max(0,NET.sEnd-Date.now()):0}; }
 function hostLobby(){ if(!NET||!NET.ready) return; Object.keys(NET.byId).forEach(id=>netSend({t:'seat',to:id,seat:NET.byId[id]})); netSend(lobbyMsg()); }
 function hostMsg(p){ if(!NET||NET.role!=='host') return; const id=p.from;
- if(p.t==='hello'){ let si=NET.byId[id]; if(si==null){ if(K.phase!=='room'){ netSend({t:'busy',to:id}); return; } si=FRIEND_SEATS[NET.n].find(i=>NET.seats[i].kind==='empty'); if(si==null){ netSend({t:'full',to:id}); return; } NET.seats[si]={kind:'friend',id,name:String(p.name||'?').slice(0,24),av:String(p.av||'')}; NET.byId[id]=si; try{ tvSnd('up'); }catch(e){} paint(); }
+ if(p.t==='hello'){ let si=NET.byId[id]; if(si==null&&K.phase!=='room'&&NET.gone&&NET.gone[id]!=null&&K.pl&&K.pl[NET.gone[id]]){ si=NET.gone[id]; delete NET.gone[id]; const P=K.pl[si]; P.remote=true; P.bot=false; P.netId=id; const nm=String(p.name||P.name||'?').slice(0,24); NET.seats[si]={kind:'friend',id,name:nm,av:String(p.av||P.av||'')}; NET.byId[id]=si; K.msg=NT(nm+' повернувся за стіл',nm+' is back at the table'); clearTimeout(K._t); try{ tvSnd('up'); }catch(e){} paint(); hostLobby(); hostSnap(true); loop(); return; }
+  if(si==null){ if(K.phase!=='room'){ netSend({t:'busy',to:id}); return; } si=FRIEND_SEATS[NET.n].find(i=>NET.seats[i].kind==='empty'); if(si==null){ netSend({t:'full',to:id}); return; } NET.seats[si]={kind:'friend',id,name:String(p.name||'?').slice(0,24),av:String(p.av||'')}; NET.byId[id]=si; try{ tvSnd('up'); }catch(e){} paint(); }
   else if(NET.seats[si]){ NET.seats[si].name=String(p.name||NET.seats[si].name).slice(0,24); }
   hostLobby(); if(K.phase!=='room'&&K.phase!=='search') hostSnap(true); return; }
  const si=NET.byId[id]; if(si==null) return;
@@ -20600,10 +20611,10 @@ function guestEmo(list){ if(!NET||NET.seat==null||!K) return; const n=K.n||NET.l
 function netLeft(id){ if(!NET) return;
  if(NET.role==='host'){ const si=NET.byId[id]; if(si==null) return; const nm=NET.seats[si].name; delete NET.byId[id];
   if(K&&K.phase==='room'){ NET.seats[si]={kind:'empty'}; paint(); hostLobby(); return; }
-  if(K&&K.pl[si]){ K.pl[si].remote=false; K.pl[si].bot=true; K.msg=NT(nm+' вийшов з-за столу — гра триває',nm+' left the table — the game goes on'); paint(); loop(); }
+  if(K&&K.pl[si]){ NET.gone=NET.gone||{}; NET.gone[id]=si; K.pl[si].remote=false; K.pl[si].bot=true; K.msg=NT(nm+' вийшов з-за столу — гра триває, поки він не повернеться',nm+' left the table — the game goes on until they come back'); paint(); loop(); }
   return; }
  if(NET.role==='guest'&&id===NET.host){ netGone(); } }
-function netGone(){ const pg=$('kzPg'); if(!pg) return; netClose(false); if(K){ clearTimeout(K._t); K.remote=false; }
+function netGone(){ try{ localStorage.removeItem('nardy_kzLastRoom'); }catch(_){} const pg=$('kzPg'); if(!pg) return; netClose(false); if(K){ clearTimeout(K._t); K.remote=false; }
  const box=sH('div'); box.append(sH('p',null,NT('Господар столу вийшов. Гру завершено.','The host left the table. The game is over.')));
  modal(NT('Стіл закрито','Table closed'),box); const b=pg.querySelector('.kzmodal.top .box button'); if(b) b.onclick=()=>window.closeKozel(); }
 let _snapT=null, _snapLast='';
@@ -20614,6 +20625,7 @@ function ghostAvs(n){ const pick=a=>a[Math.floor(Math.random()*a.length)]; let p
  try{ pt=PT_ALL.slice(); }catch(e){} try{ cs=caseAvs().filter(k=>!/^(koliad|snowmn|mykolai)$/.test(k)); }catch(e){} let free=(window.__KZA||[]).filter(k=>/^[nm]\d/.test(k)); if(!free.length) for(let i=1;i<=12;i++) free.push('n'+i,'m'+i);
  const FR=[['silver',5],['pearl',4],['orn',3],['aurora',3],['crown',1]]; const frPick=()=>{ const t=FR.reduce((a,x)=>a+x[1],0); let r=Math.random()*t; for(const [k,w] of FR){ if((r-=w)<0) return k; } return 'silver'; };
  const out=[], used=new Set(); for(let i=0;i<n;i++){ let k=''; for(let g=0;g<20;g++){ const r=Math.random(); k=r<.55&&pt.length?pick(pt):r<.85&&cs.length?pick(cs):pick(free); if(!used.has(k)) break; } used.add(k); out.push(Math.random()<.6?k+'~'+frPick():k); } return out; }
+function netStartFriends(){ if(!NET||NET.role!=='host') return; const ppl=NET.seats.filter(x=>x.kind==='me'||x.kind==='friend').length; if(ppl<2) return netStart(); if(ppl!==NET.n){ netSeats(ppl); try{ store.set('kz_n',ppl); }catch(e){} } hostLobby(); netStart(); }
 function netStart(){ if(!NET||NET.role!=='host') return; const empty=NET.seats.map((x,i)=>x.kind==='empty'?i:-1).filter(i=>i>=0);
  if(!empty.length) return netDealMatch();
  K.phase='search'; const dur=NET.solo?(4500+Math.random()*5000):(10000+Math.random()*5000); NET.sEnd=Date.now()+dur; NET.sStart=Date.now();
@@ -20630,12 +20642,12 @@ function netRestart(){ if(!NET) return; netDealMatch(); }
 window.kzJoin=function(room){ if(!/^[a-z0-9]{6,16}$/.test(String(room||''))) return; try{ if(K&&NET&&NET.room===room) return; }catch(e){}
  if(typeof sb==='undefined'||!sb){ setTimeout(()=>window.kzJoin(room),800); return; }
  try{ window.openKozel(); }catch(e){ return; } netClose(false);
- NET={role:'guest',room,me:myNetId(),seat:null,lobby:null,timers:[]}; K.phase='room'; K.remote=true;
+ NET={role:'guest',room,me:myNetId(),seat:null,lobby:null,timers:[]}; try{ sessionStorage.setItem('kzLastRoom',JSON.stringify({room,t:Date.now()})); localStorage.setItem('nardy_kzLastRoom',JSON.stringify({room,t:Date.now()})); }catch(_){} K.phase='room'; K.remote=true;
  NET.ch=netOpen(room,guestMsg); NET.onReady=()=>{ const hi=()=>netSend({t:'hello',name:myName(),av:myAv()}); hi(); NET.hello=setInterval(()=>{ if(!NET||NET.seat!=null&&NET.lobby) { clearInterval(NET&&NET.hello); return; } hi(); },1500); };
  NET.wait=setTimeout(()=>{ if(NET&&NET.role==='guest'&&!NET.lobby){ netGone(); } },20000); paint(); };
 function guestMsg(p){ if(!NET||NET.role!=='guest') return; if(p.to&&p.to!==NET.me) return;
  if(p.t==='seat'){ const ch=NET.seat!==p.seat; NET.seat=p.seat; NET.host=p.from; clearTimeout(NET.wait); if(ch&&K&&(K.phase==='room'||K.phase==='search')) paint(); return; }
- if(p.t==='full'||p.t==='busy'){ netClose(false); const box=sH('div'); box.append(sH('p',null,p.t==='full'?NT('За цим столом уже немає вільних місць.','This table is full.'):NT('Гра за цим столом уже почалась.','The game at this table has already started.'))); modal(NT('Не вдалося сісти','Couldn’t join'),box); return; }
+ if(p.t==='full'||p.t==='busy'){ try{ localStorage.removeItem('nardy_kzLastRoom'); }catch(_){} netClose(false); const box=sH('div'); box.append(sH('p',null,p.t==='full'?NT('За цим столом уже немає вільних місць.','This table is full.'):NT('Гра за цим столом уже почалась.','The game at this table has already started.'))); modal(NT('Не вдалося сісти','Couldn’t join'),box); return; }
  if(p.t==='bye'){ netGone(); return; }
  if(p.t==='lobby'){ NET.host=p.from; NET.lobby=p; if(K&&(K.phase==='room'||K.phase==='search'||p.phase==='room'||p.phase==='search')){ if(p.phase==='search'&&!NET.sStart){ NET.sStart=Date.now()-Math.max(0,(15000-(p.sLeft||0))); clearInterval(NET.sTick); NET.sTick=setInterval(()=>{ if(!NET||!K||K.phase!=='search'){ clearInterval(NET&&NET.sTick); return; } const t=$('kzPg')&&$('kzPg').querySelector('.kzsrch .tm'); if(t) t.textContent=srchTime(); },500); } if(p.phase==='room'||p.phase==='search'){ K.phase=p.phase; paint(); } } return; }
  if(p.t==='emo'){ if(NET.seat==null) return; if(p.id!=null){ guestEmo([{id:p.id,seat:p.seat,e:String(p.e||'').slice(0,8)}]); return; } const n=K.n||NET.lobby&&NET.lobby.n||2; const loc=(p.seat-NET.seat+n)%n; if(loc!==0) _kzEmote(loc,p.e); return; }
@@ -20649,7 +20661,7 @@ function sortHand2(S){ const keep=K; K=S; try{ sortHand(S.pl[0].hand); }catch(e)
 // ---- the room and the search, drawn inside the Kozel page ----
 function paintRoom(st){ const host=NET&&NET.role==='host'; const lob=host?lobbyMsg():(NET&&NET.lobby); const w=el('kzroom'+(LAY.port?' port':''));
  const hd=el('hd'); hd.append(sH('small',null,NET&&NET.solo?NT('Козел · пошук гри','Kozel · finding a game'):NT('Козел · гра з друзями','Kozel · play with friends')), sH('h1',null,K.phase==='search'?NT('Шукаємо гравців у корчмі','Looking for players in the tavern'):NT('Стіл у корчмі','A table in the tavern')));
- const sub=K.phase==='search'?NT('Вільні місця займуть гравці, що зараз шукають гру.','Free seats go to players who are looking for a game right now.'):host?NT('Поклич друзів за посиланням. Вільні місця заповнимо гравцями з пошуку.','Invite friends with the link. We’ll fill the free seats from the search.'):NT('Ти за столом. Чекаємо, поки господар почне гру.','You’re at the table. Waiting for the host to start.');
+ const sub=K.phase==='search'?NT('Вільні місця займуть гравці, що зараз шукають гру.','Free seats go to players who are looking for a game right now.'):host?NT('Поклич друзів за посиланням. Почнете своїм складом або доберете гравців з пошуку.','Invite friends with the link. Play just with them or fill the free seats from the search.'):NT('Ти за столом. Чекаємо, поки господар почне гру.','You’re at the table. Waiting for the host to start.');
  hd.append(sH('p',null,sub)); w.appendChild(hd);
  const tbl=el('tbl n'+(lob?lob.n:2)); tbl.appendChild(el('felt')); const seats=lob?lob.seats:[{kind:'me',name:myName(),av:myAv()}];
  const myS=host?0:(NET&&NET.seat!=null?NET.seat:null); const n=seats.length;
@@ -20665,7 +20677,9 @@ function paintRoom(st){ const host=NET&&NET.role==='host'; const lob=host?lobbyM
   side.append(sH('h3',null,NT('Запросити друга','Invite a friend'))); const link=roomLink(NET.room); const lk=el('link'); const inp=sH('input'); inp.readOnly=true; inp.value=link; inp.onclick=()=>inp.select(); lk.appendChild(inp); side.appendChild(lk);
   const br=el('invb'); const cp=sH('button','kzbtn',NT('Копіювати','Copy')); cp.type='button'; cp.onclick=()=>netCopy(link,cp,inp); const sh=sH('button','kzbtn hot',NT('Надіслати','Send')); sh.type='button'; sh.onclick=()=>netShare(link,cp,inp); br.append(cp,sh); side.appendChild(br);
   const fl=el('frl'); side.appendChild(fl); netFriends(fl,link);
-  const go=sH('button','kzbtn go big',NET.seats.some(x=>x.kind==='empty')?NT('Почати · знайти гравців','Start · find players'):NT('Почати гру','Start the game')); go.type='button'; go.onclick=netStart; side.appendChild(go);
+  const ppl=NET.seats.filter(x=>x.kind==='me'||x.kind==='friend').length, emp=NET.seats.some(x=>x.kind==='empty');
+  if(ppl>=2&&emp){ const go=sH('button','kzbtn go big',ppl===2?NT('Почати вдвох','Start, just the two of us'):NT('Почати втрьох','Start, the three of us')); go.type='button'; go.onclick=netStartFriends; side.appendChild(go); const fill=sH('button','kzlink',NT('Або добрати гравців з пошуку','Or fill the free seats from the search')); fill.type='button'; fill.onclick=netStart; side.appendChild(fill); }
+  else { const go=sH('button','kzbtn go big',emp?NT('Почати · знайти гравців','Start · find players'):NT('Почати гру','Start the game')); go.type='button'; go.onclick=netStart; side.appendChild(go); }
   const bk=sH('button','kzlink',NT('Назад','Back')); bk.type='button'; bk.onclick=()=>{ netClose(true); K.phase='setup'; paint(); }; side.appendChild(bk); }
  else if(K.phase==='search'){ side.append(sH('p','note',NET&&NET.solo?NT('Шукаємо суперників твого рівня…','Looking for opponents at your level…'):NT('Зазвичай пошук триває 10–15 секунд.','The search usually takes 10–15 seconds.'))); if(host){ const c=sH('button','kzlink',NT('Скасувати пошук','Cancel the search')); c.type='button'; c.onclick=()=>{ if(NET.solo){ netClose(true); K.phase='setup'; paint(); return; } NET.timers.forEach(clearTimeout); NET.timers=[]; NET.sEnd=0; NET.seats.forEach((x,i)=>{ if(x.kind==='bot') NET.seats[i]={kind:'empty'}; }); K.phase='room'; paint(); hostLobby(); }; side.appendChild(c); } }
  else { side.append(sH('p','note',NET&&NET.lobby?NT('Господар столу обирає кількість гравців і починає гру.','The host picks the number of players and starts.'):NT('Підключаємося до столу…','Connecting to the table…'))); const bk=sH('button','kzlink',NT('Вийти','Leave')); bk.type='button'; bk.onclick=()=>window.closeKozel(); side.appendChild(bk); }
@@ -20683,6 +20697,7 @@ async function netFriends(box,link){ try{ if(!frReg()){ box.appendChild(sH('p','
 // an invite to a Kozel table while on the site
 try{ const _fi=frIncoming; frIncoming=function(p){ if(p&&p.kind==='kz'&&p.room){ try{ if(p.to!==uid) return; }catch(e){ return; } const box=sH('div'); box.append(sH('p',null,NT((p.name||'Друг')+' кличе тебе за свій стіл у Козла.',(p.name||'A friend')+' invites you to a Kozel table.'))); let ov=$('kzInv'); if(ov) ov.remove(); ov=sH('div','overlay'); ov.id='kzInv'; const m=sH('div','modal frinv'); const h=sH('h2',null,NT('Запрошення в Козла','Kozel invite')); const r=sH('div','r'); const ok=sH('button','cta',NT('Сісти за стіл','Join the table')); const no=sH('button','ghost',NT('Пізніше','Later')); ok.onclick=()=>{ ov.remove(); window.kzJoin(p.room); }; no.onclick=()=>ov.remove(); r.append(no,ok); m.append(h,box,r); ov.appendChild(m); document.body.appendChild(ov); return; } return _fi(p); }; }catch(e){}
 // open a room from the link (#kz-<id>, also the Telegram start parameter)
+window.__kzRoom=()=>{ try{ return NET&&NET.role==='host'?NET.room:''; }catch(e){ return ''; } };
 function netHash(){ const m=/^#kz-([a-z0-9]{6,16})$/.exec(location.hash||''); if(!m) return; try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} window.kzJoin(m[1]); }
 addEventListener('hashchange',netHash); setTimeout(netHash,1400);
 window.__kzNet=()=>NET;
@@ -21502,7 +21517,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  document.addEventListener('input',e=>{ if(e.target&&e.target.classList&&e.target.classList.contains('yrvol')){ try{ store.set('radVol',(+e.target.value)/100); radApplyVol(); }catch(_){} } });
  document.addEventListener('click',e=>{ if(Date.now()-(Y._radT||0)<80) return; if(Y.radOpen && !(e.target.isConnected && e.target.closest('.yradw'))){ Y.radOpen=false; radRepaint(); } });
  function header(){ return `<header class="ytop"><button class="ylogo" data-ya="go" data-t="home">КУБИК<i>/</i>КОЗИР</button>
-  <nav class="ynav">${NAV.map(([k,i,n,l])=>`<button data-ya="go" data-t="${k}" class="${Y.tab===k?'on':''} ${has(l)?'':'lk'}"><span>${n}</span>${has(l)?'':ic('lock',12)}</button>`).join('')}</nav>
+  <nav class="ynav">${NAV.concat([['friends','duo',L('Друзі','Friends'),1]]).map(([k,i,n,l])=>`<button data-ya="go" data-t="${k}" class="${Y.tab===k?'on':''} ${has(l)?'':'lk'}"><span>${n}</span>${has(l)?'':ic('lock',12)}</button>`).join('')}</nav>
   <div class="ytr">${Y.over?`<button class="ybtn dk sm" data-ya="close">${L('До гри','Back to game')} ✕</button>`:''}${radChip()}<span class="ymoney">${COIN}${kn(coins())}</span><button class="yme" data-ya="go" data-t="profile" aria-label="${L('Профіль','Profile')}">${myAv()}</button></div></header>`; }
  function tabbar(){ return `<nav class="ytab">${NAV.map(([k,i,n])=>`<button data-ya="go" data-t="${k}" class="${Y.tab===k?'on':''}">${ic(i,22)}<span>${n}</span></button>`).join('')}</nav>`; }
  function gtop(title,right){ return `<header class="ygtop"><button class="yback" data-ya="go" data-t="home" aria-label="${L('Назад','Back')}">${ic('back',18,'#121212')}</button><span class="yttl">${title}</span><div class="yr">${right||''}</div></header>`; }
@@ -21521,6 +21536,22 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  window.__yaOnl=onlMode;
  function onlTag(g){ return `<span class="yonl" data-onl="${g}"><i class="dot"></i><b>${onlMode()[g]}</b> ${L('онлайн','online')}</span>`; }
  setInterval(()=>{ const els=document.querySelectorAll('#yaApp .yonl'); if(!els.length) return; const R=onlMode(); els.forEach(e=>{ const b=e.querySelector('b'); const v=String(R[e.dataset.onl]); if(b&&b.textContent!==v) b.textContent=v; }); },4000);
+
+ // ---- 1.0.17: friends page + back to the Kozel table ----
+ function kzBack(){ try{ const x=JSON.parse(localStorage.getItem('nardy_kzLastRoom')||'null'); if(x&&x.room&&Date.now()-x.t<3*3600e3) return x.room; }catch(e){} return ''; }
+ async function frFind(q){ try{ const {data}=await sb.functions.invoke('game',{body:{action:'friends',args:{op:'find',name:q}}}); return (data&&data.rows)||[]; }catch(e){ return []; } }
+ function frOn(id){ try{ return !!frOnline(id); }catch(e){ return false; } }
+ function vFriends(){ const reg=(()=>{ try{ return frReg(); }catch(e){ return false; } })();
+  if(!reg) return `<div class="yhead"><h1>${L('ДРУЗІ','FRIENDS')}</h1></div><div class="ycard yp" style="max-width:520px"><b>${L('Друзі є в гравців з акаунтом','Friends are for players with an account')}</b><span class="ymu">${L('Увійди ніком і паролем або через Telegram, і зможеш додавати друзів та кликати їх у гру','Sign in with a nickname and password or Telegram to add friends and invite them')}</span><button class="ybtn sm" data-ya="acc">${L('Увійти','Sign in')}</button></div>`;
+  if(Y.frRows==null){ Y.frRows=[]; Y.frBusy=1; (async()=>{ try{ Y.frRows=(await frLoad(true))||[]; }catch(e){ Y.frRows=[]; } Y.frBusy=0; if(Y.tab==='friends') render(); })(); }
+  const me=(typeof uid!=='undefined')?uid:''; const rows=(Y.frRows||[]).filter(r=>r.id!==me).slice().sort((a,b)=>frOn(b.id)-frOn(a.id));
+  const isF=id=>{ try{ return (FR||[]).includes(id); }catch(e){ return true; } };
+  const row=(r,res)=>{ const on=frOn(r.id); return `<div class="yfr ${on?'on':''}"><span class="ylav">${psImg(psOf(r.av,r.name))}</span><span class="yc"><b>${esc(r.name||'—')}</b><span class="ymu">${on?`<i class="dot"></i> ${L('у мережі','online')}`:L('не в мережі','offline')} · ${sp(r.rating||1000)}</span></span>${res?(isF(r.id)?`<span class="ybtn sm yon">✓ ${L('Друг','Friend')}</span>`:`<button class="ybtn sm yrpp" data-ya="fradd" data-id="${esc(r.id)}">+ ${L('Додати','Add')}</button>`):`<button class="ybtn sm" data-ya="frnd" data-id="${esc(r.id)}">${L('Нарди','Nardy')}</button><button class="ybtn sm" data-ya="frkz" data-id="${esc(r.id)}">${L('Козел','Kozel')}</button><button class="ybtn dk sm yfrx" data-ya="frdel" data-id="${esc(r.id)}" aria-label="${L('Прибрати з друзів','Remove friend')}">✕</button>`}</div>`; };
+  const found=(Y.frFound||[]).map(r=>row(r,true)).join('');
+  return `<div class="yhead"><h1>${L('ДРУЗІ','FRIENDS')}</h1><span class="ymu">${rows.length} ${L('у списку','in the list')}</span></div>
+   <div class="yfrw"><section class="yc"><span class="yh2">${L('ТВОЇ ДРУЗІ','YOUR FRIENDS')}</span>${Y.frBusy?`<div class="ymu">${L('Завантажую…','Loading…')}</div>`:rows.length?rows.map(r=>row(r,false)).join(''):`<div class="ycard yp"><b>${L('Список поки порожній','No friends yet')}</b><span class="ymu">${L('Знайди друга за ніком або надішли йому своє посилання','Find a friend by nickname or send them your link')}</span></div>`}</section>
+   <section class="yc"><span class="yh2">${L('ДОДАТИ ДРУГА','ADD A FRIEND')}</span><div class="yrow" style="gap:10px"><input id="yaFrQ" class="yfld" maxlength="24" placeholder="${L('Нік друга','Friend’s nickname')}" value="${esc(Y.frQ||'')}"><button class="ybtn sm" data-ya="frq">${L('Знайти','Find')}</button></div>${Y.frFound?(found||`<div class="ymu">${L('Нікого не знайшли','Nobody found')}</div>`):''}
+    <div class="ycard yp"><b>${L('Твоє посилання','Your link')}</b><span class="ymu">${L('Хто відкриє його, стане твоїм другом','Whoever opens it becomes your friend')}</span><button class="ybtn cr sm" data-ya="frlink">${L('Поділитись посиланням','Share the link')}</button></div></section></div>`; }
  function vHome(){
   const I=lv(); const tvOff=!has(3); const next=LEVELS.find(x=>x[0]>I.L);
   let quests='';
@@ -21542,7 +21573,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  function vKozel(){ const n=Y.kzN; const tiles=[[2,'ДВОЄ','TWO','один на один','one on one'],[3,'ТРОЄ','THREE','кожен за себе','every man for himself'],[4,'ЧЕТВЕРО','FOUR','пари навхрест','pairs across']].map(([k,a,b,c,d])=>`<button class="ytile ${n===k?'on':''}" data-ya="kzn" data-n="${k}">${seats(k,n===k)}<span class="yc"><span class="yh2 big">${L(a,b)}</span><span>${L(c,d)}</span></span></button>`).join('');
   const fr=has(2)?`<button class="ybtn cr big" data-ya="kz" data-m="friend">${L('ГРАТИ З ДРУГОМ','PLAY WITH A FRIEND')}</button>`:`<div class="ycard ylkrow"><span class="yh2">${L('ГРАТИ З ДРУГОМ','PLAY WITH A FRIEND')}</span>${lockC(2)}</div>`;
   return `<div class="ypage">${gtop(L('КОЗЕЛ','KOZEL'),`<span class="ychip">${COIN}${kn(coins())}</span>`)}<div class="ysetup"><section class="yc"><span class="yh2 big">${L('СКІЛЬКИ ГРАВЦІВ?','HOW MANY PLAYERS?')}</span>${tiles}</section>
-  <section class="yc ynarrow">${rkCard(rkKz(),true)}<button class="ybtn huge" data-ya="kz" data-m="find">${L('ЗНАЙТИ ГРУ','FIND A GAME')}</button><span class="ymu" style="text-align:center">${L('Суперники знайдуться за кілька секунд','Rivals are found in a few seconds')}</span>${fr}
+  <section class="yc ynarrow">${rkCard(rkKz(),true)}${kzBack()?`<button class="ybtn cr" data-ya="kzback">${L('Повернутися за стіл','Back to the table')} ↩</button>`:''}<button class="ybtn huge" data-ya="kz" data-m="find">${L('ЗНАЙТИ ГРУ','FIND A GAME')}</button><span class="ymu" style="text-align:center">${L('Суперники знайдуться за кілька секунд','Rivals are found in a few seconds')}</span>${fr}
   <div class="ycard yp"><b>${L('Гра до 12 очок','Game to 12 points')}</b><span class="ymu">${L('Хто першим набере 12 штрафних — той козел. Правила — кнопка «?» за столом.','First to 12 penalty points is the goat. Rules: the «?» button at the table.')}</span></div></section></div></div>`; }
  function vNardy(){ const opts=[['find','dice',L('ЗНАЙТИ СУПЕРНИКА','FIND A RIVAL'),L('Рейтингова гра онлайн','Rated online game'),1],['bot','star',L('З БОТОМ','WITH A BOT'),L('Тренування без поспіху','Practice at your own pace'),1],['friend','duo',L('З ДРУГОМ','WITH A FRIEND'),L('Свій стіл і посилання для друга','Your own table and a link for a friend'),2],['local','frame',L('НА ОДНОМУ ПРИСТРОЇ','ON ONE DEVICE'),L('Двоє за одним екраном','Two at one screen'),1]];
   const tiles=opts.map(([k,i,a,b,l])=>has(l)?`<button class="ytile ${k==='find'?'on':''}" data-ya="nd" data-m="${k}"><span class="yti">${ic(i,40)}</span><span class="yc"><span class="yh2 big">${a}</span><span>${b}</span></span></button>`:`<div class="ytile dis"><span class="yti">${ic(i,40)}</span><span class="yc"><span class="yh2 big">${a}</span>${lockC(l)}</span></div>`).join('');
@@ -21621,7 +21652,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  function vProfile(){ const P=profile||{}; const reg=(typeof isReg==='function')&&isReg();
   const T=(k,l,s,on)=>`<div class="yset"><div class="yc"><b>${l}</b><span class="ymu">${s}</span></div><button class="ytog ${on?'on':''}" role="switch" aria-checked="${!!on}" aria-label="${esc(l)}" data-ya="tog" data-k="${k}"><i></i></button></div>`;
   return `<div class="yprof"><section class="yc"><div class="yrow" style="gap:22px;flex-wrap:wrap"><div class="ybigav">${myAv()}</div><div class="yc"><span class="yh2 big">${esc((P.name||L('ГРАВЕЦЬ','PLAYER')).toUpperCase())}</span><span class="ymu">${L('Рівень','Level')} ${lv().L} · ${L('рейтинг','rating')} ${sp(P.rating||1000)}</span><div class="yrow" style="gap:8px;flex-wrap:wrap"><button class="ybtn cr sm" data-ya="acc">${reg?L('Акаунт','Account'):L('Увійти або створити акаунт','Sign in or create an account')}</button><button class="ybtn dk sm" data-ya="go" data-t="col">${L('Аватар','Avatar')}</button></div></div></div>
-   <div class="ystats">${[[L('партій','games'),P.played||0],[L('перемог','wins'),P.won||0],[L('відсоток','win rate'),P.played?Math.round((P.won||0)/P.played*100)+'%':'—'],[L('монет','coins'),kn(coins())]].map(([k,v])=>`<div class="ycard yp"><span class="yh2 big${String(v).length>4?' yfit':''}">${v}</span><span class="ymu">${k}</span></div>`).join('')}</div><span class="yh2" style="margin-top:10px">${L('РАНГИ','RANKS')}</span><div class="yrks">${rkCard(rkNd())}${rkCard(rkKz())}${rkCard(rkTv())}</div></section>
+   <div class="ystats">${[[L('партій','games'),P.played||0],[L('перемог','wins'),P.won||0],[L('відсоток','win rate'),P.played?Math.round((P.won||0)/P.played*100)+'%':'—'],[L('монет','coins'),kn(coins())]].map(([k,v])=>`<div class="ycard yp"><span class="yh2 big${String(v).length>4?' yfit':''}">${v}</span><span class="ymu">${k}</span></div>`).join('')}</div><button class="ybtn dk" data-ya="go" data-t="friends" style="margin-top:6px">${L('Друзі','Friends')} →</button><span class="yh2" style="margin-top:10px">${L('РАНГИ','RANKS')}</span><div class="yrks">${rkCard(rkNd())}${rkCard(rkKz())}${rkCard(rkTv())}</div></section>
    <section class="yc"><h1>${L('НАЛАШТУВАННЯ','SETTINGS')}</h1>${T('sound',L('Звук','Sound'),L('Кубики, карти, шашки','Dice, cards, checkers'),prefs.sound)}${T('rude',L('Приховувати грубі ніки','Hide rude nicknames'),L('Замість лайливих імен — «Гравець»','Shows «Player» instead of rude names'),store.get('noRude',0))}
    <div class="yset"><b style="flex:1">${L('Мова','Language')}</b><div class="ytabs">${[['uk','Українська'],['en','English']].map(([k,n])=>`<button class="${(typeof lang!=='undefined'?lang:'uk')===k?'on':''}" data-ya="lang" data-k="${k}">${n}</button>`).join('')}</div></div>
    <button class="yset ylink" data-ya="go" data-t="levels"><b>${L('Рівні й нагороди','Levels and rewards')}</b><span>→</span></button><a class="yset ylink" href="licenses/"><b>${L('Ліцензії','Licenses')}</b><span>→</span></a></section></div>`; }
@@ -21650,7 +21681,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  // ---- render ----
  function view(){ if(!store.get('yaOn',0)) return vFirst();
   const t=Y.tab; if(t==='kozel') return vKozel(); if(t==='nardy') return vNardy();
-  const body=t==='events'?vEvents():t==='shop'?vShop():t==='col'?vCol():t==='rating'?vRating():t==='levels'?vLevels():t==='profile'?vProfile():t==='acc'?vAcc():vHome();
+  const body=t==='events'?vEvents():t==='shop'?vShop():t==='col'?vCol():t==='rating'?vRating():t==='levels'?vLevels():t==='profile'?vProfile():t==='acc'?vAcc():t==='friends'?vFriends():vHome();
   return header()+`<main class="ymain">${body}</main>`+tabbar(); }
  function render(){ ensureApp(); const sy=app.scrollTop; app.innerHTML=view(); app.scrollTop=sy; if(Y.tab==='shop') hubFill(); if(Y.tab==='events'){ const h=$y('yaLv'); if(h) try{ h.appendChild(lv57Card()); }catch(e){} } const tg=$y('yaTg'); if(tg) try{ if(!TG) tg.appendChild(tgButton('login',$y('yaMsg'))); }catch(e){} }
  window.__yaRender=render;
@@ -21676,8 +21707,15 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   if(a==='ag'){ Y.ag=d.g; render(); return; }
   if(a==='acht'){ el.disabled=true; const x=achItems(Y.ag||'acc').find(z=>z.id===d.id); if(x){ try{ await x.take(); }catch(_){ } } render(); return; }
   if(a==='achall'){ el.disabled=true; const L2=achItems(Y.ag||'acc').filter(x=>x.ok&&!x.got); for(const x of L2){ try{ await x.take(); }catch(_){ } } render(); return; }
+  if(a==='frq'){ const q=(($y('yaFrQ')||{}).value||'').trim(); Y.frQ=q; if(q.length<2){ toast(L('Введи хоча б 2 літери','Type at least 2 letters')); return; } Y.frFound=await frFind(q); render(); return; }
+  if(a==='fradd'){ el.disabled=true; const r=(Y.frFound||[]).find(x=>x.id===d.id); if(r&&await frAdd(r)){ Y.frRows=null; } render(); return; }
+  if(a==='frdel'){ const r=(Y.frRows||[]).find(x=>x.id===d.id); if(r&&confirm(L('Прибрати '+(r.name||'')+' з друзів?','Remove '+(r.name||'')+' from friends?'))){ await frRemove(r); Y.frRows=null; render(); } return; }
+  if(a==='frnd'){ const r=(Y.frRows||[]).find(x=>x.id===d.id); if(r){ try{ await frCall(r); }catch(_){ } } return; }
+  if(a==='frkz'){ const r=(Y.frRows||[]).find(x=>x.id===d.id); if(!r) return; Y.frKz=r; try{ window.kzLaunch('friend',2); }catch(_){ } setTimeout(()=>{ try{ const room=(typeof NET!=='undefined'&&NET&&NET.room)||(window.__kzRoom&&window.__kzRoom()); if(room&&frOnline(r.id)){ lobby.send({type:'broadcast',event:'invite',payload:{to:r.id,from:uid,name:profile.name||'',av:avPub(),kind:'kz',room}}); toast(L('Запрошення надіслано','Invite sent')); } else toast(L('Друг не в мережі — надішли йому посилання на стіл','Your friend is offline — send them the table link')); }catch(_){ } },1500); return; }
+  if(a==='frlink'){ try{ frShareLink(); }catch(_){ } return; }
+  if(a==='kzback'){ const rm=kzBack(); if(rm){ try{ window.kzJoin(rm); }catch(_){ } } return; }
   if(a==='rg'){ Y.rg=d.g; render(); return; }
-  if(a==='go'){ Y.tab=d.t; if(d.s){ Y.shop=d.s; } if(d.t==='rating') Y.lbs={}; app.scrollTop=0; render(); return; }
+  if(a==='go'){ Y.tab=d.t; if(d.s){ Y.shop=d.s; } if(d.t==='rating') Y.lbs={}; if(d.t==='friends'){ Y.frRows=null; Y.frFound=null; } app.scrollTop=0; render(); return; }
   if(a==='kzn'){ Y.kzN=+d.n; store.set('kz_n',Y.kzN); render(); return; }
   if(a==='kz'){ window.kzLaunch(d.m,Y.kzN); return; }
   if(a==='nd'){ if(d.m==='find') startSearch(); else if(d.m==='bot') startBot(); else if(d.m==='local') startLocal(); else if(d.m==='friend'){ try{ openLobbySetup(); }catch(_){ openProfile(); } } setTimeout(tick,50); return; }
