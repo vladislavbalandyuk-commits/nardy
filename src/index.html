@@ -8772,6 +8772,44 @@ body.yar #kzPg .side{background:#1E1E1E!important;backdrop-filter:none!important
 #yaApp .yfr.on{box-shadow:inset 4px 0 #36B5A0}
 #yaApp .yfr .ybtn.sm{height:36px}
 @media (max-width:860px){ #yaApp .yfrw{grid-template-columns:1fr} }
+body.yar #kzPg .kzpile{gap:0;background:#121212;box-shadow:inset 0 0 0 2px #F4EAD7,6px 6px 0 #E2412C;padding:10px 12px 10px 10px}
+body.yar #kzPg .kzpile .stack{width:64px;height:90px}
+body.yar #kzPg .kzpile .stack .kzc{width:60px}
+body.yar #kzPg .kzpile .stack.empty{border:2px dashed #5a534c;width:60px;height:86px}
+body.yar #kzPg .kzpile .t{background:transparent!important;border:0!important;padding:0 0 0 12px;display:flex;flex-direction:column;gap:3px}
+body.yar #kzPg .kzpile .t .cap{font:400 11px/1 'Dela Gothic One',sans-serif;letter-spacing:.06em;color:#E2412C}
+body.yar #kzPg .kzpile .t b{font:400 16px/1.1 'Dela Gothic One',sans-serif;color:#F4EAD7}
+body.yar #kzPg .kzpile .t small{color:#9A9188}
+body.yar #kzPg .kzpile:hover{box-shadow:inset 0 0 0 2px #E2412C,6px 6px 0 #E2412C}
+body.yar #kzPg .kzpile.got{animation:kzGot .9s ease-out}
+@keyframes kzGot{0%{box-shadow:inset 0 0 0 2px #36B5A0,0 0 0 0 rgba(54,181,160,.7)}100%{box-shadow:inset 0 0 0 2px #F4EAD7,0 0 0 18px rgba(54,181,160,0)}}
+body.yar #kzPg .kzroom .side{max-height:calc(100vh - 120px);overflow-y:auto;overscroll-behavior:contain}
+body.yar #kzPg .kzroom .frl{max-height:260px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+body.yar #kzPg .kzbtn.kzfill{background:#F4EAD7!important;color:#121212!important;border:0!important;box-shadow:none!important;margin-top:10px;width:100%}
+body.yar #kzPg .kzbtn.kzfill:hover{background:#fff!important}
+body.yar #kzPg .kzroom .side .kzbtn.go.big{width:100%}
+
+/* 1.1.0 realistic tables (Poly Haven CC0) */
+body.yar #kzPg[data-tb="rtavern"] .kzfelt:not(#_y1):not(#_y2):not(#_y3):not(#_y4):not(#_y5):not(#_y6), #yaHub .felt[data-tb="rtavern"]:not(#_y1):not(#_y2):not(#_y3):not(#_y4):not(#_y5):not(#_y6), body.yar #kzPg .felt[data-tb="rtavern"]:not(#_y1):not(#_y2):not(#_y3):not(#_y4):not(#_y5):not(#_y6){clip-path:none!important;border-radius:28px!important;border:18px solid transparent!important;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.08),transparent 55%) padding-box,radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.42)) padding-box,url(img/tb/darkplanks.webp) center/300px padding-box,linear-gradient(rgba(255,255,255,.1),rgba(0,0,0,.35)) border-box,url(img/tb/darkplanks.webp) center/360px border-box!important;box-shadow:0 22px 46px rgba(0,0,0,.6)!important}
+body.yar #kzPg[data-tb="rtavern"] .kzfelt::before,#yaHub .felt[data-tb="rtavern"]::before{content:"";position:absolute;left:0;right:0;top:34%;bottom:34%;background:linear-gradient(rgba(0,0,0,.28),transparent 14%,transparent 86%,rgba(0,0,0,.32)),url(img/tb/hessian.webp) center/240px;pointer-events:none;z-index:0}
+body.yar #kzPg[data-tb="rlomber"] .kzfelt:not(#_y1):not(#_y2):not(#_y3):not(#_y4):not(#_y5):not(#_y6), #yaHub .felt[data-tb="rlomber"]:not(#_y1):not(#_y2):not(#_y3):not(#_y4):not(#_y5):not(#_y6), body.yar #kzPg .felt[data-tb="rlomber"]:not(#_y1):not(#_y2):not(#_y3):not(#_y4):not(#_y5):not(#_y6){clip-path:none!important;border-radius:28px!important;border:18px solid transparent!important;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.08),transparent 55%) padding-box,radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.42)) padding-box,url(img/tb/velvet_teal.webp) center/300px padding-box,linear-gradient(rgba(255,255,255,.1),rgba(0,0,0,.35)) border-box,url(img/tb/rosewood.webp) center/360px border-box!important;box-shadow:0 22px 46px rgba(0,0,0,.6)!important}
+body.yar #kzPg[data-tb="rleather"] .kzfelt:not(#_y1):not(#_y2):not(#_y3):not(#_y4):not(#_y5):not(#_y6), #yaHub .felt[data-tb="rleather"]:not(#_y1):not(#_y2):not(#_y3):not(#_y4):not(#_y5):not(#_y6), body.yar #kzPg .felt[data-tb="rleather"]:not(#_y1):not(#_y2):not(#_y3):not(#_y4):not(#_y5):not(#_y6){clip-path:none!important;border-radius:28px!important;border:18px solid transparent!important;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.08),transparent 55%) padding-box,radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.42)) padding-box,url(img/tb/leather.webp) center/300px padding-box,linear-gradient(rgba(255,255,255,.1),rgba(0,0,0,.35)) border-box,url(img/tb/rosewood.webp) center/360px border-box!important;box-shadow:inset 0 0 0 3px #B08A4A,inset 0 0 0 5px rgba(0,0,0,.35),0 22px 46px rgba(0,0,0,.6)!important}
+body.yar #kzPg[data-tb="rrustic"] .kzfelt:not(#_y1):not(#_y2):not(#_y3):not(#_y4):not(#_y5):not(#_y6), #yaHub .felt[data-tb="rrustic"]:not(#_y1):not(#_y2):not(#_y3):not(#_y4):not(#_y5):not(#_y6), body.yar #kzPg .felt[data-tb="rrustic"]:not(#_y1):not(#_y2):not(#_y3):not(#_y4):not(#_y5):not(#_y6){clip-path:none!important;border-radius:28px!important;border:18px solid transparent!important;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.08),transparent 55%) padding-box,radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.42)) padding-box,url(img/tb/hessian.webp) center/300px padding-box,linear-gradient(rgba(255,255,255,.1),rgba(0,0,0,.35)) border-box,url(img/tb/worn.webp) center/360px border-box!important;box-shadow:0 22px 46px rgba(0,0,0,.6)!important}
+body.yar #kzPg[data-tb="rmarble"] .kzfelt:not(#_y1):not(#_y2):not(#_y3):not(#_y4):not(#_y5):not(#_y6), #yaHub .felt[data-tb="rmarble"]:not(#_y1):not(#_y2):not(#_y3):not(#_y4):not(#_y5):not(#_y6), body.yar #kzPg .felt[data-tb="rmarble"]:not(#_y1):not(#_y2):not(#_y3):not(#_y4):not(#_y5):not(#_y6){clip-path:none!important;border-radius:28px!important;border:18px solid transparent!important;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.08),transparent 55%) padding-box,radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.42)) padding-box,url(img/tb/marble.webp) center/420px padding-box,linear-gradient(rgba(255,255,255,.1),rgba(0,0,0,.35)) border-box,url(img/tb/oak.webp) center/360px border-box!important;box-shadow:0 22px 46px rgba(0,0,0,.6)!important}
+body.yar #kzPg[data-tb="rwine"] .kzfelt:not(#_y1):not(#_y2):not(#_y3):not(#_y4):not(#_y5):not(#_y6), #yaHub .felt[data-tb="rwine"]:not(#_y1):not(#_y2):not(#_y3):not(#_y4):not(#_y5):not(#_y6), body.yar #kzPg .felt[data-tb="rwine"]:not(#_y1):not(#_y2):not(#_y3):not(#_y4):not(#_y5):not(#_y6){clip-path:none!important;border-radius:28px!important;border:18px solid transparent!important;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.08),transparent 55%) padding-box,radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.42)) padding-box,url(img/tb/velvet.webp) center/300px padding-box,linear-gradient(rgba(255,255,255,.1),rgba(0,0,0,.35)) border-box,url(img/tb/darkplanks.webp) center/360px border-box!important;box-shadow:inset 0 0 0 3px #B08A4A,inset 0 0 0 5px rgba(0,0,0,.35),0 22px 46px rgba(0,0,0,.6)!important}
+#yaHub .felt[data-tb^="r"]{border-width:8px!important;border-radius:14px!important}
+body.yar #kzPg .kzfelt[data-tb]::before{}
+body.yar #kzPg .kzlab.kzturn{background:#121212!important;color:#F4EAD7!important;font:400 20px/1 'Dela Gothic One',sans-serif!important;text-transform:uppercase;padding:14px 22px!important;border:0!important;box-shadow:6px 6px 0 rgba(0,0,0,.35)!important}
+body.yar #kzPg .kzlab.kzturn.me{background:#E2412C!important;color:#fff!important}
+@keyframes kzTurnIn{from{scale:.85;opacity:0}}
+#yaApp #yaLv .lvbox{font-size:11px;color:#9A9188;text-align:center;line-height:1.2}
+#yaApp #yaLv .lvm.ready .lvbox{color:#fff}
+#yaApp #yaLv .ttr{display:none!important}
+#yaApp .yacx.got{background:#181818;color:#9A9188;box-shadow:inset 4px 0 #36B5A0}
+#yaApp .yacx.got b{color:#C9C0B4}
+#yaApp .yacx.got .ymu{color:#6E675F}
+#yaApp .yacx.got .yaci{background:#1F3A35;filter:grayscale(.3);opacity:.85}
+#yaApp .yacx.got .ybtn.yon{background:transparent!important;color:#36B5A0!important;padding:0}
 /*YACEND*/
 </style>
 </head>
@@ -9533,7 +9571,7 @@ function onDay(ts){ const d=new Date(ts+2*3600e3), wd=d.getUTCDay(), h=d.getUTCH
 function onTarget(now){ const H=Math.floor(now/3600e3), fh=(now%3600e3)/3600e3, slot=Math.floor(now/600000), fs=(now%600000)/600000;
   const at=x=>{ const ts=x*3600e3, [lo,hi]=ON_BAND(kyivHour(ts)); return (lo+hrand(x*97+5)*(hi-lo))*onDay(ts); };   // one anchor per hour, a straight line between them
   const nz=x=>(hrand(x*53+11)-.5)*8;                                                                 // ±4 of jitter, also smooth
-  return Math.max(10, Math.min(200, Math.round(at(H)*(1-fh)+at(H+1)*fh + nz(slot)*(1-fs)+nz(slot+1)*fs))); }
+  return Math.max(11, Math.min(225, Math.round(1.12*(at(H)*(1-fh)+at(H+1)*fh + nz(slot)*(1-fs)+nz(slot+1)*fs)))); }
 function crowdOnline(now){ now=now||Date.now(); return Math.max(0, onTarget(now)-ghostsOnline(now).length-Math.max(1,onlineN)); }
 function pickGhost(){
   let on=ghostsOnline(); const myR=mmR(); if(!on.some(i=>Math.abs(ghostInfo(i).rating-myR)<300)) on=GHOSTS.map((g,i)=>i);
@@ -10405,7 +10443,7 @@ async function ttSet(k){ try{ const r=await sb.functions.invoke('game',{body:{ac
 function lv57Card(){ const I=lvInfo(); const c=uxH('section','lv57'); const h=uxH('div','lvh'); const n=uxH('span','lvn',String(I.L)); const tx=uxH('div',null); tx.style.flex='1';
   tx.append(uxH('b',null,t('lvT',{n:I.L})), uxH('small',null, I.L>=50 ? t('lvMax') : t('lvXp',{a:I.xp,b:I.need,n:I.L+1}))); const bar=uxH('div','lvbar'); const fi=uxH('i'); fi.style.width=(I.L>=50?100:Math.round(I.xp/I.need*100))+'%'; bar.appendChild(fi); tx.appendChild(bar); h.append(n,tx); c.appendChild(h);
   c.appendChild(uxH('small',null,t('lvHow'))); c.lastChild.style.cssText='color:#9a9188;font-size:12.5px';
-  const ms=uxH('div','lvms'); const cl=lvClaimed(); for(let m=5;m<=50;m+=5){ const got=cl.includes(m), ok=I.L>=m && coinsOnline(); const d=uxH('div','lvm'+(got?' got':ok?' ready':'')); d.append(uxH('b',null,String(m)), coinAmt(null,'+'+(m*20)));
+  const ms=uxH('div','lvms'); const cl=lvClaimed(); for(let m=5;m<=50;m+=5){ const got=cl.includes(m), ok=I.L>=m && coinsOnline(); const d=uxH('div','lvm'+(got?' got':ok?' ready':'')); d.append(uxH('b',null,String(m)), uxH('span','lvbox',(m===25||m===50)?(lang==='en'?'Big chest 1000–2000':'Велика скриня 1000–2000'):(lang==='en'?'Chest 500–1000':'Скриня 500–1000')));
     if(ok && !got){ const b=uxH('button','shbuy',t('lvTake')); b.type='button'; b.onclick=async()=>{ b.disabled=true; await lvClaim(m); const host=c.parentElement; if(host) achList(host); }; d.appendChild(b); } else if(got) d.appendChild(uxH('span','lvok','✓')); ms.appendChild(d); } c.appendChild(ms);
   if(!coinsOnline()){ c.appendChild(uxH('small',null,t('lvSign'))); return c; }
   const tr=uxH('div','ttr'); tr.appendChild(uxH('b',null,t('ttT'))); const sel=document.createElement('select'); const o0=document.createElement('option'); o0.value=''; o0.textContent=t('ttNone'); sel.appendChild(o0);
@@ -12193,7 +12231,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.0.20';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.1.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -20196,6 +20234,7 @@ const DECKS={
  medieval:{paper:'#efe2c2',ink:'#3a2414',red:'#8e1f1f',blk:'#2a2a2a',font:'Playfair Display,Georgia,serif',fw:900,frame:'gothic',orn:'double',faces:KF.medieval},
  prestige:{paper:'#151312',ink:'#f3e6d2',red:'#e8644c',blk:'#e9dcc6',font:'Playfair Display,Georgia,serif',fw:900,frame:'rect',orn:'filigree',faces:KF.prestige,dark:1,metal:'#c8794a'}};
 const DECK_K=Object.keys(DECKS);
+DECKS.classic={img:'img/cd/classic/',paper:'#fff',ink:'#121212',red:'#d22'}; DECKS.casino={img:'img/cd/casino/',paper:'#fff',ink:'#121212',red:'#d22'}; DECKS.french={img:'img/cd/french/',paper:'#fff',ink:'#121212',red:'#d22'};
 DECKS.ynight={paper:'#1E1E1E',ink:'#F4EAD7',red:'#EC6A52',blk:'#F4EAD7',font:'Dela Gothic One,Unbounded,system-ui',fw:400,frame:'rect',orn:'thin',faces:FACE,dark:1}; DECKS.yteal={paper:'#F4EAD7',ink:'#121212',red:'#E2412C',blk:'#1F8A7A',font:'Dela Gothic One,Unbounded,system-ui',fw:400,frame:'circle',orn:'thin',faces:FACE};
 DECKS.yar={paper:'#F4EAD7',ink:'#121212',red:'#E2412C',blk:'#121212',font:'Dela Gothic One,Unbounded,system-ui',fw:400,frame:'rect',orn:'thin',faces:FACE}; // 0.189 «Ярмарок»: the base deck, slightly reworked
 let deckNow='korchma';
@@ -20215,7 +20254,7 @@ function deckOrn(D,col,dk){ const o=[]; const ink=D.metal||D.ink;
  if(D.orn==='double') o.push(`<rect x="9" y="9" width="182" height="272" rx="6" fill="none" stroke="${D.ink}" stroke-width="2"/><rect x="14" y="14" width="172" height="262" rx="4" fill="none" stroke="${D.red}" stroke-width="1"/>`);
  if(D.orn==='filigree'){ o.push(`<rect x="9" y="9" width="182" height="272" rx="9" fill="none" stroke="${D.metal}" stroke-width="1.6"/><rect x="14" y="14" width="172" height="262" rx="6" fill="none" stroke="${D.metal}" stroke-width=".8" stroke-opacity=".7"/>`); [[14,14],[186,14],[186,276],[14,276]].forEach(([x,y])=>o.push(`<path transform="translate(${x} ${y})" d="M0 -6 L6 0 L0 6 L-6 0Z" fill="${D.metal}"/>`)); }
  return o.join(''); }
-function cardSVG(r,s){ const dk=curDeck(), D=DECKS[dk], L=isEn()?'en':'uk', key=dk+L+r+s; if(CACHE[key]) return CACHE[key];
+function cardSVG(r,s){ const dk=curDeck(), D=DECKS[dk], L=isEn()?'en':'uk', key=dk+L+r+s; if(CACHE[key]) return CACHE[key]; if(D&&D.img) return CACHE[key]='<svg viewBox="0 0 200 290" aria-hidden="true"><image href="'+D.img+r+s+'.webp" x="0" y="0" width="200" height="290" preserveAspectRatio="none"/></svg>';
  const LBL=L==='en'?{J:'J',Q:'Q',K:'K',A:'A'}:{J:'В',Q:'Д',K:'К',A:'Т'}, NAME=L==='en'?{J:'JACK',Q:'QUEEN',K:'KING'}:{J:'ВАЛЕТ',Q:'ДАМА',K:'КОРОЛЬ'};
  const ink=D.ink, col=red(s)?D.red:D.blk, id='kz'+dk+r+s, pap=D.dark?D.paper:'#f4ead7';
  let o=`<svg viewBox="0 0 200 290" aria-hidden="true"><rect x="2" y="2" width="196" height="286" rx="${dk==='yar'?6:14}" fill="${D.paper}" stroke="${D.metal||(D.dark?'#000':ink)}" stroke-width="${dk==='yar'?3:4}"/>`+deckOrn(D,col,dk);
@@ -20228,7 +20267,7 @@ function cardSVG(r,s){ const dk=curDeck(), D=DECKS[dk], L=isEn()?'en':'uk', key=
  else if(FACE[r]) o+=face(FACE[r],id,46,54,108,150,'rect',ink,3)+plate(NAME[r])+gl(s,100,252,.7,col);
  else o+=PIPS[r].map(([x,y])=>gl(s,100+x*34,145+y*68,.82,col,y>0)).join('');
  return CACHE[key]=o+'</svg>'; }
-function backSVG(dk0){ const dk=dk0||curDeck(); const key='back'+dk; if(CACHE[key]) return CACHE[key]; let o='<svg viewBox="0 0 200 290" aria-hidden="true">'; const ink='#121212';
+function backSVG(dk0){ const dk=dk0||curDeck(); const key='back'+dk; if(CACHE[key]) return CACHE[key]; if(DECKS[dk]&&DECKS[dk].img) return CACHE[key]='<svg viewBox="0 0 200 290" aria-hidden="true"><image href="'+DECKS[dk].img+'back.webp" x="0" y="0" width="200" height="290" preserveAspectRatio="none"/></svg>'; let o='<svg viewBox="0 0 200 290" aria-hidden="true">'; const ink='#121212';
  if(dk==='gunia'){ o+=`<rect x="2" y="2" width="196" height="286" rx="14" fill="#b5532f" stroke="#2b1d14" stroke-width="4"/><rect x="11" y="11" width="178" height="268" rx="8" fill="none" stroke="#f6ead2" stroke-width="2"/>`;
   for(let y=34;y<270;y+=44) for(let x=34;x<180;x+=44){ o+=`<g transform="translate(${x} ${y})"><circle r="15" fill="#f6ead2"/><path d="M0 -12 Q5 -5 0 0 Q-5 -5 0 -12M12 0 Q5 5 0 0 Q5 -5 12 0M0 12 Q-5 5 0 0 Q5 5 0 12M-12 0 Q-5 -5 0 0 Q-5 5 -12 0" fill="#2f6b4f"/><circle r="3" fill="#c0392b"/></g>`; } }
  else if(dk==='yar'){ o+=`<rect x="2" y="2" width="196" height="286" rx="6" fill="#E2412C" stroke="#121212" stroke-width="3"/><rect x="12" y="12" width="176" height="266" rx="2" fill="none" stroke="#121212" stroke-width="2"/>`; for(let y=26;y<270;y+=18) for(let x=22;x<184;x+=18) o+=`<path d="M${x} ${y-6} L${x+6} ${y} L${x} ${y+6} L${x-6} ${y}Z" fill="#121212" fill-opacity="${((x+y)/18)%2?.06:.12}"/>`; o+=`<circle cx="100" cy="145" r="38" fill="#F4EAD7" stroke="#121212" stroke-width="3"/><text x="100" y="154" text-anchor="middle" font-family="Dela Gothic One,Unbounded,system-ui" font-size="25" fill="#121212">К/К</text>`; }
@@ -20398,7 +20437,7 @@ function paintOpp(st,p){ const L=LAY, P=K.pl[p], [x,y]=seatPos(p); const pk=(K.n
  const t=K.trick; const lp=t&&t.plays.slice().reverse().find(x=>x.p===p); if(lp&&(lp.kind==='pass'||lp.kind==='disc')) sub=lp.kind==='pass'?T('passL',{p:''}).trim():T('discL',{p:'',n:''}).trim(); tx.append(sH('small',null,sub)); who.appendChild(tx); o.appendChild(who);
  const fan=el('fan'); const shown=K.phase==='deal'?Math.min(P.hand.length,dealCount(p)):P.hand.length; for(let i=0;i<shown;i++){ const c=cardEl(null); const a=(i-(shown-1)/2)*7; c.style.left=(52+(i-(shown-1)/2)*16)+'px'; c.style.transform=`rotate(${a}deg)`; fan.appendChild(c); } o.appendChild(fan); st.appendChild(o); }
 const sidePtsP=p=>K.pl[p].pile.reduce((a,c)=>a+pts(c),0);
-function paintTrick(st){ const L=LAY, t=K.trick; if(!t) { if(K.lastWin&&K.phase==='play'&&K.showWin){ const w=el('kzlab big',T('takes',{p:pName(K.lastWin.p),v:K.lastWin.v})); w.style.left=L.center[0]+'px'; w.style.top=L.center[1]+'px'; st.appendChild(w); } return; }
+function paintTrick(st){ const L=LAY, t=K.trick; if(!t) { if(K.phase==='play'&&K.turn!=null&&K.pl[K.turn]){ const me=K.turn===0, en=isEn(); const w=el('kzlab big kzturn'+(me?' me':''),me?(en?'Your turn':'Твій хід'):(en?pName(K.turn)+'’s turn':'Хід: '+pName(K.turn))); w.style.left=L.center[0]+'px'; w.style.top=L.center[1]+'px'; st.appendChild(w); } return; }
  const box=el('kztrick'); box.style.left=L.center[0]+'px'; box.style.top=L.center[1]+'px'; st.appendChild(box);
  const face=t.plays.filter(x=>x.kind==='lead'||x.kind==='beat'); const disc=t.plays.filter(x=>x.kind==='disc');
  const cw=100, lay=face.length, k0=t.n;
@@ -20418,7 +20457,7 @@ function dealCount(p){ // cards visible during deal animation
 function paintDealFx(st){ const L=LAY; if(K.dealShown>=K.n*5){ const b=el('kzbanner'+(red(K.trump)?' r':'')); b.append(sH('small',null,T('dealing').replace('…','')), sH('b',null,T('trumpIs',{s:sName(K.trump)}))); st.appendChild(b); } }
 function paintMe(st){ const L=LAY; const me=el('kzme'+(K.turn===0?' turn':'')); me.style.left=L.meBox[0]+'px'; me.style.top=L.meBox[1]+'px'; me.appendChild(avEl(0,L.port?52:60)); const bx=el('box'); bx.append(sH('b',null,K.pl[0].name)); bx.append(sH('small',null,nCards(K.pl[0].hand.length)+' · '+T('penS',{n:K.pen[side(0)]}))); me.appendChild(bx); st.appendChild(me);
  const pl=el('kzpile'); pl.style.left=L.pile[0]+'px'; pl.style.top=L.pile[1]+'px'; const sk=el('stack'); const n=Math.min(4,Math.ceil(K.pl[0].pile.length/3)); for(let i=0;i<n;i++){ const c=cardEl(null); c.style.left=(i*3)+'px'; c.style.top=(-i*2)+'px'; c.style.transform=`rotate(${i*4-4}deg)`; sk.appendChild(c); } if(!n) sk.classList.add('empty');
- const tx=el('t'); const mine=sideOf(side(0)).flatMap(q=>K.pl[q].pile); const sp=mine.filter(c=>!c.fd||c.by===0).reduce((a,c)=>a+pts(c),0), hid=mine.some(c=>c.fd&&c.by!==0); tx.append(sH('b',null,T('pileT',{n:sp+(hid?'+':'')}))); tx.append(sH('small',null,T('pileS',{n:sideCnt(side(0))}))); pl.append(sk,tx); pl.onclick=pileBox; st.appendChild(pl);
+ const tx=el('t'); tx.append(sH('span','cap',(document.documentElement.lang==='en'?(K.n===4?'OUR PILE':'MY PILE'):(K.n===4?'НАШ ВІДБІЙ':'МІЙ ВІДБІЙ')))); if(K.collect!=null&&side(K.collect)===side(0)) pl.classList.add('got'); const mine=sideOf(side(0)).flatMap(q=>K.pl[q].pile); const sp=mine.filter(c=>!c.fd||c.by===0).reduce((a,c)=>a+pts(c),0), hid=mine.some(c=>c.fd&&c.by!==0); tx.append(sH('b',null,T('pileT',{n:sp+(hid?'+':'')}))); tx.append(sH('small',null,T('pileS',{n:sideCnt(side(0))}))); pl.append(sk,tx); pl.onclick=pileBox; st.appendChild(pl);
  // actions + hint
  const ac=el('kzacts'); ac.style.left=L.acts[0]+'px'; ac.style.top=L.acts[1]+'px'; const hint=el('kzhint'); hint.style.left=L.hint[0]+'px'; hint.style.top=L.hint[1]+'px';
  const sel=selCards(); const P=K.pl[0];
@@ -20680,7 +20719,7 @@ function paintRoom(st){ const host=NET&&NET.role==='host'; const lob=host?lobbyM
   const br=el('invb'); const cp=sH('button','kzbtn',NT('Копіювати','Copy')); cp.type='button'; cp.onclick=()=>netCopy(link,cp,inp); const sh=sH('button','kzbtn hot',NT('Надіслати','Send')); sh.type='button'; sh.onclick=()=>netShare(link,cp,inp); br.append(cp,sh); side.appendChild(br);
   const fl=el('frl'); side.appendChild(fl); netFriends(fl,link);
   const ppl=NET.seats.filter(x=>x.kind==='me'||x.kind==='friend').length, emp=NET.seats.some(x=>x.kind==='empty');
-  if(ppl>=2&&emp){ const go=sH('button','kzbtn go big',ppl===2?NT('Почати вдвох','Start, just the two of us'):NT('Почати втрьох','Start, the three of us')); go.type='button'; go.onclick=netStartFriends; side.appendChild(go); const fill=sH('button','kzlink',NT('Або добрати гравців з пошуку','Or fill the free seats from the search')); fill.type='button'; fill.onclick=netStart; side.appendChild(fill); }
+  if(ppl>=2&&emp){ const go=sH('button','kzbtn go big',ppl===2?NT('Почати вдвох','Start, just the two of us'):NT('Почати втрьох','Start, the three of us')); go.type='button'; go.onclick=netStartFriends; side.appendChild(go); const fill=sH('button','kzbtn big kzfill',NT('Шукати ще гравців','Find more players')); fill.type='button'; fill.onclick=netStart; side.appendChild(fill); }
   else { const go=sH('button','kzbtn go big',emp?NT('Почати · знайти гравців','Start · find players'):NT('Почати гру','Start the game')); go.type='button'; go.onclick=netStart; side.appendChild(go); }
   const bk=sH('button','kzlink',NT('Назад','Back')); bk.type='button'; bk.onclick=()=>{ netClose(true); K.phase='setup'; paint(); }; side.appendChild(bk); }
  else if(K.phase==='search'){ side.append(sH('p','note',NET&&NET.solo?NT('Шукаємо суперників твого рівня…','Looking for opponents at your level…'):NT('Зазвичай пошук триває 10–15 секунд.','The search usually takes 10–15 seconds.'))); if(host){ const c=sH('button','kzlink',NT('Скасувати пошук','Cancel the search')); c.type='button'; c.onclick=()=>{ if(NET.solo){ netClose(true); K.phase='setup'; paint(); return; } NET.timers.forEach(clearTimeout); NET.timers=[]; NET.sEnd=0; NET.seats.forEach((x,i)=>{ if(x.kind==='bot') NET.seats[i]={kind:'empty'}; }); K.phase='room'; paint(); hostLobby(); }; side.appendChild(c); } }
@@ -21477,7 +21516,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  try{ SH_BASE.board='tri'; SH_BASE.ck='flat'; SH_BASE.dice='ivory'; SH_BASE.table='auto'; }catch(e){}
  function enforce(){ try{ let ch=false; [['board','board2'],['ck','ck'],['dice','dice']].forEach(([c,key])=>{ if(!YL[c].includes(prefs[c])||!owns(c,prefs[c])){ prefs[c]=SH_BASE[c]; store.set(key,SH_BASE[c]); ch=true; } }); if(prefs.table!=='auto'){ prefs.table='auto'; store.set('table','auto'); ch=true; } if(ch) window._applyTheme&&window._applyTheme(); }catch(e){} }
  // ---- avatars: only the Personas set (Draftbit, CC BY 4.0); any other key shows a stable face from the set ----
- const PSN=36, PSLV=[1,1,1,1,1,1,2,4,6,8,10,12,7,7,7,7,7,7,7,7,7,7,7,7,3,5,9,11,13,15,2,4,6,8,10,14];
+ const PSN=39, PSLV=[1,1,1,1,1,1,2,4,6,8,10,12,7,7,7,7,7,7,7,7,7,7,7,7,3,5,9,11,13,15,2,4,6,8,10,14,20,30,40];
  const psOf=(key,name)=>{ const k=String(key||'').split('~')[0].split('@')[0]; if(/^ps\d+$/.test(k)) return +k.slice(2)%PSN; let h=7; for(const c of (k||'')+'|'+(name||'')) h=(h*31+c.charCodeAt(0))>>>0; return h%24; };
  const psImg=i=>'<img src="img/ps/'+i+'.svg" alt="" draggable="false" style="width:100%;height:100%;display:block;object-fit:cover">';
  try{ const _a=avatarSVG; avatarSVG=function(key,name){ try{ if(document.getElementById('tavPg')) return _a(key,name); return psImg(psOf(key,name)); }catch(e){ return _a(key,name); } }; }catch(e){}
@@ -21485,7 +21524,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  // ---- level gates ----
  const lv=()=>{ try{ return lvInfo(); }catch(e){ return {L:1,xp:0,need:100}; } };
  const has=n=>lv().L>=n;
- const LEVELS=[[1,'dice','Нарди й Козел','Nardy & Kozel'],[2,'duo','Гра з другом','Play with a friend'],[3,'mug','Таверна','Tavern'],[4,'list','Завдання дня','Daily quests'],[5,'chest','Щоденна скриня','Daily chest'],[6,'frame','Нові обличчя','New faces'],[7,'podium','Рейтинг','Rating'],[8,'cards','Нові колоди','New decks'],[12,'key','Свій стіл','Private tables']];
+ const LEVELS=[[1,'dice','Нарди й Козел','Nardy & Kozel'],[2,'duo','Гра з другом','Play with a friend'],[3,'mug','Таверна','Tavern'],[4,'list','Завдання дня','Daily quests'],[5,'chest','Щоденна скриня','Daily chest'],[6,'frame','Нові обличчя','New faces'],[7,'podium','Рейтинг','Rating'],[8,'cards','Нові колоди','New decks'],[12,'key','Свій стіл','Private tables'],[15,'chest','Скриня 500–1000 монет','Chest of 500–1000 coins'],[20,'frame','Аватар «Пудель» і скриня','Poodle avatar and a chest'],[25,'cup','Велика скриня 1000–2000','Big chest of 1000–2000'],[30,'frame','Аватар «Хом’ячок» і скриня','Hamster avatar and a chest'],[35,'chest','Скриня 500–1000 монет','Chest of 500–1000 coins'],[40,'frame','Аватар «Козак» і скриня','Cossack avatar and a chest'],[45,'chest','Скриня 500–1000 монет','Chest of 500–1000 coins'],[50,'cup','Велика скриня 1000–2000','Big chest of 1000–2000']];
  // ---- icons (own set) ----
  const cc=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0z`;
  const ICP={cup:'M7 3h10v5a5 5 0 01-10 0zM3 4h3v4a3 3 0 01-3-3zM21 4h-3v4a3 3 0 003-3zM10.5 13h3v4h-3zM7 18h10v3H7z',cards:'M3 8.5l8-2.6 3.6 11-8 2.6zM10 4h9v14h-9z',star:'M12 2l3 7h7l-5.6 4.6 2.1 7.4L12 16.8 5.5 21l2.1-7.4L2 9h7z',lvl:'M3 13l9-7 9 7v4l-9-7-9 7zM3 7l9-6 9 6v3l-9-6-9 6z',dice:'M3 3h18v18H3z'+cc(8,8,1.8)+cc(16,16,1.8)+cc(12,12,1.8),duo:cc(8,7,3.3)+'M2 21q1-8 6-8t6 8z'+cc(16.5,8,3)+'M15 13.6q.8-.4 1.5-.4 5 0 5.5 7.8h-5.5q-.2-4-1.5-7.4z',mug:'M4 6h12v15H4zM16 9h4v8h-4v-2.5h1.5v-3H16zM4 3h12v2H4z',list:'M5 2h14v20H5zM8 7h8v2H8zM8 11h8v2H8zM8 15h5v2H8z',chest:'M2 10h20v11H2zM3 4h18v5H3zM10.5 11h3v5h-3z',frame:'M3 3h18v18H3zM7 7v10h10V7z',podium:'M9 5h6v16H9zM2 11h6v10H2zM16 14h6v7h-6z',key:cc(8,12,5)+cc(8,12,1.8)+'M12.5 10.8H22v2.4h-2.5V17h-2.6v-3.8h-4.4z',bolt:'M13 2L4 14h6l-2 8 10-13h-6z',lock:'M5 10h14v11H5zM8 10V7a4 4 0 018 0v3h-2.4V7a1.6 1.6 0 00-3.2 0v3z',back:'M15 4l-8 8 8 8-2 2-10-10L13 2z',play:'M6 3l15 9-15 9z',cal:'M3 5h18v16H3zM3 9h18M8 2v5M16 2v5',bag:'M4 8h16l-1.5 13h-13zM8.5 8V6a3.5 3.5 0 017 0v2h-2V6a1.5 1.5 0 00-3 0v2z',box:'M2 9h20v12H2zM3 9l3-5h12l3 5zM9.5 12h5v2h-5z',bars:'M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7z',gear:cc(12,12,3.2)+'M10.5 2h3l.5 3 2.3 1 2.5-1.8 2.1 2.1L19.1 9l1 2.3 2.9.6v3l-2.9.6-1 2.3 1.8 2.5-2.1 2.1-2.5-1.8-2.3 1-.5 3h-3l-.5-3-2.3-1-2.5 1.8-2.1-2.1L4.9 15l-1-2.3L1 12.1v-3l2.9-.6 1-2.3-1.8-2.5 2.1-2.1L7.7 6l2.3-1z',flag:'M5 2h2v20H5zM8 3h12l-3 4.5L20 12H8z'};
@@ -21528,6 +21567,14 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
 
  try{ const _oh=window.openHub; window.openHub=openHub=function(m,tab){ if(m!=='kz') return _oh.apply(this,arguments); if(tab==='rank'){ Y.rg='kz'; yaOpen('rating'); } else if(tab==='ach'){ Y.ag='kz'; yaOpen('events'); } else if(tab==='shop'){ Y.shop='kzd'; yaOpen('shop'); } else yaOpen('kozel'); }; }catch(e){}
  try{ store.set('hubvShow',false); store.set('hubv','a'); }catch(e){}
+
+ // ---- 1.1.0: more varied bot nicknames (Kozel, Tavern) ----
+ try{ const N=window.__KZN; if(Array.isArray(N)&&!N.__more){ N.__more=1; let h=2027; const r=()=>{ h=(h*1103515245+12345)%2147483648; return h/2147483648; }, pk=a=>a[Math.floor(r()*a.length)];
+   const UA=['Хитрий','Тихий','Старий','Веселий','Сонний','Гордий','Дикий','Мудрий','Рудий','Швидкий','Нічний','Лісовий','Степовий','Козацький','Сивий','Залізний','Срібний','Медовий','Вусатий','Щасливий'], UN=['Лис','Борсук','Кіт','Ворон','Чумак','Козак','Їжак','Сокіл','Пугач','Бобер','Шершень','Тур','Дід','Гетьман','Кобзар','Вовк','Ведмідь','Кум','Сват','Цап'];
+   const EA=['Dark','Lucky','Silent','Crazy','Old','Wild','Smart','Red','Fast','Night','Happy','Cold','Iron','Silver','Big','Little','Sly','Brave'], EN=['Fox','Badger','Raven','Joker','Ace','King','Shark','Goat','Wolf','Tiger','Panda','Pilot','Ninja','Baron','Monk','Bard','Cossack','Dealer'];
+   const CITY=['Вінниці','Полтави','Ужгорода','Херсона','Житомира','Рівного','Чернігова','Луцька','Черкас','Умані','Коломиї','Бердичева'], GIRL=['Ліза','Оля','Ната','Ірина','Марічка','Соля','Даша','Віка','Оксана','Юля'], BOY=['Тарас','Остап','Богдан','Андрій','Макс','Денис','Влад','Ігор','Назар','Сашко'];
+   const P=[()=>pk(UA)+pk(UN),()=>pk(UA)+'_'+pk(UN),()=>pk(UN)+'_'+(10+Math.floor(r()*89)),()=>pk(EA)+pk(EN),()=>pk(EA)+'_'+pk(EN)+(r()<.5?Math.floor(r()*99):''),()=>pk(UN)+'_з_'+pk(CITY),()=>pk(GIRL)+'_з_'+pk(CITY),()=>'Пані_'+pk(GIRL),()=>'Пан_'+pk(BOY),()=>pk(BOY)+(1985+Math.floor(r()*22)),()=>pk(GIRL).toLowerCase()+'.'+pk(['ua','kozel','gg','pro']),()=>'Kozel_'+pk(['Master','Boss','Fan','King','Pro'])+(r()<.4?Math.floor(r()*9):''),()=>pk(EN).toLowerCase()+'_'+pk(['ua','kyiv','lviv','odesa','vn']),()=>'Mr_'+pk(EN),()=>pk(['Дядько','Тітка','Кум','Кума'])+'_'+pk(BOY.concat(GIRL))];
+   const seen=new Set(N); let guard=0; for(let i=0;i<220&&guard<2000;guard++){ const n=pk(P)(); if(n.length>=3&&n.length<=18&&!seen.has(n)){ seen.add(n); N.push(n); i++; } } } }catch(e){}
  // ---- online per mode ----
  function gNow(){ return $y('tavPg')?'tv':$y('kzPg')?'kz':'nd'; }
  try{ const _pm=presenceMeta; presenceMeta=function(){ const m=_pm.apply(this,arguments); m.g=gNow(); return m; }; }catch(e){}
@@ -21585,8 +21632,8 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  function thumb(c,k){ const w=document.createElement('div'); try{ w.appendChild(shThumb(c,k)); }catch(e){} return w.innerHTML; }
 
  // ---- 1.0.15: Kozel and Tavern items in our shop ----
- try{ Object.assign(SHOP_R.kzd,{ynight:'r',yteal:'e'}); Object.assign(SHOP_R.kzt,{terra:'c',plum:'r',cobalt:'r'}); }catch(e){}
- const NEWN={kzd:{ynight:['Нічний ярмарок','Night fair'],yteal:['Бірюза','Turquoise']},kzt:{terra:['Теракота','Terracotta'],plum:['Слива','Plum'],cobalt:['Кобальт','Cobalt']}};
+ try{ Object.assign(SHOP_R.kzd,{ynight:'r',yteal:'e',classic:'r',casino:'e',french:'l'}); Object.assign(SHOP_R.kzt,{terra:'c',plum:'r',cobalt:'r',rtavern:'r',rlomber:'r',rrustic:'r',rmarble:'e',rleather:'e',rwine:'e'}); }catch(e){}
+ const NEWN={kzd:{ynight:['Нічний ярмарок','Night fair'],yteal:['Бірюза','Turquoise'],classic:['Класична англійська','Classic English'],casino:['Казино','Casino'],french:['Французький двір','French court']},kzt:{terra:['Теракота','Terracotta'],plum:['Слива','Plum'],cobalt:['Кобальт','Cobalt'],rtavern:['Стіл корчми','Tavern table'],rlomber:['Ломберний','Card table'],rrustic:['Сільський','Rustic'],rmarble:['Мармур і дуб','Marble and oak'],rleather:['Палісандр і шкіра','Rosewood and leather'],rwine:['Винний оксамит','Wine velvet']}};
  function hubFill(){ const host=$y('yaHub'); if(!host) return; const c=host.dataset.c, m=c==='tvs'?'tav':'kz', order=m==='tav'?['tvs','tve']:['kzd','kzt','tve'];
   const tmp=document.createElement('div'); try{ window.__q171.shopIn(tmp,m); }catch(e){ host.innerHTML='<div class="ymu">—</div>'; return; }
   const grids=tmp.querySelectorAll('.mhshop'); const g=grids[order.indexOf(c)]; host.innerHTML=''; if(!g) return;
