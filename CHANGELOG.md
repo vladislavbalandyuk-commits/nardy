@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.0.20 — 13.12.2026
+- Козел: клас .in (kzIn) на групі ходу ставиться один раз (animOnce), а не на кожну перемальовку — особливо в грі з друзями, де стіл оновлюється знімками
+
 ## 1.0.19 — 13.12.2026
 - Аватари 24–29 (Personas, нові люди) і 30–35 (Fluent Emoji 3D: песик, лис, панда, кролик, коала, вовк); PSN 36; хеш старих ключів лишився %24
 
