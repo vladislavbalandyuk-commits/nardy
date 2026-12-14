@@ -8825,6 +8825,20 @@ body.yar #kzPg.port .kzsc{flex-wrap:nowrap;gap:4px;min-width:0;overflow:hidden}
 body.yar #kzPg.port .kzsc .s{padding:3px 8px 3px 3px;height:32px;font-size:13px;white-space:nowrap;min-width:0}
 body.yar #kzPg.port .kzsc .s .kzav{--s:20px}
 body.yar #kzPg.port .kzsc .s span{white-space:nowrap}
+#yaApp .ylvls2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#yaApp .ylv2{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:128px;padding:12px;background:#1E1E1E;color:#9A9188}
+#yaApp .ylv2 .yn{font:400 26px/1 'Dela Gothic One',sans-serif;color:#5a534c}
+#yaApp .ylv2 b{color:#F4EAD7;font-size:13px}
+#yaApp .ylv2 .ylvr{font-size:12px;line-height:1.3}
+#yaApp .ylv2.big{box-shadow:inset 0 -4px #E2412C}
+#yaApp .ylv2.done{background:#1F8A7A;color:#d6efe9}
+#yaApp .ylv2.done .yn{color:#F4EAD7}
+#yaApp .ylv2.now{background:#F4EAD7;color:#5a534c}
+#yaApp .ylv2.now .yn,#yaApp .ylv2.now b{color:#121212}
+#yaApp .ylv2 .ylvc{margin-top:auto;font:700 12px 'Rubik',sans-serif}
+#yaApp .ylv2 .ylvc.got{color:#F4EAD7;opacity:.8}
+#yaApp .ylv2 .ylvb{margin-top:auto}
+@media (max-width:860px){ #yaApp .ylvls2{grid-template-columns:repeat(3,1fr)} #yaApp .ylv2{min-height:112px;padding:10px} }
 /*YACEND*/
 </style>
 </head>
@@ -12246,7 +12260,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.1.2';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.2.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -21669,8 +21683,21 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   else grid=YL[Y.col].map(k=>{ const c=Y.col, own=owns(c,k); return `<div class="yitem ${own?'':'dim'}"><div class="ypv">${thumb(c,k)}</div><div class="ybd"><span class="yh2 sm">${esc(L(YN[c][k][0],YN[c][k][1])).toUpperCase()}</span>${own?(prefs[c]===k?`<span class="ybtn sm yon">✓ ${L('Вибрано','Selected')}</span>`:`<button class="ybtn cr sm" data-ya="put" data-c="${c}" data-k="${k}">${L('Вибрати','Use')}</button>`):`<button class="ybtn dk sm" data-ya="go" data-t="shop" data-s="${c}">${L('У магазин','To the shop')}</button>`}</div></div>`; }).join('');
   return `<div class="yhead"><h1>${L('КОЛЕКЦІЯ','COLLECTION')}</h1></div><div class="ytabs">${cats.map(([k,n])=>`<button class="${Y.col===k?'on':''}" data-ya="col" data-k="${k}">${n}</button>`).join('')}</div><div class="ygrid ${Y.col==='avatar'?'yavg':''}">${grid}</div>`; }
  function lvChest(m,done){ let cl=[]; try{ cl=lvClaimed(); }catch(e){} const on=(()=>{ try{ return coinsOnline(); }catch(e){ return false; } })(); if(cl.includes(m)) return `<span class="ylvc got">✓ ${L('Скриню забрано','Chest claimed')}</span>`; if(!done) return `<span class="ylvc">${L('Скриня','Chest')} ${m===25||m===50?'1000–2000':'500–1000'}</span>`; if(!on) return `<span class="ylvc">${L('Увійди, щоб забрати','Sign in to claim')}</span>`; return `<button class="ybtn sm yrpp ylvb" data-ya="lvc" data-m="${m}">${L('Забрати скриню','Claim chest')}</button>`; }
- function vLevels(){ const I=lv(); const cards=LEVELS.map(([n,i,u,e])=>{ const now=n===I.L||(n<I.L&&!LEVELS.some(x=>x[0]>n&&x[0]<=I.L)&&false), done=n<=I.L; return `<div class="ylv ${n===I.L?'now':done?'done':''}"><span class="yrow" style="justify-content:space-between"><span class="yn">${n}</span>${ic(i,30)}</span><b>${L(u,e)}</b><span class="ysm">${done?L('ВІДКРИТО','OPEN'):''}</span>${n%5===0?lvChest(n,done):''}</div>`; }).join('');
-  return `<div class="yhead"><h1>${L('РІВЕНЬ','LEVEL')} ${I.L}</h1><span class="ymu">${L('Досвід дають партії, перемоги, завдання й досягнення','XP comes from games, wins, quests and achievements')}</span></div><div class="ybar big"><i style="width:${Math.round(I.xp/I.need*100)}%"></i></div><span class="ymu">${I.xp} / ${I.need}</span><div class="ylvls">${cards}</div>`; }
+
+ // ---- 1.2.0: a reward for every level ----
+ const LVSK={5:'board:oak',10:'kzd:gunia',15:'dice:onyx',20:'kzt:rlomber',25:'ck:lapis',30:'kzd:casino',35:'board:cobalt',40:'kzt:rleather',45:'dice:ruby',50:'kzd:french'};
+ const KZDN={gunia:['Гуцульська плитка','Hutsul tile'],casino:['Казино','Casino'],french:['Французький двір','French court']};
+ function itName(it){ const [c,k]=String(it).split(':'); const n=(YN[c]&&YN[c][k])||(NEWN[c]&&NEWN[c][k])||(c==='kzd'&&KZDN[k]); const kind={board:L('Дошка','Board'),ck:L('Шашки','Checkers'),dice:L('Кубики','Dice'),kzd:L('Колода','Deck'),kzt:L('Стіл','Table')}[c]||''; return kind+(n?' «'+L(n[0],n[1])+'»':''); }
+ function rwText(R){ if(!R) return ''; if(R.item) return '🎁 '+itName(R.item); return `${COIN}${sp(R.coins||0)}`; }
+ function lvClaimedSafe(){ try{ return lvClaimed()||[]; }catch(e){ return []; } }
+ async function lvOpen(m,quiet){ try{ const r=await sb.functions.invoke('game',{body:{action:'lvl',args:{m}}}); const d=r&&r.data; if(d&&d.ok){ profile.ach=Object.assign({},profile.ach||{},{coins:d.coins,lv:d.claimed,owned:d.owned||(profile.ach||{}).owned}); try{ coinsPaint(); }catch(_){ } if(!quiet) toast((d.tier===3?L('Багата скриня! ','A rich chest! '):L('Скриня: ','Chest: '))+'+'+sp(d.got)+' '+L('монет','coins')+(d.item?' · '+itName(d.item):'')); return d.got|0; } }catch(e){} if(!quiet) toast(L('Не вдалося відкрити скриню','Couldn’t open the chest')); return 0; }
+ function vLevels(){ const I=lv(), cl=lvClaimedSafe(), on=(()=>{ try{ return coinsOnline(); }catch(e){ return false; } })(); const feat={}; LEVELS.forEach(([n,i,u,e])=>{ if(!/скриня|chest|аватар|avatar/i.test(u+e)) feat[n]=[i,L(u,e)]; });
+  const ready=[]; let tiles='';
+  for(let m=1;m<=50;m++){ const done=m<=I.L, got=cl.includes(m), sk=LVSK[m]; const can=m>=2&&done&&!got&&on; if(can) ready.push(m);
+   const rw=m===1?'':(m%5===0?(m===25||m===50?L('Велика скриня','Big chest'):L('Скриня','Chest'))+' + '+itName(sk):L('Скриня до 1000','Chest up to 1000'));
+   tiles+=`<div class="ylv2 ${m===I.L?'now':done?'done':''} ${m%5===0?'big':''}"><span class="yrow" style="justify-content:space-between;width:100%"><span class="yn">${m}</span>${feat[m]?ic(feat[m][0],22):m%5===0?ic('box',22):ic('chest',20)}</span>${feat[m]?`<b>${esc(feat[m][1])}</b>`:''}<span class="ylvr">${esc(rw)}</span>${m<2?'':got?`<span class="ylvc got">✓ ${L('Забрано','Claimed')}</span>`:can?`<button class="ybtn sm yrpp ylvb" data-ya="lvc" data-m="${m}">${L('Відкрити','Open')}</button>`:done&&!on?`<span class="ylvc">${L('Увійди','Sign in')}</span>`:''}</div>`; }
+  return `<div class="yhead"><h1>${L('РІВЕНЬ','LEVEL')} ${I.L}</h1><span class="ymu">${L('Кожен рівень — скриня до 1000 монет, кожен 5-й — ще й скін','Every level is a chest of up to 1000 coins, every 5th also gives a skin')}</span></div><div class="ybar big"><i style="width:${Math.round(I.xp/I.need*100)}%"></i></div><div class="yrow" style="justify-content:space-between;margin:8px 0 18px"><span class="ymu">${I.xp} / ${I.need} ${L('до '+(I.L+1)+'-го рівня','to level '+(I.L+1))}</span>${ready.length>1?`<button class="ybtn cr" data-ya="lvall">${L('Відкрити всі','Open all')} (${ready.length})</button>`:''}</div><div class="ylvls2">${tiles}</div>`; }
+
 
  // ---- 1.0.14: ranks per game + achievements by tab ----
  function rkNd(){ const P=profile||{}; let name='—', sub=''; try{ const cal=(P.rgames|0)<(typeof CALIB!=='undefined'?CALIB:10); if(cal){ name=L('Калібрування','Calibration'); sub=(P.rgames|0)+' / '+(typeof CALIB!=='undefined'?CALIB:10)+' '+L('партій','games'); } else { const i=tierIdx(P.rating||1000); name=t('tier_'+TIERS[i].k); const nx=TIERS[i+1]; sub=sp(P.rating||1000)+' '+L('рейтингу','rating')+(nx?' · '+L('до наступного','to next')+' '+sp(nx.min-(P.rating||1000)):''); } }catch(e){} return {g:L('Нарди','Nardy'),name,sub,ic:'dice'}; }
@@ -21687,10 +21714,49 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
    const U={a2_boards3:'Три дошки',a2D_boards3:'Май 3 дошки з магазину',a2_boards6:'Колекціонер дошок',a2D_boards6:'Май 6 дошок',a2_cks5:'Повна жменя',a2D_cks5:'Май 5 наборів шашок',a2_dice5:'Кубикова скринька',a2D_dice5:'Май 5 наборів кубиків',a2_lv5:'Рівень 5',a2D_lv5:'Досягни 5-го рівня',a2_lv10:'Рівень 10',a2D_lv10:'Досягни 10-го рівня',a2_lv20:'Рівень 20',a2D_lv20:'Досягни 20-го рівня'};
    const E={a2_boards3:'Three boards',a2D_boards3:'Own 3 boards from the shop',a2_boards6:'Board collector',a2D_boards6:'Own 6 boards',a2_cks5:'A full hand',a2D_cks5:'Own 5 checker sets',a2_dice5:'Dice box',a2D_dice5:'Own 5 dice sets',a2_lv5:'Level 5',a2D_lv5:'Reach level 5',a2_lv10:'Level 10',a2D_lv10:'Reach level 10',a2_lv20:'Level 20',a2D_lv20:'Reach level 20'};
    Object.assign(T.uk,U,{achReadyT:'Досягнення «{n}»: заберіть нагороду в «Подіях»'}); Object.assign(T.en,E,{achReadyT:'Achievement «{n}». Take the reward in Events'}); if(T.ru) Object.assign(T.ru,U); } }catch(e){}
- const AG={acc:['acc','social','col'],nd:['game','learn','camp','contest','arena']};
+
+ // ---- 1.2.0: the new achievement set ----
+ try{ if(!A2.some(a=>a[1]==='y_n1')){ const pa=()=>{ try{ return profile.ach||{}; }catch(e){ return {}; } }, own=p=>{ try{ return myOwned().filter(x=>String(x).startsWith(p)).length; }catch(e){ return 0; } }, c=k=>((pa().c||{})[k]|0), kz=k=>((pa().kzR||{})[k]|0), tv=k=>((pa().tvR||{})[k]|0);
+   const rk=()=>{ try{ const P=profile; return tierIdx(Math.max(pa().peak||0,(P.rgames|0)>=10?(P.rating||1000):0)); }catch(e){ return 0; } };
+   const Y=[['yacc','y_fr1','🤝',1,()=>(pa().friends||[]).length,{coins:150},'Перший друг','First friend','Додай друга','Add a friend'],
+    ['yacc','y_fr5','👥',5,()=>(pa().friends||[]).length,{coins:500},'Своя компанія','Your own crew','Май 5 друзів','Have 5 friends'],
+    ['yacc','y_d7','📅',7,()=>(pa().days||[]).length,{coins:300},'Тиждень з нами','A week with us','Заходь 7 різних днів','Visit on 7 different days'],
+    ['yacc','y_d30','🗓',30,()=>(pa().days||[]).length,{item:'kzt:rmarble'},'Свій у корчмі','A regular','Заходь 30 різних днів','Visit on 30 different days'],
+    ['yacc','y_own5','🛍',5,()=>(pa().owned||[]).length,{coins:250},'Перші покупки','First purchases','Май 5 речей','Own 5 items'],
+    ['yacc','y_own20','🧺',20,()=>(pa().owned||[]).length,{coins:1000},'Колекціонер','Collector','Май 20 речей','Own 20 items'],
+    ['yacc','y_dk3','🃏',3,()=>own('kzd:'),{item:'kzt:rrustic'},'Три колоди','Three decks','Май 3 колоди для Козла','Own 3 Kozel decks'],
+    ['yacc','y_tb3','🪵',3,()=>own('kzt:'),{coins:500},'Меблі для корчми','Tavern furniture','Май 3 столи для Козла','Own 3 Kozel tables'],
+    ['yacc','y_lv10','⭐',10,()=>lv().L,{coins:500},'Рівень 10','Level 10','Досягни 10-го рівня','Reach level 10'],
+    ['yacc','y_lv25','🌟',25,()=>lv().L,{item:'kzd:yteal'},'Рівень 25','Level 25','Досягни 25-го рівня','Reach level 25'],
+    ['yacc','y_lv40','💫',40,()=>lv().L,{coins:2000},'Рівень 40','Level 40','Досягни 40-го рівня','Reach level 40'],
+    ['yacc','y_all3','🎪',3,()=>(c('games')>0)+(kz('g')>0)+(tv('g')>0),{coins:400},'Універсал','All-rounder','Зіграй у Нарди, Козла й Таверну','Play Nardy, Kozel and Tavern'],
+    ['ynd','y_n1','🎲',1,()=>c('won'),{coins:100},'Перша перемога','First win','Виграй партію в нарди','Win a game of nardy'],
+    ['ynd','y_n10','🎯',10,()=>c('won'),{coins:300},'Десятка','Ten','Виграй 10 партій','Win 10 games'],
+    ['ynd','y_n50','💎',50,()=>c('won'),{item:'dice:emerald'},'Півсотні','Fifty','Виграй 50 партій','Win 50 games'],
+    ['ynd','y_n150','🏆',150,()=>c('won'),{item:'board:rosewood'},'Майстер нард','Nardy master','Виграй 150 партій','Win 150 games'],
+    ['ynd','y_g25','♟',25,()=>c('games'),{coins:200},'Розігрівся','Warmed up','Зіграй 25 партій','Play 25 games'],
+    ['ynd','y_g100','📈',100,()=>c('games'),{coins:600},'Сотня партій','A hundred games','Зіграй 100 партій','Play 100 games'],
+    ['ynd','y_g300','🧭',300,()=>c('games'),{item:'ck:jade'},'Ветеран дошки','Board veteran','Зіграй 300 партій','Play 300 games'],
+    ['ynd','y_m1','🔥',1,()=>c('mars'),{coins:150},'Марс!','Mars!','Виграй марсом','Win with a mars'],
+    ['ynd','y_m10','🌋',10,()=>c('mars'),{item:'dice:sapphire'},'Марсіанин','Martian','Виграй 10 разів марсом','Win 10 times with a mars'],
+    ['ynd','y_s3','⚡',3,()=>c('bestStreak'),{coins:250},'Серія','Streak','Виграй 3 партії поспіль','Win 3 games in a row'],
+    ['ynd','y_s7','🌪',7,()=>c('bestStreak'),{coins:1000},'Нестримний','Unstoppable','Виграй 7 партій поспіль','Win 7 games in a row'],
+    ['ynd','y_cb','↩',1,()=>c('comeback'),{coins:300},'Камбек','Comeback','Виграй партію, яку майже програв','Win a game you nearly lost'],
+    ['ynd','y_r2','🥈',1,()=>rk(),{coins:300},'Новий ранг','New rank','Піднімись на 2-й ранг','Reach the 2nd rank'],
+    ['ynd','y_r4','👑',3,()=>rk(),{item:'board:sultan'},'Еліта','Elite','Піднімись на 4-й ранг','Reach the 4th rank'],
+    ['ykz','y_k10','🐐',10,()=>kz('g'),{coins:300},'Завсідник корчми','Tavern regular','Зіграй 10 партій у Козла','Play 10 Kozel matches'],
+    ['ykz','y_kw10','🃏',10,()=>kz('w'),{item:'kzd:classic'},'Король корчми','King of the tavern','Виграй 10 партій у Козла','Win 10 Kozel matches'],
+    ['ykz','y_ks3','⚡',3,()=>kz('bs'),{coins:400},'Гаряча рука','Hot hand','Виграй 3 партії Козла поспіль','Win 3 Kozel matches in a row'],
+    ['ykz','y_k700','🍷',700,()=>kz('pk'),{item:'kzt:rwine'},'Ватажок','Ringleader','Набери 700 слави','Reach 700 glory'],
+    ['ytv','y_t10','🍺',10,()=>tv('g'),{coins:300},'Найманець','Mercenary','Зіграй 10 матчів у Таверні','Play 10 Tavern matches'],
+    ['ytv','y_tw1','🥇',1,()=>tv('w'),{coins:200},'Перша кров','First blood','Займи 1-ше місце в Таверні','Take 1st place in the Tavern'],
+    ['ytv','y_t3x10','🛡',10,()=>tv('t3'),{coins:600},'Завжди в трійці','Always on the podium','10 разів потрап у трійку','Finish in the top 3 ten times'],
+    ['ytv','y_tw10','🏰',10,()=>tv('w'),{coins:1500},'Легенда таверни','Tavern legend','Займи 1-ше місце 10 разів','Take 1st place 10 times']];
+   const U={},E={}; for(let i=A2.length-1;i>=0;i--) if(!String(A2[i][1]).startsWith('y_')) A2.splice(i,1); Y.forEach(y=>{ A2.push(y.slice(0,6)); U['a2_'+y[1]]=y[6]; E['a2_'+y[1]]=y[7]; U['a2D_'+y[1]]=y[8]; E['a2D_'+y[1]]=y[9]; }); Object.assign(T.uk,U); Object.assign(T.en,E); if(T.ru) Object.assign(T.ru,U); } }catch(e){}
+ const AG={acc:['yacc'],nd:['ynd'],kz:['ykz'],tv:['ytv']};
  function achItems(g){ const out=[];
-  if(g==='kz'||g==='tv'){ const m=g==='kz'?'kz':'tav'; try{ const Q=window.__q171, a=Q.aState(m); Object.entries(Q.AD[m]).forEach(([k,d])=>{ const p=Math.min(a.p[k]||0,d[0]); out.push({id:m+':'+k,t:L(d[3],d[4]),d:L(d[5],d[6]),p,n:d[0],got:!!a.c[k],ok:p>=d[0],rw:`${COIN}${sp(d[1])}`,ic:d[2],take:async()=>{ if(await Q.claim(m,'ach',k,d[1])){ const s=Q.aState(m); s.c[k]=1; store.set('a171'+m,s); return true; } return false; }}); }); }catch(e){} return out; }
-  try{ const G=achGot(); A2.filter(a=>AG[g].includes(a[0])).forEach(a=>{ const v=achVal(a); const R=a[5]||{}; out.push({id:a[1],t:t('a2_'+a[1]),d:t('a2D_'+a[1]),p:Math.min(v,a[3]),n:a[3],got:!!G[a[1]],ok:v>=a[3],rw:R.coins?`${COIN}${sp(R.coins)}`:esc((()=>{ try{ return achRwLabel(R); }catch(e){ return '🏅'; } })()),ic:a[2],take:async()=>!!(await achClaim(a))}); }); }catch(e){}
+  if(g==='kz'||g==='tv'){ const m=g==='kz'?'kz':'tav'; try{ const Q=window.__q171, a=Q.aState(m); Object.entries(Q.AD[m]).forEach(([k,d])=>{ const p=Math.min(a.p[k]||0,d[0]); out.push({id:m+':'+k,t:L(d[3],d[4]),d:L(d[5],d[6]),p,n:d[0],got:!!a.c[k],ok:p>=d[0],rw:`${COIN}${sp(d[1])}`,ic:d[2],take:async()=>{ if(await Q.claim(m,'ach',k,d[1])){ const s=Q.aState(m); s.c[k]=1; store.set('a171'+m,s); return true; } return false; }}); }); }catch(e){} }
+  try{ const G=achGot(); A2.filter(a=>AG[g].includes(a[0])).forEach(a=>{ const v=achVal(a); const R=a[5]||{}; out.push({id:a[1],t:t('a2_'+a[1]),d:t('a2D_'+a[1]),p:Math.min(v,a[3]),n:a[3],got:!!G[a[1]],ok:v>=a[3],rw:R.coins?`${COIN}${sp(R.coins)}`:esc(rwText(R)),ic:a[2],take:async()=>!!(await achClaim(a))}); }); }catch(e){}
   return out; }
  function vAch(){ const g=Y.ag||'acc'; const L2=achItems(g); const ready=L2.filter(x=>x.ok&&!x.got), done=L2.filter(x=>x.got).length;
   const tabs=[['acc',L('Акаунт','Account')],['nd',L('Нарди','Nardy')],['kz',L('Козел','Kozel')],['tv',L('Таверна','Tavern')]].map(([k,n])=>{ const r=achItems(k).filter(x=>x.ok&&!x.got).length; return `<button class="yrgt ${k===g?'on':''}" data-ya="ag" data-g="${k}">${n}${r?` <em class="ybadge">${r}</em>`:''}</button>`; }).join('');
@@ -21782,7 +21848,8 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   if(a==='frkz'){ const r=(Y.frRows||[]).find(x=>x.id===d.id); if(!r) return; Y.frKz=r; try{ window.kzLaunch('friend',2); }catch(_){ } setTimeout(()=>{ try{ const room=(typeof NET!=='undefined'&&NET&&NET.room)||(window.__kzRoom&&window.__kzRoom()); if(room&&frOnline(r.id)){ lobby.send({type:'broadcast',event:'invite',payload:{to:r.id,from:uid,name:profile.name||'',av:avPub(),kind:'kz',room}}); toast(L('Запрошення надіслано','Invite sent')); } else toast(L('Друг не в мережі — надішли йому посилання на стіл','Your friend is offline — send them the table link')); }catch(_){ } },1500); return; }
   if(a==='frlink'){ try{ frShareLink(); }catch(_){ } return; }
   if(a==='kzback'){ const rm=kzBack(); if(rm){ try{ window.kzJoin(rm); }catch(_){ } } return; }
-  if(a==='lvc'){ el.disabled=true; try{ await lvClaim(+d.m); }catch(_){ } render(); return; }
+  if(a==='lvc'){ el.disabled=true; await lvOpen(+d.m); render(); return; }
+  if(a==='lvall'){ el.disabled=true; const I=lv(), cl=lvClaimedSafe(); let sum=0; for(let m=2;m<=I.L;m++){ if(!cl.includes(m)) sum+=(await lvOpen(m,true))||0; } if(sum) toast(L('Із скринь: ','From the chests: ')+sp(sum)+' '+L('монет','coins')); render(); return; }
   if(a==='rg'){ Y.rg=d.g; render(); return; }
   if(a==='go'){ Y.tab=d.t; if(d.s){ Y.shop=d.s; } if(d.t==='rating') Y.lbs={}; if(d.t==='friends'){ Y.frRows=null; Y.frFound=null; } app.scrollTop=0; render(); return; }
   if(a==='kzn'){ Y.kzN=+d.n; store.set('kz_n',Y.kzN); render(); return; }

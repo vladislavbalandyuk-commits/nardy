@@ -206,7 +206,29 @@ const CASE_R: any = { 'ck:dnister': 'r', 'dice:vfount': 'c', 'dice:rainyc': 'r',
 // 0.48: 30 achievements with rewards. The server checks each one against the profile before paying; the two it cannot see
 // (a phrase in an online game, watching a replay) are flags the site sets and pay only coins.
 const ACH_X = ['board:inei', 'board:triumph', 'board:yard', 'ck:veteran', 'ck:champ', 'dice:laurel', 'dice:scholar', 'ph:vo:gong', 'ph:vo:harp', 'ph:vo:bell'];
+const LV_SKIN: any = { 5: 'board:oak', 10: 'kzd:gunia', 15: 'dice:onyx', 20: 'kzt:rlomber', 25: 'ck:lapis', 30: 'kzd:casino', 35: 'board:cobalt', 40: 'kzt:rleather', 45: 'dice:ruby', 50: 'kzd:french' };
 const ownN = (A: any, pre: string) => (A.owned || []).filter((x: string) => String(x).startsWith(pre)).length;
+const yFr = (A: any) => (A.friends || []).length, yDays = (A: any) => (A.days || []).length, yOwn = (A: any) => (A.owned || []).length, yLv = (P: any, A: any) => lvOf(lvXp(P, A));
+const yRk = (P: any, A: any) => rankTier(Math.max(A.peak || 0, (P.rgames ?? 0) >= 10 ? (P.rating ?? 1000) : 0));
+// 1.2.0: the new achievement set (Account, Nardy, Kozel, Tavern); keys start with y_, rewards are coins or items of the new design
+const ACH_Y: any = {
+  y_fr1: [{ coins: 150 }, (P: any, A: any) => yFr(A) >= 1], y_fr5: [{ coins: 500 }, (P: any, A: any) => yFr(A) >= 5],
+  y_d7: [{ coins: 300 }, (P: any, A: any) => yDays(A) >= 7], y_d30: [{ item: 'kzt:rmarble' }, (P: any, A: any) => yDays(A) >= 30],
+  y_own5: [{ coins: 250 }, (P: any, A: any) => yOwn(A) >= 5], y_own20: [{ coins: 1000 }, (P: any, A: any) => yOwn(A) >= 20],
+  y_dk3: [{ item: 'kzt:rrustic' }, (P: any, A: any) => ownN(A, 'kzd:') >= 3], y_tb3: [{ coins: 500 }, (P: any, A: any) => ownN(A, 'kzt:') >= 3],
+  y_lv10: [{ coins: 500 }, (P: any, A: any) => yLv(P, A) >= 10], y_lv25: [{ item: 'kzd:yteal' }, (P: any, A: any) => yLv(P, A) >= 25], y_lv40: [{ coins: 2000 }, (P: any, A: any) => yLv(P, A) >= 40],
+  y_all3: [{ coins: 400 }, (P: any, A: any) => (A.c?.games | 0) >= 1 && (A.kzR?.g | 0) >= 1 && (A.tvR?.g | 0) >= 1],
+  y_n1: [{ coins: 100 }, (P: any, A: any) => (A.c?.won | 0) >= 1], y_n10: [{ coins: 300 }, (P: any, A: any) => (A.c?.won | 0) >= 10],
+  y_n50: [{ item: 'dice:emerald' }, (P: any, A: any) => (A.c?.won | 0) >= 50], y_n150: [{ item: 'board:rosewood' }, (P: any, A: any) => (A.c?.won | 0) >= 150],
+  y_g25: [{ coins: 200 }, (P: any, A: any) => (A.c?.games | 0) >= 25], y_g100: [{ coins: 600 }, (P: any, A: any) => (A.c?.games | 0) >= 100], y_g300: [{ item: 'ck:jade' }, (P: any, A: any) => (A.c?.games | 0) >= 300],
+  y_m1: [{ coins: 150 }, (P: any, A: any) => (A.c?.mars | 0) >= 1], y_m10: [{ item: 'dice:sapphire' }, (P: any, A: any) => (A.c?.mars | 0) >= 10],
+  y_s3: [{ coins: 250 }, (P: any, A: any) => (A.c?.bestStreak | 0) >= 3], y_s7: [{ coins: 1000 }, (P: any, A: any) => (A.c?.bestStreak | 0) >= 7],
+  y_cb: [{ coins: 300 }, (P: any, A: any) => (A.c?.comeback | 0) >= 1], y_r2: [{ coins: 300 }, (P: any, A: any) => yRk(P, A) >= 1], y_r4: [{ item: 'board:sultan' }, (P: any, A: any) => yRk(P, A) >= 3],
+  y_k10: [{ coins: 300 }, (P: any, A: any) => (A.kzR?.g | 0) >= 10], y_kw10: [{ item: 'kzd:classic' }, (P: any, A: any) => (A.kzR?.w | 0) >= 10],
+  y_ks3: [{ coins: 400 }, (P: any, A: any) => (A.kzR?.bs | 0) >= 3], y_k700: [{ item: 'kzt:rwine' }, (P: any, A: any) => (A.kzR?.pk | 0) >= 700],
+  y_t10: [{ coins: 300 }, (P: any, A: any) => (A.tvR?.g | 0) >= 10], y_tw1: [{ coins: 200 }, (P: any, A: any) => (A.tvR?.w | 0) >= 1],
+  y_t3x10: [{ coins: 600 }, (P: any, A: any) => (A.tvR?.t3 | 0) >= 10], y_tw10: [{ coins: 1500 }, (P: any, A: any) => (A.tvR?.w | 0) >= 10],
+};
 const ACH2: any = {
   first: [{ coins: 50 }, (P: any, A: any) => (A.c?.won | 0) >= 1], ten: [{ coins: 150 }, (P: any, A: any) => (A.c?.won | 0) >= 10],
   wins50: [{ item: 'dice:laurel' }, (P: any, A: any) => (A.c?.won | 0) >= 50], wins100: [{ item: 'board:triumph' }, (P: any, A: any) => (A.c?.won | 0) >= 100],
@@ -229,6 +251,7 @@ const ACH2: any = {
   lv5: [{ coins: 300 }, (P: any, A: any) => lvOf(lvXp(P, A)) >= 5], lv10: [{ coins: 700 }, (P: any, A: any) => lvOf(lvXp(P, A)) >= 10], lv20: [{ coins: 1500 }, (P: any, A: any) => lvOf(lvXp(P, A)) >= 20],
   week7: [{ item: 'board:inei' }, (P: any, A: any) => (A.dmax | 0) >= 7],
   wins250: [{ item: 'med:laurel' }, (P: any, A: any) => (A.c?.won | 0) >= 250], games500: [{ coins: 1000 }, (P: any, A: any) => (A.c?.games | 0) >= 500], mars20: [{ item: 'med:bolt' }, (P: any, A: any) => (A.c?.mars | 0) >= 20], streak10: [{ coins: 1000 }, (P: any, A: any) => (A.c?.bestStreak | 0) >= 10], comeback5: [{ coins: 400 }, (P: any, A: any) => (A.c?.comeback | 0) >= 5], giant10: [{ coins: 500 }, (P: any, A: any) => (A.c?.giant | 0) >= 10], tour5: [{ coins: 500 }, (P: any, A: any) => (A.tp || []).length >= 5], friend5: [{ coins: 200 }, (P: any, A: any) => (A.friends || []).length >= 5], days30: [{ coins: 500 }, (P: any, A: any) => (A.days || []).length >= 30], case10: [{ coins: 300 }, (P: any, A: any) => (A.cases | 0) >= 10], col50: [{ coins: 600 }, (P: any, A: any) => (A.owned || []).length >= 50], zodiac12: [{ item: 'med:star' }, (P: any, A: any) => (A.owned || []).filter((x: string) => /^av:ze\d+$/.test(x)).length >= 12] };
+Object.assign(ACH2, ACH_Y);
 const CASES: any = {
   road: { price: 400, items: ['ck:dnister', 'dice:vfount', 'dice:rainyc', 'frm:carpfog', 'board:fortress', 'ck:metro', 'dice:anchor', 'frm:podil', 'board:auction'] },   // 0.134: «The road» — one item for every chapter of part II
   fair: { price: 500, items: ['board:spruce', 'board:gingerb', 'board:carpnight', 'ck:mandarin', 'ck:icefl', 'ck:cane', 'dice:giftbox', 'dice:cranb', 'av:koliad', 'av:snowmn', 'av:mykolai', 'frm:garland', 'med:xstar', 'fx:tree', 'ph:vo:sleigh', 'ph:vo:crunch', 'ph:vo:shchedryk', 'atm:snow'] },   // 0.108: «Winter fair»
@@ -881,8 +904,11 @@ const handle = async (req: Request): Promise<Response> => {
     // 0.57: level rewards every 5 levels (coins = level × 20), and the title under the nickname (any claimed achievement)
     if (action === 'lvl') { const { data: p } = await db.from('profiles').select('ach,played,won').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
       const A = { ...(p.ach || {}) }; const L = lvOf(lvXp(p, A)); const m = Math.round(Number(args?.m)); A.lv = Array.isArray(A.lv) ? A.lv : [];
-      if (!(m >= 5 && m <= 50 && m % 5 === 0) || m > L || A.lv.includes(m)) return json({ error: 'not_ready', lv: L, got: A.lv }, 400);
-      A.lv.push(m); const big = m === 25 || m === 50 ? 2 : 1; const got = (500 + Math.floor(Math.random() * 501)) * big; A.coins = (A.coins ?? COIN_START) + got; await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, got, coins: A.coins, lv: L, claimed: A.lv }); }
+      if (!(m >= 2 && m <= 50) || m > L || A.lv.includes(m)) return json({ error: 'not_ready', lv: L, got: A.lv }, 400);
+      A.lv.push(m); A.owned = Array.isArray(A.owned) ? A.owned : []; let got = 0, item: any = null, tier = 0;
+      if (m % 5 === 0) { const big = m === 25 || m === 50 ? 2 : 1; got = (500 + Math.floor(Math.random() * 501)) * big; tier = 3; const sk = LV_SKIN[m]; if (sk) { if (A.owned.includes(sk)) got += 300; else { A.owned = [...A.owned, sk]; item = sk; } } }
+      else { const x = Math.random(); if (x < 0.55) { got = 100 + Math.floor(Math.random() * 201); tier = 1; } else if (x < 0.85) { got = 200 + Math.floor(Math.random() * 301); tier = 2; } else { got = 400 + Math.floor(Math.random() * 601); tier = 3; } }
+      A.coins = (A.coins ?? COIN_START) + got; await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, got, item, tier, coins: A.coins, lv: L, claimed: A.lv, owned: A.owned }); }
     // 0.70: reports (kept for the admin, the last 400) and the block list (kept on the profile)
     if (action === 'report') { const to = String(args?.id || ''); if (!/^[0-9a-f-]{36}$/.test(to) || to === user.id) return json({ error: 'bad_args' }, 400);
       const why = ['cheat', 'abuse', 'nick', 'afk', 'other'].includes(args?.why) ? args.why : 'other'; const note = String(args?.note || '').slice(0, 300); const gid = String(args?.gid || '').slice(0, 40);
