@@ -8814,6 +8814,17 @@ body.yar #kzPg .kzlab.kzturn.me{background:#E2412C!important;color:#fff!importan
 #yaApp .ylv .ylvc.got{color:#36B5A0}
 #yaApp .ylv.now .ylvc{color:#5a534c}
 #yaApp .ylv .ylvb{margin-top:auto;align-self:flex-start}
+@media (max-width:600px){
+ body.yar #kzPg .kzroom .tbl{width:calc(100% - 104px)!important;margin-left:auto!important;margin-right:auto!important}
+ body.yar #kzPg .kzroom .seat{width:96px;margin-left:-48px}
+ body.yar #kzPg .kzroom .seat b{max-width:96px;font-size:13px}
+ body.yar #kzPg .kzroom .seat small{font-size:11px}
+ body.yar #kzPg .kzroom .seat .kzav{--s:52px}
+}
+body.yar #kzPg.port .kzsc{flex-wrap:nowrap;gap:4px;min-width:0;overflow:hidden}
+body.yar #kzPg.port .kzsc .s{padding:3px 8px 3px 3px;height:32px;font-size:13px;white-space:nowrap;min-width:0}
+body.yar #kzPg.port .kzsc .s .kzav{--s:20px}
+body.yar #kzPg.port .kzsc .s span{white-space:nowrap}
 /*YACEND*/
 </style>
 </head>
@@ -12235,7 +12246,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.1.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.1.2';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -20407,7 +20418,7 @@ function seatPos(p){ // index relative to me → place
  const n=K.n, L=LAY; const pl=n===2?['me','top']:n===3?['me','tl','tr']:['me','left','top','right']; return L.seats[pl[p]]; }
 function layout(){ const W=innerWidth, H=innerHeight, port=H>W*1.05;
  if(port){ const sw=720, sh=Math.round(Math.max(1180,Math.min(1600,sw*H/W))), sc=Math.min(W/sw,H/sh); const fb=sh-540, cy=Math.round((290+fb)/2);
-  LAY={port,sw,sh,sc,felt:[24,290,672,fb-290],center:[380,cy+30],discY:cy-170,deck:[150,cy-40],seats:{me:[360,sh-90],top:[360,250],left:[150,330],right:[570,330],tl:[180,270],tr:[540,270]},hand:[360,sh-422,132],hint:[360,sh-505],acts:[360,sh-188],meBox:[24,sh-86],pile:[696,sh-86]}; }
+  const n4=K&&K.n===4; LAY={port,sw,sh,sc,felt:[24,n4?350:300,672,fb-(n4?350:300)],center:[360,cy+40],discY:cy-170,deck:[150,cy-30],seats:{me:[360,sh-90],top:[360,n4?205:250],left:[140,n4?318:330],right:[580,n4?318:330],tl:[180,265],tr:[540,265]},hand:[360,sh-422,132],hint:[360,sh-505],acts:[360,sh-188],meBox:[24,sh-86],pile:[696,sh-86]}; }
  else { const sh=720, sw=Math.round(Math.max(1180,Math.min(1560,sh*W/H))), sc=Math.min(W/sw,H/sh), cx=sw/2;
   LAY={port,sw,sh,sc,felt:[150,96,sw-300,470],center:[cx+40,330],deck:[cx-320,300],seats:{me:[cx,700],top:[cx,70],left:[100,300],right:[sw-100,300],tl:[100,300],tr:[sw-100,300]},hand:[cx,538,112],hint:[cx,468],acts:[sw-28,650],meBox:[24,630],pile:[sw-28,520]}; }
  return LAY; }
@@ -20420,7 +20431,7 @@ function paint(){ try{ if(NET&&NET.role==='host') hostSnap(false); }catch(e){} c
  const tb=el('kztop'); const bk=sH('button','kzib','‹'); bk.type='button'; bk.title=T('back'); bk.onclick=()=>{ if((K.phase==='setup'||K.phase==='room'||K.phase==='search')||K.phase==='mend'||confirm(T('confirmExit'))) closeKozel(); };
  const hp=sH('button','kzib','?'); hp.type='button'; hp.onclick=rulesBox; tb.append(bk,hp); try{ if(window.sndBtn) tb.append(sndBtn('kzib')); }catch(e){} 
  if(!(K.phase==='setup'||K.phase==='room'||K.phase==='search')){ const pill=el('kzpill'); pill.append(sH('b',null,T('round',{n:K.round}))); if(K.lastTrump) pill.append(sH('small',null,T('trumpCh',{s:sName(K.trump)}))); else pill.append(sH('small',null,T('trump')+' '+sName(K.trump))); tb.appendChild(pill);
-  const sc=el('kzsc'); for(let s=0;s<nSides();s++){ const b=el('s'+(side(0)===s?' me':'')); const ps=sideOf(s); ps.forEach(p=>b.appendChild(avEl(p,24))); b.append(sH('span',null,(K.team?(s===side(0)?T('sideUs'):T('sideThem')):pName(ps[0]))+' · '+K.pen[s])); sc.appendChild(b); } sc.appendChild(el('s to',T('to'))); tb.appendChild(sc); }
+  const sc=el('kzsc'); for(let s=0;s<nSides();s++){ const b=el('s'+(side(0)===s?' me':'')); const ps=sideOf(s); ps.forEach(p=>b.appendChild(avEl(p,24))); b.append(sH('span',null,(L.port&&!K.team?'':(K.team?(s===side(0)?T('sideUs'):T('sideThem')):pName(ps[0]))+' · ')+K.pen[s])); sc.appendChild(b); } sc.appendChild(el('s to',T('to'))); tb.appendChild(sc); }
  st.appendChild(tb);
  if(K.phase==='setup'){ paintSetup(st); return; }
  if(K.phase==='room'||K.phase==='search'){ try{ fe.remove(); }catch(e){} paintRoom(st); return; }
@@ -20688,7 +20699,10 @@ window.kzJoin=function(room){ if(!/^[a-z0-9]{6,16}$/.test(String(room||''))) ret
  if(typeof sb==='undefined'||!sb){ setTimeout(()=>window.kzJoin(room),800); return; }
  try{ window.openKozel(); }catch(e){ return; } netClose(false);
  NET={role:'guest',room,me:myNetId(),seat:null,lobby:null,timers:[]}; try{ sessionStorage.setItem('kzLastRoom',JSON.stringify({room,t:Date.now()})); localStorage.setItem('nardy_kzLastRoom',JSON.stringify({room,t:Date.now()})); }catch(_){} K.phase='room'; K.remote=true;
- NET.ch=netOpen(room,guestMsg); NET.onReady=()=>{ const hi=()=>netSend({t:'hello',name:myName(),av:myAv()}); hi(); NET.hello=setInterval(()=>{ if(!NET||NET.seat!=null&&NET.lobby) { clearInterval(NET&&NET.hello); return; } hi(); },1500); };
+ NET.ch=netOpen(room,guestMsg);
+  const jfail=()=>{ if(!NET||NET.role!=='guest'||NET.ready) return; netClose(false); const box=sH('div'); box.append(sH('p',null,NT('Не вдалося підключитися до столу. Перевір інтернет або відкрий посилання у звичайному браузері.','Couldn’t connect to the table. Check your connection or open the link in a regular browser.'))); const again=sH('button','kzbtn go',NT('Спробувати ще','Try again')); again.type='button'; again.onclick=()=>{ try{ window.closeKozel(); }catch(_){ } setTimeout(()=>window.kzJoin(room),300); }; box.append(again); modal(NT('Немає з’єднання','No connection'),box); };
+  NET.timers.push(setTimeout(()=>{ if(!NET||NET.role!=='guest'||NET.ready) return; try{ sb.removeChannel(NET.ch); }catch(_){ } NET.ch=netOpen(room,guestMsg); NET.timers.push(setTimeout(jfail,10000)); },8000));
+  NET.onReady=()=>{ const hi=()=>netSend({t:'hello',name:myName(),av:myAv()}); hi(); NET.hello=setInterval(()=>{ if(!NET||NET.seat!=null&&NET.lobby) { clearInterval(NET&&NET.hello); return; } hi(); },1500); };
  NET.wait=setTimeout(()=>{ if(NET&&NET.role==='guest'&&!NET.lobby){ netGone(); } },20000); paint(); };
 function guestMsg(p){ if(!NET||NET.role!=='guest') return; if(p.to&&p.to!==NET.me) return;
  if(p.t==='seat'){ const ch=NET.seat!==p.seat; NET.seat=p.seat; NET.host=p.from; clearTimeout(NET.wait); if(ch&&K&&(K.phase==='room'||K.phase==='search')) paint(); return; }
