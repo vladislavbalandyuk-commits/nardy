@@ -47,7 +47,8 @@ ${Object.keys(pt).length ? "window.__ptLoad=function(){ if(window.__ptAsked) ret
 boot();
 `);
   // 0.49: avatars after the page itself — on a slow network the page gets the whole bandwidth first
-  s=s.replace(/<\/body>(?![\s\S]*<\/body>)/,'<script async src="av.js?v='+h+'"></script></body>');
+  // 1.3: …and only after the app code itself has arrived (the inline loader runs after app.js), so on a slow network app.js is not sharing the line with avatars
+  s=s.replace(/<\/body>(?![\s\S]*<\/body>)/,'<script>(function(){var s=document.createElement("script");s.async=true;s.src="av.js?v='+h+'";document.body.appendChild(s);})();</script></body>');
   let items='', pagesCss='';
   s=s.replace(/<style>([\s\S]*?)<\/style>/g,(m,c)=>{ const min=new CleanCSS({level:1}).minify(c).styles; const [core0,it]=splitCss(min); items+=it; const [core,pg]=splitPages(core0); pagesCss+=pg; return '<style>'+core+'</style>'; });
   { const hp2=md5(pagesCss); fs.writeFileSync(path.join(outDir,'pages.css'),pagesCss); s=s.replace(/<\/body>(?![\s\S]*<\/body>)/,'<link rel="stylesheet" href="pages.css?v='+hp2+'" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="pages.css?v='+hp2+'"></noscript></body>'); console.log('pages.css',pagesCss.length); }
@@ -62,7 +63,9 @@ boot();
   // (a plain blocking <script src>), so the order of execution does not change.
   { const ver=(src && fs.readFileSync(src,'utf8').match(/const APP_VERSION='([^']+)'/)||[])[1]||'';
     let big=null, re2=/<script>([\s\S]*?)<\/script>/g, m2; while((m2=re2.exec(s))) if(!big || m2[1].length>big[1].length) big=m2;
-    if(big && big[1].length>100000){ const js=big[1], hj=md5(js); fs.writeFileSync(path.join(outDir,'app.js'),js); s=s.slice(0,big.index)+'<script src="app.js?v='+hj+'"></script>'+s.slice(big.index+big[0].length); console.log('app.js',js.length); }
+    if(big && big[1].length>100000){ const js=big[1], hj=md5(js); fs.writeFileSync(path.join(outDir,'app.js'),js); s=s.slice(0,big.index)+'<script src="app.js?v='+hj+'"></script>'+s.slice(big.index+big[0].length); console.log('app.js',js.length);
+      // 1.3: the browser starts downloading app.js while it is still reading the page (the tag itself is at the end of the page)
+      s=s.replace(/<meta charset="?utf-8"?>/i, m=>m+'<link rel="preload" href="app.js?v='+hj+'" as="script">'); }
     let bs=null, re3=/<style>([\s\S]*?)<\/style>/g, m3; while((m3=re3.exec(s))) if(!bs || m3[1].length>bs[1].length) bs=m3;
     if(bs && bs[1].length>50000){ const css=bs[1], hc=md5(css); fs.writeFileSync(path.join(outDir,'app.css'),css); s=s.slice(0,bs.index)+'<link rel="stylesheet" href="app.css?v='+hc+'">'+s.slice(bs.index+bs[0].length); console.log('app.css',css.length); }
     if(ver) s=s.replace(/<meta charset="?utf-8"?>/i, m=>m+'<meta name="nardy-version" content="'+ver+'">'); }

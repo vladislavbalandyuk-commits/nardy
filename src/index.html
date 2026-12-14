@@ -9119,9 +9119,13 @@ body.yar #kzPg.port .kzsc .s span{white-space:nowrap}
 // ---- 1.3: DOM writes that change nothing are skipped. Many timers write the same text, class or attribute again and again
 // (often into parts of the page that are hidden); each such write still wakes the observers and makes the browser restyle.
 (function(){ try{
+  const ICX=/\p{Extended_Pictographic}\uFE0F?|\uFE0F/gu, nrmT=x=>String(x).replace(ICX,'').replace(/\s+/g,' ').trim();
   const tc=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');
   if(tc && tc.set) Object.defineProperty(Node.prototype,'textContent',{ configurable:true, enumerable:tc.enumerable, get:tc.get,
-    set(v){ if(this.nodeType===1){ const s=v==null?'':String(v), f=this.firstChild; if(s===''){ if(!f) return; } else if(f && f===this.lastChild && f.nodeType===3 && f.data===s) return; } tc.set.call(this,v); } });
+    set(v){ if(this.nodeType===1){ const s=v==null?'':String(v), f=this.firstChild; if(s===''){ if(!f) return; } else if(f && f===this.lastChild && f.nodeType===3 && f.data===s) return;
+      // the same text written again after its emoji or coin became an icon (iconify / coinify): the page already shows it
+      else if(f && this.__tcv===s){ let ok=true; for(let c=f;c;c=c.nextSibling) if(c.nodeType===1 && !(c.classList.contains('eic') || c.classList.contains('coin'))){ ok=false; break; } if(ok && nrmT(tc.get.call(this))===nrmT(s)) return; } }
+      tc.set.call(this,v); if(this.nodeType===1) this.__tcv=v==null?'':String(v); } });
   const sa=Element.prototype.setAttribute;
   Element.prototype.setAttribute=function(n,v){ if(this.getAttribute(n)===String(v)) return; return sa.call(this,n,v); };
   const cn=Object.getOwnPropertyDescriptor(Element.prototype,'className');
@@ -18159,7 +18163,7 @@ function hsPaint(el){ try{
 let _hsOn=null;
 function hsSync(){ try{ const pg=$('h1Pg'); const srch=typeof searching!=='undefined' && searching; const on=!!(pg && typeof gs!=='undefined' && !gs && (srch || document.body.classList.contains('home')) && !hsOther() && !(typeof guide!=='undefined' && guide));
   if(srch){ const mm=document.querySelector('.mm119'); if(!mm || !mm.classList.contains('on')){ try{ mmShow(true); }catch(e){} } }
-  if(on){ const el=hsBuild(); hsPaint(el); } document.body.classList.toggle('hsOn', on); document.body.classList.toggle('hsOff', !on);
+  if(on){ const el=hsBuild(); if(!document.body.classList.contains('yaon')) hsPaint(el); } document.body.classList.toggle('hsOn', on);   // 1.3: under the new interface the old home is hidden — no repaint every 300 ms document.body.classList.toggle('hsOff', !on);
   if(on!==_hsOn){ _hsOn=on; document.body.classList.toggle('hs', on || (!!$('hsHome') && hsOther() && !gs)); }
   else if(!on){ document.body.classList.toggle('hs', !!$('hsHome') && hsOther() && !(typeof gs!=='undefined' && gs)); }
   hsBackFix(); }catch(e){} }
@@ -21974,6 +21978,8 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  function gameOn(){ const b=document.body; try{ if(searching) return true; }catch(e){} return b.classList.contains('ingame')||!!$y('kzPg')||!!$y('tavPg'); }
  function yaOpen(tab){ Y.tab=tab; Y.over=gameOn(); last=null; tick(); render(); }
  window.__yaOpen=yaOpen;
+ // 1.3: the old home under the new interface is hidden: it is not redrawn until the new interface is off
+ { const r7=renderHomeV7; renderHomeV7=function(){ if(document.body.classList.contains('yaon')) return; return r7.apply(this,arguments); }; }
  setInterval(tick,300); try{ tick(); }catch(e){}
  try{ let qd=0; new MutationObserver(()=>{ if(qd) return; qd=1; requestAnimationFrame(()=>{ qd=0; tick(); }); }).observe(document.body,{childList:true,attributes:true,attributeFilter:['class']}); }catch(e){}
  // ---- actions ----
