@@ -35,7 +35,7 @@ async function scene(page) { return page.evaluate(() => ({ anims: document.getAn
       const page = await ctx.newPage(); const cdp = await ctx.newCDPSession(page); await cdp.send('Performance.enable');
       if (opts.throttle) await cdp.send('Emulation.setCPUThrottlingRate', { rate: opts.throttle });
       if (opts.net) { await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6 * 1024 * 1024 / 8, uploadThroughput: 750 * 1024 / 8 }); }
-      let bytes = 0, reqs = 0; await cdp.send('Network.enable'); cdp.on('Network.loadingFinished', (e) => { bytes += e.encodedDataLength; reqs++; });
+      let bytes = 0, reqs = 0; const wf = {}; await cdp.send('Network.enable'); cdp.on('Network.requestWillBeSent', (e) => { wf[e.requestId] = { u: e.request.url.replace(/^https?:\/\/[^/]+\//, '').slice(0, 60), t0: e.timestamp }; }); cdp.on('Network.loadingFinished', (e) => { const w = wf[e.requestId]; if (w) { w.kb = Math.round(e.encodedDataLength / 1024); w.t1 = e.timestamp; } }); cdp.on('Network.loadingFinished', (e) => { bytes += e.encodedDataLength; reqs++; });
       const cov = i === 0 && key === 'load'; if (cov) { await page.coverage.startJSCoverage({ resetOnNavigation: false }); await page.coverage.startCSSCoverage({ resetOnNavigation: false }); }
       const errs = []; page.on('pageerror', (e) => errs.push(e.message.slice(0, 160)));
       const t0 = Date.now(); await page.goto(url, { waitUntil: 'load', timeout: 90000 }); const loadWall = Date.now() - t0;
@@ -45,6 +45,8 @@ async function scene(page) { return page.evaluate(() => ({ anims: document.getAn
           ver: (document.querySelector('meta[name=nardy-version]') || {}).content || (typeof APP_VERSION !== 'undefined' ? APP_VERSION : '') }; });
       const row = { ...nav, loadWall, kb: Math.round(bytes / 1024), reqs, errs: errs.slice(0, 3) };
       if (i === 0) {
+        if (key !== 'slow4g') for (const tab of ['home', 'events', 'shop', 'kozel', 'rating', 'profile']) { try { await page.evaluate((t) => window.__yaOpen(t), tab); await page.waitForTimeout(900); await page.screenshot({ path: name + '_' + (key === 'load' ? 'd' : 'm') + '_' + tab + '.png' }); } catch (e) {} }
+        if (key !== 'slow4g') { await page.evaluate(() => window.__yaOpen('home')); await page.waitForTimeout(800); }
         row.homeIdle = await idle(page, cdp, 8000); row.homeScene = await scene(page); row.homeDiag = await diag(page);
         const tShop = await page.evaluate(async () => { const t = performance.now(); try { window.__yaOpen('shop'); } catch (e) { return -1; } await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); return Math.round(performance.now() - t); });
         await page.waitForTimeout(1500); row.shopOpenMs = tShop; row.shopIdle = await idle(page, cdp, 5000); row.shopScene = await scene(page); row.shopDiag = await diag(page);
@@ -54,6 +56,7 @@ async function scene(page) { return page.evaluate(() => ({ anims: document.getAn
       }
       if (cov) { const js = await page.coverage.stopJSCoverage(), css = await page.coverage.stopCSSCoverage(); const f = (L) => L.map((e) => ({ ...e, text: e.text || e.source })).filter((e) => e.text && e.text.length > 20000).map((e) => { let used = 0; const R = e.functions ? e.functions.flatMap((fn) => fn.ranges.filter((r) => r.count > 0)) : e.ranges; if (e.functions) { /* top-level ranges overlap, count by bitmap */ const m = new Uint8Array(e.text.length); for (const fn of e.functions) for (const r of fn.ranges) for (let k = r.startOffset; k < r.endOffset; k++) m[k] = r.count > 0 ? 1 : 0; used = m.reduce((a, x) => a + x, 0); } else used = R.reduce((a, r) => a + r.end - r.start, 0); return { file: e.url.split('/').pop().slice(0, 40), kb: Math.round(e.text.length / 1024), usedPct: Math.round(used * 100 / e.text.length) }; });
         out.coverage = { js: f(js), css: f(css) }; }
+      if (i === 0 && key === 'slow4g') { const L = Object.values(wf).filter((w) => w.t1); const t0 = Math.min(...L.map((w) => w.t0)); row.waterfall = L.sort((a, b) => a.t0 - b.t0).slice(0, 40).map((w) => w.u + ' ' + w.kb + 'KB ' + Math.round((w.t0 - t0) * 1000) + '→' + Math.round((w.t1 - t0) * 1000)); }
       out[key].push(row); await b.close();
     }
   }

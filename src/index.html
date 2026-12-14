@@ -9034,6 +9034,18 @@ body.yar #kzPg.port .kzsc .s span{white-space:nowrap}
 
 <script>
 
+// ---- 1.3: DOM writes that change nothing are skipped. Many timers write the same text, class or attribute again and again
+// (often into parts of the page that are hidden); each such write still wakes the observers and makes the browser restyle.
+(function(){ try{
+  const tc=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');
+  if(tc && tc.set) Object.defineProperty(Node.prototype,'textContent',{ configurable:true, enumerable:tc.enumerable, get:tc.get,
+    set(v){ if(this.nodeType===1){ const s=v==null?'':String(v), f=this.firstChild; if(s===''){ if(!f) return; } else if(f && f===this.lastChild && f.nodeType===3 && f.data===s) return; } tc.set.call(this,v); } });
+  const sa=Element.prototype.setAttribute;
+  Element.prototype.setAttribute=function(n,v){ if(this.getAttribute(n)===String(v)) return; return sa.call(this,n,v); };
+  const cn=Object.getOwnPropertyDescriptor(Element.prototype,'className');
+  if(cn && cn.set) Object.defineProperty(Element.prototype,'className',{ configurable:true, enumerable:cn.enumerable, get:cn.get, set(v){ if(cn.get.call(this)===String(v)) return; cn.set.call(this,v); } });
+  for(const k of ['title','hidden']){ const d=Object.getOwnPropertyDescriptor(HTMLElement.prototype,k); if(d && d.set) Object.defineProperty(HTMLElement.prototype,k,{ configurable:true, enumerable:d.enumerable, get:d.get, set(v){ if(d.get.call(this)===(k==='hidden'?!!v:String(v))) return; d.set.call(this,v); } }); }
+}catch(e){} })();
 // ---- 0.118: one clock for the whole app. Every repeating timer of 200 ms or more joins one scheduler that wakes 4 times a
 // second (once a second when the tab is hidden) and runs the timers that are due — instead of ~46 separate timers waking the
 // phone ~50 times a second. Shorter timers (animations) keep their own. clearInterval works for both.
