@@ -2,6 +2,16 @@
 // load timings, bytes, background work while idle (style/layout/script per second), running animations, DOM size,
 // and how much of each JS/CSS file the first screen actually uses.   usage: node perf.js <name> <url> [runs]
 const pw = require('playwright');
+// made-up fair data for the 1.3 «Події» screenshots (only the local branch build has __fairMock)
+const FAIRMOCK = { day: '2026-12-27', w: '2026-12-21', weekend: 1, coins: 4200, sh: 140, owned: ['board:koza', 'ck:koza', 'frm:vertep', 'fx:koza', 'av:kozam', 'ph:vo:shchedryi', 'board:vysh'],
+  packs: [{ b: 'koza', items: ['board:koza', 'ck:koza', 'dice:koza', 'kzd:koza', 'kzt:koza', 'frm:vertep', 'fx:koza', 'ph:vo:shchedryi', 'av:kozam'], price: 960, full: 3760, sum: 4700, miss: 3, frame: 'frm:pkkoza', claimed: false }, { b: 'vysh', items: ['board:vysh', 'ck:vstitch', 'dice:vysh', 'kzd:vysh', 'kzt:vysh', 'ph:chPkVysh'], price: 2000, full: 3080, sum: 3850, miss: 5, frame: 'frm:pkvysh', claimed: false }, { b: 'train', items: ['board:train', 'ck:train', 'dice:train', 'kzd:train', 'kzt:train', 'ph:chPkTea'], price: 3040, full: 3040, sum: 3800, miss: 6, frame: 'frm:pktrain', claimed: false }, { b: 'mozaika', items: ['board:mozaika', 'ck:mozaika', 'dice:mozaika', 'kzd:mozaika', 'kzt:mozaika', 'av:mzsun'], price: 3680, full: 3680, sum: 4600, miss: 6, frame: 'frm:pkmozaika', claimed: false }],
+  tasks: [{ k: 'n_win2', n: 2, r: 100, s: 1, p: 2, got: false }, { k: 'k_trump3', n: 3, r: 120, s: 2, p: 1, got: false }, { k: 't_top4', n: 1, r: 100, s: 1, p: 1, got: true }],
+  sw: 0, dayChest: 0, chain: 2, weekChest: 0, seals: 7,
+  steps: [[2, 'c150'], [4, 'chest'], [6, 'c250'], [8, 'phrase'], [10, 'chest2'], [12, 'c500'], [14, 'frame'], [16, 'skin']].map(([at, t], i) => ({ at, t, got: i < 2 })), gameSeals: 2, gameN: 7,
+  contract: { c: 'honest', cp: { g: 9, nw: 3, kw: 1, tw: 2 }, cr: 0, done: 0, got: 0, list: { easy: { r: 400, s: 2 }, honest: { r: 900, s: 4 }, risky: { r: 1800, s: 6, item: 1 } } },
+  friend: { n: 3, got: 0 }, dice: { v: 5, got: { deal: 1 } },
+  kol: { on: 1, from: '2026-12-24', i: 3, open: [0, 2], cu: 2, p: { d: '2026-12-27', n_win: 1 }, list: [{ ev: 'k_game', n: 1, r: { coins: 150 } }, { ev: 'n_game', n: 2, r: { coins: 150 } }, { ev: 't_game', n: 1, r: { coins: 150 } }, { ev: 'n_win', n: 1, r: { coins: 200 } }, { ev: 'k_win', n: 1, r: { coins: 200 } }, { ev: 'any', n: 3, r: { chest: 1 } }, { ev: 'kb_game', n: 1, r: { coins: 250 } }, { ev: 'any', n: 2, r: { coins: 1000, chest: 2 }, big: 1 }, { ev: 'n_human', n: 1, r: { coins: 300 } }, { ev: 't_top4', n: 1, r: { coins: 250 } }, { ev: 'k_t30', n: 1, r: { coins: 250 } }, { ev: 'n_game', n: 3, r: { chest: 1 } }, { ev: 'kb_win', n: 1, r: { coins: 300 } }, { ev: 'any', n: 3, r: { coins: 400 } }, { ev: 'any', n: 1, r: { coins: 1500, chest: 2 }, big: 1 }], all: 'av:koza', gotAll: 0 },
+  koza: { w: 1, got: 0, item: 'kzd:kozab', on: 1 }, show: [], pk: [], packs: [] };
 const [name, url, runsArg] = process.argv.slice(2); const runs = +runsArg || 3;
 const med = (a) => { const b = [...a].sort((x, y) => x - y); return b[Math.floor(b.length / 2)]; };
 const r1 = (x) => Math.round(x * 10) / 10;
@@ -46,6 +56,7 @@ async function scene(page) { return page.evaluate(() => ({ anims: document.getAn
       const row = { ...nav, loadWall, kb: Math.round(bytes / 1024), reqs, errs: errs.slice(0, 3) };
       if (i === 0) {
         if (key !== 'slow4g') for (const tab of ['home', 'events', 'shop', 'kozel', 'rating', 'profile']) { try { await page.evaluate((t) => window.__yaOpen(t), tab); await page.waitForTimeout(900); await page.screenshot({ path: name + '_' + (key === 'load' ? 'd' : 'm') + '_' + tab + '.png' }); } catch (e) {} }
+        if (key !== 'slow4g') for (const sub of ['week', 'kol', 'shop', 'col']) { try { const ok = await page.evaluate(([m, sb]) => { if (!window.__fairMock) return false; if (sb === 'shop' || sb === 'col') window.__fairMock(m, 'week', sb); else window.__fairMock(m, sb); return true; }, [FAIRMOCK, sub]); if (ok) { await page.waitForTimeout(sub === 'shop' ? 1500 : 700); await page.screenshot({ path: name + '_' + (key === 'load' ? 'd' : 'm') + '_fair_' + sub + '.png', fullPage: true }); } } catch (e) {} }
         if (key !== 'slow4g') { await page.evaluate(() => window.__yaOpen('home')); await page.waitForTimeout(800); }
         row.homeIdle = await idle(page, cdp, 8000); row.homeScene = await scene(page); row.homeDiag = await diag(page);
         const tShop = await page.evaluate(async () => { const t = performance.now(); try { window.__yaOpen('shop'); } catch (e) { return -1; } await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); return Math.round(performance.now() - t); });

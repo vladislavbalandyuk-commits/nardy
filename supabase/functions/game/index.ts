@@ -267,7 +267,7 @@ const CASES: any = {
 const CASE_ODDS: any = { c: 55, r: 30, e: 12, l: 3 }, CASE_REFUND: any = { c: 60, r: 120, e: 300, l: 700 };
 // 1.3: the pack items join the shop tables; pack-only things and rewards get their rarity here
 for (const c in FP_R) SHOP_R[c] = { ...(SHOP_R[c] || {}), ...FP_R[c] };
-Object.assign(CASE_R, { 'fx:koza': 'e', 'ph:vo:shchedryi': 'r', 'av:kozam': 'e', 'av:koza': 'l', 'kzd:kozab': 'e', 'frm:pkkoza': 'e', 'frm:pkvysh': 'e', 'frm:pktrain': 'e', 'frm:pkmozaika': 'e' });
+Object.assign(CASE_R, { 'fx:koza': 'e', 'ph:vo:shchedryi': 'r', 'av:kozam': 'e', 'av:koza': 'l', 'kzd:kozab': 'e', 'frm:pkkoza': 'e', 'frm:pkvysh': 'e', 'frm:pktrain': 'e', 'frm:pkmozaika': 'e', 'ph:chPkVysh': 'c', 'ph:chPkTea': 'c', 'av:mzsun': 'e' });
 const rarOf = (id: string) => { if (CASE_R[id]) return CASE_R[id]; const [c, k] = id.split(':'); return SHOP_R[c]?.[k] || 'c'; };
 // campaign tables: only the one in this 3-day window is for sale
 const exclNow = (now = Date.now()) => 'ct' + (Math.floor((now + 2 * 3600e3) / 864e5 / 3) % 9 + 1);
@@ -979,7 +979,7 @@ const handle = async (req: Request): Promise<Response> => {
       if (op === 'end') { const T = A.kz; if (!T || T.st !== 'on') return json({ error: 'no_run' }, 400); const res = String(args?.res || 'goat'); let n = KZ_PAY[res] | 0; if (Date.now() - T.at < 120e3) n = 0;
         const td = A.kzDay && A.kzDay.d === day ? A.kzDay : { d: day, n: 0 }; n = Math.max(0, Math.min(n, KZ_CAP - td.n)); td.n += n; A.kzDay = td; A.coins = (A.coins ?? COIN_START) + n; A.kz = { ...T, st: 'done' };
         let rk: any = null; if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) { const np = Math.max(2, Math.min(4, Number(args?.n) | 0)); rk = kzRate(A.kzR, res, np, !!args?.clean && res === 'win', !!args?.fr); A.kzR = rk.R; }
-        if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) try { FAIR.kozel(A, res, args?.ev, !!args?.boss); } catch (_) { /* never block the game */ }
+        if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) try { FAIR.kozel(A, res, args?.ev, !!args?.boss, !!args?.fr); } catch (_) { /* never block the game */ }
         await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, coins: A.coins, got: n, kzR: A.kzR || null, d: rk ? rk.d : 0 }); }
       if (op === 'top') { const { data: rows } = await db.from('profiles').select('id,name,av,kzR:ach->kzR').not('ach->kzR', 'is', null).limit(3000);
         const L = (rows || []).filter((x: any) => x.kzR && (x.kzR.g | 0) > 0).map((x: any) => ({ id: x.id, n: x.name || '', av: x.av || '', r: x.kzR.r | 0, w: x.kzR.w | 0, g: x.kzR.g | 0, goat: x.kzR.goat | 0, h: String(x.kzR.h || '') })).sort((a: any, b: any) => b.r - a.r || b.w - a.w || a.g - b.g);

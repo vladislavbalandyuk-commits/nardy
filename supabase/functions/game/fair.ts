@@ -49,12 +49,12 @@ export const SH_DUP: any = { c: 10, r: 20, e: 50, l: 120 }, SH_CRAFT: any = { c:
 // ---- the four packs of 1.3: the whole pack is 20% cheaper than its parts; pack-only things have a fixed value ----
 export const FPACKS: any = {
   koza: ['board:koza', 'ck:koza', 'dice:koza', 'kzd:koza', 'kzt:koza', 'frm:vertep', 'fx:koza', 'ph:vo:shchedryi', 'av:kozam'],
-  vysh: ['board:vysh', 'ck:vstitch', 'dice:vysh', 'kzd:vysh', 'kzt:vysh', 'table:linen'],
-  train: ['board:train', 'ck:train', 'dice:train', 'kzd:train', 'kzt:train', 'table:ftrain'],
-  mozaika: ['board:mozaika', 'ck:mozaika', 'dice:mozaika', 'kzd:mozaika', 'kzt:mozaika', 'table:terrazzo'] };
+  vysh: ['board:vysh', 'ck:vstitch', 'dice:vysh', 'kzd:vysh', 'kzt:vysh', 'ph:chPkVysh'],
+  train: ['board:train', 'ck:train', 'dice:train', 'kzd:train', 'kzt:train', 'ph:chPkTea'],
+  mozaika: ['board:mozaika', 'ck:mozaika', 'dice:mozaika', 'kzd:mozaika', 'kzt:mozaika', 'av:mzsun'] };
 export const FP_R: any = { board: { koza: 'e', vysh: 'e', train: 'e', mozaika: 'e' }, ck: { koza: 'r', vstitch: 'e', train: 'r', mozaika: 'e' }, dice: { koza: 'r', vysh: 'r', train: 'r', mozaika: 'r' },
-  kzd: { koza: 'r', vysh: 'r', train: 'r', mozaika: 'r' }, kzt: { koza: 'r', vysh: 'r', train: 'e', mozaika: 'e' }, frm: { vertep: 'c' }, table: { terrazzo: 'e' } };
-const EXTRA_VAL: any = { 'fx:koza': 500, 'ph:vo:shchedryi': 150, 'av:kozam': 400 };
+  kzd: { koza: 'r', vysh: 'r', train: 'r', mozaika: 'r' }, kzt: { koza: 'r', vysh: 'r', train: 'e', mozaika: 'e' }, frm: { vertep: 'c' } };
+const EXTRA_VAL: any = { 'fx:koza': 500, 'ph:vo:shchedryi': 150, 'av:kozam': 400, 'ph:chPkVysh': 150, 'ph:chPkTea': 150, 'av:mzsun': 400 };
 export const PK_FRAME = (b: string) => 'frm:pk' + b;
 
 export function makeFair(D: any) {
@@ -98,8 +98,8 @@ export function makeFair(D: any) {
     onGame(A, 'n', { n_game: 1, n_win: won ? 1 : 0, n_human: human ? 1 : 0, n_mars: won && mars ? 1 : 0, n_whuman: won && human ? 1 : 0 }, won, { human, friend });
   }
   // Kozel and Tavern: the server already checked the run (start → end, minimum time); the details come from the site
-  function kozel(A: any, res: string, ev: any, boss: boolean) { const win = res === 'win'; const e = ev || {};
-    onGame(A, 'k', { k_game: 1, k_win: win ? 1 : 0, k_t30: Math.min(5, e.t30 | 0) ? 1 : 0, k_trump: Math.min(10, e.tr | 0), k_stop: Math.min(3, e.stop | 0) ? 1 : 0, k_clean: Math.min(5, e.clean | 0) ? 1 : 0 }, win, { boss }); }
+  function kozel(A: any, res: string, ev: any, boss: boolean, friend = false) { const win = res === 'win'; const e = ev || {};
+    onGame(A, 'k', { k_game: 1, k_win: win ? 1 : 0, k_t30: Math.min(5, e.t30 | 0) ? 1 : 0, k_trump: Math.min(10, e.tr | 0), k_stop: Math.min(3, e.stop | 0) ? 1 : 0, k_clean: Math.min(5, e.clean | 0) ? 1 : 0 }, win, { boss, friend }); }
   function tavern(A: any, place: number, ev: any) { const e = ev || {};
     onGame(A, 't', { t_game: 1, t_top4: place <= 4 ? 1 : 0, t_win: place === 1 ? 1 : 0, t_gold2: (e.gold | 0) >= 2 ? 1 : 0, t_sp5: (e.sp | 0) >= 5 ? 1 : 0, t_t6: (e.t | 0) >= 6 ? 1 : 0 }, place === 1); }
 
@@ -109,7 +109,7 @@ export function makeFair(D: any) {
     const ch = F.chain || { d: '', n: 0 }; const chainN = ch.d === d || ch.d === prevDay(d) ? ch.n | 0 : 0;
     const cp = { g: 0, nw: 0, kw: 0, tw: 0, ...(F.cp || {}) };
     const ki = kolIdx(d);
-    return { day: d, w: F.w, weekend: weekend() ? 1 : 0, coins: coins(A), sh: A.sh | 0,
+    return { day: d, w: F.w, weekend: weekend() ? 1 : 0, coins: coins(A), sh: A.sh | 0, owned: Array.isArray(A.owned) ? A.owned : [],
       tasks: day, sw: fd.sw === d ? 1 : 0, dayChest: all3 ? (fd.ch ? 2 : 1) : 0, chain: chainN, weekChest: F.wc ? (F.wcgot ? 2 : 1) : 0,
       seals: F.s | 0, steps: STEPS.map((s: any, i: number) => ({ at: s[0], t: s[1], got: (F.got || []).includes(i) })), gameSeals: F.gs && F.gs.d === d ? F.gs.s | 0 : 0, gameN: F.gs && F.gs.d === d ? F.gs.n | 0 : 0,
       contract: { c: F.c || '', cp, cr: F.cr | 0, done: F.cdone | 0, got: F.cgot | 0, list: CONTRACTS },
