@@ -7504,6 +7504,88 @@ html body #tavPg .skwhy{position:absolute;right:18px;bottom:16px;z-index:3;paddi
 #kzPg .kzroom .fr .nmx{flex:1;min-width:0}#kzPg .kzroom .fr .nmx b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #kzPg .kzroom .fr .nmx small{display:block;font-size:11px;color:#9a9188}#kzPg .kzroom .fr.on .nmx small{color:#36b5a0}
 #kzPg .kzroom .fr .kzav{position:relative}
+/* 1.3: Kozel room «Афіша» (desktop). Portrait keeps the old .kzroom rules. */
+html body #kzPg .kzroom.ya{position:fixed;inset:0;z-index:5;display:grid;grid-template-columns:minmax(360px,34%) minmax(0,1fr);gap:0;align-items:stretch;align-content:stretch;padding:0;margin:0;background:#121212;color:#f4ead7;font-family:'Onest',system-ui;overflow:hidden}
+html body #kzPg .kzroom.ya .ya-bg{position:absolute;left:0;top:0;bottom:0;width:calc(34% + 96px);min-width:456px;background:#e2412c;clip-path:polygon(0 0,100% 0,82% 100%,0 100%);pointer-events:none;transition:background .3s}
+html body #kzPg .kzroom.ya.srch .ya-bg{background:#36b5a0}
+html body #kzPg .kzroom.ya .ya-top{position:absolute;left:clamp(24px,3.4vw,48px);top:24px;display:flex;gap:8px;z-index:2}
+html body #kzPg .kzroom.ya .ya-ib{width:50px;height:46px;border:0;background:#121212;color:#f4ead7;font:800 20px 'Onest',system-ui;display:grid;place-items:center;cursor:pointer;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+html body #kzPg .kzroom.ya .ya-ib:hover{background:#2c2c2c}
+html body #kzPg .kzroom.ya .ya-poster{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:96px 48px 40px clamp(24px,3.4vw,48px);color:#121212;min-width:0}
+html body #kzPg .kzroom.ya .ya-lab{font:800 13px 'Onest',system-ui;letter-spacing:.07em;text-transform:uppercase}
+html body #kzPg .kzroom.ya .ya-h{margin:0;font:400 clamp(40px,3.8vw,72px)/.92 'Unbounded',system-ui;text-transform:uppercase;letter-spacing:-.01em}
+html body #kzPg .kzroom.ya .ya-p{margin:0;max-width:340px;font:500 16px/1.4 'Onest',system-ui}
+html body #kzPg .kzroom.ya .ya-np{display:flex;gap:8px;flex-wrap:wrap}
+html body #kzPg .kzroom.ya .ya-chip{height:54px;min-width:96px;padding:0 18px;border:0;background:#121212;color:#f4ead7;font:400 15px 'Unbounded',system-ui;text-transform:uppercase;cursor:pointer;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%)}
+html body #kzPg .kzroom.ya .ya-chip.on{background:#f4ead7;color:#121212}
+html body #kzPg .kzroom.ya .ya-code{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+html body #kzPg .kzroom.ya .ya-cd{font:400 40px/1 'Unbounded',system-ui;letter-spacing:.08em}
+html body #kzPg .kzroom.ya .ya-invb{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+html body #kzPg .kzroom.ya .kzsrch{position:static;transform:none;display:block}
+html body #kzPg .kzroom.ya .kzsrch .tm{font:400 clamp(80px,8vw,120px)/1 'Unbounded',system-ui;color:#121212}
+html body #kzPg .kzroom.ya .ya-btn{height:46px;padding:0 22px;border:0;background:#f4ead7;color:#121212;font:800 14px 'Onest',system-ui;cursor:pointer;white-space:nowrap;transform:skewX(-10deg);transition:transform .1s}
+html body #kzPg .kzroom.ya .ya-btn>span{display:inline-block;transform:skewX(10deg)}
+html body #kzPg .kzroom.ya .ya-btn:active{transform:skewX(-10deg) translateY(2px)}
+html body #kzPg .kzroom.ya .ya-btn.dark{background:#121212;color:#f4ead7}
+html body #kzPg .kzroom.ya .ya-btn.line{background:transparent;box-shadow:inset 0 0 0 3px #f4ead7;color:#f4ead7}
+html body #kzPg .kzroom.ya .ya-btn.line.dark{box-shadow:inset 0 0 0 2px #121212;color:#121212}
+html body #kzPg .kzroom.ya .ya-poster .ya-btn{align-self:flex-start}
+html body #kzPg .kzroom.ya .ya-btn.big{height:64px;padding:0 36px;font:400 17px 'Unbounded',system-ui;text-transform:uppercase}
+html body #kzPg .kzroom.ya .ya-btn.hot{background:#e2412c;color:#121212;padding:0 48px;font-size:19px}
+html body #kzPg .kzroom.ya .ya-main{position:relative;z-index:1;display:flex;flex-direction:column;gap:20px;padding:96px clamp(24px,3.4vw,48px) 36px clamp(48px,4vw,64px);min-width:0;min-height:0;overflow-y:auto}
+html body #kzPg .kzroom.ya .ya-hd{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+html body #kzPg .kzroom.ya .ya-h2{margin:0;font:400 30px 'Unbounded',system-ui;text-transform:uppercase}
+html body #kzPg .kzroom.ya .ya-cnt{font:700 15px 'Onest',system-ui;color:#9a9188}
+html body #kzPg .kzroom.ya .ya-seats{display:grid;gap:18px;grid-template-columns:repeat(4,minmax(0,1fr))}
+html body #kzPg .kzroom.ya .ya-seats.n2{grid-template-columns:repeat(2,minmax(0,280px))}
+html body #kzPg .kzroom.ya .ya-seats.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body #kzPg .kzroom.ya .ya-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+html body #kzPg .kzroom.ya .ya-team{font:800 12px 'Onest',system-ui;letter-spacing:.08em;text-transform:uppercase;color:#36b5a0}
+html body #kzPg .kzroom.ya .ya-team.b{color:#e2412c}
+html body #kzPg .kzroom.ya .ya-seat{position:relative;height:clamp(220px,34vh,300px);box-sizing:border-box;padding:18px 24px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;border:0;color:#121212;text-align:left;clip-path:polygon(10% 0,100% 0,90% 100%,0 100%);font-family:'Onest',system-ui;width:100%}
+html body #kzPg .kzroom.ya .ya-seat.t0{background:#36b5a0}
+html body #kzPg .kzroom.ya.srch .ya-seat.t0{background:#e2412c}
+html body #kzPg .kzroom.ya.srch .ya-team.a{color:#f4ead7}
+html body #kzPg .kzroom.ya .ya-seat.t1{background:#f4ead7}
+html body #kzPg .kzroom.ya .ya-seat.t2{background:#e0896f}
+html body #kzPg .kzroom.ya .ya-seat.t3{background:#d9c9ab}
+html body #kzPg .kzroom.ya .ya-seat.sit{animation:kzSit .5s cubic-bezier(.3,1.4,.5,1)}
+html body #kzPg .kzroom.ya .ya-av{--s:min(120px,13vh);position:absolute;left:50%;top:16%;transform:translateX(-50%);box-shadow:none}
+html body #kzPg .kzroom.ya .ya-nm{display:block;max-width:100%;font:400 19px/1.2 'Unbounded',system-ui;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #kzPg .kzroom.ya .ya-tag{font:700 13px/1.3 'Onest',system-ui;color:#3a332d}
+html body #kzPg .kzroom.ya .ya-seat.emp{background:#1e1e1e;color:#f4ead7;align-items:center;justify-content:center;gap:10px;text-align:center;outline:3px dashed #3a3a3a;outline-offset:-12px}
+html body #kzPg .kzroom.ya .ya-seat.emp .ya-tag{color:#9a9188}
+html body #kzPg .kzroom.ya .ya-seat.emp .ya-nm{font-size:16px;white-space:normal}
+html body #kzPg .kzroom.ya button.ya-seat.emp{cursor:pointer}
+html body #kzPg .kzroom.ya button.ya-seat.emp:hover{background:#262626}
+html body #kzPg .kzroom.ya .ya-plus{width:64px;height:64px;display:grid;place-items:center;background:#f4ead7;color:#121212;font:400 34px 'Unbounded',system-ui;margin-bottom:4px}
+html body #kzPg .kzroom.ya .ya-dice{display:flex;gap:10px;margin-bottom:6px}
+html body #kzPg .kzroom.ya .ya-dice div{width:28px;height:28px;border-radius:6px;background:#f4ead7;animation:kzRoll 1.2s cubic-bezier(.5,0,.5,1) infinite}
+html body #kzPg .kzroom.ya .ya-dice .d2{background:#e2412c;animation-delay:.25s}
+html body #kzPg .kzroom.ya .ya-fr{display:flex;flex-direction:column;gap:12px}
+html body #kzPg .kzroom.ya .ya-h3{margin:0;font:400 18px 'Unbounded',system-ui;text-transform:uppercase}
+html body #kzPg .kzroom.ya .ya-frl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:212px;overflow-y:auto;overscroll-behavior:contain}
+html body #kzPg .kzroom.ya .ya-frl h4{display:none}
+html body #kzPg .kzroom.ya .ya-frl .note{grid-column:1/-1;margin:0;color:#cfc6ba;font-size:14px}
+html body #kzPg .kzroom.ya .fr{display:flex;align-items:center;gap:10px;background:#1e1e1e;padding:10px 12px;min-width:0;transition:box-shadow .2s}
+html body #kzPg .kzroom.ya .fr:not(.on){background:#1a1a1a}
+html body #kzPg .kzroom.ya .fr:not(.on) .kzav,html body #kzPg .kzroom.ya .fr:not(.on) .nmx{opacity:.7}
+html body #kzPg .kzroom.ya .fr.hl{box-shadow:inset 0 0 0 2px #36b5a0}
+html body #kzPg .kzroom.ya .fr .kzav{--s:36px !important;flex:none;box-shadow:none}
+html body #kzPg .kzroom.ya .fr .nmx{flex:1;min-width:0}
+html body #kzPg .kzroom.ya .fr .nmx b{display:block;font:700 14px/1.3 'Onest',system-ui;color:#f4ead7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #kzPg .kzroom.ya .fr .nmx small{display:block;font:500 12px/1.3 'Onest',system-ui;color:#9a9188}
+html body #kzPg .kzroom.ya .fr.on .nmx small{color:#36b5a0}
+html body #kzPg .kzroom.ya .fr .kzbtn{height:34px;padding:0 12px;border:0;border-radius:0;box-shadow:none;background:transparent;color:#f4ead7;box-shadow:inset 0 0 0 1px #5a534c;font:700 12px 'Onest',system-ui;transform:none}
+html body #kzPg .kzroom.ya .fr .kzbtn:not(.hot){clip-path:none}
+html body #kzPg .kzroom.ya .fr .kzbtn.hot{background:#f4ead7;color:#121212;box-shadow:none;font-weight:800}
+html body #kzPg .kzroom.ya .ya-act{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-top:auto;padding-top:10px;flex-wrap:wrap}
+html body #kzPg .kzroom.ya .ya-lnk{border:0;background:none;color:#9a9188;font:700 14px 'Onest',system-ui;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-right:8px}
+html body #kzPg .kzroom.ya .ya-lnk:hover{color:#f4ead7}
+@media (max-height:760px){html body #kzPg .kzroom.ya .ya-h{font-size:clamp(36px,3.4vw,60px)}html body #kzPg .kzroom.ya .ya-poster,html body #kzPg .kzroom.ya .ya-main{padding-top:84px}html body #kzPg .kzroom.ya .ya-frl{max-height:150px}}
+@media (max-width:1100px){html body #kzPg .kzroom.ya{grid-template-columns:minmax(320px,38%) minmax(0,1fr)}html body #kzPg .kzroom.ya .ya-bg{width:calc(38% + 60px);min-width:380px}html body #kzPg .kzroom.ya .ya-frl{grid-template-columns:1fr}}
+/* friend names were invisible in the old room too (line-height 0 from an inherited rule) */
+#kzPg .kzroom .fr .nmx b,#kzPg .kzroom .fr .nmx small{line-height:1.3!important}
 #kzPg .kzsetup .kzbtn.go.big{margin-top:4px}
 #kzPg .kzsetup .kzfrb{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin-top:10px;padding:12px 16px;border-radius:999px;border:2.5px solid #121212;background:#f4ead7;color:#121212;cursor:pointer;font:inherit}
 #kzPg .kzsetup .kzfrb:hover{background:#f4ead7}
@@ -20744,7 +20826,57 @@ function guestMsg(p){ if(!NET||NET.role!=='guest') return; if(p.to&&p.to!==NET.m
 function pName2(S,p){ return p===0?T('you'):(S.pl[p]&&S.pl[p].name||''); }
 function sortHand2(S){ const keep=K; K=S; try{ sortHand(S.pl[0].hand); }catch(e){} K=keep; }
 // ---- the room and the search, drawn inside the Kozel page ----
-function paintRoom(st){ const host=NET&&NET.role==='host'; const lob=host?lobbyMsg():(NET&&NET.lobby); const w=el('kzroom'+(LAY.port?' port':''));
+// ---- 1.3: «Афіша» room on desktop (variant A); portrait keeps paintRoomOld ----
+function paintRoom(st){ if(LAY.port) return paintRoomOld(st);
+ const host=NET&&NET.role==='host'; const lob=host?lobbyMsg():(NET&&NET.lobby); const srch=K.phase==='search'; const solo=!!(NET&&NET.solo);
+ const seats=lob?lob.seats:[{kind:'me',name:myName(),av:myAv()}]; const n=seats.length; const myS=host?0:(NET&&NET.seat!=null?NET.seat:null);
+ const yb=(cls,txt)=>{ const b=sH('button','ya-btn '+cls); b.type='button'; b.appendChild(sH('span',null,txt)); return b; };
+ const free=seats.filter(x=>x.kind==='empty').length, taken=n-free;
+ const w=el('kzroom ya'+(srch?' srch':'')); w.appendChild(el('ya-bg'));
+ const back=()=>{ if(host&&!srch){ netClose(true); K.phase='setup'; paint(); } else if(host&&srch&&solo){ netClose(true); K.phase='setup'; paint(); } else window.closeKozel(); };
+ // top-left controls (the stage's own top bar sits under this layer)
+ const top=el('ya-top'); const bk=sH('button','ya-ib','‹'); bk.type='button'; bk.setAttribute('aria-label',T('back')); bk.onclick=back; const hp=sH('button','ya-ib','?'); hp.type='button'; hp.setAttribute('aria-label',NT('Правила','Rules')); hp.onclick=rulesBox; top.append(bk,hp); try{ if(window.sndBtn) top.append(sndBtn('ya-ib')); }catch(e){} w.appendChild(top);
+ // left: the poster
+ const po=el('ya-poster');
+ const modeName=k=>k===2?NT('один на один','one on one'):k===3?NT('кожен за себе','free for all'):NT('пари навхрест','pairs across');
+ const numW=k=>k===2?NT('двох','two'):k===3?NT('трьох','three'):NT('чотирьох','four');
+ if(srch){ po.append(sH('small','ya-lab',(solo?NT('Пошук гри','Finding a game'):NT('Добираємо гравців','Filling the table'))+' · '+modeName(n)));
+  const h=sH('h1','ya-h'); h.textContent=solo?NT('Шукаємо суперників','Finding opponents'):(free===1?NT('Шукаємо ще одного','One more player'):NT('Шукаємо ще '+free,'Finding '+free+' more')); po.appendChild(h);
+  const sr=el('kzsrch'); sr.appendChild(sH('b','tm',srchTime())); po.appendChild(sr);
+  po.appendChild(sH('p','ya-p',solo?NT('Шукаємо суперників твого рівня. Зазвичай 10–15 секунд.','Looking for opponents at your level. Usually 10–15 seconds.'):NT('Зазвичай 10–15 секунд. Друзі ще можуть зайти за посиланням, поки місце вільне.','Usually 10–15 seconds. Friends can still join by the link while a seat is free.')));
+  if(host){ const c=yb('line dark',NT('Скасувати пошук','Cancel the search')); c.onclick=()=>{ if(NET.solo){ netClose(true); K.phase='setup'; paint(); return; } NET.timers.forEach(clearTimeout); NET.timers=[]; NET.sEnd=0; NET.seats.forEach((x,i)=>{ if(x.kind==='bot') NET.seats[i]={kind:'empty'}; }); K.phase='room'; paint(); hostLobby(); }; po.appendChild(c); } }
+ else { po.append(sH('small','ya-lab',NT('Козел · гра з друзями','Kozel · with friends')));
+  const h=sH('h1','ya-h'); h.append(NT('Стіл на ','A table for '), document.createElement('br'), numW(n)); po.appendChild(h);
+  if(host){ const np=el('ya-np'); [2,3,4].forEach(k=>{ const o=sH('button','ya-chip'+(NET.n===k?' on':''),k===2?'1 × 1':k===3?NT('3 гравці','3 players'):'2 × 2'); o.type='button'; o.title=modeName(k); o.onclick=()=>{ store.set('kz_n',k); K.n=k; netSeats(k); paint(); hostLobby(); }; np.appendChild(o); }); po.appendChild(np); }
+  po.appendChild(sH('p','ya-p',host?(n===4?NT('Пари навхрест: ти й партнер сидите навпроти. ','Pairs across: you and your partner sit opposite. '):'')+NT('Почніть своїм складом, або вільні місця займуть гравці з пошуку.','Play just with friends, or fill the free seats from the search.'):(NET&&NET.lobby?NT('Ти за столом. Господар обирає кількість гравців і починає гру.','You’re at the table. The host picks the players and starts.'):NT('Підключаємося до столу…','Connecting to the table…'))));
+  if(host&&NET.room){ const link=roomLink(NET.room); const cb=el('ya-code'); cb.append(sH('small','ya-lab',NT('Код столу','Table code')), sH('b','ya-cd',String(NET.room).toUpperCase()));
+   const br=el('ya-invb'); const cp=yb('line dark',NT('Копіювати посилання','Copy the link')); cp.onclick=()=>netCopy(link,cp.firstChild,null); const sh=yb('dark',NT('Надіслати','Send')); sh.onclick=()=>netShare(link,cp.firstChild,null); br.append(cp,sh); cb.appendChild(br); po.appendChild(cb); } }
+ w.appendChild(po);
+ // right: seats as posters
+ const mn=el('ya-main'); const hd=el('ya-hd'); hd.append(sH('h2','ya-h2',NT('Хто за столом','Who’s at the table')), sH('span','ya-cnt',NT(taken+' з '+n+' місць',taken+' of '+n+' seats'))); mn.appendChild(hd);
+ const grid=el('ya-seats n'+n); const link=host&&NET&&NET.room?roomLink(NET.room):'';
+ const order=seats.map((x,i)=>({x,i,loc:myS==null?i:(i-myS+n)%n})).sort((a,b)=>a.loc-b.loc);
+ const tint=['t0','t1','t2','t3'];
+ order.forEach(({x,i,loc},k)=>{ const col=el('ya-col'); const team=n===4?(loc%2===0?'a':'b'):'';
+  if(n===4) col.appendChild(sH('small','ya-team '+team,(loc===2?NT('Пара А · партнер','Pair A · partner'):loc%2===0?NT('Пара А','Pair A'):NT('Пара Б','Pair B'))));
+  let c;
+  if(x.kind==='empty'){ if(srch){ c=el('ya-seat emp look'); const d=el('ya-dice'); d.append(el('d1'),el('d2')); c.append(d, sH('b','ya-nm',NT('Шукаємо','Searching')), sH('small','ya-tag',solo?NT('твій рівень','your level'):NT('гравець з пошуку','player from the search'))); }
+   else if(host){ c=sH('button','ya-seat emp'); c.type='button'; const pl=sH('span','ya-plus','+'); c.append(pl, sH('b','ya-nm',NT('Покликати','Invite')), sH('small','ya-tag',NT('друга або з пошуку','a friend or from the search'))); c.onclick=()=>{ const f=w.querySelector('.ya-frl .fr.on .kzbtn'); if(f){ f.focus(); f.closest('.fr').classList.add('hl'); setTimeout(()=>{ try{ f.closest('.fr').classList.remove('hl'); }catch(e){} },1200); } else netShare(link); }; }
+   else { c=el('ya-seat emp'); c.append(sH('span','ya-plus','+'), sH('b','ya-nm',NT('Вільне місце','Free seat'))); } }
+  else { c=el('ya-seat '+tint[k%4]+(x.kind==='bot'?' sit':'')); const a=sH('span','kzav ya-av'); try{ avatarInto(a,x.av,x.name); }catch(e){} c.append(a, sH('b','ya-nm',i===myS?(x.name||myName()):x.name||''), sH('small','ya-tag',i===myS?(solo?T('you'):T('you')+' · '+NT('господар','host')):x.kind==='friend'?NT('друг','friend'):x.kind==='bot'?NT('щойно сів','just sat down'):(i===0?NT('господар столу','host'):''))); if(i===myS) c.classList.add('me'); }
+  col.appendChild(c); grid.appendChild(col); });
+ mn.appendChild(grid);
+ if(host&&!srch){ const fb=el('ya-fr'); fb.appendChild(sH('h3','ya-h3',NT('Друзі','Friends'))); const fl=el('ya-frl'); fb.appendChild(fl); mn.appendChild(fb); netFriends(fl,link); }
+ // bottom-right actions
+ const act=el('ya-act');
+ if(host&&!srch){ const ppl=NET.seats.filter(x=>x.kind==='me'||x.kind==='friend').length, emp=NET.seats.some(x=>x.kind==='empty');
+  const cl=sH('button','ya-lnk',NT('Закрити стіл','Close the table')); cl.type='button'; cl.onclick=()=>{ netClose(true); K.phase='setup'; paint(); }; act.appendChild(cl);
+  if(ppl>=2&&emp){ const fill=yb('line big',NT('Добрати з пошуку','Fill from the search')); fill.onclick=netStart; const go=yb('hot big',ppl===2?NT('Почати вдвох','Start, the two of us'):NT('Почати втрьох','Start, the three of us')); go.onclick=netStartFriends; act.append(fill,go); }
+  else { const go=yb('hot big',emp?NT('Почати · знайти гравців','Start · find players'):NT('Почати гру','Start the game')); go.onclick=netStart; act.appendChild(go); } }
+ else if(!host){ const lv=yb('line big',NT('Вийти','Leave')); lv.onclick=()=>window.closeKozel(); act.appendChild(lv); }
+ mn.appendChild(act); w.appendChild(mn);
+ ($('kzPg')||st).appendChild(w); }
+function paintRoomOld(st){ // (portrait / old layout) const host=NET&&NET.role==='host'; const lob=host?lobbyMsg():(NET&&NET.lobby); const w=el('kzroom'+(LAY.port?' port':''));
  const hd=el('hd'); hd.append(sH('small',null,NET&&NET.solo?NT('Козел · пошук гри','Kozel · finding a game'):NT('Козел · гра з друзями','Kozel · play with friends')), sH('h1',null,K.phase==='search'?NT('Шукаємо гравців у корчмі','Looking for players in the tavern'):NT('Стіл у корчмі','A table in the tavern')));
  const sub=K.phase==='search'?NT('Вільні місця займуть гравці, що зараз шукають гру.','Free seats go to players who are looking for a game right now.'):host?NT('Поклич друзів за посиланням. Почнете своїм складом або доберете гравців з пошуку.','Invite friends with the link. Play just with them or fill the free seats from the search.'):NT('Ти за столом. Чекаємо, поки господар почне гру.','You’re at the table. Waiting for the host to start.');
  hd.append(sH('p',null,sub)); w.appendChild(hd);
