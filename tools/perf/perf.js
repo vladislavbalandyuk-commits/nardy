@@ -11,7 +11,7 @@ const FAIRMOCK = { day: '2026-12-27', w: '2026-12-21', weekend: 1, coins: 4200, 
   contract: { c: 'honest', cp: { g: 9, nw: 3, kw: 1, tw: 2 }, cr: 0, done: 0, got: 0, list: { easy: { r: 400, s: 2 }, honest: { r: 900, s: 4 }, risky: { r: 1800, s: 6, item: 1 } } },
   friend: { n: 3, got: 0 }, dice: { v: 5, got: { deal: 1 } },
   kol: { on: 1, from: '2026-12-24', i: 3, open: [0, 2], cu: 2, p: { d: '2026-12-27', n_win: 1 }, list: [{ ev: 'k_game', n: 1, r: { coins: 150 } }, { ev: 'n_game', n: 2, r: { coins: 150 } }, { ev: 't_game', n: 1, r: { coins: 150 } }, { ev: 'n_win', n: 1, r: { coins: 200 } }, { ev: 'k_win', n: 1, r: { coins: 200 } }, { ev: 'any', n: 3, r: { chest: 1 } }, { ev: 'kb_game', n: 1, r: { coins: 250 } }, { ev: 'any', n: 2, r: { coins: 1000, chest: 2 }, big: 1 }, { ev: 'n_human', n: 1, r: { coins: 300 } }, { ev: 't_top4', n: 1, r: { coins: 250 } }, { ev: 'k_t30', n: 1, r: { coins: 250 } }, { ev: 'n_game', n: 3, r: { chest: 1 } }, { ev: 'kb_win', n: 1, r: { coins: 300 } }, { ev: 'any', n: 3, r: { coins: 400 } }, { ev: 'any', n: 1, r: { coins: 1500, chest: 2 }, big: 1 }], all: 'av:koza', gotAll: 0 },
-  koza: { w: 1, got: 0, item: 'kzd:kozab', on: 1 }, show: [], pk: [], packs: [] };
+  koza: { w: 1, got: 0, item: 'kzd:kozab', on: 1 }, show: [], pk: [] };
 const [name, url, runsArg] = process.argv.slice(2); const runs = +runsArg || 3;
 const med = (a) => { const b = [...a].sort((x, y) => x - y); return b[Math.floor(b.length / 2)]; };
 const r1 = (x) => Math.round(x * 10) / 10;
