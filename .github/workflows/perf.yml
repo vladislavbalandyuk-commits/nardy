@@ -5,6 +5,8 @@ on:
     branches: ['perf-*', 'preview-*']
     paths: ['index.html', 'app.js', 'app.css', 'pages.css', 'skins.css', 'tools/perf/**', '.github/workflows/perf.yml']
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   perf:
     runs-on: ubuntu-latest
@@ -15,6 +17,11 @@ jobs:
           (cd ../.. && npx -y http-server -p 8080 -s -c-1 >/dev/null 2>&1 &) ; sleep 4
           node perf.js prod https://kubyk-kozyr.vercel.app/ 3 | tee prod.txt
           node perf.js branch http://127.0.0.1:8080/ 3 | tee branch.txt
+      - name: save the results on the branch (tools/perf/out)
+        run: |
+          mkdir -p tools/perf/out && cp tools/perf/*.txt tools/perf/out/ && cp tools/perf/*.png tools/perf/out/ 2>/dev/null || true
+          git config user.name perf-bot && git config user.email perf-bot@users.noreply.github.com
+          git add tools/perf/out && git commit -qm "perf results $(date -u +%H:%M)" && git pull -q --rebase && git push -q || true
       - uses: actions/upload-artifact@v4
         with:
           name: perf
