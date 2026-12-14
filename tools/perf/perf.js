@@ -25,22 +25,23 @@ async function scene(page) { return page.evaluate(() => ({ anims: document.getAn
   backdrop: [...document.querySelectorAll('body *')].filter((e) => { const cs = getComputedStyle(e); return cs.backdropFilter && cs.backdropFilter !== 'none' && e.offsetParent; }).length,
   domAll: document.getElementsByTagName('*').length, hiddenDom: [...document.body.children].filter((e) => getComputedStyle(e).display === 'none').reduce((n, e) => n + e.getElementsByTagName('*').length, 0) })); }
 (async () => {
-  const out = { name, url, load: [], mobile: [] };
-  for (const [key, opts] of [['load', { viewport: { width: 1440, height: 900 } }], ['mobile', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, throttle: 4 }]]) {
+  const out = { name, url, load: [], mobile: [], slow4g: [] };
+  for (const [key, opts] of [['load', { viewport: { width: 1440, height: 900 } }], ['mobile', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, throttle: 4 }], ['slow4g', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, throttle: 4, net: true }]]) {
     for (let i = 0; i < runs; i++) {
       const b = await pw.chromium.launch(); const ctx = await b.newContext({ viewport: opts.viewport, isMobile: !!opts.isMobile, hasTouch: !!opts.hasTouch });
       await ctx.addInitScript(() => { try { localStorage.setItem('nardy_guideSeen', '1'); localStorage.setItem('nardy_lang', '"uk"'); localStorage.setItem('nardy_tutDone', '1'); } catch (e) {}
         window.__lt = 0; window.__ltN = 0; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) { window.__lt += Math.max(0, e.duration - 50); window.__ltN++; } }).observe({ type: 'longtask', buffered: true }); } catch (e) {}
-        window.__lcp = 0; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true }); } catch (e) {} });
+        window.__ya = 0; (function w() { try { const a = document.getElementById('yaApp'); if (document.body && document.body.classList.contains('yaon') && a && a.children.length && a.getBoundingClientRect().height > 100) { window.__ya = performance.now(); return; } } catch (e) {} requestAnimationFrame(w); })(); window.__lcp = 0; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true }); } catch (e) {} });
       const page = await ctx.newPage(); const cdp = await ctx.newCDPSession(page); await cdp.send('Performance.enable');
       if (opts.throttle) await cdp.send('Emulation.setCPUThrottlingRate', { rate: opts.throttle });
+      if (opts.net) { await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6 * 1024 * 1024 / 8, uploadThroughput: 750 * 1024 / 8 }); }
       let bytes = 0, reqs = 0; await cdp.send('Network.enable'); cdp.on('Network.loadingFinished', (e) => { bytes += e.encodedDataLength; reqs++; });
       const cov = i === 0 && key === 'load'; if (cov) { await page.coverage.startJSCoverage({ resetOnNavigation: false }); await page.coverage.startCSSCoverage({ resetOnNavigation: false }); }
       const errs = []; page.on('pageerror', (e) => errs.push(e.message.slice(0, 160)));
       const t0 = Date.now(); await page.goto(url, { waitUntil: 'load', timeout: 90000 }); const loadWall = Date.now() - t0;
-      await page.waitForTimeout(4000);
+      await page.waitForFunction(() => window.__ya > 0, null, { timeout: 30000 }).catch(() => {}); await page.waitForTimeout(4000);
       const nav = await page.evaluate(() => { const n = performance.getEntriesByType('navigation')[0]; const fcp = (performance.getEntriesByName('first-contentful-paint')[0] || {}).startTime || 0;
-        return { dcl: Math.round(n.domContentLoadedEventEnd), load: Math.round(n.loadEventEnd), fcp: Math.round(fcp), lcp: Math.round(window.__lcp), tbt: Math.round(window.__lt), longTasks: window.__ltN,
+        return { dcl: Math.round(n.domContentLoadedEventEnd), load: Math.round(n.loadEventEnd), fcp: Math.round(fcp), lcp: Math.round(window.__lcp), ya: Math.round(window.__ya), tbt: Math.round(window.__lt), longTasks: window.__ltN,
           ver: (document.querySelector('meta[name=nardy-version]') || {}).content || (typeof APP_VERSION !== 'undefined' ? APP_VERSION : '') }; });
       const row = { ...nav, loadWall, kb: Math.round(bytes / 1024), reqs, errs: errs.slice(0, 3) };
       if (i === 0) {
@@ -56,7 +57,7 @@ async function scene(page) { return page.evaluate(() => ({ anims: document.getAn
       out[key].push(row); await b.close();
     }
   }
-  const sum = (L) => ({ fcp: med(L.map((x) => x.fcp)), lcp: med(L.map((x) => x.lcp)), dcl: med(L.map((x) => x.dcl)), load: med(L.map((x) => x.load)), tbt: med(L.map((x) => x.tbt)), kb: med(L.map((x) => x.kb)), reqs: med(L.map((x) => x.reqs)) });
-  out.summary = { desktop: sum(out.load), mobile4x: sum(out.mobile) };
+  const sum = (L) => ({ ya: med(L.map((x) => x.ya)), fcp: med(L.map((x) => x.fcp)), lcp: med(L.map((x) => x.lcp)), dcl: med(L.map((x) => x.dcl)), load: med(L.map((x) => x.load)), tbt: med(L.map((x) => x.tbt)), kb: med(L.map((x) => x.kb)), reqs: med(L.map((x) => x.reqs)) });
+  out.summary = { desktop: sum(out.load), mobile4x: sum(out.mobile), slow4g: sum(out.slow4g) };
   console.log('PERF ' + JSON.stringify(out));
 })();
