@@ -8837,13 +8837,18 @@ body.yar #kzPg[data-tb="mozaika"] .kzfelt,.felt[data-tb="mozaika"]{background:ra
 #kzPg .kzav[data-fr=pkmozaika]{box-shadow:0 0 0 3px #2456A6,0 0 0 5px #D9A93B,0 0 0 7px #C8553D,0 0 0 9px #1F8A7A!important}
 /* packs in the shop and the «More» tab of the collection */
 #yaApp .ypacks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-#yaApp .ypk{background:var(--ycr,#F4EAD7);border:3px solid #121212;display:flex;flex-direction:column}
+#yaApp .ypk{background:var(--ycr,#F4EAD7);border:3px solid #121212;display:flex;flex-direction:column;color:#121212;min-width:0}
+#yaApp .ypk .ymu{color:#5A534C}
+#yaApp .ypkl li>span{flex:1;min-width:0}
+#yaApp .ypkpv{flex-wrap:wrap;overflow:hidden;min-width:0}
+#yaApp .ypkpv>*{flex:0 0 auto;max-width:100%}
+#yaApp .ypkpv .mb{width:96px;max-width:96px}
 #yaApp .ypkh{padding:14px 16px;color:#F4EAD7;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 #yaApp .ypkh b{font-family:'Dela Gothic One',Unbounded,system-ui;font-weight:400;font-size:24px;letter-spacing:.02em}
 #yaApp .ypk.koza .ypkh{background:#B3261E} #yaApp .ypk.vysh .ypkh{background:#161412} #yaApp .ypk.train .ypkh{background:#1C2A4A} #yaApp .ypk.mozaika .ypkh{background:#2456A6}
 #yaApp .ypkpv{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;min-height:118px;border-bottom:3px solid #121212}
 #yaApp .ypk.koza .ypkpv{background:#F1E2BF} #yaApp .ypk.vysh .ypkpv{background:#EDE3CF} #yaApp .ypk.train .ypkpv{background:#22325A} #yaApp .ypk.mozaika .ypkpv{background:#F1E6D0}
-#yaApp .ypkpv .mb{width:120px} #yaApp .ypkpv .shck,#yaApp .ypkpv .shdc{transform:scale(.85)}
+#yaApp .ypkpv .shck,#yaApp .ypkpv .shdc{transform:scale(.85)}
 #yaApp .ypkl{list-style:none;margin:0;padding:10px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 #yaApp .ypkl li{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;min-height:28px}
 #yaApp .ypkl li.own{color:#1F8A7A} #yaApp .ypkl li.own::after{content:'✓';font-weight:800}
@@ -8860,7 +8865,6 @@ body.yar #kzPg[data-tb="mozaika"] .kzfelt,.felt[data-tb="mozaika"]{background:ra
 #yaApp .ymore{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 #yaApp .ymore .ybd .yrow{flex-direction:column;align-items:stretch;gap:6px}
 #yaApp .ymore .ybd .ybtn{align-self:stretch;justify-content:center}
-@media (max-width:600px){#yaApp .ykgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px} #yaApp .ykw{padding:8px;min-height:112px;min-width:0} #yaApp .ykw .ykd{font-size:18px} #yaApp .ykw .yc{min-width:0;overflow-wrap:anywhere;font-size:12px} #yaApp .ykw .ybtn.sm{height:30px;padding:0 8px;font-size:12px;max-width:100%} #yaApp .ypacks{grid-template-columns:1fr} #yaApp .ymore{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* 1.3 «Ярмарковий тиждень» and the carol calendar */
 #yaApp .yfair{display:flex;flex-direction:column;gap:18px}
@@ -8916,10 +8920,11 @@ body.yar #kzPg[data-tb="mozaika"] .kzfelt,.felt[data-tb="mozaika"]{background:ra
 @media (max-width:860px){
  #yaApp .yfcols{grid-template-columns:1fr}
  #yaApp .yftrack{grid-template-columns:repeat(4,1fr)}
- #yaApp .ykgrid{grid-template-columns:repeat(3,1fr)}
+ #yaApp .ykgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
  #yaApp .yft{grid-template-columns:minmax(0,1fr) auto}#yaApp .yft .yfg{grid-column:1/-1;justify-self:start}
  #yaApp .yfsc{font-size:30px}
 }
+@media (max-width:600px){#yaApp .ykgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px} #yaApp .ykw{padding:8px;min-height:112px;min-width:0} #yaApp .ykw .ykd{font-size:18px} #yaApp .ykw .yc{min-width:0;overflow-wrap:anywhere;font-size:12px} #yaApp .ykw .ybtn.sm{height:30px;padding:0 8px;font-size:12px;max-width:100%} #yaApp .ypacks{grid-template-columns:1fr} #yaApp .ymore{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #yaApp #yaLv .lv57,#yaApp #yaLv .lv57 *{background-image:none!important;box-shadow:none!important;border-color:#2C2C2C!important}
 #yaApp #yaLv .lv57{background:#1E1E1E!important;padding:18px!important;border:0!important}
 #yaApp #yaLv .lvm{background:#2C2C2C!important}
