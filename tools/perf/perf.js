@@ -13,6 +13,13 @@ async function idle(page, cdp, ms) {
   return { scriptMsPerS: r1(d('ScriptDuration') * 1000 / s), styleMsPerS: r1(d('RecalcStyleDuration') * 1000 / s), layoutMsPerS: r1(d('LayoutDuration') * 1000 / s), taskMsPerS: r1(d('TaskDuration') * 1000 / s),
     styleRecalcsPerS: r1(d('RecalcStyleCount') / s), layoutsPerS: r1(d('LayoutCount') / s), fps: r1(fr / s), nodes: b.Nodes, heapMB: r1(b.JSHeapUsedSize / 1048576) };
 }
+async function diag(page) { return page.evaluate(async () => {
+  const desc = (e) => !e ? '?' : (e.id ? '#' + e.id : e.tagName.toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/).slice(0, 3).join('.') : '')) + (e.parentElement && !e.id ? ' < ' + (e.parentElement.id ? '#' + e.parentElement.id : e.parentElement.tagName.toLowerCase() + '.' + String(e.parentElement.className || '').split(' ')[0]) : '');
+  const anims = document.getAnimations().filter((a) => a.playState === 'running').map((a) => (a.animationName || a.constructor.name) + ' @ ' + desc(a.effect && a.effect.target) + (a.effect && a.effect.getTiming().iterations === Infinity ? ' ∞' : ''));
+  const muts = {}; const mo = new MutationObserver((L) => { for (const m of L) { const k = m.type + (m.attributeName ? ':' + m.attributeName : '') + ' ' + desc(m.target); muts[k] = (muts[k] || 0) + 1; } });
+  mo.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true }); await new Promise((r) => setTimeout(r, 3000)); mo.disconnect();
+  const top = Object.entries(muts).sort((a, b) => b[1] - a[1]).slice(0, 12);
+  return { anims, mutations3s: top }; }); }
 async function scene(page) { return page.evaluate(() => ({ anims: document.getAnimations().filter((a) => a.playState === 'running').length,
   infinite: document.getAnimations().filter((a) => a.playState === 'running' && a.effect && a.effect.getTiming().iterations === Infinity).length,
   backdrop: [...document.querySelectorAll('body *')].filter((e) => { const cs = getComputedStyle(e); return cs.backdropFilter && cs.backdropFilter !== 'none' && e.offsetParent; }).length,
@@ -37,14 +44,14 @@ async function scene(page) { return page.evaluate(() => ({ anims: document.getAn
           ver: (document.querySelector('meta[name=nardy-version]') || {}).content || (typeof APP_VERSION !== 'undefined' ? APP_VERSION : '') }; });
       const row = { ...nav, loadWall, kb: Math.round(bytes / 1024), reqs, errs: errs.slice(0, 3) };
       if (i === 0) {
-        row.homeIdle = await idle(page, cdp, 8000); row.homeScene = await scene(page);
+        row.homeIdle = await idle(page, cdp, 8000); row.homeScene = await scene(page); row.homeDiag = await diag(page);
         const tShop = await page.evaluate(async () => { const t = performance.now(); try { window.__yaOpen('shop'); } catch (e) { return -1; } await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); return Math.round(performance.now() - t); });
-        await page.waitForTimeout(1500); row.shopOpenMs = tShop; row.shopIdle = await idle(page, cdp, 5000); row.shopScene = await scene(page);
+        await page.waitForTimeout(1500); row.shopOpenMs = tShop; row.shopIdle = await idle(page, cdp, 5000); row.shopScene = await scene(page); row.shopDiag = await diag(page);
         const tGame = await page.evaluate(async () => { const t = performance.now(); try { window.__yaOpen('home'); document.querySelectorAll('.overlay').forEach((o) => o.classList.add('hidden')); startBot(); } catch (e) { return -1; } await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); return Math.round(performance.now() - t); });
-        await page.waitForTimeout(2500); row.gameOpenMs = tGame; row.gameIdle = await idle(page, cdp, 6000); row.gameScene = await scene(page);
+        await page.waitForTimeout(2500); row.gameOpenMs = tGame; row.gameIdle = await idle(page, cdp, 6000); row.gameScene = await scene(page); row.gameDiag = await diag(page);
         if (key === 'load') await page.screenshot({ path: name + '_game.png' });
       }
-      if (cov) { const js = await page.coverage.stopJSCoverage(), css = await page.coverage.stopCSSCoverage(); const f = (L) => L.filter((e) => e.text && e.text.length > 20000).map((e) => { let used = 0; const R = e.functions ? e.functions.flatMap((fn) => fn.ranges.filter((r) => r.count > 0)) : e.ranges; if (e.functions) { /* top-level ranges overlap, count by bitmap */ const m = new Uint8Array(e.text.length); for (const fn of e.functions) for (const r of fn.ranges) for (let k = r.startOffset; k < r.endOffset; k++) m[k] = r.count > 0 ? 1 : 0; used = m.reduce((a, x) => a + x, 0); } else used = R.reduce((a, r) => a + r.end - r.start, 0); return { file: e.url.split('/').pop().slice(0, 40), kb: Math.round(e.text.length / 1024), usedPct: Math.round(used * 100 / e.text.length) }; });
+      if (cov) { const js = await page.coverage.stopJSCoverage(), css = await page.coverage.stopCSSCoverage(); const f = (L) => L.map((e) => ({ ...e, text: e.text || e.source })).filter((e) => e.text && e.text.length > 20000).map((e) => { let used = 0; const R = e.functions ? e.functions.flatMap((fn) => fn.ranges.filter((r) => r.count > 0)) : e.ranges; if (e.functions) { /* top-level ranges overlap, count by bitmap */ const m = new Uint8Array(e.text.length); for (const fn of e.functions) for (const r of fn.ranges) for (let k = r.startOffset; k < r.endOffset; k++) m[k] = r.count > 0 ? 1 : 0; used = m.reduce((a, x) => a + x, 0); } else used = R.reduce((a, r) => a + r.end - r.start, 0); return { file: e.url.split('/').pop().slice(0, 40), kb: Math.round(e.text.length / 1024), usedPct: Math.round(used * 100 / e.text.length) }; });
         out.coverage = { js: f(js), css: f(css) }; }
       out[key].push(row); await b.close();
     }
