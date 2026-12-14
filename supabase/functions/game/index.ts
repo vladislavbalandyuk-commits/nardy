@@ -3,6 +3,7 @@
 // Clients call it with { action, gameId, args }; it validates the move with the same rules as the client.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import * as TR from './tour.ts';
+import { makeFair, FP_R, SH_DUP } from './fair.ts';
 // ---- rules (same as the client) ----
 // Authoritative long-nardy rules for the server. Pure functions, no I/O.
 // The same rules as the client (index.html): every action is validated here.
@@ -264,6 +265,9 @@ const CASES: any = {
   phrases: { price: 250, items: ['chZWow','chZHmm','chZLuck','chZTry','chZCalm','chZPro','chZMaster','vo:clap','vo:laugh','vo:hookah','vo:dice','vo:hoho','vo:champ','vo:fanfare'].map((x) => 'ph:' + x) },
   night: { price: 350, items: ['board:modern','board:midnight','board:carbon','board:synth','board:holo','ck:flat','ck:glass','ck:neon','ck:galaxy','ck:vitrazh','ck:holo','dice:onyx','dice:glass','dice:neon','dice:metro','dice:skyline','dice:disco','table:stone','table:felt','fx:lanterns','fx:neonsign','fx:delivery','fx:stars','fx:bolt','av:dj'] } };
 const CASE_ODDS: any = { c: 55, r: 30, e: 12, l: 3 }, CASE_REFUND: any = { c: 60, r: 120, e: 300, l: 700 };
+// 1.3: the pack items join the shop tables; pack-only things and rewards get their rarity here
+for (const c in FP_R) SHOP_R[c] = { ...(SHOP_R[c] || {}), ...FP_R[c] };
+Object.assign(CASE_R, { 'fx:koza': 'e', 'ph:vo:shchedryi': 'r', 'av:kozam': 'e', 'av:koza': 'l', 'kzd:kozab': 'e', 'frm:pkkoza': 'e', 'frm:pkvysh': 'e', 'frm:pktrain': 'e', 'frm:pkmozaika': 'e' });
 const rarOf = (id: string) => { if (CASE_R[id]) return CASE_R[id]; const [c, k] = id.split(':'); return SHOP_R[c]?.[k] || 'c'; };
 // campaign tables: only the one in this 3-day window is for sale
 const exclNow = (now = Date.now()) => 'ct' + (Math.floor((now + 2 * 3600e3) / 864e5 / 3) % 9 + 1);
@@ -286,6 +290,8 @@ const PT_PACKS: any = { xmas: [['pt62', 'pt63', 'pt64', 'pt65', 'pt66'], 1500], 
 const PH_PACKS: any = { xmas: [['vo:xbells','vo:xmbox','vo:xcrack','vo:xfire','vo:xgift'], 1000], cafe: [['vo:espresso','vo:saucer','vo:pour','vo:doorbell','vo:grinder'], 1000], east: [['chEDubara','chEDushesh','chEYakhshi','chEChai','chEUsta','chEBazar'], 300], yard: [['chYLucky','chYRoll','chYShesh','chYMars','chYBack','chYDouble'], 300], polite: [['chPGood','chPThink','chPSorry','chPWell','chPRev','chPBye'], 300], hookah: [['chHCoal','chHSmoke','chHApple','chHMint','chHBreak','chHTea'], 400], friends: [['chFAgain','chFMyDay','chFHead','chFSlow','chFWow','chFTea'], 300],
   bar: [['vo:clink','vo:bottle','vo:ice','vo:cheers','vo:grill'], 1000], show: [['vo:badum','vo:trombone','vo:airhorn','vo:crickets','vo:kaching'], 1000] , kenta: [['chKDve','chKSmoke','chKHookah','chKFog','chKBreath','chKCake'], 300]};
 const phPackCost = (b: string, owned: string[]) => { const P = PH_PACKS[b]; if (!P) return { miss: [], price: 0 }; const miss = P[0].map((k: string) => 'ph:' + k).filter((id: string) => !owned.includes(id)); return { miss, price: Math.round(P[1] * miss.length / P[0].length / 10) * 10 }; };
+// 1.3: the fair (tasks of the day, the week of seals, the contract, the carol calendar, dice of the day, shards, packs) lives in fair.ts
+const FAIR = makeFair({ COIN_START: 1000, shopPrice: (id: string) => shopPrice(id), rarOf: (id: string) => rarOf(id), SHOP_R, PH_IDS: [...Object.values(PH_PACKS).flatMap((P: any) => P[0].map((k: string) => 'ph:' + k)), ...CASES.phrases.items] });
 const packCost = (b: string, owned: string[]) => { const P = PT_PACKS[b]; if (!P) return { miss: [], price: 0 }; const miss = P[0].map((k: string) => 'pt:' + k).filter((id: string) => !owned.includes(id)); return { miss, price: Math.round(P[1] * miss.length / P[0].length / 10) * 10 }; };
 // the story campaign «The way of a nardy player» (0.29.0): 8 chapters, each a game against a character; a win unlocks the next one and its prizes
 // (the site has the same list with the texts). Campaign games do not change the rating.
@@ -878,6 +884,10 @@ const handle = async (req: Request): Promise<Response> => {
     }
     if (action === 'ice') return json({ ice: await iceServers().catch(() => null) });
     // coins live in profiles.ach.coins (start 1000); the tutorial pays 200 once
+    // 1.3: the fair — tasks of the day, the week of seals, the contract, the carol calendar, dice, shards, packs, showcase
+    if (action === 'fair') { const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
+      const A = { ...(p.ach || {}) }; const r = FAIR.act(A, String(args?.op || 'view'), args || {}); if (r.save) await db.from('profiles').update({ ach: A }).eq('id', user.id);
+      return json({ ...r.body, owned: A.owned || [] }, r.body.error ? 400 : 200); }
     if (action === 'rewards') {
       const op = String(args?.op || 'get'), day = kyivDay();
       const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
@@ -946,6 +956,7 @@ const handle = async (req: Request): Promise<Response> => {
         const td = A.tavDay && A.tavDay.d === day ? A.tavDay : { d: day, n: 0 }; n = Math.max(0, Math.min(n, TAV_CAP - td.n)); td.n += n; A.tavDay = td;
         A.coins = (A.coins ?? COIN_START) + n; A.tav = { ...T, st: 'done', place };
         let tvd = 0; if (dur >= Math.max(90e3, rounds * 18e3) && rounds >= 6) { const R0 = A.tvR || { r: 0, g: 0, w: 0, t3: 0 }; tvd = [0, 30, 20, 12, 6, 0, -4, -6, -8][place] | 0; const R = { r: Math.max(0, (R0.r | 0) + tvd), g: (R0.g | 0) + 1, w: (R0.w | 0) + (place === 1 ? 1 : 0), t3: (R0.t3 | 0) + (place <= 3 ? 1 : 0) }; A.tvR = R; }
+        if (dur >= Math.max(90e3, rounds * 18e3) && rounds >= 6) try { FAIR.tavern(A, place, args?.ev); } catch (_) { /* never block the game */ }
         await db.from('profiles').update({ ach: A }).eq('id', user.id);
         return json({ ok: true, coins: A.coins, got: n, left: TAV_CAP - td.n, tvR: A.tvR || null, d: tvd }); }
       if (op === 'top') { const { data: rows } = await db.from('profiles').select('id,name,av,tvR:ach->tvR').not('ach->tvR', 'is', null).limit(3000);
@@ -968,6 +979,7 @@ const handle = async (req: Request): Promise<Response> => {
       if (op === 'end') { const T = A.kz; if (!T || T.st !== 'on') return json({ error: 'no_run' }, 400); const res = String(args?.res || 'goat'); let n = KZ_PAY[res] | 0; if (Date.now() - T.at < 120e3) n = 0;
         const td = A.kzDay && A.kzDay.d === day ? A.kzDay : { d: day, n: 0 }; n = Math.max(0, Math.min(n, KZ_CAP - td.n)); td.n += n; A.kzDay = td; A.coins = (A.coins ?? COIN_START) + n; A.kz = { ...T, st: 'done' };
         let rk: any = null; if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) { const np = Math.max(2, Math.min(4, Number(args?.n) | 0)); rk = kzRate(A.kzR, res, np, !!args?.clean && res === 'win', !!args?.fr); A.kzR = rk.R; }
+        if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) try { FAIR.kozel(A, res, args?.ev, !!args?.boss); } catch (_) { /* never block the game */ }
         await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, coins: A.coins, got: n, kzR: A.kzR || null, d: rk ? rk.d : 0 }); }
       if (op === 'top') { const { data: rows } = await db.from('profiles').select('id,name,av,kzR:ach->kzR').not('ach->kzR', 'is', null).limit(3000);
         const L = (rows || []).filter((x: any) => x.kzR && (x.kzR.g | 0) > 0).map((x: any) => ({ id: x.id, n: x.name || '', av: x.av || '', r: x.kzR.r | 0, w: x.kzR.w | 0, g: x.kzR.g | 0, goat: x.kzR.goat | 0, h: String(x.kzR.h || '') })).sort((a: any, b: any) => b.r - a.r || b.w - a.w || a.g - b.g);
@@ -1125,7 +1137,7 @@ const handle = async (req: Request): Promise<Response> => {
         await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, coins: A.coins ?? COIN_START, owned: A.owned, gift });
       }
       if (op === 'buy') {
-        const id = String(args?.id || ''), price = shopCost(id); if (!price) return json({ error: 'not_for_sale' }, 400);
+        const id = String(args?.id || ''); let price = shopCost(id); if (!price) return json({ error: 'not_for_sale' }, 400); if (id === shopDeal() && FAIR.diceDeal(A)) price = Math.round(price * 0.75 / 10) * 10;
         if (A.owned.includes(id)) return json({ ok: true, coins: A.coins ?? COIN_START, owned: A.owned });
         const coins = A.coins ?? COIN_START; if (coins < price) return json({ error: 'no_coins', coins }, 400);
         A.coins = coins - price; A.owned = [...A.owned, id]; await db.from('profiles').update({ ach: A }).eq('id', user.id);
@@ -1140,10 +1152,10 @@ const handle = async (req: Request): Promise<Response> => {
         const tot = pool.reduce((a, r) => a + CASE_ODDS[r], 0); let x = R * tot, rar = pool[pool.length - 1]; for (const r of pool) { if (x < CASE_ODDS[r]) { rar = r; break; } x -= CASE_ODDS[r]; }
         const ofR = C.items.filter((i: string) => rarOf(i) === rar), fresh = ofR.filter((i: string) => !A.owned.includes(i));
         const R2 = crypto.getRandomValues(new Uint32Array(1))[0]; const got = (fresh.length ? fresh : ofR)[R2 % (fresh.length || ofR.length)]; const dup = !fresh.length;
-        A.coins = coins - C.price + (dup ? CASE_REFUND[rar] : 0); if (!dup) A.owned = [...A.owned, got];
+        A.coins = coins - C.price; if (!dup) A.owned = [...A.owned, got]; else FAIR.give(A, got);   // 1.3: a duplicate turns into shards
         P[ck] = rar === 'e' || rar === 'l' ? 0 : pity; A.cpity = P; A.cases = (A.cases | 0) + 1;
         await db.from('profiles').update({ ach: A }).eq('id', user.id);
-        return json({ ok: true, got, rar, dup, refund: dup ? CASE_REFUND[rar] : 0, coins: A.coins, owned: A.owned, pity: P[ck] });
+        return json({ ok: true, got, rar, dup, refund: 0, sh: dup ? (SH_DUP[rar] | 0) : 0, shards: A.sh | 0, coins: A.coins, owned: A.owned, pity: P[ck] });
       }
       if (op === 'bundle') {
         const b = String(args?.id || ''); if (!BUNDLES[b]) return json({ error: 'not_for_sale' }, 400);
@@ -1544,6 +1556,7 @@ const handle = async (req: Request): Promise<Response> => {
             ach.A.cal = cal; d[s] = rg + 1 >= CALIB ? cal.m - myR : 0; } }
         const dayN = ((ach.A.gd || []).find((x: any) => x.d === kyivDay()) || { h: 0, b: 0 }); const nToday = (dayN.h || 0) + (dayN.b || 0);
         const gc = gameCoins(won, fullGame && nToday < 20, !!st.result.mars, tourG); if (!tourG && fullGame && nToday >= 10 && nToday < 20) gc.coins = Math.round(gc.coins / 2); if (!tourG && fullGame && primeOn()) { (gc as any).hh = 1; gc.coins *= 2; const dd = kyivDay(); const o = ach.A.ar && ach.A.ar.d === dd ? ach.A.ar : { d: dd, p: 0, g: 0, w: 0 }; ach.A.ar = { ...o, p: o.p + (won ? (st.result.mars ? 4 : 3) : 1), g: o.g + 1, w: o.w + (won ? 1 : 0) }; } ach.A.coins = (ach.A.coins ?? COIN_START) + gc.coins; coinsPaid[s] = gc; markGame(ach.A, !vsBot); questTick(ach.A, { game: 1, win: won ? 1 : 0, human: fullGame ? 1 : 0, mars: won && st.result.mars ? 1 : 0 });
+        try { const os0 = s === 'p1' ? 'p2' : 'p1'; FAIR.nardy(ach.A, won, !!st.result.mars, fullGame, !vsBot && (ach.A.friends || []).includes(st[os0])); } catch (_) { /* never block the rating */ }
         if (!calSkip && rg + 1 >= CALIB) ach.A.peak = Math.max(ach.A.peak || 0, Math.max(100, myR + d[s]));   // the best rating reached: unlocks rank frames
         { const os = s === 'p1' ? 'p2' : 'p1', cal = !calSkip && rg + 1 >= CALIB;   // the last 20 games for the profile (any device): opponent, result, rating change
           ach.A.rh = [...(Array.isArray(ach.A.rh) ? ach.A.rh : []), { t: Date.now(), o: String(st.names?.[os] || '').slice(0, 20), oa: String(st.avs?.[os] || '').slice(0, 8), w: won ? 1 : 0, m: st.result.mars ? 1 : 0, d: cal ? d[s] : 0, r: cal ? Math.max(100, myR + d[s]) : 0, b: vsBot && st.ghost == null ? 1 : 0, g: gid }].slice(-20); }

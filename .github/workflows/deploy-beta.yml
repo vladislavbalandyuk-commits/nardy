@@ -1,0 +1,28 @@
+# Deploys the same server code as the test function "game13", used only by preview builds (any *.vercel.app address
+# other than the live site). The live function "game" is deployed only from main by deploy-functions.yml.
+name: Deploy test function game13
+on:
+  push:
+    branches: ['perf-*', 'preview-*', 'beta-*']
+    paths: ['supabase/functions/**', '.github/workflows/deploy-beta.yml']
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy "game13" (Management API)
+        working-directory: supabase/functions/game
+        run: |
+          set -e
+          args=()
+          for f in *.ts; do args+=(-F "file=@$f;filename=$f;type=application/typescript"); done
+          code=$(curl -sS -o out.json -w '%{http_code}' -X POST \
+            "https://api.supabase.com/v1/projects/zndzvicklrkxkrpmkybg/functions/deploy?slug=game13" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+            -F 'metadata={"entrypoint_path":"index.ts","name":"game13","verify_jwt":false};type=application/json' \
+            "${args[@]}")
+          echo "HTTP $code"; head -c 600 out.json; echo
+          test "$code" -ge 200 -a "$code" -lt 300

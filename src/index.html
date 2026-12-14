@@ -15834,6 +15834,9 @@ async function boot(){
   if(!window.supabase) await new Promise(r=>{ const e=$('sbjs'); if(!e) return r(); e.addEventListener('load',r,{once:true}); e.addEventListener('error',r,{once:true}); setTimeout(r,12000); });
   if(!window.supabase){ bootState='none'; bootNote(); $('btnCreate').disabled=true; return; }
   sb = window.supabase.createClient(SB_URL, SB_KEY, { auth:{ persistSession:true, autoRefreshToken:true }, realtime:{ params:{ eventsPerSecond:25 } } });
+  // 1.3: previews and beta talk to the test server function game13; the live site keeps using game.
+  { const H=location.hostname; window.FN_GAME=((/\.vercel\.app$/.test(H) && H!=='kubyk-kozyr.vercel.app' && H!=='nardy-nine.vercel.app') || H==='localhost' || H==='127.0.0.1')?'game13':'game'; }
+  { const inv0=sb.functions.invoke.bind(sb.functions); sb.functions.invoke=(n,o)=>inv0(n==='game'?window.FN_GAME:n,o); }
   // a call made with an expired session (a phone asleep, a tab in the background) is repeated once after refreshing the session
   { const inv=sb.functions.invoke.bind(sb.functions); sb.functions.invoke=async(n,o)=>{ let r=await inv(n,o); if(r && r.error && r.error.context && r.error.context.status===401 && authUser){ try{ await sb.auth.refreshSession(); }catch(e){} r=await inv(n,o); } return r; }; }
   // 0.88: reading calls (season, arena, friends list, rewards…) asked by several places at once at start-up went out 2–6 times each.
