@@ -549,16 +549,16 @@ async function tgApi(method: string, body: any) {
 }
 async function tgHookSecret() { const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('nardy-hook:' + tgTok()))); return Array.from(h.slice(0, 24)).map((b) => b.toString(16).padStart(2, '0')).join(''); }
 const TG_TXT: any = {
-  uk: { hi: (n: string) => `Привіт${n ? ', ' + n : ''}! 🎲\n\n<b>Довгі нарди</b> онлайн — грайте з друзями або з випадковим суперником, піднімайте рейтинг і забирайте призи турніру вихідного дня.\n\n🎁 За вхід через Telegram — <b>+500 монет</b> і рамка Telegram.`,
-        play: '🎲 Грати', tour: '🏆 Турнір вихідного дня', invite: '👥 Запросити друга', inviteText: 'Зіграймо в довгі нарди!',
-        help: 'Натисніть «Грати», щоб відкрити нарди.', menu: 'Грати',
-        desc: 'Довгі нарди онлайн: гра з друзями за посиланням, суперники за рейтингом, турнір вихідного дня з призами, колекція дощок і шашок. Натисніть «Почати» і грайте прямо в Telegram.',
-        short: 'Довгі нарди онлайн: друзі, рейтинг, турніри. Грайте прямо в Telegram.' },
-  en: { hi: (n: string) => `Hi${n ? ', ' + n : ''}! 🎲\n\n<b>Long nardy</b> online — play friends or a random opponent, climb the rating and win the weekend tournament prizes.\n\n🎁 Signing in with Telegram gives <b>+500 coins</b> and the Telegram frame.`,
-        play: '🎲 Play', tour: '🏆 Weekend tournament', invite: '👥 Invite a friend', inviteText: 'Let’s play long nardy!',
-        help: 'Tap “Play” to open nardy.', menu: 'Play',
-        desc: 'Long nardy (backgammon) online: play friends by link, opponents by rating, a weekend tournament with prizes, a collection of boards and checkers. Tap Start and play right in Telegram.',
-        short: 'Long nardy online: friends, rating, tournaments. Play right in Telegram.' },
+  uk: { hi: (n: string) => `Привіт${n ? ', ' + n : ''}! 🎲\n\n<b>Кубик і Козир</b> — довгі нарди, карткова гра «Козел» і таверна з героями. Грай з друзями за посиланням, із суперниками за рейтингом або з ботом.\n\n🎁 За вхід через Telegram — <b>+500 монет</b>.`,
+        play: '🎲 Грати', invite: '👥 Запросити друга', inviteText: 'Зіграймо в «Кубик і Козир»!',
+        help: 'Натисни «Грати», щоб відкрити гру.', menu: 'Грати',
+        desc: 'Кубик і Козир: довгі нарди, карткова гра «Козел» і таверна з героями. Грай з другом за посиланням, із суперниками за рейтингом або з ботом. Натисни «Грати» і грай просто в Telegram.',
+        short: 'Довгі нарди, Козел і таверна онлайн. Грай з друзями просто в Telegram.' },
+  en: { hi: (n: string) => `Hi${n ? ', ' + n : ''}! 🎲\n\n<b>Кубик і Козир</b> — long nardy, the card game Kozel and a tavern with heroes. Play friends by link, opponents by rating or a bot.\n\n🎁 Signing in with Telegram gives <b>+500 coins</b>.`,
+        play: '🎲 Play', invite: '👥 Invite a friend', inviteText: 'Let’s play Кубик і Козир!',
+        help: 'Tap “Play” to open the game.', menu: 'Play',
+        desc: 'Кубик і Козир: long nardy, the card game Kozel and a tavern with heroes. Play friends by link, opponents by rating or a bot. Tap “Play” and play right in Telegram.',
+        short: 'Long nardy, Kozel and a tavern online. Play with friends right in Telegram.' },
 };
 // a message from the bot with one button that opens the Mini App (startapp = where to go: g-<game>, tour, …)
 async function tgTell(chat: any, text: string, btn: string, start = '') {
@@ -568,7 +568,7 @@ const tgLang = (c: string) => /^(uk|ru|be)/.test(c || '') ? 'uk' : 'en';
 async function tgOnUpdate(u: any, db: any = null) {
   const m = u?.message; if (!m || !m.chat || m.chat.type !== 'private') return;
   const L = TG_TXT[tgLang(m.from?.language_code)], text = String(m.text || '');
-  const kb = { inline_keyboard: [[{ text: L.play, web_app: { url: SITE } }], [{ text: L.tour, web_app: { url: SITE + '?tour=1' } }],
+  const kb = { inline_keyboard: [[{ text: L.play, web_app: { url: SITE } }],
     [{ text: L.invite, url: 'https://t.me/share/url?url=' + encodeURIComponent('https://t.me/dovgi_nardy_bot?startapp=go') + '&text=' + encodeURIComponent(L.inviteText) }]] };
   // 0.61: /stop and /remind switch the evening reminders off and on
   if (db && (text.startsWith('/stop') || text.startsWith('/remind'))) { const off = text.startsWith('/stop'); const { data: rows } = await db.from('profiles').select('id,ach').eq('ach->>tg', String(m.from?.id || m.chat.id)).limit(1);
