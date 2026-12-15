@@ -522,6 +522,8 @@ async function tgSession(db: any, tu: any) {
   return { ok: true, token_hash: L.properties.hashed_token, isNew, tg: { id: tu.id, first: tu.first_name || '', last: tu.last_name || '', username: tu.username || '', lang: tu.language_code || '' } };
 }
 const TG_BONUS = 500, TG_FRAME = 'frame:tg';
+// 1.3.6: coins for a watched ad (Playgama rewarded ad in the Playgama build, Adsgram in the Telegram Mini App): a few a day
+const ADR_MAX = 5, ADR_COIN = 50;
 
 // ---- CrazyGames accounts: the SDK gives a signed token (RS256); we check it with CrazyGames' public key and sign the player in ----
 let cgKey: any = null, cgKeyAt = 0;
@@ -884,6 +886,16 @@ const handle = async (req: Request): Promise<Response> => {
       A.tgb = 1; A.coins = (A.coins ?? COIN_START) + TG_BONUS; A.owned = Array.isArray(A.owned) ? A.owned : []; if (!A.owned.includes(TG_FRAME)) A.owned = [...A.owned, TG_FRAME];
       await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, got: TG_BONUS, frame: TG_FRAME, coins: A.coins });
     }
+    if (action === 'adrw') { const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
+      const A = { ...(p.ach || {}) }; const day = kyivDay(); const R = A.adr && A.adr.d === day ? { ...A.adr } : { d: day, n: 0, t: 0 };
+      const out = (x: any = {}) => json({ ok: true, n: R.n, max: ADR_MAX, coin: ADR_COIN, coins: A.coins ?? COIN_START, ...x });
+      if (String(args?.op || 'state') !== 'claim') return out();
+      if (R.n >= ADR_MAX) return json({ error: 'limit', n: R.n, max: ADR_MAX }, 400);
+      if (Date.now() - (R.t || 0) < 20e3) return json({ error: 'too_often', n: R.n, max: ADR_MAX }, 429);
+      const src = String(args?.src || '').replace(/[^a-z]/g, '').slice(0, 4);
+      R.n += 1; R.t = Date.now(); A.adr = R; A.adrN = (A.adrN | 0) + 1; if (src) A.adrS = { ...(A.adrS || {}), [src]: ((A.adrS || {})[src] | 0) + 1 };
+      A.coins = (A.coins ?? COIN_START) + ADR_COIN;
+      await db.from('profiles').update({ ach: A }).eq('id', user.id); return out({ got: ADR_COIN }); }
     if (action === 'ice') return json({ ice: await iceServers().catch(() => null) });
     // coins live in profiles.ach.coins (start 1000); the tutorial pays 200 once
     // 1.3: the fair — tasks of the day, the week of seals, the contract, the carol calendar, dice, shards, packs, showcase
