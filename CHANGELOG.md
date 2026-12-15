@@ -3,6 +3,10 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.3.4 — 15.12.2026
+- Telegram: бот @dovgi_nardy_bot перейменовано на «Кубик і Козир», нове фото; Mini App і кнопка «Грати» ведуть на kubyk-kozyr.vercel.app (раніше nardy-nine)
+- На новій адресі сховище порожнє, тож гравці з Telegram знову бачили «Як тебе звати?», а «Далі» перезаписувало нік і аватар; тепер увійдений гравець з партіями пропускає перший екран
+
 ## 1.3.3 — 15.12.2026
 - Shop: decks and tables tabs were empty because the Goat's deck has rarity `x` with no label in `RN`; added `x: Особливий/Special`.
 - Kozel room «Афіша»: right column gets 128px left padding so the heading and pair labels clear the red diagonal stripe.
