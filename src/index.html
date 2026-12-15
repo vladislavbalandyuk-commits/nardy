@@ -22284,7 +22284,10 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
    <span class="ymu">${L('Таверна, турніри й рейтинг відкриваються поступово.','Tavern, tournaments and rating open step by step.')}</span><div class="yrow" style="margin-top:auto;gap:10px"><button class="ybtn dk" data-ya="fback">${L('Назад','Back')}</button><button class="ybtn dk" data-ya="fdone" data-t="home">${L('Пропустити','Skip')}</button></div>`;
   return `<div class="yfirst"><section class="l"><span class="ylogo2">КУБИК/КОЗИР</span><div class="yc"><span class="yhuge">${L('СІДАЙ<br>ЗА СТІЛ','TAKE<br>A SEAT')}</span><span>${L('Нарди, Козел і Таверна. Грай з друзями або з людьми з усієї України.','Nardy, Kozel and Tavern. Play with friends or people from all over Ukraine.')}</span></div><div class="ysteps">${st}</div></section><section class="r">${r}</section></div>`; }
  // ---- render ----
- function view(){ if(!store.get('yaOn',0)) return vFirst();
+ // 1.3.4: a returning player on a new address (the Telegram Mini App now opens kubyk-kozyr, whose storage starts empty) skips the first-launch screen,
+ // so «Далі» never overwrites their nickname and avatar
+ function view(){ if(!store.get('yaOn',0)){ let back=false; try{ back=!isGuestNow() && profile && (profile.played|0)>0; }catch(_){ }
+   if(back){ store.set('yaOn',1); try{ store.set('tutDone',1); }catch(_){ } } else return vFirst(); }
   const t=Y.tab; if(t==='kozel') return vKozel(); if(t==='nardy') return vNardy();
   const body=t==='events'?vEvents():t==='shop'?vShop():t==='col'?vCol():t==='rating'?vRating():t==='levels'?vLevels():t==='profile'?vProfile():t==='acc'?vAcc():t==='friends'?vFriends():vHome();
   return header()+`<main class="ymain">${body}</main>`+tabbar(); }
