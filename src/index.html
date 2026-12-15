@@ -12478,7 +12478,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.3.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.3.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -14765,6 +14765,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.3.1',d:'15.12.2026',uk:['Завдання дня й сторінка «Події» знову завантажуються','Розділ «Рамки й ефекти» сховано, поки його доробляємо'],en:['Daily quests and the Events page load again','«Frames & effects» is hidden while we finish it']},
 {v:'1.3.0',d:'14.12.2026',uk:['Нова сторінка «Події»: три завдання дня (по одному на нарди, Козла й Таверну), Ярмарковий тиждень з печатками й нагородами, контракт тижня','Колядний календар з 24 грудня по 7 січня: віконце щодня, а в кінці гра з Козою, яка міняє козир','Кубик дня, уламки за повтори зі скринь, бонус за ігри з другом, у вихідні печатки ×2','Чотири паки скінів: «Коза», «Вишиванка», «Нічний потяг», «Мозаїка»; пак цілком на 20% дешевший, за повний набір рамка й 300 монет','У колекції новий розділ «Рамки й ефекти»','Козел: новий екран столу з друзями й пошуку на десктопі («Афіша»); у списку друзів знову видно імена','Сайт відкривається швидше, особливо на повільному інтернеті'],en:['A new Events page: three tasks of the day (one each for nardy, Kozel and Tavern), the Fair week with seals and prizes, the contract of the week','The carol calendar from 24 December to 7 January: a window a day, and at the end a game with the Goat, who changes the trump','The dice of the day, shards for duplicates from chests, a bonus for games with a friend, seals ×2 at weekends','Four skin packs: Goat, Vyshyvanka, Night train, Mosaic; the whole pack is 20% cheaper, a full set gives a frame and 300 coins','A new «Frames & effects» part of the collection','Kozel: a new screen for the table with friends and for search on desktop («Poster»); names show again in the friends list','The site opens faster, especially on a slow connection']},
 {v:'1.0.1',d:'12.12.2026',uk:['Таверна знову така, як була','Нарди: прямокутні кнопки й панелі, аватари гравців без старих кілець'],en:['The Tavern looks as it used to','Nardy: square buttons and panels, player avatars without the old rings']},
 {v:'1.0.0',d:'12.12.2026',uk:['Новий сайт «Ярмарок»: нове меню, магазин, колекція, рівні, події, рейтинг і профіль','Нові аватари, пласкі кольори й нові шрифти; дошка «Класика», шашки «Пласкі» й кубики «Слонова кістка» — у всіх','Ігри ті самі: нарди, Козел і Таверна онлайн, з ботами й друзями'],en:['A new site, «Yarmarok»: new menu, shop, collection, levels, events, rating and profile','New avatars, flat colours and new fonts; the Classic board, Flat checkers and Ivory dice for everyone','The same games: nardy, Kozel and Tavern online, with bots and friends']},
@@ -21394,6 +21395,8 @@ window.__kzSim=function(n,rounds,gh){ const keep=K; kzNewMatch(n); K.pl.forEach(
  function qAdd(m,k,v,set){ return; /* 1.3: the old daily quests gave way to the fair's tasks of the day (server) */ const q=qState(m); if(!q.ks.includes(k)) return; const need=QD[m][k][0]; const was=(q.p[k]||0)>=need; q.p[k]=set?Math.max(q.p[k]||0,v):(q.p[k]||0)+v; store.set('q171'+m,q); if(!was&&q.p[k]>=need) toast('📜 '+L('Завдання виконано: ','Quest done: ')+L(QD[m][k][1],QD[m][k][2])); hubDots(); }
  function aAdd(m,k,v,set){ const a=aState(m); const need=AD[m][k][0]; const was=(a.p[k]||0)>=need; a.p[k]=set?Math.max(a.p[k]||0,v):(a.p[k]||0)+v; store.set('a171'+m,a); if(!was&&a.p[k]>=need) toast(AD[m][k][2]+' '+L('Досягнення: ','Achievement: ')+L(AD[m][k][3],AD[m][k][4])); hubDots(); }
  async function srvCall(action,args){ try{ if(!coinsOnline()) return null; let {data,error}=await sb.functions.invoke('game',{body:{action,args}}); if(!data&&error&&error.context&&error.context.json){ try{ data=await error.context.json(); }catch(_){ } } if(data&&data.coins!=null){ try{ profile.ach=Object.assign({},profile.ach||{},{coins:data.coins}); }catch(e){} } return data; }catch(e){ return null; } }
+ // 1.3.1: the fair code lives in another block and calls srvCall by name — it was never defined there, so tasks of the day never loaded
+ window.srvCall=srvCall;
  function give(n){ if(!coinsOnline()) store.set('coins',coinsNow()+n); try{ coinsPaint(); coinFly(n); }catch(e){} }
  async function claim(m,kind,k,amount){ const act=m==='tav'?'tav':'kz'; const d=await srvCall(act,{op:'reward',kind,key:k}); if(coinsOnline()&&d&&d.error==='done'){ toast(L('Цю нагороду вже отримано раніше','This reward was already claimed')); return true; } if(coinsOnline()&&!(d&&d.ok)){ toast(t('srvErr')); return false; } if(!coinsOnline()) give(amount); else { try{ coinsPaint(); coinFly(amount); }catch(e){} } try{ sfx('win'); }catch(e){} return true; }
 
@@ -22037,7 +22040,8 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   if(!cards.length) return `<div class="ycard yp"><b>${L('Тут з’являться рамки, анімації, аватари й фрази','Frames, animations, avatars and phrases will show up here')}</b><span class="ymu">${L('Вони є в паках, у ярмарковому тижні й у Колядному календарі.','They come in packs, in the fair week and in the carol calendar.')}</span><button class="ybtn cr sm" data-ya="go" data-t="shop" data-s="packs" style="align-self:flex-start">${L('До паків','To the packs')}</button></div>`;
   return `<div class="ygrid ymore">${cards.join('')}</div>`; }
  function vCol(){ const cats=[['avatar',L('Аватари','Avatars')],['board',L('Дошки','Boards')],['ck',L('Шашки','Checkers')],['dice',L('Кубики','Dice')]];
-  cats.push(['more',L('Рамки й ефекти','Frames & effects')]);
+  // 1.3.1: «Рамки й ефекти» is hidden until frames and win effects are finished
+  if(Y.col==='more') Y.col='avatar';
   if(Y.col==='more') return `<div class="yhead"><h1>${L('КОЛЕКЦІЯ','COLLECTION')}</h1></div><div class="ytabs">${cats.map(([k,n])=>`<button class="${Y.col===k?'on':''}" data-ya="col" data-k="${k}">${n}</button>`).join('')}</div>${vMore()}`;
   let grid='';
   if(Y.col==='avatar'){ const cur=psOf(profile.av,myName()); grid=Array.from({length:PSN},(_,i)=>{ const ok=has(PSLV[i]); return `<button class="yav ${cur===i&&/^ps/.test(profile.av||'')?'on':''} ${ok?'':'lk'}" ${ok?`data-ya="av" data-i="${i}"`:''}>${psImg(i)}${ok?'':lockC(PSLV[i])}</button>`; }).join(''); }
