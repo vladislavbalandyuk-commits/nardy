@@ -7584,6 +7584,8 @@ html body #kzPg .kzroom.ya .ya-lnk{border:0;background:none;color:#9a9188;font:7
 html body #kzPg .kzroom.ya .ya-lnk:hover{color:#f4ead7}
 @media (max-height:760px){html body #kzPg .kzroom.ya .ya-h{font-size:clamp(36px,3.4vw,60px)}html body #kzPg .kzroom.ya .ya-poster,html body #kzPg .kzroom.ya .ya-main{padding-top:84px}html body #kzPg .kzroom.ya .ya-frl{max-height:150px}}
 @media (max-width:1100px){html body #kzPg .kzroom.ya{grid-template-columns:minmax(320px,38%) minmax(0,1fr)}html body #kzPg .kzroom.ya .ya-bg{width:calc(38% + 60px);min-width:380px}html body #kzPg .kzroom.ya .ya-frl{grid-template-columns:1fr}}
+/* 1.3.3: the red stripe reaches up to 96px into the right column, keep the text clear of it */
+html body #kzPg .kzroom.ya .ya-main{padding-left:128px}
 /* friend names were invisible in the old room too (line-height 0 from an inherited rule) */
 #kzPg .kzroom .fr .nmx b,#kzPg .kzroom .fr .nmx small{line-height:1.3!important}
 #kzPg .kzsetup .kzbtn.go.big{margin-top:4px}
@@ -12486,7 +12488,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.3.2';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.3.3';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -14773,6 +14775,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.3.3',d:'15.12.2026',uk:['Магазин: колоди й столи для Козла знову на місці','Кімната Козла: текст більше не налазить на червону смугу'],en:['Shop: Kozel decks and tables are back','Kozel room: text no longer runs over the red stripe']},
 {v:'1.3.2',d:'15.12.2026',uk:['Козел: друзі більше не вилітають з кімнати через коротку втрату зв’язку, на iPhone кімната не ламається','Нарди: посилання від друга працює й без входу в акаунт — одразу сідаєш за стіл','Сайт швидше відкривається повторно','Верхня панель у грі тепер така ж, як на сторінках Нардів і Козла'],en:['Kozel: friends no longer drop out of the room after a short connection loss; the room no longer breaks on iPhone','Nardy: a friend’s game link works without signing in — you sit down at the table at once','The site opens faster on repeat visits','The top bar in a game now looks like the Nardy and Kozel pages']},
 {v:'1.3.1',d:'15.12.2026',uk:['Завдання дня й сторінка «Події» знову завантажуються','Розділ «Рамки й ефекти» сховано, поки його доробляємо'],en:['Daily quests and the Events page load again','«Frames & effects» is hidden while we finish it']},
 {v:'1.3.0',d:'14.12.2026',uk:['Нова сторінка «Події»: три завдання дня (по одному на нарди, Козла й Таверну), Ярмарковий тиждень з печатками й нагородами, контракт тижня','Колядний календар з 24 грудня по 7 січня: віконце щодня, а в кінці гра з Козою, яка міняє козир','Кубик дня, уламки за повтори зі скринь, бонус за ігри з другом, у вихідні печатки ×2','Чотири паки скінів: «Коза», «Вишиванка», «Нічний потяг», «Мозаїка»; пак цілком на 20% дешевший, за повний набір рамка й 300 монет','У колекції новий розділ «Рамки й ефекти»','Козел: новий екран столу з друзями й пошуку на десктопі («Афіша»); у списку друзів знову видно імена','Сайт відкривається швидше, особливо на повільному інтернеті'],en:['A new Events page: three tasks of the day (one each for nardy, Kozel and Tavern), the Fair week with seals and prizes, the contract of the week','The carol calendar from 24 December to 7 January: a window a day, and at the end a game with the Goat, who changes the trump','The dice of the day, shards for duplicates from chests, a bonus for games with a friend, seals ×2 at weekends','Four skin packs: Goat, Vyshyvanka, Night train, Mosaic; the whole pack is 20% cheaper, a full set gives a frame and 300 coins','A new «Frames & effects» part of the collection','Kozel: a new screen for the table with friends and for search on desktop («Poster»); names show again in the friends list','The site opens faster, especially on a slow connection']},
@@ -21516,7 +21519,7 @@ window.__kzSim=function(n,rounds,gh){ const keep=K; kzNewMatch(n); K.pl.forEach(
  function hubAch(body,m){ const a=aState(m); const g=el('div','mhag'); Object.entries(AD[m]).forEach(([k,d])=>{ const p=Math.min(a.p[k]||0,d[0]), ok=p>=d[0]; const c=el('div','mha'+(ok?' ok':'')+(a.c[k]?' got':'')); c.append(el('span','ic',d[2]), el('b',null,L(d[3],d[4])), el('small',null,L(d[5],d[6])));
    if(d[0]>1&&!ok){ const bar=el('div','bar'); const f=el('i'); f.style.width=(p/d[0]*100)+'%'; bar.appendChild(f); c.appendChild(bar); }
    const btn=el('button','mhclaim',a.c[k]?L('Отримано','Claimed'):ok?L('Забрати ','Claim ')+d[1]:d[1]+' 🪙'); btn.type='button'; btn.disabled=!ok||!!a.c[k]; btn.onclick=async()=>{ btn.disabled=true; if(await claim(m,'ach',k,d[1])){ const s=aState(m); s.c[k]=1; store.set('a171'+m,s); hubPaint(true); } else btn.disabled=false; }; c.appendChild(btn); g.appendChild(c); }); body.appendChild(g); }
- const RN={c:['Звичайний','Common'],r:['Рідкісний','Rare'],e:['Епічний','Epic'],l:['Легендарний','Legendary'],b:['Базовий','Basic']};
+ const RN={c:['Звичайний','Common'],r:['Рідкісний','Rare'],e:['Епічний','Epic'],l:['Легендарний','Legendary'],b:['Базовий','Basic'],x:['Особливий','Special']};
  function thumb(c,k){ const w=el('div','mhth th-'+c);
   if(c==='kzd'){ const g=window.__kzDeckSVG; if(g){ const a=el('span','cd b'); a.innerHTML=g(k,null,null); const b=el('span','cd'); b.innerHTML=g(k,'K','h'); const d=el('span','cd'); d.innerHTML=g(k,'A','s'); w.append(a,b,d); } }
   else if(c==='kzt'){ const f=el('span','felt'); f.dataset.tb=k; w.appendChild(f); }

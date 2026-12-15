@@ -3,6 +3,10 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.3.3 — 15.12.2026
+- Shop: decks and tables tabs were empty because the Goat's deck has rarity `x` with no label in `RN`; added `x: Особливий/Special`.
+- Kozel room «Афіша»: right column gets 128px left padding so the heading and pair labels clear the red diagonal stripe.
+
 ## 1.3.2 — 15.12.2026
 - Козел: вихід з presence більше не викидає гравця одразу — 20 с (хост) / 45 с (гість) на повернення; після перепідключення хост знову шле лобі й стан; на портреті/iPhone кімната падала з «Can't find variable: host» (коментар з’їв оголошення в paintRoomOld)
 - Нарди: посилання #g-… від незалогіненого гостя ігнорувалось — тепер анонімний вхід і приєднання до гри
