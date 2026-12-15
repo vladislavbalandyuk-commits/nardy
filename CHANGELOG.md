@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.3.5 — 15.12.2026
+- Nardy turn timer: in the new design the round conic ring (masked radial) drew red/teal blocks over the square avatar on phones. Now an SVG square outline (#F4EAD7) around the avatar, stroke-dashoffset driven by `--d` from timerTick, runs down with the turn time.
+
 ## 1.3.4 — 15.12.2026
 - Telegram: бот @dovgi_nardy_bot перейменовано на «Кубик і Козир», нове фото; Mini App і кнопка «Грати» ведуть на kubyk-kozyr.vercel.app (раніше nardy-nine)
 - Бот: нове привітання на /start і описи (uk/ru/en) про три гри, без кнопки «Турнір вихідного дня»
