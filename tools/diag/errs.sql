@@ -1,1 +1,0 @@
-select left(msg,160) as m, count(*) as n, count(distinct uid) as u, max(at) as last, left(min(url),90) as url from public.client_errors where at > now() - interval '2 days' group by 1 order by n desc limit 40;
