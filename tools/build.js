@@ -66,7 +66,11 @@ boot();
     if(big && big[1].length>100000){ const js=big[1], hj=md5(js); fs.writeFileSync(path.join(outDir,'app.js'),js); s=s.slice(0,big.index)+'<script src="app.js?v='+hj+'"></script>'+s.slice(big.index+big[0].length); console.log('app.js',js.length);
       // 1.3: the browser starts downloading app.js while it is still reading the page (the tag itself is at the end of the page)
       s=s.replace(/<meta charset="?utf-8"?>/i, m=>m+'<link rel="preload" href="app.js?v='+hj+'" as="script">'); }
-    let bs=null, re3=/<style>([\s\S]*?)<\/style>/g, m3; while((m3=re3.exec(s))) if(!bs || m3[1].length>bs[1].length) bs=m3;
-    if(bs && bs[1].length>50000){ const css=bs[1], hc=md5(css); fs.writeFileSync(path.join(outDir,'app.css'),css); s=s.slice(0,bs.index)+'<link rel="stylesheet" href="app.css?v='+hc+'">'+s.slice(bs.index+bs[0].length); console.log('app.css',css.length); }
+    // 1.3.1: every big <style> block goes to its own file (app.css, app2.css…), not only the biggest one — the second one (~420 KB)
+    // was inline and downloaded again on every visit. Each <link> takes the place of its block, so the order of the rules stays the same.
+    { const blocks=[]; let re3=/<style>([\s\S]*?)<\/style>/g, m3; while((m3=re3.exec(s))) if(m3[1].length>50000) blocks.push(m3);
+      const names=blocks.slice().sort((x,y)=>y[1].length-x[1].length).map(b=>b.index); 
+      for(const bs of blocks.reverse()){ const k=names.indexOf(bs.index), fn=k? 'app'+(k+1)+'.css' : 'app.css', css=bs[1], hc=md5(css);
+        fs.writeFileSync(path.join(outDir,fn),css); s=s.slice(0,bs.index)+'<link rel="stylesheet" href="'+fn+'?v='+hc+'">'+s.slice(bs.index+bs[0].length); console.log(fn,css.length); } }
     if(ver) s=s.replace(/<meta charset="?utf-8"?>/i, m=>m+'<meta name="nardy-version" content="'+ver+'">'); }
   fs.writeFileSync(path.join(outDir,'index.html'),s); console.log('index',s.length,'av',av.length,'pt',ptjs.length,'skins',items.length); })();

@@ -12478,7 +12478,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.3.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.3.2';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -14765,6 +14765,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.3.2',d:'15.12.2026',uk:['Козел: друзі більше не вилітають з кімнати через коротку втрату зв’язку, на iPhone кімната не ламається','Нарди: посилання від друга працює й без входу в акаунт — одразу сідаєш за стіл','Сайт швидше відкривається повторно'],en:['Kozel: friends no longer drop out of the room after a short connection loss; the room no longer breaks on iPhone','Nardy: a friend’s game link works without signing in — you sit down at the table at once','The site opens faster on repeat visits']},
 {v:'1.3.1',d:'15.12.2026',uk:['Завдання дня й сторінка «Події» знову завантажуються','Розділ «Рамки й ефекти» сховано, поки його доробляємо'],en:['Daily quests and the Events page load again','«Frames & effects» is hidden while we finish it']},
 {v:'1.3.0',d:'14.12.2026',uk:['Нова сторінка «Події»: три завдання дня (по одному на нарди, Козла й Таверну), Ярмарковий тиждень з печатками й нагородами, контракт тижня','Колядний календар з 24 грудня по 7 січня: віконце щодня, а в кінці гра з Козою, яка міняє козир','Кубик дня, уламки за повтори зі скринь, бонус за ігри з другом, у вихідні печатки ×2','Чотири паки скінів: «Коза», «Вишиванка», «Нічний потяг», «Мозаїка»; пак цілком на 20% дешевший, за повний набір рамка й 300 монет','У колекції новий розділ «Рамки й ефекти»','Козел: новий екран столу з друзями й пошуку на десктопі («Афіша»); у списку друзів знову видно імена','Сайт відкривається швидше, особливо на повільному інтернеті'],en:['A new Events page: three tasks of the day (one each for nardy, Kozel and Tavern), the Fair week with seals and prizes, the contract of the week','The carol calendar from 24 December to 7 January: a window a day, and at the end a game with the Goat, who changes the trump','The dice of the day, shards for duplicates from chests, a bonus for games with a friend, seals ×2 at weekends','Four skin packs: Goat, Vyshyvanka, Night train, Mosaic; the whole pack is 20% cheaper, a full set gives a frame and 300 coins','A new «Frames & effects» part of the collection','Kozel: a new screen for the table with friends and for search on desktop («Poster»); names show again in the friends list','The site opens faster, especially on a slow connection']},
 {v:'1.0.1',d:'12.12.2026',uk:['Таверна знову така, як була','Нарди: прямокутні кнопки й панелі, аватари гравців без старих кілець'],en:['The Tavern looks as it used to','Nardy: square buttons and panels, player avatars without the old rings']},
@@ -16010,7 +16011,10 @@ async function boot(){
   const {data:{session}} = await sb.auth.getSession();
   if(session && session.user) await onSignedIn(session.user);
   else if(TG && await tgLogin()){ }
-  else { bootState='nologin'; bootNote(); $('btnCreate').disabled=false; if(store.get('refPending',null)) setTimeout(()=>refOnSignIn(), 300); else if(!obPending()) setTimeout(openProfile, 300); }
+  else { bootState='nologin'; bootNote(); $('btnCreate').disabled=false;
+    // 1.3.1: a friend's game link opened by someone who is not signed in sat them nowhere — the link was ignored. Now they join as a guest.
+    if(!PORTAL && /^#g-[a-z0-9]+$/i.test(location.hash||'')){ try{ const r=await sb.auth.signInAnonymously(); if(!r.error && r.data && r.data.user){ await onSignedIn(r.data.user, await nameFree(store.get('name','')||('Player'+(1000+Math.floor(Math.random()*9000))))); return; } }catch(e){} }
+    if(store.get('refPending',null)) setTimeout(()=>refOnSignIn(), 300); else if(!obPending()) setTimeout(openProfile, 300); }
 }
 window.addEventListener('hashchange',()=>{ const h=location.hash.replace('#',''); if(db && h.startsWith('g-') && h.slice(2)!==gameId) joinGame(h.slice(2)); });
 boot();
@@ -18318,7 +18322,7 @@ function hsPaint(el){ try{
 let _hsOn=null;
 function hsSync(){ try{ const pg=$('h1Pg'); const srch=typeof searching!=='undefined' && searching; const on=!!(pg && typeof gs!=='undefined' && !gs && (srch || document.body.classList.contains('home')) && !hsOther() && !(typeof guide!=='undefined' && guide));
   if(srch){ const mm=document.querySelector('.mm119'); if(!mm || !mm.classList.contains('on')){ try{ mmShow(true); }catch(e){} } }
-  if(on){ const el=hsBuild(); if(!document.body.classList.contains('yaon')) hsPaint(el); } document.body.classList.toggle('hsOn', on);   // 1.3: under the new interface the old home is hidden — no repaint every 300 ms document.body.classList.toggle('hsOff', !on);
+  if(on){ const el=hsBuild(); if(!document.body.classList.contains('yaon')) hsPaint(el); } document.body.classList.toggle('hsOn', on); document.body.classList.toggle('hsOff', !on);   // 1.3: under the new interface the old home is hidden — no repaint every 300 ms
   if(on!==_hsOn){ _hsOn=on; document.body.classList.toggle('hs', on || (!!$('hsHome') && hsOther() && !gs)); }
   else if(!on){ document.body.classList.toggle('hs', !!$('hsHome') && hsOther() && !(typeof gs!=='undefined' && gs)); }
   hsBackFix(); }catch(e){} }
@@ -20894,9 +20898,15 @@ function roomLink(id){ try{ if(typeof TG!=='undefined'&&TG) return tgLink('kz-'+
 function netSend(o){ if(!NET||!NET.ch) return; try{ NET.ch.send({type:'broadcast',event:'m',payload:Object.assign({from:NET.me},o)}); }catch(e){} }
 function netOpen(id,onMsg){ if(typeof sb==='undefined'||!sb) return null; const ch=sb.channel('kz-'+id,{config:{broadcast:{self:false},presence:{key:NET.me}}});
  ch.on('broadcast',{event:'m'},({payload})=>{ try{ onMsg(payload||{}); }catch(e){} });
- ch.on('presence',{event:'leave'},({key})=>{ try{ netLeft(key); }catch(e){} });
- ch.subscribe(st=>{ if(st==='SUBSCRIBED'){ NET.ready=true; try{ ch.track({id:NET.me,name:myName()}); }catch(e){} if(NET.onReady) NET.onReady(); } }); return ch; }
-function netClose(bye){ if(!NET) return; try{ if(bye) netSend({t:'bye'}); }catch(e){} try{ clearInterval(NET.hello); clearTimeout(NET.sT); NET.timers&&NET.timers.forEach(clearTimeout); }catch(e){} try{ NET.ch&&sb.removeChannel(NET.ch); }catch(e){} NET=null; }
+ // 1.3.1: a presence «leave» also comes on a short network drop or when the phone hides the tab; the player is let go only
+ // if they are still not back after a grace period, otherwise friends kept falling out of the room and guests lost the game
+ ch.on('presence',{event:'leave'},({key})=>{ try{ netLeaveSoon(ch,key); }catch(e){} });
+ let subs=0;
+ ch.subscribe(st=>{ if(st==='SUBSCRIBED'){ subs++; if(!NET||NET.ch&&NET.ch!==ch) return; NET.ready=true; try{ ch.track({id:NET.me,name:myName()}); }catch(e){} if(NET.onReady) NET.onReady();
+   if(subs>1&&NET.role==='host'){ try{ hostLobby(); hostSnap(true); }catch(e){} } } }); return ch; }
+function netLeaveSoon(ch,key){ if(!NET||!key) return; NET.lv=NET.lv||{}; clearTimeout(NET.lv[key]);
+ NET.lv[key]=setTimeout(()=>{ try{ if(!NET||NET.ch!==ch) return; delete NET.lv[key]; const st=ch.presenceState&&ch.presenceState(); if(st&&st[key]&&st[key].length) return; netLeft(key); }catch(e){} }, NET.role==='guest'?45000:20000); }
+function netClose(bye){ if(!NET) return; try{ if(bye) netSend({t:'bye'}); }catch(e){} try{ NET.lv&&Object.values(NET.lv).forEach(clearTimeout); }catch(e){} try{ clearInterval(NET.hello); clearTimeout(NET.sT); NET.timers&&NET.timers.forEach(clearTimeout); }catch(e){} try{ NET.ch&&sb.removeChannel(NET.ch); }catch(e){} NET=null; }
 // ---- state on the wire ----
 const SKIP={ui:1,_t:1,srv171:1,log:1,remote:1};
 function ser(){ const o={}; for(const k in K){ if(!SKIP[k]) o[k]=K[k]; } return JSON.stringify(o,(k,v)=>v instanceof Set?{__s:[...v]}:v); }
@@ -21042,7 +21052,8 @@ function paintRoom(st){ if(LAY.port) return paintRoomOld(st);
  else if(!host){ const lv=yb('line big',NT('Вийти','Leave')); lv.onclick=()=>window.closeKozel(); act.appendChild(lv); }
  mn.appendChild(act); w.appendChild(mn);
  ($('kzPg')||st).appendChild(w); }
-function paintRoomOld(st){ // (portrait / old layout) const host=NET&&NET.role==='host'; const lob=host?lobbyMsg():(NET&&NET.lobby); const w=el('kzroom'+(LAY.port?' port':''));
+function paintRoomOld(st){ // (portrait / old layout)
+ const host=NET&&NET.role==='host'; const lob=host?lobbyMsg():(NET&&NET.lobby); const w=el('kzroom'+(LAY.port?' port':''));
  const hd=el('hd'); hd.append(sH('small',null,NET&&NET.solo?NT('Козел · пошук гри','Kozel · finding a game'):NT('Козел · гра з друзями','Kozel · play with friends')), sH('h1',null,K.phase==='search'?NT('Шукаємо гравців у корчмі','Looking for players in the tavern'):NT('Стіл у корчмі','A table in the tavern')));
  const sub=K.phase==='search'?NT('Вільні місця займуть гравці, що зараз шукають гру.','Free seats go to players who are looking for a game right now.'):host?NT('Поклич друзів за посиланням. Почнете своїм складом або доберете гравців з пошуку.','Invite friends with the link. Play just with them or fill the free seats from the search.'):NT('Ти за столом. Чекаємо, поки господар почне гру.','You’re at the table. Waiting for the host to start.');
  hd.append(sH('p',null,sub)); w.appendChild(hd);
