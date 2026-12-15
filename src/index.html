@@ -19958,6 +19958,8 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  // the server pays, a few a day), and an ad between games (Playgama: the Bridge decides how often; Telegram: Adsgram, at most every 3 minutes).
  // Nothing shows on the site itself, and nothing in Telegram until the Adsgram block ids are filled in below.
  window.ADSGRAM=window.ADSGRAM||{rw:'', int:''};
+ // inside a game portal: no ad of the Druzi bar (an outside link) and no radio button (the radio is off there)
+ try{ if(PORTAL && PORTAL!=='tg') document.body.classList.add('inportal'); }catch(e){}
  const ADS={n:0, max:5, coin:50, busy:false, at:0, tgAt:Date.now(), res:null, got:false};
  let adsgramP=null;
  function adsgramLoad(){ if(adsgramP) return adsgramP; adsgramP=new Promise(res=>{ if(window.Adsgram) return res(true); const sc=document.createElement('script'); sc.src='https://sad.adsgram.ai/js/sad.min.js'; sc.async=true; sc.onload=()=>res(!!window.Adsgram); sc.onerror=()=>{ adsgramP=null; res(false); }; document.head.appendChild(sc); }); return adsgramP; }
@@ -19978,7 +19980,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
    const left=Math.max(0,ADS.max-ADS.n);
    return `<div class="ycard yp yadrw"><div class="yadrwT"><b>${L('Монети за рекламу','Coins for an ad')}</b><span class="ymu">${left?L('Подивись рекламний ролик до кінця й отримай '+ADS.coin+' монет. Сьогодні ще '+left+' з '+ADS.max,'Watch an ad to the end and get '+ADS.coin+' coins. '+left+' of '+ADS.max+' left today'):L('На сьогодні все. Завтра буде ще '+ADS.max,'That’s all for today. '+ADS.max+' more tomorrow')}</span></div>${left?`<button class="ybtn cr" data-ya="adrw" ${ADS.busy?'disabled':''}>${L('Реклама · +'+ADS.coin,'Watch ad · +'+ADS.coin)}</button>`:''}</div>`; }
  { const _vs=vShop; vShop=function(){ const h=_vs.apply(this,arguments); const c=adCard(); if(!c) return h; const i=h.indexOf('<div class="ytabs">'); return i<0 ? c+h : h.slice(0,i)+c+h.slice(i); }; }
- { const st=document.createElement('style'); st.textContent='#yaApp .yadrw{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 16px}#yaApp .yadrwT{display:grid;gap:4px;min-width:0}#yaApp .yadrw .ybtn{flex:none}@media (max-width:520px){#yaApp .yadrw{flex-direction:column;align-items:stretch}}'; document.head.appendChild(st); }
+ { const st=document.createElement('style'); st.textContent='body.inportal #yaApp .ydruzi,body.inportal #yaApp .yradw{display:none!important}#yaApp .yadrw{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 16px}#yaApp .yadrwT{display:grid;gap:4px;min-width:0}#yaApp .yadrw .ybtn{flex:none}@media (max-width:520px){#yaApp .yadrw{flex-direction:column;align-items:stretch}}'; document.head.appendChild(st); }
  document.addEventListener('click', async e=>{ const el=e.target.closest && e.target.closest('[data-ya="adrw"]'); if(!el) return; e.stopPropagation(); e.preventDefault();
    if(ADS.busy) return; const k=adKind(); if(!k) return; ADS.busy=true; el.disabled=true; let ok=false; try{ ok=await adShow(k); }catch(_){ }
    if(ok){ let r=null; try{ r=await srvCall('adrw',{op:'claim',src:k}); }catch(_){ }
