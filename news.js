@@ -1,4 +1,5 @@
 window.__NEWS=[
+{v:'1.3.7',d:'16.12.2026',uk:['Нарди: таймер ходу тепер тонка світла рамка навколо аватарки, що тане до кінця часу'],en:['Nardy: the turn timer is now a thin light outline around the avatar that runs down']},
 {v:'1.3.6',d:'16.12.2026',uk:['Нарди: новий екран пошуку суперника — дошка, пункти якої загоряються, поки шукаємо, і кубики, що падають на шеш-беш, коли суперника знайдено'],en:['Nardy: a new opponent search screen — a board whose points light up while we look, and dice that land on shesh-besh when an opponent is found']},
 {v:'1.3.4',d:'15.12.2026',uk:['Telegram: бот тепер «Кубик і Козир», гра відкривається на новій адресі, і гравці з прогресом не проходять перший екран знову'],en:['Telegram: the bot is now «Кубик і Козир», the game opens on the new address and returning players skip the first screen']},
 {v:'1.3.3',d:'15.12.2026',uk:['Магазин: колоди й столи для Козла знову на місці','Кімната Козла: текст більше не налазить на червону смугу'],en:['Shop: Kozel decks and tables are back','Kozel room: text no longer runs over the red stripe']},
