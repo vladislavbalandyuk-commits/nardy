@@ -5228,6 +5228,56 @@ body.calm .cpd.cur::after{animation:none}
 #hsHome .hsBg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,10,12,.35) 0%,rgba(9,10,12,.15) 30%,rgba(9,10,12,.55) 70%,#0e0e0e 100%)}
 body.hs.hsOn #hsHome,body.home:not(.ingame):not(.hsOff) #hsHome{display:block}
 .mm119{z-index:2600}
+/* 1.3.6: the opponent search as a nardy board («Дошка») in the «Ярмарок» look — flat colours, skewed rows, Dela Gothic headings */
+html body .mm119.mmb{background:#121212!important;color:#F4EAD7;font-family:'Rubik',system-ui,sans-serif;align-items:flex-start;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+html body .mm119.mmb .mmin{width:min(440px,100%);margin:0 auto;min-height:100%;display:flex;flex-direction:column;align-items:stretch;gap:0;text-align:left}
+html body .mm119.mmb .mmtop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html body .mm119.mmb .mmmode{font:400 15px 'Dela Gothic One','Rubik',system-ui;text-transform:uppercase;letter-spacing:.01em}
+html body .mm119.mmb .mmon{display:flex;align-items:center;gap:8px;font-size:13px;color:#BDB4A3;white-space:nowrap}
+html body .mm119.mmb .mmon::before{content:"";width:8px;height:8px;background:#36B5A0;flex:none}
+html body .mm119.mmb .mmhd{margin-top:16px}
+html body .mm119.mmb .mmhd h2{margin:0;font:400 clamp(28px,8.6vw,36px)/1.04 'Dela Gothic One','Rubik',system-ui;text-transform:uppercase;letter-spacing:.01em;color:#F4EAD7}
+html body .mm119.mmb.found .mmhd h2{color:#36B5A0}
+html body .mm119.mmb .mmhd p{margin:8px 0 0;font-size:14px;line-height:1.4;color:#BDB4A3}
+html body .mm119.mmb .mmboard{position:relative;margin-top:18px;aspect-ratio:358/316;box-sizing:border-box;border:6px solid #F4EAD7;background:#1B3A32;padding:0 8px;display:flex;flex-direction:column;justify-content:space-between}
+html body .mm119.mmb .mmrowp{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:2px;height:38%}
+html body .mm119.mmb .mmrowp i:nth-child(6){margin-right:6px} html body .mm119.mmb .mmrowp i:nth-child(7){margin-left:6px}
+html body .mm119.mmb .mmrowp i{display:block;background:#2A4A41;transition:background-color .3s}
+html body .mm119.mmb .mmrowp i:nth-child(even){background:#24423A}
+html body .mm119.mmb .mmrowp.t i{clip-path:polygon(0 0,100% 0,50% 100%)}
+html body .mm119.mmb .mmrowp.b i{clip-path:polygon(50% 0,100% 100%,0 100%)}
+html body .mm119.mmb .mmrowp i.on{background:#E2412C} html body .mm119.mmb .mmrowp i.on.alt{background:#F4EAD7}
+html body .mm119.mmb.found .mmrowp i.on{background:#36B5A0} html body .mm119.mmb.found .mmrowp i.on.alt{background:#F4EAD7}
+html body .mm119.mmb .mmbarv{position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:#F4EAD7}
+html body .mm119.mmb .mmmid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;background:#121212;padding:14px 18px 10px;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}
+html body .mm119.mmb .mmdice{display:flex;gap:12px}
+html body .mm119.mmb .mmdie{width:54px;height:54px;box-sizing:border-box;padding:7px;background:#F4EAD7;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));transition:transform .12s}
+html body .mm119.mmb .mmdie i{display:block;width:9px;height:9px;align-self:center;justify-self:center;clip-path:circle(50%);background:transparent}
+html body .mm119.mmb .mmdie i.on{background:#121212}
+html body .mm119.mmb.found .mmdie+.mmdie i.on{background:#E2412C}
+html body .mm119.mmb .mmt{font:400 30px/1 'Dela Gothic One','Rubik',system-ui;font-variant-numeric:tabular-nums;color:#F4EAD7}
+html body .mm119.mmb.found .mmt{color:#36B5A0}
+html body .mm119.mmb .mmpl{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+html body .mm119.mmb .mmcard{flex-direction:row;align-items:center;gap:12px;padding:10px 14px;background:#2C2C2C;color:#F4EAD7;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;animation:none;min-height:46px;box-sizing:border-box;clip-path:polygon(2% 0,100% 0,98% 100%,0 100%)}
+html body .mm119.mmb .mmcard.mmme{background:#F4EAD7;color:#121212}
+html body .mm119.mmb.found .mmcard.mmop{background:#36B5A0;color:#121212;border:0;box-shadow:none;animation:mmPop .35s ease-out}
+html body .mm119.mmb .mmck{flex:none;width:30px;height:30px;box-sizing:border-box;padding:3px;clip-path:circle(50%);background:#121212}
+html body .mm119.mmb .mmcard.mmme .mmck{background:#121212}
+html body .mm119.mmb .mmcard.mmop .mmck{background:#5A5A5A}
+html body .mm119.mmb.found .mmcard.mmop .mmck{background:#121212}
+html body .mm119.mmb .mmck .av{display:block;width:100%!important;height:100%!important;clip-path:circle(50%);margin:0}
+html body .mm119.mmb .mmcard .mmnm{margin:0;font:400 17px 'Dela Gothic One','Rubik',system-ui;color:inherit;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .mm119.mmb .mmcard .mmrk{margin-left:auto;font-size:13px;color:inherit;white-space:nowrap}
+html body .mm119.mmb .mmcard.mmop.mmspin .mmnm,html body .mm119.mmb .mmcard.mmop.mmspin .mmrk,html body .mm119.mmb .mmcard.mmop.mmspin .mmck .av{filter:none;opacity:.5}
+html body .mm119.mmb .mmrl{margin:14px 0 0;font-size:13px;line-height:1.45;color:#BDB4A3}
+html body .mm119.mmb .mmrl b{color:#F4EAD7;white-space:nowrap}
+html body .mm119.mmb .mmact{margin-top:auto;padding-top:18px;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex-direction:row}
+html body .mm119.mmb .mmact button{min-height:54px;margin:0!important;border:0!important;box-shadow:none!important;font:700 15px 'Rubik',system-ui;clip-path:polygon(5% 0,100% 0,95% 100%,0 100%);cursor:pointer}
+html body .mm119.mmb .mmcancel{background:#2C2C2C!important;color:#F4EAD7!important}
+html body .mm119.mmb .mmbot{background:#E2412C!important;color:#F4EAD7!important}
+html body .mm119.mmb .mmact button:focus-visible{outline:3px solid #F4EAD7;outline-offset:2px}
+@media (min-width:700px){ html body .mm119.mmb{align-items:center} html body .mm119.mmb .mmin{width:min(480px,100%);min-height:0} html body .mm119.mmb .mmact{margin-top:22px} }
+@media (prefers-reduced-motion:reduce){ html body .mm119.mmb .mmdie{transition:none} }
 html body.hs.hs.hs.hs,html body.h1on.h1on.h1on.h1on{--sbw:0px!important}
 /* 0.139.2: the old home and its menus are hidden from the first frame (no flash on load or after a game) */
 html body #mNav#mNav,html body #h1Pg .h1top.h1top,html body #h1Pg .h1side,html body #h1Pg .h1sb{display:none!important}
@@ -12488,7 +12538,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.3.4';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.3.6';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -14775,6 +14825,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.3.6',d:'16.12.2026',uk:['Нарди: новий екран пошуку суперника — дошка, пункти якої загоряються, поки шукаємо, і кубики, що падають на шеш-беш, коли суперника знайдено'],en:['Nardy: a new opponent search screen — a board whose points light up while we look, and dice that land on shesh-besh when an opponent is found']},
 {v:'1.3.4',d:'15.12.2026',uk:['Telegram: бот тепер «Кубик і Козир», гра відкривається на новій адресі, і гравці з прогресом не проходять перший екран знову'],en:['Telegram: the bot is now «Кубик і Козир», the game opens on the new address and returning players skip the first screen']},
 {v:'1.3.3',d:'15.12.2026',uk:['Магазин: колоди й столи для Козла знову на місці','Кімната Козла: текст більше не налазить на червону смугу'],en:['Shop: Kozel decks and tables are back','Kozel room: text no longer runs over the red stripe']},
 {v:'1.3.2',d:'15.12.2026',uk:['Козел: друзі більше не вилітають з кімнати через коротку втрату зв’язку, на iPhone кімната не ламається','Нарди: посилання від друга працює й без входу в акаунт — одразу сідаєш за стіл','Сайт швидше відкривається повторно','Верхня панель у грі тепер така ж, як на сторінках Нардів і Козла'],en:['Kozel: friends no longer drop out of the room after a short connection loss; the room no longer breaks on iPhone','Nardy: a friend’s game link works without signing in — you sit down at the table at once','The site opens faster on repeat visits','The top bar in a game now looks like the Nardy and Kozel pages']},
@@ -16414,55 +16465,69 @@ function rcBotResume(A, d){ try{ mnCloseAll(); }catch(e){} mode='bot'; gameId=A.
   botToken++; botBusy=false; route(); try{ botTick(); }catch(e){} }
 setTimeout(function rcBotBoot(){ if(!db || !uid || !sb){ if((rcBotBoot.n=(rcBotBoot.n||0)+1)<20) setTimeout(rcBotBoot,1500); return; } setTimeout(rcBotCheck, 1200); }, 2500);
 
-// ================= 0.119: the opponent search as a duel screen — full screen, you against a card that shuffles the players of your level =================
-const MM={el:null, on:false, found:false, spin:null, i:0, list:[], tip:0, tipAt:0};
+// ================= 1.3.6: the opponent search as a nardy board («Дошка») — points light up as the rating range widens, the dice roll and land 6-5 when someone is found =================
+const MM={el:null, on:false, found:false, spin:null, i:0, list:[], lit:-1};
+const MMB_T={uk:{mode:'Нарди · онлайн', found:'Шеш-беш! Знайшли', seat:'{n} уже сідає за дошку', range:'Рейтинг {r}. Що довше шукаємо, то більше пунктів на дошці загоряється і ширший діапазон.', bot:'Поки з ботом', you:'Ви'},
+  en:{mode:'Nardy · online', found:'Shesh-besh! Found', seat:'{n} is taking a seat', range:'Rating {r}. The longer we look, the more points light up and the wider the range.', bot:'Bot meanwhile', you:'You'},
+  ru:{mode:'Нарды · онлайн', found:'Шеш-беш! Нашли', seat:'{n} уже садится за доску', range:'Рейтинг {r}. Чем дольше ищем, тем больше пунктов на доске загорается и шире диапазон.', bot:'Пока с ботом', you:'Вы'}};
+function mmT(k,o){ const d=MMB_T[lang]||MMB_T.en; let s=d[k]||MMB_T.en[k]||''; if(o) for(const x in o) s=s.split('{'+x+'}').join(o[x]); return s; }
+const MM_FACE={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function mmDie(d,n){ if(!d) return; const on=MM_FACE[n]||[]; d.querySelectorAll('i').forEach((p,k)=>p.classList.toggle('on', on.includes(k))); }
 function mmBuild(){ if(MM.el) return MM.el; const H=(t0,c,x)=>uxH(t0,c,x);
-  const el=H('div','mm119'); el.id='mm119'; el.setAttribute('role','dialog'); el.setAttribute('aria-live','polite');
-  const bg=H('div','mmbg'); bg.setAttribute('aria-hidden','true'); bg.append(H('i','mmphoto'), H('i','mmvig'), H('i','mmpts top'), H('i','mmpts bot'));
-  for(let i=0;i<3;i++){ const r=H('i','mmpulse'); r.style.animationDelay=(i*1.3)+'s'; bg.appendChild(r); }
-  for(let i=0;i<9;i++){ const c=H('i','mmck '+(i%2?'dk':'lt')); const sz=26+Math.round(Math.random()*30); c.style.cssText='left:'+(4+Math.random()*92).toFixed(1)+'%;width:'+sz+'px;height:'+sz+'px;animation-duration:'+(16+Math.random()*14).toFixed(1)+'s;animation-delay:-'+(Math.random()*20).toFixed(1)+'s'; bg.appendChild(c); }
-  el.appendChild(bg);
+  const el=H('div','mm119 mmb'); el.id='mm119'; el.setAttribute('role','dialog'); el.setAttribute('aria-live','polite');
   const inn=H('div','mmin');
+  const top=H('div','mmtop'); top.append(H('span','mmmode',mmT('mode')), H('span','mmon',''));
   const hd=H('div','mmhd'); hd.append(H('h2','mmh',t('searchT')), H('p','mmsub',''));
-  const duel=H('div','mmduel');
-  const me=H('div','mmcard mmme'), op=H('div','mmcard mmop');
-  const mid=H('div','mmmid'); const ring=H('div','mmring'); ring.append(H('b','mmt','0:00'), H('small','mmon','')); mid.append(ring, H('span','mmvs','VS'));
-  duel.append(me, mid, op);
-  const rg=H('div','mmrange'); rg.append(H('div','mmrl'), H('div','mmbar')); rg.querySelector('.mmbar').appendChild(H('i'));
-  const tip=H('p','mmtip','');
-  const act=H('div','mmact'); const bot=H('button','ghost mmbot',t('mm119Bot')); bot.type='button'; bot.onclick=()=>{ const b=$('btnSearchBot'); if(b) b.click(); };
+  const bd=H('div','mmboard'); bd.setAttribute('aria-hidden','true');
+  const rowT=H('div','mmrowp t'), rowB=H('div','mmrowp b'); for(let k=0;k<12;k++){ rowT.appendChild(H('i')); rowB.appendChild(H('i')); }
+  const mid=H('div','mmmid'), dice=H('div','mmdice');
+  for(let k=0;k<2;k++){ const d=H('div','mmdie'); for(let j=0;j<9;j++) d.appendChild(H('i')); dice.appendChild(d); }
+  mid.append(dice, H('b','mmt','0:00')); bd.append(rowT, rowB, H('span','mmbarv'), mid);
+  const pl=H('div','mmpl'); pl.append(H('div','mmcard mmme'), H('div','mmcard mmop'));
+  const rg=H('p','mmrl','');
+  const act=H('div','mmact');
   const cc=H('button','mmcancel',t('cancel')); cc.type='button'; cc.onclick=()=>{ const b=$('btnSearchCancel'); if(b) b.click(); };
+  const bot=H('button','mmbot',mmT('bot')); bot.type='button'; bot.title=t('mm119Bot'); bot.onclick=()=>{ const b=$('btnSearchBot'); if(b) b.click(); };
   act.append(cc, bot);
-  inn.append(hd, duel, rg, tip, act); el.appendChild(inn); document.body.appendChild(el); MM.el=el; return el; }
-function mmCard(box, av, name, sub, rating){ box.innerHTML=''; const a=uxH('span','av'); try{ avatarInto(a, av||'', name||''); }catch(e){}
-  let f=a; try{ f=framed(a, rating||1000, innerWidth<560?64:96); }catch(e){} box.append(f, uxH('b','mmnm',name||'?'), uxH('small','mmrk',sub||'')); }
+  inn.append(top, hd, bd, pl, rg, act); el.appendChild(inn); document.body.appendChild(el); MM.el=el;
+  mmDie(dice.children[0],6); mmDie(dice.children[1],5); return el; }
+function mmCard(box, av, name, sub, me){ box.innerHTML=''; const ck=uxH('span','mmck'), a=uxH('span','av'); try{ avatarInto(a, av||'', name||''); }catch(e){} ck.appendChild(a);
+  box.append(ck, uxH('b','mmnm',name||'?'), uxH('small','mmrk',sub||'')); }
 function mmTier(r){ try{ return t('tier_'+TIERS[tierIdx(r)].k)+' · '+r; }catch(e){ return String(r); } }
+// light the board's points along a checker's path: the top row from right to left, then the bottom row from left to right
+function mmPoints(n, found){ const el=MM.el; if(!el) return; const key=n+(found?'f':''); if(MM.lit===key) return; MM.lit=key;
+  const t0=el.querySelectorAll('.mmrowp.t i'), b0=el.querySelectorAll('.mmrowp.b i');
+  for(let k=0;k<24;k++){ const p=k<12 ? t0[11-k] : b0[k-12]; if(!p) continue; p.classList.toggle('on', k<n); p.classList.toggle('alt', k%2===1); }
+  el.classList.toggle('found', !!found); }
+function mmRoll(){ const el=MM.el; if(!el || MM.found) return; const ds=el.querySelectorAll('.mmdie'); if(document.body.classList.contains('calm')) return;
+  ds.forEach(d=>{ mmDie(d, 1+Math.floor(Math.random()*6)); d.style.transform='rotate('+Math.round(Math.random()*24-12)+'deg)'; }); }
+function mmLand(){ const el=MM.el; if(!el) return; const ds=el.querySelectorAll('.mmdie'); mmDie(ds[0],6); mmDie(ds[1],5); ds.forEach(d=>d.style.transform=''); }
 function mmShow(on){ const el=mmBuild(); if(on===MM.on) return; MM.on=on; el.classList.toggle('on', on); document.body.classList.toggle('mm119on', on);
   clearInterval(MM.spin); MM.spin=null;
-  if(on){ MM.found=false; el.classList.remove('found');
-    // 0.136.6: the player's own table backdrop (the one picked in the shop) is the scene behind the search
-    try{ const k=prefs.table, sw=(k && k!=='auto' && TABLE_SW[k]) ? String(TABLE_SW[k]).replace('_s.webp','.webp') : ''; const ph=el.querySelector('.mmphoto'); ph.style.background=sw||''; if(/url\(/.test(sw)) ph.style.backgroundSize='cover'; el.classList.toggle('hasph', !!sw); }catch(e){}
-    const r=profile.rating||1000; mmCard(el.querySelector('.mmcard.mmme'), avPub(), profile.name||'', mmTier(r), r);
-    MM.list=(typeof nearOnline==='function'?nearOnline(mmR(),10):[]).map(x=>x.g); MM.i=0; MM.tip=Math.floor(Math.random()*4);
-    const op=el.querySelector('.mmcard.mmop'); op.classList.add('mmspin');
-    // the card flips through the players of your level, like a slot machine
-    MM.spin=setInterval(()=>{ if(!MM.list.length||MM.found) return; const g=MM.list[MM.i++%MM.list.length]; mmCard(op, g.av, g.name, mmTier(g.rating), g.rating); }, 160);
+  if(on){ MM.found=false; MM.lit=-1; el.classList.remove('found'); el.querySelector('.mmh').textContent=t('searchT');
+    el.querySelector('.mmmode').textContent=mmT('mode'); el.querySelector('.mmbot').textContent=mmT('bot');
+    const r=profile.rating||1000; mmCard(el.querySelector('.mmcard.mmme'), avPub(), profile.name||mmT('you'), mmTier(r));
+    MM.list=(typeof nearOnline==='function'?nearOnline(mmR(),10):[]).map(x=>x.g); MM.i=0;
+    const op=el.querySelector('.mmcard.mmop'); op.classList.add('mmspin'); mmCard(op, '', '?', '');
+    // the opponent's row flips through the players of your level while the dice roll
+    MM.spin=setInterval(()=>{ if(MM.found) return; mmRoll(); if(!MM.list.length) return; const g=MM.list[MM.i++%MM.list.length]; mmCard(op, g.av, g.name, mmTier(g.rating)); }, 160);
     mmTick(); } }
 function mmTick(){ if(!MM.on || !MM.el) return; const el=MM.el, sec=Math.floor((Date.now()-(searchSince||Date.now()))/1000);
-  try{ const rr=el.querySelector('.mmring').getBoundingClientRect(), er=el.getBoundingClientRect(); el.style.setProperty('--cx',Math.round(rr.left-er.left+rr.width/2)+'px'); el.style.setProperty('--cy',Math.round(rr.top-er.top+rr.height/2+el.scrollTop)+'px'); }catch(e){}
   el.querySelector('.mmt').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
   const on=($('searchOnline')||{}).textContent||''; el.querySelector('.mmon').textContent=on.replace(/^\s*·\s*/,'');
-  const r=mmR(), w=Math.min(800,150+sec*20); el.querySelector('.mmrl').innerHTML=''; el.querySelector('.mmrl').append(uxH('small',null,t('snRange')), uxH('b',null,Math.max(100,r-w)+' – '+(r+w)));
-  el.querySelector('.mmbar i').style.width=Math.round(w/800*100)+'%';
-  el.querySelector('.mmsub').textContent=t('mm119Sub');
-  if(Date.now()-MM.tipAt>6000){ MM.tipAt=Date.now(); MM.tip=MM.tip%4+1; el.querySelector('.mmtip').textContent=t('sTip'+MM.tip); } }
+  const r=mmR(), w=Math.min(800,150+sec*20); const rg=el.querySelector('.mmrl'); const rs=Math.max(100,r-w)+' – '+(r+w);
+  if(rg._rs!==rs){ rg._rs=rs; const [a,b]=mmT('range').split('{r}'); rg.innerHTML=''; rg.append(document.createTextNode(a||''), uxH('b',null,rs), document.createTextNode(b||'')); }
+  if(el.classList.contains('found')){ if(MM.spin){ mmFound(null); } return; }
+  if(!MM.found){ mmPoints(Math.min(24, Math.round(w/800*24)), false); el.querySelector('.mmsub').textContent=t('mm119Sub'); } }
+// a found opponent: every point lights up, the dice land 6-5, the row shows who it is — then the game opens
+function mmFound(g){ const el=MM.el; if(!el) return; clearInterval(MM.spin); MM.spin=null; mmLand(); mmPoints(24, true);
+  const op=el.querySelector('.mmcard.mmop'); if(g){ op.classList.remove('mmspin'); mmCard(op, g.av, g.name, mmTier(g.rating)); } else mmCard(op, '', '?', '');
+  el.querySelector('.mmh').textContent=mmT('found'); el.querySelector('.mmsub').textContent=g&&g.name ? mmT('seat',{n:g.name}) : t('mm119Found'); }
 // keep the screen in step with the search state (the old side panel stays as the engine underneath)
 setInterval(()=>{ try{ const inG=document.body.classList.contains('ingame'); if(inG) MM.joinUntil=0; const want=!!(typeof searching!=='undefined' && searching) || MM.found || (!inG && MM.on && (((MM.joinUntil||0)>Date.now() && mode==='online') || (typeof matching!=='undefined' && matching))); mmShow(want); if(want) mmTick(); }catch(e){} }, 250);
-// a found opponent is shown on the card for a moment before the game opens
 { const _sg=startGhost; startGhost=function(i){ if(!MM.on) return _sg.apply(this,arguments); if(MM.found) return;
-    MM.found=true; clearInterval(MM.spin); MM.spin=null; const el=MM.el, g=ghostInfo(i); const op=el.querySelector('.mmcard.mmop'); op.classList.remove('mmspin');
-    mmCard(op, g.av, g.name, mmTier(g.rating), g.rating); el.classList.add('found'); el.querySelector('.mmh').textContent=t('mm119Found'); try{ sfx('turn'); }catch(e){}
-    const args=arguments, self=this; setTimeout(()=>{ MM.found=false; try{ _sg.apply(self,args); }finally{ mmShow(false); el.querySelector('.mmh').textContent=t('searchT'); } }, 1200); }; }
+    MM.found=true; const g=ghostInfo(i); mmFound(g); try{ sfx('turn'); }catch(e){}
+    const args=arguments, self=this; setTimeout(()=>{ MM.found=false; try{ _sg.apply(self,args); }finally{ mmShow(false); } }, 1400); }; }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && MM.on && !MM.found){ const b=$('btnSearchCancel'); if(b) b.click(); } });
 
 // ================= 0.120: the «Christmas» sound pack — five sounds made right in the browser (no recordings) =================
