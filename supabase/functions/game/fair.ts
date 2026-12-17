@@ -16,24 +16,24 @@ export const FT: any = {
     { k: 'n_mars', ev: 'n_mars', n: 1, r: 120, s: 2 }, { k: 'n_whuman', ev: 'n_whuman', n: 1, r: 120, s: 2 }],
   k: [{ k: 'k_game2', ev: 'k_game', n: 2, r: 80, s: 1 }, { k: 'k_win', ev: 'k_win', n: 1, r: 100, s: 1 }, { k: 'k_t30', ev: 'k_t30', n: 1, r: 100, s: 1 },
     { k: 'k_trump3', ev: 'k_trump', n: 3, r: 120, s: 2 }, { k: 'k_stop', ev: 'k_stop', n: 1, r: 150, s: 2 }, { k: 'k_clean', ev: 'k_clean', n: 1, r: 100, s: 1 }],
-  t: [{ k: 't_game2', ev: 't_game', n: 2, r: 80, s: 1 }, { k: 't_top4', ev: 't_top4', n: 1, r: 100, s: 1 }, { k: 't_win', ev: 't_win', n: 1, r: 150, s: 2 },
-    { k: 't_gold2', ev: 't_gold2', n: 1, r: 150, s: 2 }, { k: 't_sp5', ev: 't_sp5', n: 1, r: 100, s: 1 }, { k: 't_t6', ev: 't_t6', n: 1, r: 120, s: 2 }] };
-const ftOf = (k: string) => [...FT.n, ...FT.k, ...FT.t].find((q: any) => q.k === k);
-const dayIds = (day: string) => ['n', 'k', 't'].map((g) => FT[g][hash('fd' + g + day) % FT[g].length].k);
-function fdState(A: any) { const d = kyivDay(); return A.fd && A.fd.d === d ? A.fd : { d, ids: dayIds(d), p: {}, got: [], sw: 0, ch: 0 }; }
+  d: [{ k: 'd_game2', ev: 'd_game', n: 2, r: 80, s: 1 }, { k: 'd_win', ev: 'd_win', n: 1, r: 100, s: 1 }, { k: 'd_win2', ev: 'd_win', n: 2, r: 150, s: 2 },
+    { k: 'd_tr', ev: 'd_tr', n: 1, r: 100, s: 1 }, { k: 'd_win3', ev: 'd_win3', n: 1, r: 150, s: 2 }, { k: 'd_fr', ev: 'd_fr', n: 1, r: 120, s: 1 }] };
+const ftOf = (k: string) => [...FT.n, ...FT.k, ...FT.d].find((q: any) => q.k === k);
+const dayIds = (day: string) => ['n', 'k', 'd'].map((g) => FT[g][hash('fd' + g + day) % FT[g].length].k);
+function fdState(A: any) { const d = kyivDay(); if (A.fd && A.fd.d === d) { const fd = A.fd; if (Array.isArray(fd.ids)) fd.ids = fd.ids.map((k: string, i: number) => ftOf(k) ? k : dayIds(d)[i]); return fd; } return { d, ids: dayIds(d), p: {}, got: [], sw: 0, ch: 0 }; }   // 1.4.0: an old task id left from today becomes the day's Durak task
 
 // ---- the week of seals: 16 seals, a prize every 2 ----
 export const STEPS: any[] = [[2, 'c150'], [4, 'chest'], [6, 'c250'], [8, 'phrase'], [10, 'chest2'], [12, 'c500'], [14, 'frame'], [16, 'skin']];
 export const CONTRACTS: any = { easy: { r: 400, s: 2 }, honest: { r: 900, s: 4 }, risky: { r: 1800, s: 6, item: 1 } };
 const GAME_SEALS_MAX = 3;   // +1 seal for every 3 games, at most 3 a day
-function fairState(A: any) { const w = weekKey(); return A.fair && A.fair.w === w ? A.fair : { w, s: 0, got: [], c: '', cp: { g: 0, nw: 0, kw: 0, tw: 0 }, cr: 0, cdone: 0, cgot: 0, fr: 0, frgot: 0, gs: { d: '', n: 0, s: 0 }, chain: A.fair?.chain || { d: '', n: 0 }, wc: 0, wcgot: 0 }; }
+function fairState(A: any) { const w = weekKey(); return A.fair && A.fair.w === w ? A.fair : { w, s: 0, got: [], c: '', cp: { g: 0, nw: 0, kw: 0, dw: 0 }, cr: 0, cdone: 0, cgot: 0, fr: 0, frgot: 0, gs: { d: '', n: 0, s: 0 }, chain: A.fair?.chain || { d: '', n: 0 }, wc: 0, wcgot: 0 }; }
 
 // ---- the carol calendar: 24 December – 7 January, a task a day, 15 windows ----
 export const KOL_FROM = '2026-12-24';
 export const KOL: any[] = [
-  { ev: 'k_game', n: 1, r: { coins: 150 } }, { ev: 'n_game', n: 2, r: { coins: 150 } }, { ev: 't_game', n: 1, r: { coins: 150 } }, { ev: 'n_win', n: 1, r: { coins: 200 } },
+  { ev: 'k_game', n: 1, r: { coins: 150 } }, { ev: 'n_game', n: 2, r: { coins: 150 } }, { ev: 'd_game', n: 1, r: { coins: 150 } }, { ev: 'n_win', n: 1, r: { coins: 200 } },
   { ev: 'k_win', n: 1, r: { coins: 200 } }, { ev: 'any', n: 3, r: { chest: 1 } }, { ev: 'kb_game', n: 1, r: { coins: 250 } }, { ev: 'any', n: 2, r: { coins: 1000, chest: 2 }, big: 1 },
-  { ev: 'n_human', n: 1, r: { coins: 300 } }, { ev: 't_top4', n: 1, r: { coins: 250 } }, { ev: 'k_t30', n: 1, r: { coins: 250 } }, { ev: 'n_game', n: 3, r: { chest: 1 } },
+  { ev: 'n_human', n: 1, r: { coins: 300 } }, { ev: 'd_win', n: 1, r: { coins: 250 } }, { ev: 'k_t30', n: 1, r: { coins: 250 } }, { ev: 'n_game', n: 3, r: { chest: 1 } },
   { ev: 'kb_win', n: 1, r: { coins: 300 } }, { ev: 'any', n: 3, r: { coins: 400 } }, { ev: 'any', n: 1, r: { coins: 1500, chest: 2 }, big: 1 }];
 export const KOL_ALL = 'av:koza';
 const kolIdx = (day = kyivDay()) => Math.round((new Date(day + 'T12:00:00Z').getTime() - new Date(KOL_FROM + 'T12:00:00Z').getTime()) / 864e5);
@@ -81,12 +81,12 @@ export function makeFair(D: any) {
     if (t === 'skin') { const id = weekPick(poolOf(['e'], ['board', 'ck', 'dice']), A, F.w, 'skin'); if (!id) { A.sh = (A.sh | 0) + 70; return { sh: 70 }; } return give(A, id); }
     return {}; };
 
-  // one finished game of any of the three: ev holds the day's counters (n_game, k_win, ...), g = 'n'|'k'|'t', win = a win in that game
+  // one finished game of any of the three: ev holds the day's counters (n_game, k_win, ...), g = 'n'|'k'|'d', win = a win in that game
   function onGame(A: any, g: string, ev: Record<string, number>, win: boolean, o: any = {}) {
     const fd = fdState(A); for (const k in ev) if (ev[k]) fd.p[k] = (fd.p[k] || 0) + ev[k]; A.fd = fd;
-    const F = fairState(A); F.cp = { g: 0, nw: 0, kw: 0, tw: 0, ...(F.cp || {}) }; F.cp.g++; if (win) F.cp[g + 'w'] = (F.cp[g + 'w'] | 0) + 1;
+    const F = fairState(A); F.cp = { g: 0, nw: 0, kw: 0, dw: 0, ...(F.cp || {}) }; F.cp.g++; if (win) F.cp[g + 'w'] = (F.cp[g + 'w'] | 0) + 1;
     if (g === 'n' && o.human) { F.cr = win ? (F.cr | 0) + 1 : 0; }
-    if (F.c && !F.cdone) { const p = F.cp; if ((F.c === 'easy' && p.g >= 12) || (F.c === 'honest' && p.nw >= 3 && p.kw >= 3 && p.tw >= 3) || (F.c === 'risky' && (F.cr | 0) >= 5)) F.cdone = 1; }
+    if (F.c && !F.cdone) { const p = F.cp; if ((F.c === 'easy' && p.g >= 12) || (F.c === 'honest' && p.nw >= 3 && p.kw >= 3 && (p.dw | 0) >= 3) || (F.c === 'risky' && (F.cr | 0) >= 5)) F.cdone = 1; }
     const d = kyivDay(); if (!F.gs || F.gs.d !== d) F.gs = { d, n: 0, s: 0 }; F.gs.n++; if (F.gs.n % 3 === 0 && F.gs.s < GAME_SEALS_MAX) { F.gs.s++; seals(F, 1); }
     if (o.friend) F.fr = (F.fr | 0) + 1;
     A.fair = F;
@@ -97,17 +97,18 @@ export function makeFair(D: any) {
   function nardy(A: any, won: boolean, mars: boolean, human: boolean, friend: boolean) {
     onGame(A, 'n', { n_game: 1, n_win: won ? 1 : 0, n_human: human ? 1 : 0, n_mars: won && mars ? 1 : 0, n_whuman: won && human ? 1 : 0 }, won, { human, friend });
   }
-  // Kozel and Tavern: the server already checked the run (start → end, minimum time); the details come from the site
+  // Kozel and Durak: the server already checked the run (start → end, minimum time); the details come from the site
   function kozel(A: any, res: string, ev: any, boss: boolean, friend = false) { const win = res === 'win'; const e = ev || {};
     onGame(A, 'k', { k_game: 1, k_win: win ? 1 : 0, k_t30: Math.min(5, e.t30 | 0) ? 1 : 0, k_trump: Math.min(10, e.tr | 0), k_stop: Math.min(3, e.stop | 0) ? 1 : 0, k_clean: Math.min(5, e.clean | 0) ? 1 : 0 }, win, { boss, friend }); }
-  function tavern(A: any, place: number, ev: any) { const e = ev || {};
-    onGame(A, 't', { t_game: 1, t_top4: place <= 4 ? 1 : 0, t_win: place === 1 ? 1 : 0, t_gold2: (e.gold | 0) >= 2 ? 1 : 0, t_sp5: (e.sp | 0) >= 5 ? 1 : 0, t_t6: (e.t | 0) >= 6 ? 1 : 0 }, place === 1); }
+  // 1.4.0 Durak: win = not the one left with cards; n = players at the table
+  function durak(A: any, win: boolean, n: number, mode: string, friend = false) {
+    onGame(A, 'd', { d_game: 1, d_win: win ? 1 : 0, d_tr: mode === 'transfer' ? 1 : 0, d_win3: win && n >= 3 ? 1 : 0, d_fr: friend ? 1 : 0 }, win, { friend }); }
 
   function view(A: any) { const fd = fdState(A), F = fairState(A), d = kyivDay(), K = kolState(A);
     const day = fd.ids.map((k: string) => { const Q = ftOf(k); return { k, n: Q.n, r: Q.r, s: Q.s, p: Math.min(Q.n, fd.p[Q.ev] || 0), got: fd.got.includes(k) }; });
     const all3 = day.every((q: any) => q.got);
     const ch = F.chain || { d: '', n: 0 }; const chainN = ch.d === d || ch.d === prevDay(d) ? ch.n | 0 : 0;
-    const cp = { g: 0, nw: 0, kw: 0, tw: 0, ...(F.cp || {}) };
+    const cp = { g: 0, nw: 0, kw: 0, dw: 0, ...(F.cp || {}) };
     const ki = kolIdx(d);
     return { day: d, w: F.w, weekend: weekend() ? 1 : 0, coins: coins(A), sh: A.sh | 0, owned: Array.isArray(A.owned) ? A.owned : [],
       tasks: day, sw: fd.sw === d ? 1 : 0, dayChest: all3 ? (fd.ch ? 2 : 1) : 0, chain: chainN, weekChest: F.wc ? (F.wcgot ? 2 : 1) : 0,
@@ -128,13 +129,13 @@ export function makeFair(D: any) {
     if (op === 'task') { const k = String(args?.k || ''); const fd = fdState(A); const Q = ftOf(k); if (!Q || !fd.ids.includes(k) || fd.got.includes(k) || (fd.p[Q.ev] || 0) < Q.n) return bad('not_ready');
       fd.got.push(k); A.fd = fd; add(A, Q.r); const F = fairState(A); const s = seals(F, Q.s); A.fair = F; return ok({ got: Q.r, sg: s }); }
     if (op === 'swap') { const k = String(args?.k || ''); const fd = fdState(A); const i = fd.ids.indexOf(k); if (i < 0 || fd.sw === d || fd.got.includes(k)) return bad('not_ready');
-      const g = ['n', 'k', 't'][i]; const pool = FT[g].filter((q: any) => q.k !== k); fd.ids[i] = pool[Math.floor(rnd() * pool.length)].k; fd.sw = d; A.fd = fd; return ok(); }
+      const g = ['n', 'k', 'd'][i]; const pool = FT[g].filter((q: any) => q.k !== k); fd.ids[i] = pool[Math.floor(rnd() * pool.length)].k; fd.sw = d; A.fd = fd; return ok(); }
     if (op === 'daychest') { const fd = fdState(A); if (fd.ch || !fd.ids.every((k: string) => fd.got.includes(k))) return bad('not_ready'); fd.ch = 1; A.fd = fd; const got = chest(A, false);
       const F = fairState(A); const ch = F.chain || { d: '', n: 0 }; F.chain = { d, n: ch.d === prevDay(d) ? (ch.n | 0) + 1 : ch.d === d ? ch.n : 1 }; if (F.chain.n >= 3 && !F.wc) F.wc = 1; A.fair = F; return ok({ prize: got }); }
     if (op === 'weekchest') { const F = fairState(A); if (!F.wc || F.wcgot) return bad('not_ready'); F.wcgot = 1; A.fair = F; return ok({ prize: chest(A, true) }); }
     if (op === 'step') { const i = Number(args?.i) | 0; const F = fairState(A); F.got = Array.isArray(F.got) ? F.got : []; if (!STEPS[i] || F.got.includes(i) || (F.s | 0) < STEPS[i][0]) return bad('not_ready');
       F.got.push(i); A.fair = F; return ok({ prize: stepPrize(A, F, i) }); }
-    if (op === 'contract') { const k = String(args?.k || ''); const F = fairState(A); if (!CONTRACTS[k] || F.c) return bad('not_ready'); F.c = k; F.cp = { g: 0, nw: 0, kw: 0, tw: 0 }; F.cr = 0; A.fair = F; return ok(); }
+    if (op === 'contract') { const k = String(args?.k || ''); const F = fairState(A); if (!CONTRACTS[k] || F.c) return bad('not_ready'); F.c = k; F.cp = { g: 0, nw: 0, kw: 0, dw: 0 }; F.cr = 0; A.fair = F; return ok(); }
     if (op === 'cclaim') { const F = fairState(A); if (!F.c || !F.cdone || F.cgot) return bad('not_ready'); const C = CONTRACTS[F.c]; F.cgot = 1; add(A, C.r); const s = seals(F, C.s); A.fair = F; let it: any = null;
       if (C.item) { const P = poolOf(['r'], ['board', 'ck', 'dice']); const fresh = P.filter((id) => !own(A, id)); const L = fresh.length ? fresh : P; it = give(A, L[Math.floor(rnd() * L.length)]); }
       return ok({ got: C.r, sg: s, prize: it }); }
@@ -161,5 +162,5 @@ export function makeFair(D: any) {
   }
   // the dice of the day showed 5: one more −25% on the deal of the day, for this player, today
   const diceDeal = (A: any) => !!(A.dd && A.dd.d === kyivDay() && A.dd.v === 5);
-  return { act, view, nardy, kozel, tavern, give, diceDeal, packCost };
+  return { act, view, nardy, kozel, durak, give, diceDeal, packCost };
 }

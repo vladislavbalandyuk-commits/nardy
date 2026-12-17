@@ -194,8 +194,8 @@ function gameCoins(won: boolean, full: boolean, mars: boolean, tour = false) {
   const lucky = full && Math.random() < 0.05; if (lucky) c *= 2; return { coins: c, lucky };
 }
 // ---- shop (0.15.1): prices and rarities of the main site's items; the base set is free; owned items in profiles.ach.owned ----
-const SHOP_P: any = { med: { c: 400, r: 900, e: 1800, l: 3500 }, frm: { c: 500, r: 1200, e: 2500, l: 5000 }, board: { c: 200, r: 600, e: 1200, l: 2500 }, ck: { c: 150, r: 450, e: 1000, l: 1800 }, dice: { c: 100, r: 300, e: 750, l: 1350 }, table: { c: 300, e: 900 }, kzd: { c: 300, r: 700, e: 1400, l: 2500 }, kzt: { c: 200, r: 500, e: 1000 }, tvs: { r: 600, e: 1200 }, tve: { c: 250, r: 500, e: 900, l: 1500 } };
-const SHOP_R: any = { kzd: { gunia: 'r', type: 'c', cosmos: 'e', sea: 'r', medieval: 'e', prestige: 'l', ynight: 'r', yteal: 'e', classic: 'r', casino: 'e', french: 'l' }, kzt: { blue: 'c', wine: 'c', black: 'r', wood: 'r', night: 'e', terra: 'c', plum: 'r', cobalt: 'r', rtavern: 'r', rlomber: 'r', rrustic: 'r', rmarble: 'e', rleather: 'e', rwine: 'e' }, tvs: { hetman: 'e', witch: 'r', kobzar: 'r', sultan: 'r', diva: 'r', voevoda: 'r', borsch: 'r', archmage: 'e' }, tve: { korchma: 'c', cossack: 'r', cats: 'r', gg: 'e', voice: 'l' }, med: { laurel: 'x', bolt: 'x', star: 'x', sun: 'c', rose: 'c', moon: 'c', oak: 'r', wave: 'r', lion: 'e', tryzub: 'e', mono: 'l' }, frm: { silver: 'c', pearl: 'r', orn: 'e', aurora: 'e', crown: 'l' }, board: { beech: 'r', leather: 'e', resin: 'e', burg: 'e', cloud: 'r', choco: 'e', linen: 'c', pistachio: 'r', cobalt: 'e', sultan: 'l', modern: 'c', tri: 'c', walnut: 'r', midnight: 'r', druzi: 'r', sage: 'r', marble: 'e', oak: 'e', ocean: 'e', carbon: 'e', terrazzo: 'r', carrara: 'e', noir: 'e', contrast: 'c', mint: 'c', slate: 'r', rosewood: 'r', lavender: 'e' },
+const SHOP_P: any = { med: { c: 400, r: 900, e: 1800, l: 3500 }, frm: { c: 500, r: 1200, e: 2500, l: 5000 }, board: { c: 200, r: 600, e: 1200, l: 2500 }, ck: { c: 150, r: 450, e: 1000, l: 1800 }, dice: { c: 100, r: 300, e: 750, l: 1350 }, table: { c: 300, e: 900 }, kzd: { c: 300, r: 700, e: 1400, l: 2500 }, kzt: { c: 200, r: 500, e: 1000 }, tve: { c: 250, r: 500, e: 900, l: 1500 } };
+const SHOP_R: any = { kzd: { gunia: 'r', type: 'c', cosmos: 'e', sea: 'r', medieval: 'e', prestige: 'l', ynight: 'r', yteal: 'e', classic: 'r', casino: 'e', french: 'l' }, kzt: { blue: 'c', wine: 'c', black: 'r', wood: 'r', night: 'e', terra: 'c', plum: 'r', cobalt: 'r', rtavern: 'r', rlomber: 'r', rrustic: 'r', rmarble: 'e', rleather: 'e', rwine: 'e' }, tve: { korchma: 'c', cossack: 'r', cats: 'r', gg: 'e', voice: 'l' }, med: { laurel: 'x', bolt: 'x', star: 'x', sun: 'c', rose: 'c', moon: 'c', oak: 'r', wave: 'r', lion: 'e', tryzub: 'e', mono: 'l' }, frm: { silver: 'c', pearl: 'r', orn: 'e', aurora: 'e', crown: 'l' }, board: { beech: 'r', leather: 'e', resin: 'e', burg: 'e', cloud: 'r', choco: 'e', linen: 'c', pistachio: 'r', cobalt: 'e', sultan: 'l', modern: 'c', tri: 'c', walnut: 'r', midnight: 'r', druzi: 'r', sage: 'r', marble: 'e', oak: 'e', ocean: 'e', carbon: 'e', terrazzo: 'r', carrara: 'e', noir: 'e', contrast: 'c', mint: 'c', slate: 'r', rosewood: 'r', lavender: 'e' },
   ck: { xorn: 'e', xsnow: 'r', xholly: 'r', burg: 'e', cloud: 'r', choco: 'e', wood: 'c', stone: 'c', flat: 'c', metal: 'r', glass: 'r', retro: 'r', pearl: 'e', amber: 'e', jade: 'e', neon: 'e', vyshyvanka: 'l', frost: 'r', spooky: 'e', royal: 'e', iximmo: 'l', contrast: 'c', ruby: 'r', copper: 'r', obsidian: 'e', opal: 'e' },
   dice: { xfrost: 'r', xribbon: 'c', xpine: 'e', burg: 'r', cloud: 'r', choco: 'r', onyx: 'c', wood: 'c', ruby: 'r', marble: 'r', glass: 'r', gold: 'e', neon: 'e', sapphire: 'r', jade: 'r', pearl: 'e' },
   table: { xm1: 'e', xm2: 'e', xm3: 'c', fleather: 'c', fbeach: 'e', fcity: 'e', fhookah: 'e', fwindow: 'r', ffelt: 'c', fwood: 'c', ftrain: 'r', fmarble: 'e', fxmas: 'r', fcabin: 'e', fcarpet: 'r', nykyiv: 'e', nymoon: 'e', nypodil: 'e', nysnow: 'c', nygreen: 'c', burg: 'e', linen: 'e', kilim: 'c', zellige: 'c', velvet: 'c', teahouse: 'e', bokeh: 'e', rooftop: 'e', wood: 'c', felt: 'c', carpet: 'c', marble: 'c', cafe: 'c', stone: 'c', leather: 'c', ct1: 'e', ct2: 'e', ct3: 'e', ct4: 'e', ct5: 'e', ct6: 'e', ct7: 'e', ct8: 'e', ct9: 'e' } };
@@ -211,14 +211,14 @@ const LV_SKIN: any = { 5: 'board:oak', 10: 'kzd:gunia', 15: 'dice:onyx', 20: 'kz
 const ownN = (A: any, pre: string) => (A.owned || []).filter((x: string) => String(x).startsWith(pre)).length;
 const yFr = (A: any) => (A.friends || []).length, yDays = (A: any) => (A.days || []).length, yOwn = (A: any) => (A.owned || []).length, yLv = (P: any, A: any) => lvOf(lvXp(P, A));
 const yRk = (P: any, A: any) => rankTier(Math.max(A.peak || 0, (P.rgames ?? 0) >= 10 ? (P.rating ?? 1000) : 0));
-// 1.2.0: the new achievement set (Account, Nardy, Kozel, Tavern); keys start with y_, rewards are coins or items of the new design
+// 1.2.0: the new achievement set (Account, Nardy, Kozel, Durak since 1.4.0); keys start with y_, rewards are coins or items of the new design
 const ACH_Y: any = {
   y_fr1: [{ coins: 150 }, (P: any, A: any) => yFr(A) >= 1], y_fr5: [{ coins: 500 }, (P: any, A: any) => yFr(A) >= 5],
   y_d7: [{ coins: 300 }, (P: any, A: any) => yDays(A) >= 7], y_d30: [{ item: 'kzt:rmarble' }, (P: any, A: any) => yDays(A) >= 30],
   y_own5: [{ coins: 250 }, (P: any, A: any) => yOwn(A) >= 5], y_own20: [{ coins: 1000 }, (P: any, A: any) => yOwn(A) >= 20],
   y_dk3: [{ item: 'kzt:rrustic' }, (P: any, A: any) => ownN(A, 'kzd:') >= 3], y_tb3: [{ coins: 500 }, (P: any, A: any) => ownN(A, 'kzt:') >= 3],
   y_lv10: [{ coins: 500 }, (P: any, A: any) => yLv(P, A) >= 10], y_lv25: [{ item: 'kzd:yteal' }, (P: any, A: any) => yLv(P, A) >= 25], y_lv40: [{ coins: 2000 }, (P: any, A: any) => yLv(P, A) >= 40],
-  y_all3: [{ coins: 400 }, (P: any, A: any) => (A.c?.games | 0) >= 1 && (A.kzR?.g | 0) >= 1 && (A.tvR?.g | 0) >= 1],
+  y_all3: [{ coins: 400 }, (P: any, A: any) => (A.c?.games | 0) >= 1 && (A.kzR?.g | 0) >= 1 && (A.drR?.g | 0) >= 1],
   y_n1: [{ coins: 100 }, (P: any, A: any) => (A.c?.won | 0) >= 1], y_n10: [{ coins: 300 }, (P: any, A: any) => (A.c?.won | 0) >= 10],
   y_n50: [{ item: 'dice:emerald' }, (P: any, A: any) => (A.c?.won | 0) >= 50], y_n150: [{ item: 'board:rosewood' }, (P: any, A: any) => (A.c?.won | 0) >= 150],
   y_g25: [{ coins: 200 }, (P: any, A: any) => (A.c?.games | 0) >= 25], y_g100: [{ coins: 600 }, (P: any, A: any) => (A.c?.games | 0) >= 100], y_g300: [{ item: 'ck:jade' }, (P: any, A: any) => (A.c?.games | 0) >= 300],
@@ -227,8 +227,8 @@ const ACH_Y: any = {
   y_cb: [{ coins: 300 }, (P: any, A: any) => (A.c?.comeback | 0) >= 1], y_r2: [{ coins: 300 }, (P: any, A: any) => yRk(P, A) >= 1], y_r4: [{ item: 'board:sultan' }, (P: any, A: any) => yRk(P, A) >= 3],
   y_k10: [{ coins: 300 }, (P: any, A: any) => (A.kzR?.g | 0) >= 10], y_kw10: [{ item: 'kzd:classic' }, (P: any, A: any) => (A.kzR?.w | 0) >= 10],
   y_ks3: [{ coins: 400 }, (P: any, A: any) => (A.kzR?.bs | 0) >= 3], y_k700: [{ item: 'kzt:rwine' }, (P: any, A: any) => (A.kzR?.pk | 0) >= 700],
-  y_t10: [{ coins: 300 }, (P: any, A: any) => (A.tvR?.g | 0) >= 10], y_tw1: [{ coins: 200 }, (P: any, A: any) => (A.tvR?.w | 0) >= 1],
-  y_t3x10: [{ coins: 600 }, (P: any, A: any) => (A.tvR?.t3 | 0) >= 10], y_tw10: [{ coins: 1500 }, (P: any, A: any) => (A.tvR?.w | 0) >= 10],
+  y_dg10: [{ coins: 300 }, (P: any, A: any) => (A.drR?.g | 0) >= 10], y_dw1: [{ coins: 200 }, (P: any, A: any) => (A.drR?.w | 0) >= 1],
+  y_dg50: [{ coins: 600 }, (P: any, A: any) => (A.drR?.g | 0) >= 50], y_dw25: [{ coins: 1500 }, (P: any, A: any) => (A.drR?.w | 0) >= 25],
 };
 const ACH2: any = {
   first: [{ coins: 50 }, (P: any, A: any) => (A.c?.won | 0) >= 1], ten: [{ coins: 150 }, (P: any, A: any) => (A.c?.won | 0) >= 10],
@@ -355,7 +355,6 @@ const CAMP_MINI: any[] = [null,
   { name: 'Охоронець', av: 'm12', board: () => BLOCK(4), noise: 0, lvl: 1 },
   { name: 'Учень Майстра', av: 'n10', board: () => RACE(EVEN, EVEN), t: 10, noise: 0, lvl: 3 },
   { name: 'Права рука Влада', av: 'm7', board: () => BLOCK(4), t: 20, noise: 0, lvl: 3 }];
-const TAV_ACH: any = { first: 300, top10: 500, gold5: 600, t6: 300, magic: 700, sp15: 500, tr3: 500, heroes5: 1000 };
 // Kozel rating «Слава корчми» (0.183): points for a finished match; the rank never drops below its floor
 const KZ_TIERS = [0, 100, 250, 450, 700, 1000, 1400, 1900];
 function kzFloor(r: number) { let f = 0; for (const t of KZ_TIERS) if (r >= t) f = t; return f; }
@@ -549,16 +548,16 @@ async function tgApi(method: string, body: any) {
 }
 async function tgHookSecret() { const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('nardy-hook:' + tgTok()))); return Array.from(h.slice(0, 24)).map((b) => b.toString(16).padStart(2, '0')).join(''); }
 const TG_TXT: any = {
-  uk: { hi: (n: string) => `Привіт${n ? ', ' + n : ''}! 🎲\n\n<b>Кубик і Козир</b> — довгі нарди, карткова гра «Козел» і таверна з героями. Грай з друзями за посиланням, із суперниками за рейтингом або з ботом.\n\n🎁 За вхід через Telegram — <b>+500 монет</b>.`,
+  uk: { hi: (n: string) => `Привіт${n ? ', ' + n : ''}! 🎲\n\n<b>Кубик і Козир</b> — довгі нарди та карткові «Козел» і «Дурень». Грай з друзями за посиланням, із суперниками за рейтингом або з ботом.\n\n🎁 За вхід через Telegram — <b>+500 монет</b>.`,
         play: '🎲 Грати', invite: '👥 Запросити друга', inviteText: 'Зіграймо в «Кубик і Козир»!',
         help: 'Натисни «Грати», щоб відкрити гру.', menu: 'Грати',
-        desc: 'Кубик і Козир: довгі нарди, карткова гра «Козел» і таверна з героями. Грай з другом за посиланням, із суперниками за рейтингом або з ботом. Натисни «Грати» і грай просто в Telegram.',
-        short: 'Довгі нарди, Козел і таверна онлайн. Грай з друзями просто в Telegram.' },
-  en: { hi: (n: string) => `Hi${n ? ', ' + n : ''}! 🎲\n\n<b>Кубик і Козир</b> — long nardy, the card game Kozel and a tavern with heroes. Play friends by link, opponents by rating or a bot.\n\n🎁 Signing in with Telegram gives <b>+500 coins</b>.`,
+        desc: 'Кубик і Козир: довгі нарди та карткові «Козел» і «Дурень». Грай з другом за посиланням, із суперниками за рейтингом або з ботом. Натисни «Грати» і грай просто в Telegram.',
+        short: 'Довгі нарди, Козел і Дурень онлайн. Грай з друзями просто в Telegram.' },
+  en: { hi: (n: string) => `Hi${n ? ', ' + n : ''}! 🎲\n\n<b>Кубик і Козир</b> — long nardy and the card games Kozel and Durak. Play friends by link, opponents by rating or a bot.\n\n🎁 Signing in with Telegram gives <b>+500 coins</b>.`,
         play: '🎲 Play', invite: '👥 Invite a friend', inviteText: 'Let’s play Кубик і Козир!',
         help: 'Tap “Play” to open the game.', menu: 'Play',
-        desc: 'Кубик і Козир: long nardy, the card game Kozel and a tavern with heroes. Play friends by link, opponents by rating or a bot. Tap “Play” and play right in Telegram.',
-        short: 'Long nardy, Kozel and a tavern online. Play with friends right in Telegram.' },
+        desc: 'Кубик і Козир: long nardy and the card games Kozel and Durak. Play friends by link, opponents by rating or a bot. Tap “Play” and play right in Telegram.',
+        short: 'Long nardy, Kozel and Durak online. Play with friends right in Telegram.' },
 };
 // a message from the bot with one button that opens the Mini App (startapp = where to go: g-<game>, tour, …)
 async function tgTell(chat: any, text: string, btn: string, start = '') {
@@ -945,31 +944,18 @@ const handle = async (req: Request): Promise<Response> => {
       const hall = (await lgFile(db, 'arena/hall.json')) || [];
       return json({ ok: true, run: A.arn || null, best: A.arnBest | 0, beat: A.arnBeat || {}, free: A.arnFree !== wk, cost: ARN_COST, lives: ARN_LIVES, coins: A.coins ?? COIN_START, ends: lgEnd(wk), hall: hall.slice(-30).reverse(),
         bosses: ARN.map((B) => ({ k: B.k, coins: B.coins, item: B.item || '', t: B.t || 0, blk: (B.blk || []).length, dbl: B.dbl || '', first: B.first ? 1 : 0, rr: B.rr ? 1 : 0, wind: B.wind ? 1 : 0, fog: B.fog ? 1 : 0, mir: B.mir ? 1 : 0, strict: B.strict ? 1 : 0 })) }); }
-    if (action === 'tav') { const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
-      // Tavern (beta, vs bots): coins by place, 0..120, capped per day
-      const A = { ...(p.ach || {}) }; const op = String(args?.op || ''); const day = new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
-      const TAV_PAY = [0, 300, 225, 175, 125, 75, 50, 25, 0], TAV_CAP = 1500;
-      if (op === 'start') { A.tav = { at: Date.now(), st: 'on' }; await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true }); }
-      if (op === 'end') { const T = A.tav; if (!T || T.st !== 'on') return json({ error: 'no_run' }, 400);
-        const place = Math.max(1, Math.min(8, Number(args?.place) | 0 || 8)), rounds = Math.max(1, Math.min(60, Number(args?.rounds) | 0)), dur = Date.now() - T.at;
-        let n = TAV_PAY[place] | 0; if (dur < Math.max(90e3, rounds * 18e3)) n = 0; if (place <= 3 && rounds < 6) n = 0;
-        const td = A.tavDay && A.tavDay.d === day ? A.tavDay : { d: day, n: 0 }; n = Math.max(0, Math.min(n, TAV_CAP - td.n)); td.n += n; A.tavDay = td;
-        A.coins = (A.coins ?? COIN_START) + n; A.tav = { ...T, st: 'done', place };
-        let tvd = 0; if (dur >= Math.max(90e3, rounds * 18e3) && rounds >= 6) { const R0 = A.tvR || { r: 0, g: 0, w: 0, t3: 0 }; tvd = [0, 30, 20, 12, 6, 0, -4, -6, -8][place] | 0; const R = { r: Math.max(0, (R0.r | 0) + tvd), g: (R0.g | 0) + 1, w: (R0.w | 0) + (place === 1 ? 1 : 0), t3: (R0.t3 | 0) + (place <= 3 ? 1 : 0) }; A.tvR = R; }
-        if (dur >= Math.max(90e3, rounds * 18e3) && rounds >= 6) try { FAIR.tavern(A, place, args?.ev); } catch (_) { /* never block the game */ }
-        await db.from('profiles').update({ ach: A }).eq('id', user.id);
-        return json({ ok: true, coins: A.coins, got: n, left: TAV_CAP - td.n, tvR: A.tvR || null, d: tvd }); }
-      if (op === 'top') { const { data: rows } = await db.from('profiles').select('id,name,av,tvR:ach->tvR').not('ach->tvR', 'is', null).limit(3000);
-        const L = (rows || []).filter((x: any) => x.tvR && (x.tvR.g | 0) > 0).map((x: any) => ({ id: x.id, n: x.name || '', av: x.av || '', r: x.tvR.r | 0, w: x.tvR.w | 0, g: x.tvR.g | 0, t3: x.tvR.t3 | 0 })).sort((a: any, b: any) => b.r - a.r || b.w - a.w);
-        const i = L.findIndex((x: any) => x.id === user.id); return json({ ok: true, top: L.slice(0, 100), me: i >= 0 ? { place: i + 1, ...L[i] } : null, total: L.length, tvR: A.tvR || null }); }
-      if (op === 'reward') { const kind = String(args?.kind || ''), key = String(args?.key || '').replace(/[^a-z0-9]/g, '').slice(0, 12);
-        if (kind === 'quest') { if (A.tavQ === day) return json({ error: 'done' }, 400); A.tavQ = day; A.coins = (A.coins ?? COIN_START) + 250; }
-        else if (kind === 'q3') { const i = ['q0', 'q1', 'q2'].indexOf(key); if (i < 0) return json({ error: 'key' }, 400); const Q = A.tavQ3 && A.tavQ3.d === day ? A.tavQ3 : { d: day, got: [] }; if (Q.got.includes(i)) return json({ error: 'done' }, 400); Q.got = [...Q.got, i]; A.tavQ3 = Q; A.coins = (A.coins ?? COIN_START) + 150; }
-        else if (kind === 'ach') { const n = TAV_ACH[key]; if (!n) return json({ error: 'key' }, 400); const got = A.tavAch || []; if (got.includes(key)) return json({ error: 'done' }, 400); A.tavAch = [...got, key]; A.coins = (A.coins ?? COIN_START) + n; }
-        else if (kind === 'fac') { const F = ['yard', 'hook', 'guard', 'sharp', 'master', 'trade', 'music', 'cook', 'magic']; if (!F.includes(key)) return json({ error: 'key' }, 400); const got = A.tavFac || []; if (got.includes(key)) return json({ error: 'done' }, 400); A.tavFac = [...got, key]; A.coins = (A.coins ?? COIN_START) + 500; }
-        else return json({ error: 'kind' }, 400);
-        await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, coins: A.coins, fac: A.tavFac || [], q: A.tavQ || '' }); }
-      if (op === 'meta') return json({ ok: true, fac: A.tavFac || [], q: A.tavQ || '' });
+    if (action === 'dur') { const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
+      // 1.4.0 Durak (bots, friends or players found online): no coins per game; it counts for the tasks of the day, the contract, achievements and its own rating
+      const A = { ...(p.ach || {}) }; const op = String(args?.op || '');
+      if (op === 'start') { A.dur = { at: Date.now(), st: 'on' }; await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true }); }
+      if (op === 'end') { const T = A.dur; if (!T || T.st !== 'on') return json({ error: 'no_run' }, 400); A.dur = { ...T, st: 'done' }; const res = String(args?.res || '');
+        let d = 0; if (Date.now() - T.at >= 45e3 && ['win', 'lose', 'draw'].includes(res)) { const n = Math.max(2, Math.min(4, Number(args?.n) | 0)), win = res !== 'lose', mode = String(args?.mode || '');
+          const R0 = A.drR || { r: 0, g: 0, w: 0 }; d = res === 'lose' ? -5 : res === 'draw' ? 4 : 8 + 2 * (n - 2); A.drR = { r: Math.max(0, (R0.r | 0) + d), g: (R0.g | 0) + 1, w: (R0.w | 0) + (res === 'win' ? 1 : 0) };
+          try { FAIR.durak(A, win, n, mode, !!args?.fr); } catch (_) { /* never block the game */ } }
+        await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, drR: A.drR || null, d }); }
+      if (op === 'top') { const { data: rows } = await db.from('profiles').select('id,name,av,drR:ach->drR').not('ach->drR', 'is', null).limit(3000);
+        const L = (rows || []).filter((x: any) => x.drR && (x.drR.g | 0) > 0).map((x: any) => ({ id: x.id, n: x.name || '', av: x.av || '', r: x.drR.r | 0, w: x.drR.w | 0, g: x.drR.g | 0 })).sort((a: any, b: any) => b.r - a.r || b.w - a.w || a.g - b.g);
+        const i = L.findIndex((x: any) => x.id === user.id); return json({ ok: true, top: L.slice(0, 100), me: i >= 0 ? { place: i + 1, ...L[i] } : null, total: L.length, drR: A.drR || null }); }
       return json({ error: 'op' }, 400); }
     if (action === 'kz') { const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
       // Kozel (vs bots): coins for a finished game, capped per day; daily quests and one-time achievements
