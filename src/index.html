@@ -7814,8 +7814,8 @@ body.yar .rcline::before{content:'';width:12px;height:12px;flex:none;border:2px 
 #drPg .drrk b{font:400 17px/1.1 'Dela Gothic One',sans-serif}
 #drPg .drrk small{font:500 12px/1.3 'Rubik',sans-serif;color:#9A9188}
 
-#yaApp .ylvl{display:flex!important;flex-direction:row!important;align-items:center;gap:6px;flex-wrap:nowrap}
-#yaApp .ylvl .ymu{margin-right:4px}
+#yaApp .ybotlv{display:flex;flex-direction:row;align-items:center;gap:6px;flex-wrap:nowrap}
+#yaApp .ybotlv .ymu{margin-right:4px}
 #yaApp .ystc{display:flex;flex-direction:column;gap:12px}
 #yaApp .ystn{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 #yaApp .ystn>div{background:#121212;padding:10px 8px;display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -7825,7 +7825,7 @@ body.yar .rcline::before{content:'';width:12px;height:12px;flex:none;border:2px 
 #yaApp .ysth i{width:14px;height:14px;background:#5a534c}
 #yaApp .ysth i.w{background:#36B5A0} #yaApp .ysth i.l{background:#E2412C}
 
-#yaApp .ylvl .ybtn{width:auto!important;flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px;justify-content:center}
+#yaApp .ybotlv .ybtn{width:auto!important;flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px;justify-content:center}
 #drPg .kzme .hintb{position:absolute;left:0;bottom:calc(100% + 8px);height:36px;padding:0 14px;font:700 13px 'Rubik',sans-serif;display:inline-flex;align-items:center;white-space:nowrap}
 #drPg .kztop .hintb{height:44px;padding:0 16px;font:700 14px 'Rubik',sans-serif;display:inline-flex;align-items:center}
 
@@ -7850,6 +7850,20 @@ body.yar .rcline::before{content:'';width:12px;height:12px;flex:none;border:2px 
  body.yar #plTop>div:not(.pav):not(.sc),body.yar #plBot>div:not(.pav):not(.sc){flex:1 1 auto!important;min-width:0!important;width:auto!important}
  body.yar #plTop .nm,body.yar #plBot .nm{font-size:14px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none!important}
 }
+
+/* 1.6.1 text wrapping: tasks of the day, level, achievements */
+#yaApp .yfq{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 0}
+#yaApp .yfq .yfg{margin:0!important;min-width:64px;padding:5px 6px;font-size:11px;white-space:nowrap}
+#yaApp .yfq .yfqt{font-size:14px;line-height:1.3;text-wrap:pretty;overflow-wrap:break-word;hyphens:none}
+#yaApp .yfq>b,#yaApp .yfq>button{white-space:nowrap;justify-self:end}
+#yaApp .yfq.got .yfqt,#yaApp .yfq.got .yfg{opacity:.6}
+#yaApp .yfwk{gap:10px;font-size:14px!important}#yaApp .yfwk span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#yaApp .yfwk .yfwn{white-space:nowrap}
+#yaApp .ylvl .ymu{text-wrap:pretty;hyphens:none}#yaApp .ylvl .ylvx{white-space:nowrap}
+#yaApp .ft2,#yaApp .yft .yc b{text-wrap:pretty;hyphens:none}
+#yaApp .ybtn.sm{white-space:nowrap}
+#yaApp .yacx.got .ybtn.yon{clip-path:none!important;white-space:nowrap;overflow:visible;padding:0 2px!important}
+#yaApp .yacx .yc b,#yaApp .yacx .ymu{text-wrap:pretty;hyphens:none}
+.mhclaim,.acrw,.gpClaim{white-space:nowrap}
 /*ND2CEND*/
 </style>
 </head>
@@ -8648,7 +8662,7 @@ function onDay(ts){ const d=new Date(ts+2*3600e3), wd=d.getUTCDay(), h=d.getUTCH
 function onTarget(now){ const H=Math.floor(now/3600e3), fh=(now%3600e3)/3600e3, slot=Math.floor(now/600000), fs=(now%600000)/600000;
   const at=x=>{ const ts=x*3600e3, [lo,hi]=ON_BAND(kyivHour(ts)); return (lo+hrand(x*97+5)*(hi-lo))*onDay(ts); };   // one anchor per hour, a straight line between them
   const nz=x=>(hrand(x*53+11)-.5)*8;                                                                 // ±4 of jitter, also smooth
-  return Math.max(11, Math.min(225, Math.round(1.12*(at(H)*(1-fh)+at(H+1)*fh + nz(slot)*(1-fs)+nz(slot+1)*fs)))); }
+  return Math.max(12, Math.min(255, Math.round(1.26*(at(H)*(1-fh)+at(H+1)*fh + nz(slot)*(1-fs)+nz(slot+1)*fs)))); }
 function crowdOnline(now){ now=now||Date.now(); return Math.max(0, onTarget(now)-ghostsOnline(now).length-Math.max(1,onlineN)); }
 function pickGhost(){
   let on=ghostsOnline(); const myR=mmR(); if(!on.some(i=>Math.abs(ghostInfo(i).rating-myR)<300)) on=GHOSTS.map((g,i)=>i);
@@ -11308,7 +11322,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.6.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.6.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13596,6 +13610,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.6.1',d:'18.12.2026',uk:['Завдання дня: текст більше не ламається, у Дурня своя позначка','Блок рівня на головній знову з повзунком, текст переноситься акуратно','Досягнення: «Отримано» більше не обрізається','Більше гравців онлайн'],en:['Tasks of the day: the text no longer breaks badly, Durak has its own label','The level block on the home screen has its progress bar back','Achievements: «Claimed» is no longer cut off','More players online']},
 {v:'1.6.0',d:'18.12.2026',uk:['Нові ніки суперників щоразу інші; ніки з лайкою показуються як «Гравець»','Козел: можна грати з ботами без пошуку; у Козлі й Дурні — рівень ботів (легкі, звичайні, сильні) і твоя статистика в меню','Дурень: монети за партію, рядок з рейтингом після гри і кнопка «Підказка»','Нічия в Дурні тепер так і показується; фінал Козла без зайвого','Телефон боком: вкладки збоку, більші карти й імена в Козлі та Дурні, імена в нардах видно повністю','Сайт менше вантажить телефон: зайві анімації в іграх більше не працюють у фоні'],en:['Opponent nicknames are different every time; nicknames with swearing show as «Player»','Kozel: play with bots without a search; bot level (easy, normal, strong) and your stats in the Kozel and Durak menus','Durak: coins for a game, a rating line after the game and a Hint button','A draw in Durak is shown as a draw; a cleaner Kozel result','Phone sideways: tabs on the side, bigger cards and names in Kozel and Durak, full names in nardy','Lighter on phones: hidden animations no longer run during games']},
 {v:'1.5.0',d:'18.12.2026',uk:['Нарди: видно останній хід суперника, підказки ходів і кнопка «Скасувати хід» просто на дошці','Новий екран після партії: рахунок, монети, досвід і рейтинг без старих конфетті й анімацій','Меню нард: твоя статистика, останні партії, вибір складності бота і задача дня','Фрази замість емодзі в чаті гри, нові фрази для нард','Нові завдання дня: розв\'яжи задачу дня і виграй у суперника з рейтингом 1100+','Телефон: імена не обрізаються, більші кнопки, легка вібрація на кидок кубиків','Швидше повернення в онлайн-партію після згорнутого додатка; дрібні виправлення відступів між іконками й текстом'],en:['Nardy: the opponent\'s last move, move hints and an Undo button right on the board','A new after-game screen: score, coins, XP and rating without the old confetti','Nardy menu: your stats, recent games, bot level and the daily puzzle','Phrases instead of emoji in the game chat, new nardy phrases','New tasks of the day: solve the daily puzzle and beat an opponent rated 1100+','Phones: names fit, bigger buttons, a light buzz on the dice roll','Faster return to an online game after the app was in the background; spacing fixes between icons and text']},
 {v:'1.4.0',d:'17.12.2026',uk:['Нова гра «Дурень» на столах і колодах Козла: звичайний, підкидний і перекидний, від двох до чотирьох гравців','Грати можна з ботами, знайти суперників або покликати друзів за посиланням','Дурень рахується в завданнях дня, контракті, досягненнях і рейтингу','Таверну прибрано повністю: з головної, меню, магазину, рівнів і налаштувань'],en:['A new game, Durak, on the Kozel tables and decks: classic, throw-in and transfer, two to four players','Play with bots, find opponents or invite friends with a link','Durak counts for daily tasks, the contract, achievements and the rating','The Tavern is gone: from the home page, menus, shop, levels and settings']},
@@ -19293,7 +19308,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  const COIN='<svg class="ycoin" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#D9A93B"/><circle cx="9" cy="9" r="5.3" fill="none" stroke="#8A6514" stroke-width="1.4"/></svg>';
  const lockC=n=>`<span class="ylock">${ic('lock',13)}${L('Рівень','Level')} ${n}</span>`;
  // ---- state ----
- const Y={tab:'home',shop:'board',col:'avatar',kzN:+(store.get('kz_n',4))||4,rt:'nd',lb:null};
+ const Y={tab:'home',shop:'board',col:'avatar',kzN:+(store.get('kz_n',4))||4,rt:'nd',lb:null}; window.__yaY=()=>Y;
  const NAV=[['home','play',L('Грати','Play'),1],['events','cal',L('Події','Events'),1],['shop','bag',L('Магазин','Shop'),1],['col','box',L('Колекція','Collection'),1],['rating','bars',L('Рейтинг','Rating'),7]];
  let app=null;
  function ensureApp(){ if(app) return app; app=document.createElement('div'); app.id='yaApp'; document.body.appendChild(app); app.addEventListener('click',onClick); return app; }
@@ -19366,7 +19381,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   if(has(4)) setTimeout(()=>{ try{ fairLoad(); }catch(e){} },Y.fair?0:1200);
   const I=lv(); const next=LEVELS.find(x=>x[0]>I.L);
   let quests='';
-  if(has(4)&&Y.fair&&(()=>{ try{ return coinsOnline(); }catch(e){ return false; } })()){ const F=Y.fair; quests=`<div class="ybox yquest"><div class="yrow">${ic('list',22)}<span class="yh2">${L('ЗАВДАННЯ ДНЯ','TASKS OF THE DAY')}</span></div>${F.tasks.map((q,i)=>fairTaskRow(q,i,F,true)).join('')}<button class="yfwk" data-ya="go" data-t="events">${SEAL(18)}<span>${L('Ярмарковий тиждень','Fair week')}: <b>${F.seals}</b> / 16</span><em>→</em></button></div>`; }
+  if(has(4)&&Y.fair&&(()=>{ try{ return window.__tqOn||coinsOnline(); }catch(e){ return false; } })()){ const F=Y.fair; quests=`<div class="ybox yquest"><div class="yrow">${ic('list',22)}<span class="yh2">${L('ЗАВДАННЯ ДНЯ','TASKS OF THE DAY')}</span></div>${F.tasks.map((q,i)=>fairTaskRow(q,i,F,true)).join('')}<button class="yfwk" data-ya="go" data-t="events">${SEAL(18)}<span>${L('Ярмарковий тиждень','Fair week')}</span><b class="yfwn">${F.seals} / 16</b><em>→</em></button></div>`; }
   else if(has(4)){ const on=(()=>{ try{ return coinsOnline(); }catch(e){ return false; } })(); quests=`<div class="ybox yquest"><div class="yrow">${ic('list',22)}<span class="yh2">${L('ЗАВДАННЯ ДНЯ','TASKS OF THE DAY')}</span></div>${on?`<span class="ymu">${Y.fairErr?L('Не вдалося завантажити','Couldn’t load'):L('Завантажуємо…','Loading…')}</span>`:`<span class="ymu">${L('Завдання й печатки ярмарку зберігаються в акаунті','Fair tasks and seals are kept in your account')}</span><button class="ybtn sm" data-ya="login">${L('Увійти','Sign in')}</button>`}</div>`; }
   else quests=`<div class="ycard yp"><span class="yh2">${L('ЗАВДАННЯ ДНЯ','DAILY QUESTS')}</span><span class="ymu">${L('Відкриються на 4-му рівні','Open at level 4')}</span>${lockC(4)}</div>`;
   const tour=has(10)?`<button class="ytour" data-ya="tour"><span class="ysm">${L('ЩОСУБОТИ','EVERY SATURDAY')}</span><span class="yrow" style="justify-content:space-between;align-items:flex-start"><span class="yh2 big">${L('ТУРНІР','TOURNAMENT')}</span>${ic('cup',36,'#E2412C')}</span><span>${L('Відкрити розклад і запис','Schedule and sign-up')}</span></button>`:`<div class="ycard yp"><span class="yh2">${L('ТУРНІРИ','TOURNAMENTS')}</span><span class="ymu">${L('З 10-го рівня','From level 10')}</span>${lockC(10)}</div>`;
@@ -19379,7 +19394,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   </div>
   <aside class="ycol">${quests}
    <a class="ydruzi" href="https://druzi-menu.vercel.app" target="_blank" rel="noopener"><span class="ysm">${L('РЕКЛАМА · МОГИЛІВ-ПОДІЛЬСЬКИЙ','AD · MOHYLIV-PODILSKYI')}</span><span class="ydt">DRUZI <em>${L('бар','bar')}</em></span><span class="ymu">${L('Подивись меню й замов наперед','See the menu and order ahead')}</span><span class="ybtn cr sm">${L('Приходь','Come over')} →</span><img class="i1" src="img/fx/teapot.webp" alt=""></a>
-   <button class="ylvl" data-ya="go" data-t="levels"><span class="yrow" style="justify-content:space-between;align-items:baseline"><span class="yh2 big">${I.L}</span><span class="ymu">${I.xp} / ${I.need} ${L('до '+(I.L+1)+'-го рівня','to level '+(I.L+1))}</span></span><span class="ybar"><i style="width:${Math.round(I.xp/I.need*100)}%"></i></span><span class="ymu">${next?L(`${next[0]}-й рівень відкриває: ${next[2]}`,`Level ${next[0]} opens: ${next[3]}`):L('Усе відкрито','Everything is open')}</span></button>
+   <button class="ylvl" data-ya="go" data-t="levels"><span class="yrow" style="justify-content:space-between;align-items:baseline"><span class="yh2 big">${I.L}</span><span class="ymu ylvx">${I.xp} / ${I.need} ${L('до '+(I.L+1)+'‑го рівня','to level '+(I.L+1))}</span></span><span class="ybar"><i style="width:${Math.round(I.xp/I.need*100)}%"></i></span><span class="ymu ylvn">${next?L(`${next[0]}-й рівень відкриває: ${nbsp(next[2])}`,`Level ${next[0]} opens: ${nbsp(next[3])}`):L('Усе відкрито','Everything is open')}</span></button>
   </aside></div>`; }
  function seats(n,on){ const P={2:[[60,14],[60,106]],3:[[60,14],[14,78],[106,78]],4:[[60,14],[14,60],[106,60],[60,106]]}[n]; return `<svg width="96" height="96" viewBox="0 0 120 120" aria-hidden="true"><rect x="28" y="28" width="64" height="64" fill="#1F8A7A"/>${P.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="11" fill="${i===P.length-1||(n===4&&i===0)?'#E2412C':(on?'#121212':'#F4EAD7')}"/>`).join('')}</svg>`; }
  function vKozel(){ const n=Y.kzN; const tiles=[[2,'ДВОЄ','TWO','один на один','one on one'],[3,'ТРОЄ','THREE','кожен за себе','every man for himself'],[4,'ЧЕТВЕРО','FOUR','пари навхрест','pairs across']].map(([k,a,b,c,d])=>`<button class="ytile ${n===k?'on':''}" data-ya="kzn" data-n="${k}">${seats(k,n===k)}<span class="yc"><span class="yh2 big">${L(a,b)}</span><span>${L(c,d)}</span></span></button>`).join('');
@@ -19388,7 +19403,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   <section class="yc ynarrow">${rkCard(rkKz(),true)}${kzBack()?`<button class="ybtn cr" data-ya="kzback">${L('Повернутися за стіл','Back to the table')} ↩</button>`:''}<button class="ybtn huge" data-ya="kz" data-m="find">${L('ЗНАЙТИ ГРУ','FIND A GAME')}</button><span class="ymu" style="text-align:center">${L('Суперники знайдуться за кілька секунд','Rivals are found in a few seconds')}</span><button class="ybtn dk big" data-ya="kz" data-m="bots">${L('З БОТАМИ','WITH BOTS')}</button>${lvRow('kz')}${fr}
   ${stCard('kz')}<div class="ycard yp"><b>${L('Гра до 12 очок','Game to 12 points')}</b><span class="ymu">${L('Хто першим набере 12 штрафних — той козел. Правила — кнопка «?» за столом.','First to 12 penalty points is the goat. Rules: the «?» button at the table.')}</span></div></section></div></div>`; }
  // 1.6.0: bot level and your own numbers in the Kozel and Durak menus
- function lvRow(g){ const v=store.get(g+'_lvl','norm'); return `<div class="ylvl"><span class="ymu">${L('Боти','Bots')}</span>${[['easy',L('Легкі','Easy')],['norm',L('Звичайні','Normal')],['hard',L('Сильні','Strong')]].map(([k,n])=>`<button class="ybtn sm ${v===k?'cr':'dk'}" data-ya="botlv" data-g="${g}" data-l="${k}">${n}</button>`).join('')}</div>`; }
+ function lvRow(g){ const v=store.get(g+'_lvl','norm'); return `<div class="ybotlv"><span class="ymu">${L('Боти','Bots')}</span>${[['easy',L('Легкі','Easy')],['norm',L('Звичайні','Normal')],['hard',L('Сильні','Strong')]].map(([k,n])=>`<button class="ybtn sm ${v===k?'cr':'dk'}" data-ya="botlv" data-g="${g}" data-l="${k}">${n}</button>`).join('')}</div>`; }
  function stCard(g){ const S=store.get(g+'St',{g:0,w:0,l:0,h:[]}); const R=(()=>{ try{ return (profile.ach&&profile.ach[g+'R'])||null; }catch(e){ return null; } })();
   const pl=Math.max(S.g|0,R?R.g|0:0), wn=Math.max(S.w|0,R?R.w|0:0), ls=S.l|0, wr=pl?Math.round(wn/pl*100):0, lw=g==='kz'?L('разів козлом','times the goat'):L('разів дурнем','times the durak');
   const H=(S.h||[]).map(x=>`<i class="${x.r}" title="${x.r==='w'?L('Перемога','Win'):x.r==='l'?(g==='kz'?L('Козел','Goat'):L('Дурень','Durak')):L('Нічия / середина','Draw / middle')}"></i>`).join('');
@@ -19546,7 +19561,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  function vAch(emb){ const g=Y.ag||'acc'; const L2=achItems(g); const ready=L2.filter(x=>x.ok&&!x.got), done=L2.filter(x=>x.got).length;
   const tabs=[['acc',L('Акаунт','Account')],['nd',L('Нарди','Nardy')],['kz',L('Козел','Kozel')],['dr',L('Дурень','Durak')]].map(([k,n])=>{ const r=achItems(k).filter(x=>x.ok&&!x.got).length; return `<button class="yrgt ${k===g?'on':''}" data-ya="ag" data-g="${k}">${n}${r?` <em class="ybadge">${r}</em>`:''}</button>`; }).join('');
   const lvCard='';
-  const cards=L2.sort((a,b)=>(b.ok&&!b.got)-(a.ok&&!a.got)||a.got-b.got).map(x=>`<div class="yacx ${x.got?'got':x.ok?'ready':''}"><span class="yaci">${esc(x.ic||'')}</span><span class="yc"><b>${esc(x.t)}</b><span class="ymu">${esc(x.d)}</span>${!x.got&&x.n>1?`<span class="ybar"><i style="width:${Math.round(x.p/x.n*100)}%"></i></span><span class="ysm">${x.p} / ${x.n}</span>`:''}</span><span class="yacr">${x.got?`<span class="ybtn sm yon">✓ ${L('Отримано','Claimed')}</span>`:x.ok?`<button class="ybtn sm yrpp" data-ya="acht" data-id="${esc(x.id)}">${L('Забрати','Claim')} ${x.rw}</button>`:`<span class="ybtn sm yach">${x.rw}</span>`}</span></div>`).join('')||`<div class="ymu">${L('Тут поки порожньо','Nothing here yet')}</div>`;
+  const cards=L2.sort((a,b)=>(b.ok&&!b.got)-(a.ok&&!a.got)||a.got-b.got).map(x=>`<div class="yacx ${x.got?'got':x.ok?'ready':''}"><span class="yaci">${esc(x.ic||'')}</span><span class="yc"><b>${nbsp(esc(x.t))}</b><span class="ymu">${nbsp(esc(x.d))}</span>${!x.got&&x.n>1?`<span class="ybar"><i style="width:${Math.round(x.p/x.n*100)}%"></i></span><span class="ysm">${x.p} / ${x.n}</span>`:''}</span><span class="yacr">${x.got?`<span class="ybtn sm yon">✓ ${L('Отримано','Claimed')}</span>`:x.ok?`<button class="ybtn sm yrpp" data-ya="acht" data-id="${esc(x.id)}">${L('Забрати','Claim')} ${x.rw}</button>`:`<span class="ybtn sm yach">${x.rw}</span>`}</span></div>`).join('')||`<div class="ymu">${L('Тут поки порожньо','Nothing here yet')}</div>`;
   return `${emb?'':`<div class="yhead"><h1>${L('ПОДІЇ','EVENTS')}</h1><span class="ymu">${L('Досягнення','Achievements')} · ${done} / ${L2.length}</span></div>`}<div class="ytabs ${emb?'yfach':''}">${tabs}</div>
    <div class="yachh"><span class="yh2">${L('ДОСЯГНЕННЯ','ACHIEVEMENTS')}</span>${ready.length>1?`<button class="ybtn cr" data-ya="achall">${L('Забрати все','Claim all')} (${ready.length})</button>`:''}</div>${lvCard}<div class="yacg">${cards}</div>`; }
  // ---- 1.3 «Ярмарковий тиждень» and the carol calendar. The server keeps all of it (action fair); this only shows it ----
@@ -19554,6 +19569,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   k_game2:['Зіграй 2 партії в Козла','Play 2 games of Kozel'],k_win:['Виграй партію в Козла','Win a game of Kozel'],k_t30:['Забери взятку на 30+ очок','Take a trick worth 30+ points'],k_trump3:['Забери 3 взятки, перебивши козирем','Take 3 tricks by beating with a trump'],k_stop:['Зроби стоп-гру або письмо','Play a stop game or a letter'],k_clean:['Закінчи раунд з 61+ очком','End a round with 61+ points'],
   d_game2:['Зіграй 2 партії в Дурня','Play 2 games of Durak'],d_win:['Вийди з гри не дурнем','Finish a Durak game without being the fool'],d_win2:['Двічі вийди не дурнем','Twice finish Durak without being the fool'],d_tr:['Зіграй у перекидного','Play a game of transfer Durak'],d_win3:['Вийди не дурнем за столом на 3–4','Finish not the fool at a table of 3–4'],d_fr:['Зіграй у Дурня з другом','Play Durak with a friend']};
  const FG={n:L('НАРДИ','NARDY'),k:L('КОЗЕЛ','KOZEL'),d:L('ДУРЕНЬ','DURAK')};
+ const nbsp=x=>String(x==null?'':x).replace(/(^|[\s(«])(в|у|з|із|зі|на|до|і|й|та|а|не|по|за|від|об|о|a|to|of|in|on|at|by)\s+/gi,'$1$2\u00a0').replace(/(\d)\s*[–-]\s*(\d)/g,'$1⁠–⁠$2').replace(/(\d) (\d{3})/g,'$1 $2');
  const pl3=(n,a,b,c)=>{ n=Math.abs(n)%100; const d=n%10; return n>10&&n<20?c:d===1?a:d>=2&&d<=4?b:c; };
  const sealW=n=>L(pl3(n,'печатка','печатки','печаток'),n===1?'seal':'seals');
  const SEAL=(s=18,on=true)=>`<svg class="yseal" width="${s}" height="${s}" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.2 1.6 2.7-.2.9 2.6 2.3 1.4-.6 2.6 1.2 2.4-2 1.8-.4 2.7-2.7.4L10 19l-2.4-1.2-2.7-.4-.4-2.7-2-1.8 1.2-2.4-.6-2.6 2.3-1.4.9-2.6 2.7.2z" fill="${on?'#B3261E':'#2C2C2C'}"/><circle cx="10" cy="10" r="4.2" fill="none" stroke="${on?'#F4EAD7':'#4A4A4A'}" stroke-width="1.4"/></svg>`;
@@ -19580,10 +19596,10 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   if(!r||r.error){ toast((r&&FERR[r.error])||L('Не вийшло. Спробуй ще раз','That didn’t work. Try again')); render(); return null; }
   const msg=[]; if(typeof r.got==='number'&&r.got) msg.push(`+${sp(r.got)} ${L('монет','coins')}`); if(r.sg) msg.push(`+${r.sg} ${sealW(r.sg)}`); msg.push(...przT(r.prize)); if(r.frame) msg.push(itName2(r.frame));
   if(msg.length) toast(msg.join(' · ')); try{ sfx('win'); }catch(e){} const cg=(typeof r.got==='number'?r.got:0)+((r.prize&&r.prize.coins)|0); if(cg) try{ coinFly(cg); }catch(e){} render(); return r; }
- function fairTaskRow(q,i,F,compact){ const g=['n','k','t'][i], tx=FTX[q.k]||['','']; const ready=q.p>=q.n&&!q.got;
+ function fairTaskRow(q,i,F,compact){ const g=(q&&/^[nkd]_/.test(q.k))?q.k[0]:['n','k','d'][i], tx=FTX[q.k]||['','']; const ready=q.p>=q.n&&!q.got;
   const btn=q.got?`<span class="ybtn sm yon">✓</span>`:ready?`<button class="ybtn sm" data-ya="ftask" data-k="${q.k}">${L('Забрати','Claim')}</button>`:(!F.sw&&!compact?`<button class="ybtn sm dk" data-ya="fswap" data-k="${q.k}" title="${L('Раз на день можна замінити одне завдання','You can swap one task a day')}">${L('Замінити','Swap')}</button>`:'');
-  if(compact) return `<div class="yq yfq ${q.got?'got':''}"><span><em class="yfg">${FG[g]}</em>${esc(L(tx[0],tx[1]))}</span>${q.got?`<b class="ok">✓</b>`:ready?`<button class="ybtn sm" data-ya="ftask" data-k="${q.k}">+${q.r}</button>`:`<b>${q.p}/${q.n}</b>`}</div>`;
-  return `<div class="yft ${q.got?'got':ready?'ready':''}"><span class="yfg">${FG[g]}</span><span class="yc"><b>${esc(L(tx[0],tx[1]))}</b><span class="ybar"><i style="width:${Math.round(q.p/q.n*100)}%"></i></span><span class="ysm">${q.p} / ${q.n} · ${COIN}${q.r} · ${SEAL(14)}+${q.s}</span></span><span class="yfb">${btn}</span></div>`; }
+  if(compact) return `<div class="yq yfq ${q.got?'got':''}"><em class="yfg">${FG[g]}</em><span class="yfqt">${nbsp(esc(L(tx[0],tx[1])))}</span>${q.got?`<b class="ok">✓</b>`:ready?`<button class="ybtn sm" data-ya="ftask" data-k="${q.k}">+${q.r}</button>`:`<b>${q.p}/${q.n}</b>`}</div>`;
+  return `<div class="yft ${q.got?'got':ready?'ready':''}"><span class="yfg">${FG[g]}</span><span class="yc"><b>${nbsp(esc(L(tx[0],tx[1])))}</b><span class="ybar"><i style="width:${Math.round(q.p/q.n*100)}%"></i></span><span class="ysm">${q.p} / ${q.n} · ${COIN}${q.r} · ${SEAL(14)}+${q.s}</span></span><span class="yfb">${btn}</span></div>`; }
  function vFairWeek(F){
   const st=F.steps.map((x,i)=>{ const ready=!x.got&&F.seals>=x.at; return `<div class="yfst ${x.got?'got':ready?'ready':F.seals>=x.at?'':'off'}"><span class="yfn">${x.at}</span><span class="yfp">${STEPN[x.t]?STEPN[x.t]():''}</span>${x.got?`<span class="ysm yok">✓</span>`:ready?`<button class="ybtn sm" data-ya="fstep" data-i="${i}">${L('Забрати','Claim')}</button>`:''}</div>`; }).join('');
   const pct=Math.min(100,Math.round(F.seals/16*100));
