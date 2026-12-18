@@ -13,7 +13,7 @@ const rnd = () => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
 // ---- tasks of the day: one for each game; s = seals ----
 export const FT: any = {
   n: [{ k: 'n_game3', ev: 'n_game', n: 3, r: 80, s: 1 }, { k: 'n_win2', ev: 'n_win', n: 2, r: 100, s: 1 }, { k: 'n_human2', ev: 'n_human', n: 2, r: 100, s: 1 },
-    { k: 'n_mars', ev: 'n_mars', n: 1, r: 120, s: 2 }, { k: 'n_whuman', ev: 'n_whuman', n: 1, r: 120, s: 2 }],
+    { k: 'n_mars', ev: 'n_mars', n: 1, r: 120, s: 2 }, { k: 'n_whuman', ev: 'n_whuman', n: 1, r: 120, s: 2 }, { k: 'n_pz', ev: 'n_pz', n: 1, r: 80, s: 1 }, { k: 'n_bot3', ev: 'n_strong', n: 1, r: 120, s: 2 }],
   k: [{ k: 'k_game2', ev: 'k_game', n: 2, r: 80, s: 1 }, { k: 'k_win', ev: 'k_win', n: 1, r: 100, s: 1 }, { k: 'k_t30', ev: 'k_t30', n: 1, r: 100, s: 1 },
     { k: 'k_trump3', ev: 'k_trump', n: 3, r: 120, s: 2 }, { k: 'k_stop', ev: 'k_stop', n: 1, r: 150, s: 2 }, { k: 'k_clean', ev: 'k_clean', n: 1, r: 100, s: 1 }],
   d: [{ k: 'd_game2', ev: 'd_game', n: 2, r: 80, s: 1 }, { k: 'd_win', ev: 'd_win', n: 1, r: 100, s: 1 }, { k: 'd_win2', ev: 'd_win', n: 2, r: 150, s: 2 },
@@ -94,9 +94,11 @@ export function makeFair(D: any) {
       if (o.boss && win) { const kz = { w: 0, ...(A.koza || {}) }; kz.w++; A.koza = kz; if (kz.w >= 3 && !kz.got) { kz.got = 1; give(A, KOZA_ITEM); } } }
   }
   // nardy: called from rate() for a finished game
-  function nardy(A: any, won: boolean, mars: boolean, human: boolean, friend: boolean) {
-    onGame(A, 'n', { n_game: 1, n_win: won ? 1 : 0, n_human: human ? 1 : 0, n_mars: won && mars ? 1 : 0, n_whuman: won && human ? 1 : 0 }, won, { human, friend });
+  function nardy(A: any, won: boolean, mars: boolean, human: boolean, friend: boolean, strong = false) {
+    onGame(A, 'n', { n_game: 1, n_win: won ? 1 : 0, n_human: human ? 1 : 0, n_mars: won && mars ? 1 : 0, n_whuman: won && human ? 1 : 0, n_strong: won && strong ? 1 : 0 }, won, { human, friend });
   }
+  // 1.5.0: the daily nardy puzzle counts for the tasks of the day
+  function pz(A: any) { const fd = fdState(A); fd.p.n_pz = (fd.p.n_pz || 0) + 1; A.fd = fd; }
   // Kozel and Durak: the server already checked the run (start → end, minimum time); the details come from the site
   function kozel(A: any, res: string, ev: any, boss: boolean, friend = false) { const win = res === 'win'; const e = ev || {};
     onGame(A, 'k', { k_game: 1, k_win: win ? 1 : 0, k_t30: Math.min(5, e.t30 | 0) ? 1 : 0, k_trump: Math.min(10, e.tr | 0), k_stop: Math.min(3, e.stop | 0) ? 1 : 0, k_clean: Math.min(5, e.clean | 0) ? 1 : 0 }, win, { boss, friend }); }
@@ -162,5 +164,5 @@ export function makeFair(D: any) {
   }
   // the dice of the day showed 5: one more −25% on the deal of the day, for this player, today
   const diceDeal = (A: any) => !!(A.dd && A.dd.d === kyivDay() && A.dd.v === 5);
-  return { act, view, nardy, kozel, durak, give, diceDeal, packCost };
+  return { act, view, nardy, pz, kozel, durak, give, diceDeal, packCost };
 }
