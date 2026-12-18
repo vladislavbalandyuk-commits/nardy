@@ -7748,7 +7748,7 @@ body.yar #winOv .ndxp small{color:#9A9188;font-weight:400;margin-left:auto}
 
 /* 1.5.0 nardy menu */
 #yaApp .ysetup .ndmid{flex:0 1 380px;min-width:0}
-@media (min-width:861px){ #yaApp .ysetup>.yc:first-child{flex:1 1 460px;min-width:420px} #yaApp .ysetup>.ynarrow{flex:0 0 220px} }
+@media (min-width:861px){ #yaApp .ysetup.ndset>.yc:first-child{flex:1 1 460px;min-width:420px} #yaApp .ysetup.ndset>.ynarrow{flex:0 0 220px} }
 #yaApp .ndst{background:#F4EAD7;color:#121212;padding:18px;display:flex;flex-direction:column;gap:14px}
 #yaApp .ndrk{display:flex;flex-direction:column;gap:4px}
 #yaApp .ndrk .ysm{font:700 11px 'Rubik',sans-serif;letter-spacing:.08em;color:#E2412C}
@@ -7802,10 +7802,54 @@ body.yar .rcline::before{content:'';width:12px;height:12px;flex:none;border:2px 
 @keyframes ndspin{to{transform:rotate(360deg)}}
 
 /* 1.5.0 audit: the lock on small avatar tiles fits */
-#yaApp .yav .ylock{left:6px!important;top:6px!important;right:6px;max-width:calc(100% - 12px);height:24px;padding:0 7px;gap:4px;font-size:11px;white-space:nowrap;overflow:hidden}
-#yaApp .yav .ylock svg{flex:none}
+#yaApp .yav .ylock{left:6px!important;top:6px!important;right:auto!important;width:auto!important;max-width:calc(100% - 12px);justify-content:flex-start!important;height:24px;padding:0 8px;gap:5px;font-size:11px;white-space:nowrap}
+#yaApp .yav .ylock svg{flex:none;width:13px!important;height:13px!important;position:static!important}
 #btnReplay{display:inline-flex!important;align-items:center;gap:7px}
 #btnReplay svg{flex:none}
+
+/* 1.6.0 Durak / Kozel result */
+#drPg.dend .kzhand,#drPg.dend .kzme{filter:brightness(.4) saturate(.6);pointer-events:none}
+#drPg .drrk{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:12px 14px;background:#121212;color:#F4EAD7}
+#drPg .drrk .tx{display:flex;flex-direction:column;gap:3px}
+#drPg .drrk b{font:400 17px/1.1 'Dela Gothic One',sans-serif}
+#drPg .drrk small{font:500 12px/1.3 'Rubik',sans-serif;color:#9A9188}
+
+#yaApp .ylvl{display:flex!important;flex-direction:row!important;align-items:center;gap:6px;flex-wrap:nowrap}
+#yaApp .ylvl .ymu{margin-right:4px}
+#yaApp .ystc{display:flex;flex-direction:column;gap:12px}
+#yaApp .ystn{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#yaApp .ystn>div{background:#121212;padding:10px 8px;display:flex;flex-direction:column;gap:2px;min-width:0}
+#yaApp .ystn b{font:400 18px/1 'Dela Gothic One',sans-serif;color:#F4EAD7}
+#yaApp .ystn small{font-size:11px;line-height:1.2;color:#9A9188}
+#yaApp .ysth{display:flex;align-items:center;gap:6px}
+#yaApp .ysth i{width:14px;height:14px;background:#5a534c}
+#yaApp .ysth i.w{background:#36B5A0} #yaApp .ysth i.l{background:#E2412C}
+
+#yaApp .ylvl .ybtn{width:auto!important;flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px;justify-content:center}
+#drPg .kzme .hintb{position:absolute;left:0;bottom:calc(100% + 8px);height:36px;padding:0 14px;font:700 13px 'Rubik',sans-serif;display:inline-flex;align-items:center;white-space:nowrap}
+#drPg .kztop .hintb{height:44px;padding:0 16px;font:700 14px 'Rubik',sans-serif;display:inline-flex;align-items:center}
+
+/* 1.6.0 phone turned sideways: tabs become a rail on the left, lower headers, two columns */
+@media (orientation:landscape) and (max-height:540px) and (max-width:1100px){
+ #yaApp:has(>.ytab),#yaApp:has(.ytab){padding-left:76px;box-sizing:border-box}
+ #yaApp .ytab{display:grid!important;top:0;bottom:0;left:0;right:auto!important;width:76px;height:auto!important;grid-template-columns:1fr!important;grid-auto-rows:1fr;border-top:0!important;border-right:2px solid #2C2C2C;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left)!important}
+ #yaApp .ytab button{font-size:10.5px!important;gap:3px!important}
+ #yaApp .ytop{height:52px!important}
+ #yaApp .ymain{padding:6px 16px 20px!important;gap:12px!important}
+ #yaApp .yhome{grid-template-columns:1fr 1fr!important}
+ #yaApp .ymode{min-height:150px!important;padding:16px!important}#yaApp .ymode .t{font-size:32px!important}#yaApp .mkz{min-height:150px!important}#yaApp .mkz .t{font-size:40px!important}
+ #yaApp .ygtop{height:50px!important}
+ #yaApp .ysetup{flex-direction:row!important;flex-wrap:wrap;padding:12px 16px!important;gap:14px!important;align-items:flex-start}
+ #yaApp .ysetup>.yc{flex:1 1 320px!important;min-width:0!important;width:auto!important}
+ #yaApp .ysetup>.ynarrow{flex:1 1 260px!important}
+ #yaApp .ytile{min-height:64px!important;padding:8px 14px!important}#yaApp .ytile svg{width:44px!important;height:44px!important}
+ #yaApp .ytile .yh2.big{font-size:22px}
+ body.yar #plTop .gmpct,body.yar #plBot .gmpct{display:none!important}
+ body.yar #plTop .pav,body.yar #plBot .pav{width:42px!important;height:42px!important;flex:none}
+ body.yar #plTop .pav img,body.yar #plBot .pav img{width:36px!important;height:36px!important}
+ body.yar #plTop>div:not(.pav):not(.sc),body.yar #plBot>div:not(.pav):not(.sc){flex:1 1 auto!important;min-width:0!important;width:auto!important}
+ body.yar #plTop .nm,body.yar #plBot .nm{font-size:14px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none!important}
+}
 /*ND2CEND*/
 </style>
 </head>
@@ -8003,11 +8047,32 @@ body.yar .rcline::before{content:'';width:12px;height:12px;flex:none;border:2px 
 
 // ---- 1.3: DOM writes that change nothing are skipped. Many timers write the same text, class or attribute again and again
 // (often into parts of the page that are hidden); each such write still wakes the observers and makes the browser restyle.
+// 1.6.0: nicknames — no rude ones; a player's nickname with swearing is shown as «Гравець»; bot nicknames are generated (thousands of combinations)
+(function(){
+  const BAD=/х[уy][йїиеєяюj]|п[іиi1]зд|(^|[^а-яіїєa-z])[єеёe]б(ан|ал|ну|ло|ля|уч|ись)|[оа][єе]б($|[^а-яіїє])|йоб|(^|[^а-яіїє])бля($|[^а-яіїєш]|д|ть|ха)|сук[аиуо]+($|[^а-яіїє])|сучк|муд[аи]к|мудил|залуп|гандон|курв|жоп[аиуое]|срак|дроч|п[іи]д[оа]р|п[іи]др|шлюх|манд[аиуо]($|[^а-яіїє])|fuck|fuk|shit|bitch|cunt|whore|nigg|faggot|asshole|dick($|[^a-z])|pussy|blyat|suka+($|[^a-z])|бляд|pizd|p1zd|huy|hui($|[^a-z])|ebat|eban/i;
+  const LAT={a:'а',e:'е',o:'о',p:'р',c:'с',x:'х',y:'у',k:'к',i:'і',b:'б',h:'н',m:'м',t:'т',u:'и','3':'з','0':'о','@':'а','1':'і'};
+  const norm=x=>String(x||'').toLowerCase().replace(/[\s_.\-*|!$]+/g,'');
+  window.__nickBad=function(n){ if(!n) return false; const a=String(n).toLowerCase(), b=norm(n); if(BAD.test(a)||BAD.test(b)) return true; const c=b.replace(/[a-z0-9@]/g,ch=>LAT[ch]||ch); return BAD.test(c); };
+  window.nickSafe=function(n){ try{ if(window.__nickBad(n)) return (typeof lang!=='undefined'&&lang==='en')?'Player':'Гравець'; }catch(e){} return n; };
+  const F=['Оксана','Тарас','Марічка','Богдан','Олена','Андрій','Іра','Сашко','Юля','Дмитро','Галя','Петро','Настя','Роман','Леся','Степан','Віка','Остап','Соломія','Назар','Даринка','Мирон','Зоряна','Олег','Христя','Василь','Ліда','Максим','Катруся','Євген','Ярина','Ігор','Марта','Денис','Уляна','Влад','Софійка','Гриць','Оля','Артем'];
+  const FL=['Oksana','Taras','Marichka','Bohdan','Olena','Andrii','Ira','Sashko','Yulia','Dmytro','Halya','Petro','Nastya','Roman','Lesia','Stepan','Vika','Ostap','Solomiia','Nazar','Myron','Zoriana','Oleh','Vasyl','Lida','Max','Yevhen','Yaryna','Ihor','Marta','Denys','Uliana','Vlad','Sofiia','Artem'];
+  const CT=['Lviv','Kyiv','Odesa','Poltava','Vinnytsia','Kharkiv','Dnipro','Rivne','Lutsk','Uzh','Ternopil','Chernihiv','Sumy','Kherson','Zhytomyr','IF','Cherkasy','Mykolaiv'];
+  const CU=['зі Львова','з Полтави','з Вінниці','з Одеси','з Києва','з Харкова','з Дніпра','з Рівного','з Луцька','з Ужгорода','з Тернополя','з Чернігова','з Житомира','з Черкас','з Карпат','з Поділля'];
+  const AD=['Тихий','Хитрий','Веселий','Старий','Малий','Щасливий','Сонний','Швидкий','Мудрий','Козацький','Вічний','Нічний','Залізний','Лісовий','Степовий','Добрий'];
+  const NO=['Козир','Туз','Валет','Кубик','Шашка','Дубль','Мольфар','Козак','Гетьман','Чумак','Бурлака','Опришок','Кобзар','Ведмідь','Лис','Сокіл','Борщ','Вареник','Пампух','Їжак'];
+  const NE=['Lucky','Quiet','Sly','Night','Old','Swift','Happy','Sleepy','Iron','Wild','Calm','Brave'];
+  const NN=['Ace','Joker','Dice','Trump','Fox','Bear','Falcon','Cossack','Wolf','Owl','Hedgehog','Rook'];
+  const pick=a=>a[Math.floor(Math.random()*a.length)], num=()=>Math.random()<.5?String(10+Math.floor(Math.random()*90)):String(1975+Math.floor(Math.random()*35));
+  function one(en){ const r=Math.random();
+    if(en){ if(r<.3) return pick(FL)+'_'+pick(CT); if(r<.55) return pick(FL)+num(); if(r<.75) return pick(NE)+pick(NN); if(r<.9) return pick(FL).toLowerCase()+'.'+pick(FL)[0].toLowerCase(); return pick(NN)+'_'+num(); }
+    if(r<.18) return pick(F)+' '+pick(CU); if(r<.34) return pick(AD)+'_'+pick(NO); if(r<.5) return pick(FL)+'_'+pick(CT); if(r<.64) return pick(F)+'_'+num(); if(r<.76) return pick(FL).toLowerCase()+num(); if(r<.81) return 'Дід '+pick(['Панас','Степан','Микола','Іван','Петро','Грицько']); if(r<.94) return pick(NO)+'_UA'; return pick(F)+'_'+pick(FL)[0]; }
+  window.nickGen=function(n,en){ const out=new Set(); let g=0; while(out.size<n&&g++<n*20){ const x=one(en); if(x.length<=22) out.add(x); } return [...out]; };
+})();
 (function(){ try{
   const ICX=/\p{Extended_Pictographic}\uFE0F?|\uFE0F/gu, nrmT=x=>String(x).replace(ICX,'').replace(/\s+/g,' ').trim();
   const tc=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');
   if(tc && tc.set) Object.defineProperty(Node.prototype,'textContent',{ configurable:true, enumerable:tc.enumerable, get:tc.get,
-    set(v){ if(this.nodeType===1){ const s=v==null?'':String(v), f=this.firstChild; if(s===''){ if(!f) return; } else if(f && f===this.lastChild && f.nodeType===3 && f.data===s) return;
+    set(v){ if(typeof v==='string' && v.length>2 && v.length<=26 && window.__nickBad && window.__nickBad(v)) v=window.nickSafe(v); if(this.nodeType===1){ const s=v==null?'':String(v), f=this.firstChild; if(s===''){ if(!f) return; } else if(f && f===this.lastChild && f.nodeType===3 && f.data===s) return;
       // the same text written again after its emoji or coin became an icon (iconify / coinify): the page already shows it
       else if(f && this.__tcv===s){ let ok=true; for(let c=f;c;c=c.nextSibling) if(c.nodeType===1 && !(c.classList.contains('eic') || c.classList.contains('coin'))){ ok=false; break; } if(ok && nrmT(tc.get.call(this))===nrmT(s)) return; } }
       tc.set.call(this,v); if(this.nodeType===1) this.__tcv=v==null?'':String(v); } });
@@ -9363,7 +9428,7 @@ if(radOn){ radPaint(); const go=()=>{ removeEventListener('pointerdown',go,true)
 // ================= 0.54: winter — light snow on the home screen, 1 December … 14 January (Kyiv) =================
 function winterNow(){ if(store.get('snowTest',0)) return true; const d=new Date(Date.now()+2*3600e3), m=d.getUTCMonth()+1, day=d.getUTCDate(); return m===12 || (m===1 && day<=14); }
 let _snowRaf=0;
-function snow54(){ const want=winterNow() && store.get('snow',true)!==false && !gs && !document.body.classList.contains('calm') && !document.hidden && !document.querySelector('#shopPg,#learnPg,#rankPg,#achPg,#admPg');
+function snow54(){ const want=winterNow() && store.get('snow',true)!==false && !gs && !document.body.classList.contains('yar') && !document.querySelector('#kzPg,#drPg') && !document.body.classList.contains('calm') && !document.hidden && !document.querySelector('#shopPg,#learnPg,#rankPg,#achPg,#admPg');
   let c=$('snow54'); try{ $('snowRow').hidden=!winterNow(); $('togSnow').classList.toggle('on', store.get('snow',true)!==false); }catch(e){}
   if(!want){ if(c){ c.remove(); cancelAnimationFrame(_snowRaf); _snowRaf=0; } return; } if(c) return;
   c=document.createElement('canvas'); c.id='snow54'; document.body.appendChild(c); const ctx=c.getContext('2d'); const dpr=Math.min(1.5,devicePixelRatio||1); let W=0,H=0; const fl=[];
@@ -11243,7 +11308,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.5.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.6.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -11540,6 +11605,7 @@ function renderMe(){
   renderMeAvatar();
 }
 async function saveProfile(){
+  try{ if(profile.name && window.__nickBad && __nickBad(profile.name) && profile.__badW!==profile.name){ profile.__badW=profile.name; toast(lang==='en'?'A nickname with swearing is shown to everyone as «Player»':'Нік із лайкою всі бачитимуть як «Гравець»'); } }catch(e){}
   renderMe(); if(gs) renderHud();
   if(!sb || !uid) return;
   const row = SECURE ? {id:uid, name:profile.name||'', av:avPub(), updated_at:new Date().toISOString()}
@@ -13530,6 +13596,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.6.0',d:'18.12.2026',uk:['Нові ніки суперників щоразу інші; ніки з лайкою показуються як «Гравець»','Козел: можна грати з ботами без пошуку; у Козлі й Дурні — рівень ботів (легкі, звичайні, сильні) і твоя статистика в меню','Дурень: монети за партію, рядок з рейтингом після гри і кнопка «Підказка»','Нічия в Дурні тепер так і показується; фінал Козла без зайвого','Телефон боком: вкладки збоку, більші карти й імена в Козлі та Дурні, імена в нардах видно повністю','Сайт менше вантажить телефон: зайві анімації в іграх більше не працюють у фоні'],en:['Opponent nicknames are different every time; nicknames with swearing show as «Player»','Kozel: play with bots without a search; bot level (easy, normal, strong) and your stats in the Kozel and Durak menus','Durak: coins for a game, a rating line after the game and a Hint button','A draw in Durak is shown as a draw; a cleaner Kozel result','Phone sideways: tabs on the side, bigger cards and names in Kozel and Durak, full names in nardy','Lighter on phones: hidden animations no longer run during games']},
 {v:'1.5.0',d:'18.12.2026',uk:['Нарди: видно останній хід суперника, підказки ходів і кнопка «Скасувати хід» просто на дошці','Новий екран після партії: рахунок, монети, досвід і рейтинг без старих конфетті й анімацій','Меню нард: твоя статистика, останні партії, вибір складності бота і задача дня','Фрази замість емодзі в чаті гри, нові фрази для нард','Нові завдання дня: розв\'яжи задачу дня і виграй у суперника з рейтингом 1100+','Телефон: імена не обрізаються, більші кнопки, легка вібрація на кидок кубиків','Швидше повернення в онлайн-партію після згорнутого додатка; дрібні виправлення відступів між іконками й текстом'],en:['Nardy: the opponent\'s last move, move hints and an Undo button right on the board','A new after-game screen: score, coins, XP and rating without the old confetti','Nardy menu: your stats, recent games, bot level and the daily puzzle','Phrases instead of emoji in the game chat, new nardy phrases','New tasks of the day: solve the daily puzzle and beat an opponent rated 1100+','Phones: names fit, bigger buttons, a light buzz on the dice roll','Faster return to an online game after the app was in the background; spacing fixes between icons and text']},
 {v:'1.4.0',d:'17.12.2026',uk:['Нова гра «Дурень» на столах і колодах Козла: звичайний, підкидний і перекидний, від двох до чотирьох гравців','Грати можна з ботами, знайти суперників або покликати друзів за посиланням','Дурень рахується в завданнях дня, контракті, досягненнях і рейтингу','Таверну прибрано повністю: з головної, меню, магазину, рівнів і налаштувань'],en:['A new game, Durak, on the Kozel tables and decks: classic, throw-in and transfer, two to four players','Play with bots, find opponents or invite friends with a link','Durak counts for daily tasks, the contract, achievements and the rating','The Tavern is gone: from the home page, menus, shop, levels and settings']},
 {v:'1.3.7',d:'16.12.2026',uk:['Нарди: таймер ходу тепер тонка світла рамка навколо аватарки, що тане до кінця часу'],en:['Nardy: the turn timer is now a thin light outline around the avatar that runs down']},
@@ -14303,7 +14370,7 @@ function livePv(b,ck,dc,tb){ const src=$('board'); if(!src) return shScene(b,ck,
   const inn=sH('div','spvIn'); inn.dataset.b=b; inn.dataset.ck=ck; inn.appendChild(bd);
   const dd=sH('div','shdc s2dd'); dd.dataset.dice=dc; [5,3].forEach(v=>{ try{ dd.appendChild(window._dieEl(v)); }catch(e){} }); inn.appendChild(dd);
   w.appendChild(inn);
-  const fit=()=>{ const W=w.clientWidth; if(!W){ requestAnimationFrame(fit); return; } const cs=Math.min(36, (W-28)/12.95); inn.style.setProperty('--cs', cs.toFixed(2)+'px'); inn.style.setProperty('--dcs', (cs*1.15).toFixed(2)+'px'); }; requestAnimationFrame(fit);
+  let fitN=0; const fit=()=>{ const W=w.clientWidth; if(!W){ if(++fitN<90) requestAnimationFrame(fit); else if(window.ResizeObserver){ const ro=new ResizeObserver(()=>{ if(w.clientWidth){ ro.disconnect(); fit(); } }); ro.observe(w); } return; } const cs=Math.min(36, (W-28)/12.95); inn.style.setProperty('--cs', cs.toFixed(2)+'px'); inn.style.setProperty('--dcs', (cs*1.15).toFixed(2)+'px'); }; requestAnimationFrame(fit);
   return w; }
 function tablePv(k){ const w=sH('div','shscene s2tbpv'); const bg=(TABLE_SW[k]||'').replace('_s.webp','.webp'); w.style.background=bg; if(/url\(/.test(bg)) w.style.backgroundSize='cover'; return w; }
 const tryOn=(c,k)=> (c==='table' && k && k!=='auto' && TABLE_SW[k]) ? tablePv(k) : livePv(c==='board'?k:prefs.board, c==='ck'?k:prefs.ck, c==='dice'?k:prefs.dice, c==='table'?k:prefs.table);
@@ -17557,7 +17624,7 @@ const TXT={
   letter:'письмо',over40:'понад 40 очок десятками й тузами',stopBy:'{p}: стоп-гра! {c}: десятки й тузи — перебий усі або скинь {n}.',letterBy:'{p}: письмо! 5 карт однієї масті — перебий усі або скинь 5.',stopL:'Стоп-гра · {p}',letterL:'Письмо · {p}',letterB:'Письмо',closed:'',closedD:'',
   dealing:'Роздача…',trumpIs:'Козир — {s}',trNew:'Козир змінився',reveal:'{p} відкриває нижню карту',trSame:'козир лишається:',
   rEnd:'Раунд {n}',rWin:'очок',rPen:'штраф',rTot:'всього',eggs:'Яйця! 60 на 60 — нічия, роздаємо ще раз.',next:'Наступний раунд',
-  mEnd:'Козел — {p}!',mWin:'Перемога! Козлом став {p}.',mLose:'Ти козел цього разу 🐐',mLoseT:'Твоя пара — козли 🐐',mWinT:'Ваша пара виграла!',again:'Ще партію',exit:'До меню',
+  mEnd:'Козел — {p}!',mWin:'Перемога! Козлом став {p}.',mLose:'Цього разу козел — ти',mLoseT:'Твоя пара — козли',mWinT:'Ваша пара виграла!',again:'Ще партію',exit:'До меню',
   sideYou:'Ти',sideUs:'Ми',sideThem:'Вони',pileOf:'Твій відбій',close:'Закрити',empty:'Поки порожньо',
   rulesTxt:['Колода 36 карт: 6, 7, 8, 9, валет, дама, король, 10, туз — від молодшої до старшої.','Очки: валет 2, дама 3, король 4, десятка 10, туз 11. Всього в колоді 120.','Кожному роздають по 5 карт. Передостання карта колоди лежить відкрито — це козир. Нижня схована: хто її забере, той її покаже, і її масть стає новим козирем.','Хто ходить, заходить однією або кількома картами однієї масті. Інші по черзі або перебивають усі ці карти, або скидають стільки ж карт сорочкою вгору.','Бити можна старшою картою тієї ж масті або козирем. Взятка йде колами: посеред кола кожен по черзі або перебиває, або скидає стільки ж карт — пасувати не можна. Хто вже скинув у цій взятці, до її кінця тільки скидає — перебивати не може. Коли коло повертається до того, хто заходив, він або перебиває ще раз — і тоді йде нове коло, де всі знову б’ють або скидають, — або каже «пас», і взятку забирає той, хто перебив останнім. Тому карт у всіх завжди порівну.','Хто останній перебив, забирає всі карти собі у відбій. Усі добирають до 5, і він ходить першим.','Стоп-гра: якщо десятки й тузи на руці дають понад 40 очок (наприклад, три десятки й туз), ходиш поза чергою, навіть коли суперник уже виклав карти (вони повертаються йому): кладеш усі десятки й тузи, будь-яких мастей. Валети, дами й королі не рахуються і лишаються в руці. Їх треба перебити всі (наприклад, козирями) або скинути стільки ж. Сильніше за стоп-гру — письмо: 5 карт однієї масті, його можна поставити навіть поверх стоп-гри. Далі гра йде як звичайно.','Штрафні за раунд: понад 60 очок — 0, 31–60 — +2, до 30 — +4, без жодної карти у відбої — +6. 60 на 60 — «яйця», нічия.','Гра йде до 12 штрафних. На чотирьох граєте парами: ти і гравець навпроти — одна команда, відбій рахується разом.'],
   back:'Назад',confirmExit:'Вийти з партії?',seats:'місця'},
@@ -17573,7 +17640,7 @@ const TXT={
   letter:'a letter',over40:'over 40 points in tens and aces',stopBy:'{p}: stop game! {c}: tens and aces — beat them all or throw {n}.',letterBy:'{p}: a letter! 5 cards of one suit — beat them all or throw 5.',stopL:'Stop game · {p}',letterL:'Letter · {p}',letterB:'Letter',closed:'',closedD:'',
   dealing:'Dealing…',trumpIs:'Trump — {s}',trNew:'Trump changed',reveal:'{p} shows the bottom card',trSame:'trump stays:',
   rEnd:'Round {n}',rWin:'points',rPen:'penalty',rTot:'total',eggs:'Eggs! 60–60 is a draw, dealing again.',next:'Next round',
-  mEnd:'The goat — {p}!',mWin:'You win! {p} is the goat.',mLose:'You are the goat this time 🐐',mLoseT:'Your pair are the goats 🐐',mWinT:'Your pair wins!',again:'Play again',exit:'To menu',
+  mEnd:'The goat — {p}!',mWin:'You win! {p} is the goat.',mLose:'You are the goat this time',mLoseT:'Your pair are the goats',mWinT:'Your pair wins!',again:'Play again',exit:'To menu',
   sideYou:'You',sideUs:'Us',sideThem:'Them',pileOf:'Your pile',close:'Close',empty:'Empty for now',
   rulesTxt:['A 36-card deck: 6, 7, 8, 9, jack, queen, king, 10, ace — lowest to highest.','Points: jack 2, queen 3, king 4, ten 10, ace 11. 120 in the whole deck.','Everyone gets 5 cards. The second-to-last card of the deck lies face up — that is the trump. The bottom card is hidden: whoever draws it shows it, and its suit becomes the new trump.','The player on turn leads one or several cards of one suit. The others in turn either beat all of them or throw the same number of cards face down.','Beat with a higher card of the same suit or with a trump. A trick goes in circles: mid-circle everyone in turn either beats or throws the same number of cards — no passing. Whoever has thrown in this trick only throws until it ends — they can’t beat. When the circle is back at the leader, they either beat again — then a new circle goes and everyone beats or throws again — or pass, and the last one to beat takes the trick. So everyone always holds the same number of cards.','The last one to beat takes all the cards into their pile. Everyone draws up to 5 and they lead.','Stop game: if the tens and aces in your hand make over 40 points (say, three tens and an ace), you play out of turn, even after an opponent has laid cards (they go back to their hand): you put down all your tens and aces, any suits. Jacks, queens and kings don’t count and stay in your hand. They must all be beaten (with trumps, say) or the same number thrown. Stronger than a stop game is a letter: 5 cards of one suit, which can go even over a stop game. Then play goes on as usual.','Penalty per round: over 60 points — 0, 31–60 — +2, 30 or less — +4, no cards in the pile — +6. 60–60 is «eggs», a draw.','Play to 12 penalty points. With four players you play in pairs: you and the player opposite are a team and share the pile.'],
   back:'Back',confirmExit:'Leave the game?',seats:'seats'}};
@@ -17682,7 +17749,7 @@ function newDeck(){ const d=[]; SUITS.forEach(s=>RANKS.forEach(r=>d.push({r,s,id
 const nxt=p=>(p+1)%K.n;
 function sortHand(h){ const tr=K.trump, so={s:0,h:1,c:2,d:3}; h.sort((a,b)=>((a.s===tr)-(b.s===tr))||(so[a.s]-so[b.s])||(RV[a.r]-RV[b.r])); }
 
-function kzNewMatch(n){ const nicks=(window.__KZN||['Kozak_UA','Галя_з_Полтави','Мольфар']).slice(); let avs=(window.__KZA||[]).slice(); if(avs.length<3){ avs=[]; for(let i=1;i<=12;i++) avs.push('n'+i,'m'+i); }
+function kzNewMatch(n){ const nicks=(window.nickGen?nickGen(6,isEn()):(window.__KZN||['Kozak_UA','Галя_з_Полтави','Мольфар']).slice()); let avs=(window.__KZA||[]).slice(); if(avs.length<3){ avs=[]; for(let i=1;i<=12;i++) avs.push('n'+i,'m'+i); }
  for(let i=nicks.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [nicks[i],nicks[j]]=[nicks[j],nicks[i]]; } for(let i=avs.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [avs[i],avs[j]]=[avs[j],avs[i]]; }
  let myN='', myA=''; try{ myN=profile.name||''; }catch(e){} try{ myA=selfAv()||profile.av||''; }catch(e){ try{ myA=profile.av||''; }catch(_){} }
  K={n, team:n===4, pl:[], pen:new Array(n===4?2:n).fill(0), round:0, dealer:Math.floor(Math.random()*n), phase:'setup', log:[], seen:new Set(), ui:{sel:new Set()}};
@@ -17779,6 +17846,9 @@ function seatPos(p){ // index relative to me → place
 function layout(){ const W=innerWidth, H=innerHeight, port=H>W*1.05;
  if(port){ const sw=720, sh=Math.round(Math.max(1180,Math.min(1600,sw*H/W))), sc=Math.min(W/sw,H/sh); const fb=sh-540, cy=Math.round((290+fb)/2);
   const n4=K&&K.n===4; LAY={port,sw,sh,sc,felt:[24,n4?350:300,672,fb-(n4?350:300)],center:[360,cy+40],discY:cy-170,deck:[150,cy-30],seats:{me:[360,sh-90],top:[360,n4?205:250],left:[140,n4?318:330],right:[580,n4?318:330],tl:[180,265],tr:[540,265]},hand:[360,sh-422,132],hint:[360,sh-505],acts:[360,sh-188],meBox:[24,sh-86],pile:[696,sh-86]}; }
+ else if(H<=540){ // 1.6.0: a phone turned sideways — a lower stage, so cards and names come out bigger
+  const sh=560, sw=Math.round(Math.max(1000,Math.min(1400,sh*W/H))), sc=Math.min(W/sw,H/sh), cx=sw/2;
+  LAY={port,land:1,sw,sh,sc,felt:[150,58,sw-300,326],center:[cx+40,222],deck:[cx-320,200],seats:{me:[cx,545],top:[cx-60,62],left:[100,215],right:[sw-100,215],tl:[100,215],tr:[sw-100,215]},hand:[cx,386,112],hint:[cx,342],acts:[sw-28,505],meBox:[24,482],pile:[sw-28,384]}; }
  else { const sh=720, sw=Math.round(Math.max(1180,Math.min(1560,sh*W/H))), sc=Math.min(W/sw,H/sh), cx=sw/2;
   LAY={port,sw,sh,sc,felt:[150,96,sw-300,470],center:[cx+40,330],deck:[cx-320,300],seats:{me:[cx,700],top:[cx,70],left:[100,300],right:[sw-100,300],tl:[100,300],tr:[sw-100,300]},hand:[cx,538,112],hint:[cx,468],acts:[sw-28,650],meBox:[24,630],pile:[sw-28,520]}; }
  return LAY; }
@@ -17915,7 +17985,7 @@ function loop(){ if(!K) return; clearTimeout(K._t); if(K.remote) return;
 }
 function paintRoundEnd(st){ const R=K.rres; const ov=el('kzmodal'); const bx=el('box');
  if(K.over){ const lost=[]; K.pen.forEach((v,s)=>{ if(v>=12) lost.push(s); }); const meLost=lost.includes(side(0)); const nm=lost.map(s=>K.team?(s===side(0)?T('sideUs'):T('sideThem')):pName(sideOf(s)[0])).join(', ');
-  bx.append(sH('div','goat','🐐'), sH('h2',null,meLost?(K.team?T('mLoseT'):T('mLose')):(K.team?T('mWinT'):T('mWin',{p:nm})))); }
+  bx.append(sH('h2',null,meLost?(K.team?T('mLoseT'):T('mLose')):(K.team?T('mWinT'):T('mWin',{p:nm})))); }
  else bx.append(sH('h2',null,T('rEnd',{n:K.round})));
  if(R.stop) bx.append(sH('p','sub',T('stopBy',{p:pName(R.stop.p),w:T(R.stop.why)}))); if(R.eggs) bx.append(sH('p','sub eggs',T('eggs')));
  const tb=el('tbl'); const hd=el('row hd'); hd.append(sH('span'),sH('span',null,T('rWin')),sH('span',null,T('rPen')),sH('span',null,T('rTot'))); tb.appendChild(hd);
@@ -17959,7 +18029,7 @@ try{ UI_PAGES.unshift('kzPg'); }catch(e){}
 window.addEventListener('resize',()=>{ if(K&&$('kzPg')){ clearTimeout(window._kzRs); window._kzRs=setTimeout(paint,150); } });
 window.__kzCardEl=(c,cls)=>{ if(!document.getElementById('kzDefs')){ const defs=document.createElementNS('http://www.w3.org/2000/svg','svg'); defs.setAttribute('width','0'); defs.setAttribute('height','0'); defs.style.position='absolute'; defs.innerHTML='<defs><linearGradient id="kzPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ead7"/><stop offset="1" stop-color="#efe1c6"/></linearGradient></defs>'; defs.id='kzDefs'; document.body.appendChild(defs); } return cardEl(c,cls); };
 // start Kozel straight from the hub: mode 'find' (search) or 'friend' (own table), n players
-window.kzLaunch=function(mode,n){ try{ window.__kzFairReset&&__kzFairReset(); }catch(e){} window.__kzBoss=mode==='boss'?1:0; try{ store.set('kz_n',n|0||2); }catch(e){} window.openKozel(); try{ K.n=n|0||K.n; }catch(e){} if(mode==='find') netHost(true); else if(mode==='friend') netHost(); };
+window.kzLaunch=function(mode,n){ try{ window.__kzFairReset&&__kzFairReset(); }catch(e){} window.__kzBoss=mode==='boss'?1:0; try{ store.set('kz_n',n|0||2); }catch(e){} window.openKozel(); try{ K.n=n|0||K.n; }catch(e){} if(mode==='find') netHost(true); else if(mode==='friend') netHost(); else if(mode==='bots'){ try{ K.n=n|0||K.n; startMatch(); }catch(e){} } };
 const _snm=kzNewMatch; kzNewMatch=function(n){ try{ store.set('kz_n',n); }catch(e){} return _snm(n); };
 // ---------- play with friends ----------
 // A room is a Supabase broadcast channel «kz-<id>». The host runs the whole game (engine + bots) and sends the table
@@ -17967,7 +18037,7 @@ const _snm=kzNewMatch; kzNewMatch=function(n){ try{ store.set('kz_n',n); }catch(
 // Empty seats are filled after a 10–15 s search by bots with ordinary player names who think and emote like people.
 let NET=null;
 // rude nicknames, like real players pick (not shown on game portals, not in English)
-const NICK_RUDE=['Виблядок','Мамкоеб','Пиздюк_UA','Довбойоб','Єбанько','Курва_Мать','Бля_Козир','Жопа_з_вухами','Йоб_твою_масть','Сракопад','Мудак_з_Мукачева','Хитрожопий','Пиздабол_228','Залупа_Козацька'];
+const NICK_RUDE=[];
 const NICK_H=['Оксана_К','taras1987','Сашко з Житомира','Bohdana','Ivan_UA','Марічка','Дід Панас','Lesia_23','Andrii.k','Володимир','Kateryna_M','Roman_Lviv','Святослав','Nastya_kv','Petro44','Olena_V','Dmytro_O','Галинка','Serhii_P','Юля_Одеса','Max_Kharkiv','Ярослав','oleg.dnipro','Natalka'];
 const NICK_EN=['Olena_K','taras1987','Sasha_UA','Bohdana','Ivan_UA','Maria_L','Old_Panas','Lesia_23','Andrii.k','Volodymyr','Kateryna_M','Roman_Lviv','Sviatoslav','Nastya_kv','Petro44','Olena_V','Dmytro_O','Halyna','Serhii_P','Yulia_Odesa'];
 const FRIEND_SEATS={2:[1],3:[1,2],4:[2,1,3]};
@@ -18051,7 +18121,7 @@ function netStartFriends(){ if(!NET||NET.role!=='host') return; const ppl=NET.se
 function netStart(){ if(!NET||NET.role!=='host') return; const empty=NET.seats.map((x,i)=>x.kind==='empty'?i:-1).filter(i=>i>=0);
  if(!empty.length) return netDealMatch();
  K.phase='search'; const dur=NET.solo?(4500+Math.random()*5000):(10000+Math.random()*5000); NET.sEnd=Date.now()+dur; NET.sStart=Date.now();
- const pool=(isEn()?NICK_EN:NICK_H).slice().sort(()=>Math.random()-.5); try{ if(!isEn()&&!(typeof PORTAL!=='undefined'&&PORTAL)){ const ru=NICK_RUDE.slice().sort(()=>Math.random()-.5); pool.forEach((x,i)=>{ if(ru.length&&Math.random()<.22) pool[i]=ru.pop(); }); } }catch(_){}  const avs=ghostAvs(empty.length);
+ const pool=(window.nickGen?nickGen(12,isEn()):(isEn()?NICK_EN:NICK_H).slice().sort(()=>Math.random()-.5)); try{ if(!isEn()&&!(typeof PORTAL!=='undefined'&&PORTAL)){ const ru=NICK_RUDE.slice().sort(()=>Math.random()-.5); pool.forEach((x,i)=>{ if(ru.length&&Math.random()<.22) pool[i]=ru.pop(); }); } }catch(_){}  const avs=ghostAvs(empty.length);
  empty.forEach((si,k)=>{ const at=dur*(.3+.6*(k+1)/(empty.length+1))+Math.random()*900-450; NET.timers.push(setTimeout(()=>{ if(!NET||!K||K.phase!=='search') return; NET.seats[si]={kind:'bot',name:pool[k]||('Гравець '+si),av:avs[k]||''}; try{ tvSnd('up'); }catch(e){} paint(); hostLobby(); },Math.max(1500,at))); });
  NET.timers.push(setTimeout(()=>{ if(!NET||!K||K.phase!=='search') return; netDealMatch(); },dur));
  paint(); hostLobby(); NET.sTick=setInterval(()=>{ if(!NET||!K||K.phase!=='search'){ clearInterval(NET&&NET.sTick); return; } const t=$('kzPg')&&$('kzPg').querySelector('.kzsrch .tm'); if(t) t.textContent=srchTime(); },500); }
@@ -18180,6 +18250,10 @@ window.__kzNet=()=>NET;
 
 const _kzEmote=kzEmote; kzEmote=function(p,e){ _kzEmote(p,e); try{ if(NET&&NET.role==='host') hostEmo(p,e); else if(NET&&NET.role==='guest'&&p===0){ const n=Date.now()%1e9+Math.floor(Math.random()*1000); netSend({t:'emote',e,n}); setTimeout(()=>{ try{ netSend({t:'emote',e,n}); }catch(_){} },700); } }catch(_){} };
 // debug / test hooks
+// 1.6.0 bot level for games with bots only (not the online fill-ins): easy bots sometimes give a trick away or lead a random card
+botMove=(orig=>function(p){ const m=orig(p); try{ if(!K||K.sim||K.pl.some(x=>x.remote)||K.pl[p].ghost) return m; const lv=store.get('kz_lvl','norm'), q=lv==='easy'?.4:lv==='norm'?.12:0; if(!q||Math.random()>=q) return m;
+  const H=K.pl[p].hand.slice(); if(m.kind==='beat'&&K.trick){ const n=K.trick.n; if(H.length>=n){ H.sort((a,b)=>pts(a)-pts(b)||RV[a.r]-RV[b.r]); return {kind:'disc',cards:H.slice(0,n)}; } }
+  if(m.kind==='lead'&&H.length){ return {kind:'lead',cards:[H[Math.floor(Math.random()*H.length)]]}; } }catch(e){} return m; })(botMove);
 window.__kzRules=()=>T('rulesTxt'); window.__kz=()=>K; window.__kzBot=botMove; window.__kzHuman=(k,c)=>human(k,c); window.__kzT={cover,covers,beats,act,resolveTrick,endRound,kzDeal,kzNewMatch:n=>kzNewMatch(n),canStop,side:p=>side(p)};
 // sim: full bot-vs-bot match without UI
 window.__kzSim=function(n,rounds,gh){ const keep=K; kzNewMatch(n); K.pl.forEach((p,i)=>{ p.bot=true; if(gh&&gh.includes(i)) p.ghost=true; }); const stat={rounds:0,stops:0,eggs:0,tricks:0,multi:0,pen:null,err:null};
@@ -18252,7 +18326,7 @@ function finishBout(){ const taken=D.taking, def=D.def, cards=[]; D.table.forEac
  D.table=[]; D.taking=false; D.collect=null; D.ev=null;
  const order=[]; let q=D.att; for(let g=0;g<D.n;g++){ if(q!==def&&!D.pl[q].out) order.push(q); q=(q+1)%D.n; } order.push(def);
  order.forEach(q=>{ const h=D.pl[q].hand; while(h.length<6&&D.deck.length) h.push(D.deck.pop()); });
- if(!D.deck.length) D.pl.forEach(P=>{ if(!P.out&&!P.hand.length){ P.out=true; P.place=++D.places; } });
+ if(!D.deck.length) D.pl.forEach(P=>{ if(!P.out&&!P.hand.length){ P.out=true; P.place=++D.places; P.ob=D.bouts; } });
  const left=[]; D.pl.forEach((P,i)=>{ if(!P.out) left.push(i); });
  if(left.length<=1||D.bouts>400){ D.loser=left.length===1?left[0]:-1; if(D.loser>=0) D.pl[D.loser].place=D.n; D.phase='end'; D.turn=-1; D.step='over'; return; }
  const a=taken?nextAct(def):(D.pl[def].out?nextAct(def):def);
@@ -18293,6 +18367,8 @@ let LAY=null;
 function layout(){ const W=innerWidth, H=innerHeight, port=H>W*1.05, n4=D&&D.n===4;
  if(port){ const sw=720, sh=Math.round(Math.max(1180,Math.min(1600,sw*H/W))), sc=Math.min(W/sw,H/sh), fb=sh-540, ft=n4?350:300, cy=Math.round((ft+fb)/2);
   LAY={port,sw,sh,sc,felt:[24,ft,672,fb-ft],center:[410,cy+6],cw:92,colW:132,rowH:150,deck:[108,cy-112],disc:[108,cy+132],seats:{me:[360,sh-90],top:[360,n4?205:250],left:[140,n4?318:330],right:[580,n4?318:330],tl:[180,265],tr:[540,265]},hand:[360,sh-422,132],hint:[360,sh-505],acts:[360,sh-188],meBox:[24,sh-86]}; }
+ else if(H<=540){ const sh=560, sw=Math.round(Math.max(1000,Math.min(1400,sh*W/H))), sc=Math.min(W/sw,H/sh), cx=sw/2;
+  LAY={port,land:1,sw,sh,sc,felt:[150,58,sw-300,326],center:[cx+20,222],cw:80,colW:128,rowH:112,deck:[cx-300,200],disc:[cx+320,200],seats:{me:[cx,545],top:[cx+210,62],left:[100,215],right:[sw-100,215],tl:[100,215],tr:[sw-100,215]},hand:[cx,386,112],hint:[cx,342],acts:[sw-28,505],meBox:[24,482]}; }
  else { const sh=720, sw=Math.round(Math.max(1180,Math.min(1560,sh*W/H))), sc=Math.min(W/sw,H/sh), cx=sw/2;
   LAY={port,sw,sh,sc,felt:[150,96,sw-300,470],center:[cx+20,316],cw:84,colW:140,rowH:124,deck:[cx-300,300],disc:[cx+320,300],seats:{me:[cx,700],top:[cx,70],left:[100,300],right:[sw-100,300],tl:[100,300],tr:[sw-100,300]},hand:[cx,538,112],hint:[cx,468],acts:[sw-28,650],meBox:[24,630]}; }
  return LAY; }
@@ -18303,7 +18379,7 @@ function role(p){ const P=D.pl[p]; if(P.out) return NT('вийшов','out')+(P.
 // the table: a pair is the attack card and the card that beat it, three pairs to a row
 function pairPos(i,k){ const L=LAY; const rows=k>3?2:1, r=rows===2&&i>=3?1:0, m=rows===2?(r?k-3:3):k, j=r?i-3:i; return [L.center[0]+(j-(m-1)/2)*L.colW, L.center[1]+(rows===2?(r?.5:-.5)*L.rowH:0)]; }
 const ANIM=new Map(); function fresh(id){ if(!D||id==null) return false; const key=(D.start||0)+':'+id; const t=ANIM.get(key), now=Date.now(); if(t==null){ ANIM.set(key,now); if(ANIM.size>300) ANIM.clear(); return true; } return now-t<350; }
-function paint(){ try{ if(NET&&NET.role==='host') hostSnap(false); }catch(e){} const pg=$('drPg'); if(!pg||!D) return; layout(); const L=LAY; pg.innerHTML=''; pg.classList.toggle('port',L.port); try{ pg.dataset.tb=window.kzTableNow?kzTableNow():'green'; }catch(e){}
+function paint(){ try{ if(NET&&NET.role==='host') hostSnap(false); }catch(e){} const pg=$('drPg'); if(!pg||!D) return; layout(); const L=LAY; pg.innerHTML=''; pg.classList.toggle('port',L.port); pg.classList.toggle('dend',D.phase==='end'); try{ pg.dataset.tb=window.kzTableNow?kzTableNow():'green'; }catch(e){}
  const st=el('kzst'); st.style.width=L.sw+'px'; st.style.height=L.sh+'px'; st.style.transform=`translate(-50%,-50%) scale(${L.sc})`; pg.appendChild(st);
  const fe=el('kzfelt'); Object.assign(fe.style,{left:L.felt[0]+'px',top:L.felt[1]+'px',width:L.felt[2]+'px',height:L.felt[3]+'px'}); st.appendChild(fe);
  const tb=el('kztop'); const bk=sH('button','kzib','‹'); bk.type='button'; bk.setAttribute('aria-label',NT('Назад','Back')); bk.onclick=()=>{ if(D.phase==='room'||D.phase==='search'||D.phase==='end'||confirm(NT('Вийти з партії?','Leave the game?'))) closeDurak(); };
@@ -18340,9 +18416,11 @@ function hintText(){ const me=ME(), P=D.pl[me], sel=selCards(); if(D.phase!=='pl
   return NT('Відбивайся: перетягни свою карту на карту '+pName(D.att)+(tr?' або переведи':'')+'. Не хочеш — «Беру».','Defend: drag your card onto '+(D.att===me?'':pName(D.att)+'’s ')+'card'+(tr?' or transfer':'')+'. Or press Take.'); }
  if(D.step==='add'){ const rs=[...ranksOn()].map(rLab).join(', '); return D.taking?NT(pName(D.def)+' бере — можеш докинути '+rs+' або «Пас»',pName(D.def)+' takes — add '+rs+' or Pass'):NT('Можна підкинути '+rs+' — перетягни на стіл або тисни «Бито»','You can throw in '+rs+' — drag to the table or press Done'); }
  return ''; }
-function paintMe(st){ const L=LAY, me=ME(), P=D.pl[me]; const m=el('kzme'+(D.turn===me&&D.phase==='play'?' turn':'')); m.style.left=L.meBox[0]+'px'; m.style.top=L.meBox[1]+'px'; m.appendChild(avEl(me,L.port?52:60)); const bx=el('box'); bx.append(sH('b',null,P.name)); const r=role(me); bx.append(sH('small',null,P.out?r:nCards(P.hand.length)+(r&&D.phase==='play'?' · '+r:''))); m.appendChild(bx); st.appendChild(m);
+function paintMe(st){ const L=LAY, me=ME(), P=D.pl[me]; const m=el('kzme'+(D.turn===me&&D.phase==='play'?' turn':'')); m.style.left=L.meBox[0]+'px'; m.style.top=L.meBox[1]+'px'; m.appendChild(avEl(me,L.port?52:60)); const bx=el('box'); bx.append(sH('b',null,(!P.name||P.name===NT('Гравець','Player')||P.name==='Гравець')?NT('Ти','You'):P.name)); const r=role(me); bx.append(sH('small',null,P.out?r:nCards(P.hand.length)+(r&&D.phase==='play'?' · '+r:''))); m.appendChild(bx); st.appendChild(m);
  const ac=el('kzacts'); ac.style.left=L.acts[0]+'px'; ac.style.top=L.acts[1]+'px'; const hint=el('kzhint'); hint.style.left=L.hint[0]+'px'; hint.style.top=L.hint[1]+'px';
  const sel=selCards(); const my=D.phase==='play'&&D.turn===me&&!D.busy;
+ if(my&&!D.remote&&!(D.pl.some(x=>x.remote))){ const hb=btn(NT('Підказка','Hint'),'hintb sm',true,()=>{ try{ let m=botMove(me); if(!m) return; const ids=new Set((m.cards||[]).map(c=>c.id)); D.ui.sel.clear(); ids.forEach(i=>D.ui.sel.add(i));
+   D.msg=m.kind==='take'?NT('Краще взяти карти','Better take the cards'):m.kind==='pass'?NT('Краще не підкидати — тисни «'+(D.taking?'Пас':'Бито')+'»','Better not throw in'):m.kind==='beat'?NT('Відбий виділеною картою','Beat with the marked card'):m.kind==='transfer'?NT('Переведи виділеною картою','Transfer with the marked card'):NT('Походь виділеним','Lead the marked cards'); paint(); }catch(e){} }); m.appendChild(hb); }
  if(my&&D.step==='lead') ac.appendChild(btn(NT('Походити','Lead'),'go',legal(me,'lead',sel),()=>myDo('lead',sel)));
  if(my&&D.step==='defend'){ if(canTransferAny(me)){ const r=D.table[0].a.r; const tc=sel.length&&sel.every(c=>c.r===r)?sel:P.hand.filter(c=>c.r===r).slice(0,1); ac.appendChild(btn(NT('Перевести','Transfer'),'',legal(me,'transfer',tc),()=>myDo('transfer',tc))); }
   if(sel.length===1){ const t=bestTarget(sel[0]); if(t>=0) ac.appendChild(btn(NT('Відбити','Beat'),'go',true,()=>myDo('beat',sel,t))); }
@@ -18402,12 +18480,18 @@ function loop(){ if(!D||D.remote) return; clearTimeout(D._t); if(D.phase!=='play
 function runDeal(){ D.busy=true; D.dealShown=0; const total=D.n*6; const tick=()=>{ if(!D||D.phase!=='deal') return; D.dealShown++; if(D.dealShown%3===0) try{ tvSnd('tick'); }catch(e){} paint();
   if(D.dealShown<total){ D._t=setTimeout(tick,60); return; } try{ tvSnd('start'); }catch(e){} D._t=setTimeout(()=>{ if(!D) return; D.phase='play'; D.busy=false; paint(); loop(); },1700); };
  sortHand(D.pl[ME()].hand); D._t=setTimeout(tick,300); }
-function onEnd(){ const me=ME(); try{ tvSnd(D.loser===me?'sell':'gold'); }catch(e){} try{ window.drEv&&drEv('end',{loser:D.loser,me,n:D.n,mode:D.mode}); }catch(e){} }
+function onEnd(){ const me=ME(); try{ tvSnd(D.loser===me?'sell':'gold'); }catch(e){} try{ window.drEv&&drEv('end',{loser:D.loser,me,n:D.n,mode:D.mode,start:D.start}); }catch(e){} }
 function paintEnd(st){ const me=ME(), ov=el('kzmodal'), bx=el('box'); const L=D.loser;
  bx.append(sH('h2',null,L===-1?NT('Нічия — останні вийшли разом','A draw — the last ones went out together'):L===me?NT('Цього разу дурень — ти','This time you are the durak'):NT('Дурень — '+pName(L),'The durak is '+pName(L))));
- bx.append(sH('p','sub',mName(D.mode)+' · '+nCards(36)+(D.pl[me].place===1?NT(' · ти вийшов першим',' · you went out first'):'')));
+ const tie=i=>L===-1&&D.pl[i].ob===D.bouts; bx.append(sH('p','sub',mName(D.mode)+' · '+nCards(36)+(D.pl[me].place===1&&!tie(me)?NT(' · ти вийшов першим',' · you went out first'):'')));
  const tb=el('tbl'); D.pl.map((P,i)=>i).sort((a,b)=>(D.pl[a].place||99)-(D.pl[b].place||99)).forEach(i=>{ const P=D.pl[i]; const row=el('row'+(i===me?' me':'')+(i===L?' lost':'')); const nm=el('nm'); nm.appendChild(avEl(i,26)); nm.append(sH('b',null,pName(i)));
-  row.append(nm, sH('span','tot',i===L?NT('дурень','durak'):L===-1&&!P.place?NT('нічия','draw'):P.place+NT('-й','')+(isEn()?['st','nd','rd','th'][Math.min(3,P.place-1)]:''))); tb.appendChild(row); }); bx.appendChild(tb);
+  row.append(nm, sH('span','tot',i===L?NT('дурень','durak'):L===-1&&(!P.place||tie(i))?NT('нічия','draw'):P.place+NT('-й','')+(isEn()?['st','nd','rd','th'][Math.min(3,P.place-1)]:''))); tb.appendChild(row); }); bx.appendChild(tb);
+ try{ const R=window.__drRes; if(R&&R.start===D.start){ const w=el('drrk'); const tx=el('tx'); const parts=[];
+   if(R.got) parts.push('+'+R.got+' '+NT('монет','coins'));
+   if(R.on&&R.d!=null) parts.push(R.d?(R.d>0?'+':'−')+Math.abs(R.d)+' '+NT('рейтингу','rating'):NT('рейтинг без змін','rating unchanged'));
+   tx.append(sH('b',null,parts.join(' · ')||NT('Партія закінчилась','Game over')));
+   tx.append(sH('small',null,R.on?(R.r!=null?NT('Рейтинг Дурня: ','Durak rating: ')+R.r:NT('Коротка партія — не рахується','Too short — not counted')):NT('Увійди, щоб рахувався рейтинг і завдання дня','Sign in to count rating and daily tasks')));
+   w.append(tx); bx.appendChild(w); } }catch(e){}
  const ac=el('acts'); if(D.remote){ ac.appendChild(sH('p','sub',NT('Нову партію почне господар столу.','The host starts the next game.'))); const e=sH('button','kzbtn',NT('Вийти','Leave')); e.type='button'; e.onclick=closeDurak; ac.appendChild(e); }
  else { const e=sH('button','kzbtn',NT('До меню','To menu')); e.type='button'; e.onclick=closeDurak; const a=sH('button','kzbtn go',NT('Ще партію','Play again')); a.type='button'; a.onclick=()=>{ if(NET&&NET.role==='host'){ netDealMatch(); return; } newMatch(D.n,D.mode,D.pl); }; ac.append(e,a); }
  bx.appendChild(ac); ov.appendChild(bx); st.appendChild(ov); }
@@ -18416,7 +18500,7 @@ const RULES={uk:['Колода 36 карт, від шістки до туза. �
  en:['A 36-card deck, six to ace. Everyone gets 6. The bottom card lies face up: its suit is trump, and it is drawn last.','The player with the lowest trump goes first. You attack the player on your left with one card or several of the same rank.','The defender covers each card with a higher card of the same suit or with a trump. If you can’t or don’t want to, you take all the cards and lose your turn.','You may throw in cards of ranks already on the table: up to 5 in the first bout, then up to 6, and never more than the defender holds.','Classic: only the attacker throws in. Throw-in: everyone but the defender throws in. Transfer: like throw-in, but while nothing is beaten the defender may add a card of the same rank and pass the attack on to the next player.','After a bout everyone draws back to 6: the attacker first, the defender last. Beat it off and you attack next; take and the turn moves on.','Once the deck is gone, whoever plays out all their cards is out. The last one holding cards is the durak. If the last players go out together, it is a draw.']};
 function rulesBox(){ const ol=sH('ol','kzrules'); RULES[isEn()?'en':'uk'].forEach(x=>ol.appendChild(sH('li',null,x))); modal(NT('Як грати в дурня','How to play Durak'),ol); }
 // ---------- match ----------
-function buildPlayers(n,mode,keep){ const nicks=(window.__KZN||['Kozak_UA','Галя_з_Полтави','Мольфар']).slice().sort(()=>Math.random()-.5); let avs=(window.__KZA||[]).slice(); if(avs.length<3){ avs=[]; for(let i=1;i<=12;i++) avs.push('n'+i,'m'+i); } avs.sort(()=>Math.random()-.5);
+function buildPlayers(n,mode,keep){ const nicks=(window.nickGen?nickGen(6,isEn()):(window.__KZN||['Kozak_UA','Галя_з_Полтави','Мольфар']).slice().sort(()=>Math.random()-.5)); let avs=(window.__KZA||[]).slice(); if(avs.length<3){ avs=[]; for(let i=1;i<=12;i++) avs.push('n'+i,'m'+i); } avs.sort(()=>Math.random()-.5);
  drSetup(n,mode); for(let i=0;i<n;i++) D.pl.push(keep&&keep[i]?{name:keep[i].name,av:keep[i].av,bot:!!keep[i].bot,ghost:!!keep[i].ghost,remote:!!keep[i].remote,netId:keep[i].netId,hand:[]}:i===0?{me:true,name:myName(),av:myAv(),hand:[]}:{bot:true,name:nicks[i-1]||('Bot '+i),av:avs[i-1]||'',hand:[]});
  D.ui={sel:new Set()}; }
 function startMatch(){ D.start=Date.now(); D.msg=null; D.newIds=null; drDeal(); paint(); runDeal(); }
@@ -18424,7 +18508,7 @@ function newMatch(n,mode,keep){ buildPlayers(n,mode,keep); startMatch(); }
 // ---------- play online: a room is a Supabase broadcast channel «dr-<id>»; the host runs the game and bots and sends the
 // whole table after every change, a friend's page shows it from their seat and sends back only their moves ----------
 let NET=null;
-const NICK_RUDE=['Пиздюк_UA','Довбойоб','Єбанько','Курва_Мать','Жопа_з_вухами','Сракопад','Хитрожопий','Пиздабол_228','Залупа_Козацька','Вічний_дурень'];
+const NICK_RUDE=[];
 const NICK_H=['Оксана_К','taras1987','Сашко з Житомира','Bohdana','Ivan_UA','Марічка','Дід Панас','Lesia_23','Andrii.k','Володимир','Kateryna_M','Roman_Lviv','Святослав','Nastya_kv','Petro44','Olena_V','Dmytro_O','Галинка','Serhii_P','Юля_Одеса','Max_Kharkiv','Ярослав','oleg.dnipro','Natalka'];
 const NICK_EN=['Olena_K','taras1987','Sasha_UA','Bohdana','Ivan_UA','Maria_L','Old_Panas','Lesia_23','Andrii.k','Volodymyr','Kateryna_M','Roman_Lviv','Sviatoslav','Nastya_kv','Petro44','Olena_V','Dmytro_O','Halyna','Serhii_P','Yulia_Odesa'];
 const FRIEND_SEATS={2:[1],3:[1,2],4:[2,1,3]};
@@ -18487,7 +18571,7 @@ function srchTime(){ const s=Math.floor((Date.now()-(NET&&NET.sStart||Date.now()
 function netStart(){ if(!NET||NET.role!=='host') return; const empty=NET.seats.map((x,i)=>x.kind==='empty'?i:-1).filter(i=>i>=0);
  if(!empty.length) return netDealMatch();
  D.phase='search'; const dur=NET.solo?(4500+Math.random()*5000):(10000+Math.random()*5000); NET.sEnd=Date.now()+dur; NET.sStart=Date.now();
- const pool=(isEn()?NICK_EN:NICK_H).slice().sort(()=>Math.random()-.5); try{ if(!isEn()&&!(typeof PORTAL!=='undefined'&&PORTAL)){ const ru=NICK_RUDE.slice().sort(()=>Math.random()-.5); pool.forEach((x,i)=>{ if(ru.length&&Math.random()<.2) pool[i]=ru.pop(); }); } }catch(_){}
+ const pool=(window.nickGen?nickGen(12,isEn()):(isEn()?NICK_EN:NICK_H).slice().sort(()=>Math.random()-.5)); try{ if(!isEn()&&!(typeof PORTAL!=='undefined'&&PORTAL)){ const ru=NICK_RUDE.slice().sort(()=>Math.random()-.5); pool.forEach((x,i)=>{ if(ru.length&&Math.random()<.2) pool[i]=ru.pop(); }); } }catch(_){}
  const avs=ghostAvs(empty.length);
  empty.forEach((si,k)=>{ const at=dur*(.3+.6*(k+1)/(empty.length+1))+Math.random()*900-450; NET.timers.push(setTimeout(()=>{ if(!NET||!D||D.phase!=='search') return; NET.seats[si]={kind:'bot',name:pool[k]||('Гравець '+si),av:avs[k]||''}; try{ tvSnd('up'); }catch(e){} paint(); hostLobby(); },Math.max(1500,at))); });
  NET.timers.push(setTimeout(()=>{ if(!NET||!D||D.phase!=='search') return; netDealMatch(); },dur));
@@ -18641,7 +18725,9 @@ window.addEventListener('resize',()=>{ if(D&&$('drPg')){ clearTimeout(window._dr
 window.drLaunch=function(mode,n,how){ n=[2,3,4].includes(n|0)?n|0:2; mode=MODES[mode]?mode:'throw'; try{ store.set('dr_n',n); store.set('dr_mode',mode); }catch(e){}
  openDurak(); if(how==='find') netHost(true,n,mode); else if(how==='friend') netHost(false,n,mode); else newMatch(n,mode); };
 // test hooks
-window.__dr=()=>D; window.__drNet=()=>NET; window.__drT={beats,legal,act,botMove,finishBout};
+window.__dr=()=>D; window.__drNet=()=>NET; botMove=(orig=>function(p){ const m=orig(p); try{ if(!D||p===ME()||D.pl.some(x=>x.remote)||D.pl[p].ghost) return m; const lv=store.get('dr_lvl','norm'), q=lv==='easy'?.4:lv==='norm'?.12:0; if(!q||Math.random()>=q) return m;
+  if(m.kind==='beat'||m.kind==='transfer') return {kind:'take'}; if(m.kind==='add') return {kind:'pass'}; if(m.kind==='lead'&&m.cards&&m.cards.length>1) return {kind:'lead',cards:[m.cards[0]]}; }catch(e){} return m; })(botMove);
+window.__drT={beats,legal,act,botMove,finishBout,doAct,loop,botFallback,paint};
 })();
 /*DR140END*/
 /*SK1701J*//* 0.170.1: sound volume everywhere (effects / music), a sound panel in Kozel, the radio as a radiogram */
@@ -18769,16 +18855,19 @@ window.__dr=()=>D; window.__drNet=()=>NET; window.__drT={beats,legal,act,botMove
    if(d.over){ const lost=d.pen.map((v,i)=>v>=12?i:-1).filter(i=>i>=0); const meLost=lost.includes(d.me); const best=Math.min(...d.pen); const won=!meLost&&d.pen[d.me]===best;
     qAdd('kz','match',1); if(won){ qAdd('kz','win',1); aAdd('kz','first',1); if(d.team){ qAdd('kz','team',1); aAdd('kz','team',1); } }
     let st=store.get('a171kzSt',0); st=meLost?0:st+1; store.set('a171kzSt',st); aAdd('kz','streak5',st,true);
-    const rres=meLost?'goat':won?'win':'mid', rclean=won&&d.pen[d.me]===0, rfr=(()=>{ try{ const N=window.__kzNet&&window.__kzNet(); if(!N) return false; if(N.role!=='host') return true; return (N.seats||[]).some(x=>x.kind==='friend'); }catch(e){ return false; } })(); srvCall('kz',{op:'end',res:rres,n:d.n,clean:rclean,fr:rfr,ev:Object.assign({},kzFair),boss:!!window.__kzBoss}).then(x=>{ try{ window.__kzFairReset(); if(window.__fairDirty) window.__fairDirty(); }catch(_){ } try{ window.__kzRkGot&&__kzRkGot(x,{res:rres,n:d.n,clean:rclean,fr:rfr,start:d.start}); }catch(e){} const g=x&&x.ok?x.got:(!coinsOnline()?(meLost?0:won?150:75):0); if(!coinsOnline()&&g) store.set('coins',coinsNow()+g); if(g){ try{ coinsPaint(); coinFly(g); }catch(e){} toast('🪙 +'+g); } }); } } };
+    try{ const S=store.get('kzSt',{g:0,w:0,l:0,h:[]}); S.g++; if(won) S.w++; if(meLost) S.l++; S.h=[{r:meLost?'l':won?'w':'m',n:d.n,at:Date.now(),p:d.pen[d.me]|0}].concat(S.h||[]).slice(0,5); store.set('kzSt',S); }catch(e){}
+    const rres=meLost?'goat':won?'win':'mid', rclean=won&&d.pen[d.me]===0, rfr=(()=>{ try{ const N=window.__kzNet&&window.__kzNet(); if(!N) return false; if(N.role!=='host') return true; return (N.seats||[]).some(x=>x.kind==='friend'); }catch(e){ return false; } })(); srvCall('kz',{op:'end',res:rres,n:d.n,clean:rclean,fr:rfr,ev:Object.assign({},kzFair),boss:!!window.__kzBoss}).then(x=>{ try{ window.__kzFairReset(); if(window.__fairDirty) window.__fairDirty(); }catch(_){ } try{ window.__kzRkGot&&__kzRkGot(x,{res:rres,n:d.n,clean:rclean,fr:rfr,start:d.start}); }catch(e){} const g=x&&x.ok?x.got:(!coinsOnline()?(meLost?0:won?150:75):0); if(!coinsOnline()&&g) store.set('coins',coinsNow()+g); if(g){ try{ coinsPaint(); coinFly(g); }catch(e){} try{ if(window.__kzRk&&window.__kzRk.start===d.start){ window.__kzRk.got=g; const o=document.querySelector('#kzPg .kzmodal .kzrk'); const r=window.__kzRkRow&&__kzRkRow(); if(o&&r) o.replaceWith(r); } }catch(e){} } }); } } };
  // beats by me
  setInterval(()=>{ try{ const K=window.__kz&&window.__kz(); if(!K||!K.trick) return; const n=K.trick.plays.filter(x=>x.p===0&&x.kind==='beat').length; const id=K.trick.plays[0].id; if(n&&kzRound.id===id&&n>kzRound.n){ qAdd('kz','beats',n-kzRound.n); } if(kzRound.id!==id||n>kzRound.n){ kzRound={id,n}; } }catch(e){} },400);
  // a Kozel game started → tell the server (for the coin check)
  setInterval(()=>{ try{ const K=window.__kz&&window.__kz(); if(K&&K.start&&!K.srv171){ K.srv171=1; srvCall('kz',{op:'start'}); } }catch(e){} },1000);
  // 1.4.0: a Durak game → the server counts it for the tasks of the day, the contract, achievements and the Durak rating (no coins per game)
  setInterval(()=>{ try{ const D=window.__dr&&window.__dr(); if(D&&(D.phase==='deal'||D.phase==='play')&&!D.srv140){ D.srv140=1; srvCall('dur',{op:'start'}); } }catch(e){} },1000);
- window.drEv=function(kind,d){ try{ if(kind!=='end'||!d) return; const res=d.loser==null?'draw':d.loser===d.me?'lose':'win';
+ window.drEv=function(kind,d){ try{ if(kind!=='end'||!d) return; const res=(d.loser==null||d.loser<0)?'draw':d.loser===d.me?'lose':'win';
+   try{ const S=store.get('drSt',{g:0,w:0,l:0,h:[]}); S.g++; if(res==='win') S.w++; if(res==='lose') S.l++; S.h=[{r:res==='win'?'w':res==='lose'?'l':'m',n:d.n,m:d.mode,at:Date.now()}].concat(S.h||[]).slice(0,5); store.set('drSt',S); }catch(e){}
    const fr=(()=>{ try{ const N=window.__drNet&&window.__drNet(); if(!N||N.solo) return false; if(N.role!=='host') return true; return (N.seats||[]).some(x=>x.kind==='friend'); }catch(e){ return false; } })();
-   srvCall('dur',{op:'end',res,n:d.n,mode:d.mode,fr}).then(x=>{ try{ if(x&&x.drR) profile.ach=Object.assign({},profile.ach||{},{drR:x.drR}); }catch(_){ } try{ if(window.__fairDirty) window.__fairDirty(); }catch(_){ } }); }catch(e){} };
+   srvCall('dur',{op:'end',res,n:d.n,mode:d.mode,fr}).then(x=>{ try{ if(x&&x.drR) profile.ach=Object.assign({},profile.ach||{},{drR:x.drR}); }catch(_){ }
+    try{ const on=coinsOnline(); let g=x&&x.ok?(x.got|0):0; if(!on){ g=res==='win'?100+20*((d.n|0)-2):res==='draw'?40:0; if(g) store.set('coins',coinsNow()+g); } window.__drRes={start:d.start,got:g,d:x&&x.ok?(x.d|0):null,r:x&&x.drR?(x.drR.r|0):null,on,res}; if(g){ try{ coinsPaint(); coinFly(g); }catch(e){} } try{ window.__drT&&__drT.paint&&__drT.paint(); }catch(e){} }catch(_){ } try{ if(window.__fairDirty) window.__fairDirty(); }catch(_){ } }); }catch(e){} };
 
 
  // ---------- hubs ----------
@@ -19106,8 +19195,8 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   if(up) setTimeout(()=>{ try{ toast(L('Новий ранг: ','New rank: ')+tierName(tierI(R.r))); sfx&&sfx('win'); }catch(e){} },900);
   inject(); };
  function rkRow(){ const k=window.__kzRk; const K=window.__kz&&window.__kz(); if(!k||!K||k.start!==K.start) return null; const w=el('div','kzrk'+(k.up?' up':''));
-  const i=tierI(k.R.r); w.append(badge(k.R.r)); const tx=el('div','tx'); tx.append(el('b',null,(k.d>0?'+':k.d<0?'−':'±')+Math.abs(k.d)+' '+L('слави','glory')), el('small',null,(k.up?L('Новий ранг · ','New rank · '):'')+tierName(i)+' · '+k.R.r));
-  const tags=[]; if(k.res==='win'&&k.streak>1) tags.push(L('серія ×','streak ×')+k.streak); if(k.clean) tags.push(L('сухий матч','clean match')); if(k.fr&&k.res==='win') tags.push(L('стіл з друзями ×1.5','friends table ×1.5')); if(k.res==='goat'&&k.d===0) tags.push(L('ранг не згорає','rank protected'));
+  const i=tierI(k.R.r); w.append(badge(k.R.r)); const tx=el('div','tx'); tx.append(el('b',null,k.d?(k.d>0?'+':'−')+Math.abs(k.d)+' '+L('слави','glory'):L('Слава без змін','Glory unchanged')), el('small',null,(k.up?L('Новий ранг · ','New rank · '):'')+tierName(i)+' · '+k.R.r));
+  const tags=[]; if(k.res==='win'&&k.streak>1) tags.push(L('серія ×','streak ×')+k.streak); if(k.clean) tags.push(L('сухий матч','clean match')); if(k.fr&&k.res==='win') tags.push(L('стіл з друзями ×1.5','friends table ×1.5')); if(k.res==='goat'&&k.d===0) tags.push(L('ранг не згорає','rank protected')); if(k.got) tags.unshift('+'+k.got+' '+L('монет','coins'));
   if(tags.length) tx.append(el('em',null,tags.join(' · '))); w.append(tx); const b=el('button','kzbtn',L('Рейтинг','Rating')); b.type='button'; b.onclick=()=>{ try{ closeKozel(); }catch(e){} setTimeout(()=>{ try{ openHub('kz','rank'); }catch(e){} },60); }; w.append(b); return w; }
  window.__kzRkRow=rkRow;
  function inject(){ const bx=document.querySelector('#kzPg .kzmodal .box'); if(!bx||bx.querySelector('.kzrk')) return; const r=rkRow(); if(!r) return; const tb=bx.querySelector('.tbl'); if(tb) tb.after(r); else bx.append(r); }
@@ -19160,7 +19249,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  try{ store.set('ob40','done'); store.set('guideSeen',1); }catch(e){}
  const L=(u,e)=>{ try{ return lang==='en'?e:u; }catch(_){ return u; } };
  const $y=id=>document.getElementById(id);
- const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const esc=s=>String(s==null?'':(typeof s==='string'&&s.length<=26&&window.nickSafe?window.nickSafe(s):s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const sp=n=>Number(n||0).toLocaleString('uk-UA'), kn=n=>{ n=Number(n||0); const en=(typeof lang!=='undefined'&&lang==='en'); const f=(v,u)=>(v>=100?Math.floor(v):Math.floor(v*10)/10).toLocaleString(en?'en-US':'uk-UA')+(en?u[0]:u[1]); if(n<10000) return sp(n); if(n<1e6) return f(n/1e3,['K','К']); if(n<1e9) return f(n/1e6,['M','М']); return f(n/1e9,['B','Млрд']); };
  // ---- what stays from the old content ----
  const YB=['tri','azulejo','oak','ocean','terrazzo','garland','tealx','sultan','cobalt','rosewood','tavla','beech'];
@@ -19296,16 +19385,22 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  function vKozel(){ const n=Y.kzN; const tiles=[[2,'ДВОЄ','TWO','один на один','one on one'],[3,'ТРОЄ','THREE','кожен за себе','every man for himself'],[4,'ЧЕТВЕРО','FOUR','пари навхрест','pairs across']].map(([k,a,b,c,d])=>`<button class="ytile ${n===k?'on':''}" data-ya="kzn" data-n="${k}">${seats(k,n===k)}<span class="yc"><span class="yh2 big">${L(a,b)}</span><span>${L(c,d)}</span></span></button>`).join('');
   const fr=has(2)?`<button class="ybtn cr big" data-ya="kz" data-m="friend">${L('ГРАТИ З ДРУГОМ','PLAY WITH A FRIEND')}</button>`:`<div class="ycard ylkrow"><span class="yh2">${L('ГРАТИ З ДРУГОМ','PLAY WITH A FRIEND')}</span>${lockC(2)}</div>`;
   return `<div class="ypage">${gtop(L('КОЗЕЛ','KOZEL'),`<span class="ychip">${COIN}${kn(coins())}</span>`)}<div class="ysetup"><section class="yc"><span class="yh2 big">${L('СКІЛЬКИ ГРАВЦІВ?','HOW MANY PLAYERS?')}</span>${tiles}</section>
-  <section class="yc ynarrow">${rkCard(rkKz(),true)}${kzBack()?`<button class="ybtn cr" data-ya="kzback">${L('Повернутися за стіл','Back to the table')} ↩</button>`:''}<button class="ybtn huge" data-ya="kz" data-m="find">${L('ЗНАЙТИ ГРУ','FIND A GAME')}</button><span class="ymu" style="text-align:center">${L('Суперники знайдуться за кілька секунд','Rivals are found in a few seconds')}</span>${fr}
-  <div class="ycard yp"><b>${L('Гра до 12 очок','Game to 12 points')}</b><span class="ymu">${L('Хто першим набере 12 штрафних — той козел. Правила — кнопка «?» за столом.','First to 12 penalty points is the goat. Rules: the «?» button at the table.')}</span></div></section></div></div>`; }
+  <section class="yc ynarrow">${rkCard(rkKz(),true)}${kzBack()?`<button class="ybtn cr" data-ya="kzback">${L('Повернутися за стіл','Back to the table')} ↩</button>`:''}<button class="ybtn huge" data-ya="kz" data-m="find">${L('ЗНАЙТИ ГРУ','FIND A GAME')}</button><span class="ymu" style="text-align:center">${L('Суперники знайдуться за кілька секунд','Rivals are found in a few seconds')}</span><button class="ybtn dk big" data-ya="kz" data-m="bots">${L('З БОТАМИ','WITH BOTS')}</button>${lvRow('kz')}${fr}
+  ${stCard('kz')}<div class="ycard yp"><b>${L('Гра до 12 очок','Game to 12 points')}</b><span class="ymu">${L('Хто першим набере 12 штрафних — той козел. Правила — кнопка «?» за столом.','First to 12 penalty points is the goat. Rules: the «?» button at the table.')}</span></div></section></div></div>`; }
+ // 1.6.0: bot level and your own numbers in the Kozel and Durak menus
+ function lvRow(g){ const v=store.get(g+'_lvl','norm'); return `<div class="ylvl"><span class="ymu">${L('Боти','Bots')}</span>${[['easy',L('Легкі','Easy')],['norm',L('Звичайні','Normal')],['hard',L('Сильні','Strong')]].map(([k,n])=>`<button class="ybtn sm ${v===k?'cr':'dk'}" data-ya="botlv" data-g="${g}" data-l="${k}">${n}</button>`).join('')}</div>`; }
+ function stCard(g){ const S=store.get(g+'St',{g:0,w:0,l:0,h:[]}); const R=(()=>{ try{ return (profile.ach&&profile.ach[g+'R'])||null; }catch(e){ return null; } })();
+  const pl=Math.max(S.g|0,R?R.g|0:0), wn=Math.max(S.w|0,R?R.w|0:0), ls=S.l|0, wr=pl?Math.round(wn/pl*100):0, lw=g==='kz'?L('разів козлом','times the goat'):L('разів дурнем','times the durak');
+  const H=(S.h||[]).map(x=>`<i class="${x.r}" title="${x.r==='w'?L('Перемога','Win'):x.r==='l'?(g==='kz'?L('Козел','Goat'):L('Дурень','Durak')):L('Нічия / середина','Draw / middle')}"></i>`).join('');
+  return `<div class="ycard ystc"><span class="yh2">${L('ТВОЇ ПАРТІЇ','YOUR GAMES')}</span><div class="ystn"><div><b>${sp(pl)}</b><small>${L('партій','games')}</small></div><div><b>${sp(wn)}</b><small>${L('перемог','wins')}</small></div><div><b>${wr}%</b><small>${L('перемог','win rate')}</small></div><div><b>${sp(ls)}</b><small>${lw}</small></div></div>${H?`<div class="ysth"><span class="ymu">${L('Останні','Recent')}</span>${H}</div>`:''}</div>`; }
  // ---- 1.4.0: «Дурень» ----
  function vDurak(){ const n=Y.drN||store.get('dr_n',2), m=Y.drM||store.get('dr_mode','throw');
   const modes=[['simple','ЗВИЧАЙНИЙ','CLASSIC','Підкидає лише той, хто ходив','Only the attacker throws in'],['throw','ПІДКИДНИЙ','THROW-IN','Підкидають усі, крім того, хто відбивається','Everyone but the defender throws in'],['transfer','ПЕРЕКИДНИЙ','TRANSFER','Як підкидний, і хід можна перевести на сусіда','Like throw-in, and you can pass the attack on']].map(([k,a,b,c,d])=>`<button class="ytile ${m===k?'on':''}" data-ya="dum" data-m="${k}"><span class="yc"><span class="yh2 big">${L(a,b)}</span><span>${L(c,d)}</span></span></button>`).join('');
   const np=[2,3,4].map(k=>`<button class="ybtn sm ${n===k?'cr':'dk'}" data-ya="dun" data-n="${k}">${k===2?L('Двоє','Two'):k===3?L('Троє','Three'):L('Четверо','Four')}</button>`).join('');
   const fr=has(2)?`<button class="ybtn cr big" data-ya="du" data-m="friend">${L('ГРАТИ З ДРУГОМ','PLAY WITH A FRIEND')}</button>`:`<div class="ycard ylkrow"><span class="yh2">${L('ГРАТИ З ДРУГОМ','PLAY WITH A FRIEND')}</span>${lockC(2)}</div>`;
   return `<div class="ypage">${gtop(L('ДУРЕНЬ','DURAK'),`<span class="ychip">${COIN}${kn(coins())}</span>`)}<div class="ysetup"><section class="yc"><span class="yh2 big">${L('ЯКА ГРА?','WHICH GAME?')}</span>${modes}</section>
-  <section class="yc ynarrow"><span class="yh2">${L('СКІЛЬКИ ГРАВЦІВ?','HOW MANY PLAYERS?')}</span><div class="yrow ydrn">${np}</div><button class="ybtn huge" data-ya="du" data-m="find">${L('ЗНАЙТИ ГРУ','FIND A GAME')}</button><span class="ymu" style="text-align:center">${L('Суперники знайдуться за кілька секунд','Rivals are found in a few seconds')}</span><button class="ybtn dk big" data-ya="du" data-m="bots">${L('З БОТАМИ','WITH BOTS')}</button>${fr}
-  <div class="ycard yp"><b>${L('36 карт, по 6 у руці','36 cards, 6 in hand')}</b><span class="ymu">${L('Хто останній лишився з картами — той дурень. Правила — кнопка «?» за столом.','Whoever is left holding cards is the durak. Rules: the «?» button at the table.')}</span></div></section></div></div>`; }
+  <section class="yc ynarrow"><span class="yh2">${L('СКІЛЬКИ ГРАВЦІВ?','HOW MANY PLAYERS?')}</span><div class="yrow ydrn">${np}</div><button class="ybtn huge" data-ya="du" data-m="find">${L('ЗНАЙТИ ГРУ','FIND A GAME')}</button><span class="ymu" style="text-align:center">${L('Суперники знайдуться за кілька секунд','Rivals are found in a few seconds')}</span><button class="ybtn dk big" data-ya="du" data-m="bots">${L('З БОТАМИ','WITH BOTS')}</button>${lvRow('dr')}${fr}
+  ${stCard('dr')}<div class="ycard yp"><b>${L('36 карт, по 6 у руці','36 cards, 6 in hand')}</b><span class="ymu">${L('Хто останній лишився з картами — той дурень. Правила — кнопка «?» за столом.','Whoever is left holding cards is the durak. Rules: the «?» button at the table.')}</span></div></section></div></div>`; }
  function vNardy(){ const opts=[['find','dice',L('ЗНАЙТИ СУПЕРНИКА','FIND A RIVAL'),L('Рейтингова гра онлайн','Rated online game'),1],['bot','star',L('З БОТОМ','WITH A BOT'),L('Тренування без поспіху','Practice at your own pace'),1],['friend','duo',L('З ДРУГОМ','WITH A FRIEND'),L('Свій стіл і посилання для друга','Your own table and a link for a friend'),2],['local','frame',L('НА ОДНОМУ ПРИСТРОЇ','ON ONE DEVICE'),L('Двоє за одним екраном','Two at one screen'),1]];
   const tiles=opts.map(([k,i,a,b,l])=>has(l)?`<button class="ytile ${k==='find'?'on':''}" data-ya="nd" data-m="${k}"><span class="yti">${ic(i,40)}</span><span class="yc"><span class="yh2 big">${a}</span><span>${b}</span></span></button>`:`<div class="ytile dis"><span class="yti">${ic(i,40)}</span><span class="yc"><span class="yh2 big">${a}</span>${lockC(l)}</span></div>`).join('');
   const pk=(c)=>YL[c].filter(k=>owns(c,k)).map(k=>`<button class="ysw ${prefs[c]===k?'on':''}" data-ya="put" data-c="${c}" data-k="${k}" title="${esc(L(YN[c][k][0],YN[c][k][1]))}">${thumb(c,k)}</button>`).join('');
@@ -19316,7 +19411,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   const BL=[['marta',L('Легкий','Easy')],['ostap',L('Середній','Medium')],['taras',L('Сильний','Strong')],['hryts',L('Майстер','Master')]];
   const bots=`<div class="ndbots"><span class="yh2">${L('СКЛАДНІСТЬ БОТА','BOT LEVEL')}</span><div class="ndbl">${BL.map(([k,n],i)=>`<button class="ndb" data-ya="ndbot" data-k="${k}"><span class="ndd">${'●'.repeat(i+1)}${'○'.repeat(3-i)}</span><b>${n}</b><small>${esc(t('bot_'+k))}</small></button>`).join('')}</div></div>`;
   let games=''; try{ const G=myGames().slice(-5).reverse(); if(G.length) games=`<span class="yh2">${L('ОСТАННІ ПАРТІЇ','RECENT GAMES')}</span><div class="ndgl">${G.map(g=>`<div class="ndg ${g.win?'w':'l'}"><i></i><span class="ynm">${esc(g.opp||'—')}</span><small>${g.win?L('Перемога','Win'):L('Поразка','Loss')}${g.mars?' · '+L('марс','mars'):''}</small><em>${typeof g.d==='number'?(g.d>0?'+':g.d<0?'−':'±')+Math.abs(g.d):''}</em></div>`).join('')}</div>`; }catch(e){}
-  return `<div class="ypage">${gtop(L('НАРДИ','NARDY'),`<span class="ychip">${COIN}${kn(coins())}</span>`)}<div class="ysetup"><section class="yc">${tiles}${bots}</section><section class="yc ndmid">${pzc}${stats}${games}</section>
+  return `<div class="ypage">${gtop(L('НАРДИ','NARDY'),`<span class="ychip">${COIN}${kn(coins())}</span>`)}<div class="ysetup ndset"><section class="yc">${tiles}${bots}</section><section class="yc ndmid">${pzc}${stats}${games}</section>
   <aside class="yc ynarrow"><span class="yh2">${L('ДОШКА','BOARD')}</span><div class="yswr">${pk('board')}</div><span class="yh2">${L('ШАШКИ','CHECKERS')}</span><div class="yswr">${pk('ck')}</div><span class="yh2">${L('КУБИКИ','DICE')}</span><div class="yswr">${pk('dice')}</div><button class="ybtn dk sm" data-ya="go" data-t="shop">${L('Більше — у магазині','More in the shop')}</button></aside></div></div>`; }
  function thumb(c,k){ const w=document.createElement('div'); try{ w.appendChild(shThumb(c,k)); }catch(e){} return w.innerHTML; }
 
@@ -19646,6 +19741,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   if(a==='kz'){ window.kzLaunch(d.m,Y.kzN); return; }
   if(a==='nd'){ if(d.m==='find') startSearch(); else if(d.m==='bot') startBot(); else if(d.m==='local') startLocal(); else if(d.m==='friend'){ try{ openLobbySetup(); }catch(_){ openProfile(); } } setTimeout(tick,50); return; }
   if(a==='dum'){ Y.drM=d.m; store.set('dr_mode',d.m); render(); return; }
+  if(a==='botlv'){ store.set(d.g+'_lvl',d.l); render(); return; }
   if(a==='dun'){ Y.drN=+d.n; store.set('dr_n',Y.drN); render(); return; }
   if(a==='du'){ try{ window.drLaunch(Y.drM||store.get('dr_mode','throw'),Y.drN||store.get('dr_n',2),d.m); }catch(_){ } return; }
   if(a==='tour'){ try{ openTour(); }catch(_){ } return; }
