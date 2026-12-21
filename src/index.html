@@ -19996,7 +19996,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  window.__adBetween=adBetween;
  setInterval(()=>{ try{ if(typeof sb==='undefined' || !sb || !sb.functions) return; const F=Object.getPrototypeOf(sb.functions); if(!F || F.__adw || typeof F.invoke!=='function') return; const inv0=F.invoke; F.__adw=1; const inv=function(n,o){ return inv0.call(this,n,o); };
    F.invoke=async function(name,opt){ const r=await inv.call(this,name,opt); try{ const b=opt&&opt.body; if(b && (b.action==='kz'||b.action==='dur'||b.action==='tav') && b.args && b.args.op==='end' && r && r.data && !r.data.error) setTimeout(adBetween,2500); }catch(e){} return r; }; }catch(e){} },1000);
- { let lastPh=''; setInterval(()=>{ if(!TG || PORTAL) return; let ph=''; try{ ph=(typeof gs!=='undefined' && gs) ? gs.phase : ''; }catch(e){} if(ph==='over' && lastPh!=='over') setTimeout(adBetween,2500); lastPh=ph; },1000); }
+ { let lastPh=''; setInterval(()=>{ if(!TG && !PORTAL) return; let ph=''; try{ ph=(typeof gs!=='undefined' && gs) ? gs.phase : ''; }catch(e){} if(ph==='over' && lastPh!=='over') setTimeout(adBetween,2500); lastPh=ph; },1000); }
  tick();
 })();
 /*YAJEND*/
