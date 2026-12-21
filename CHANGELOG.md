@@ -4,7 +4,7 @@ Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new feature
 The beta at `/beta` is not versioned until its features reach the main site.
 
 ## 1.9.3 — 21.12.2026
-- Telegram: when Adsgram has no ad (block in moderation, no fill) the reward button says so instead of hanging; Adsgram's developer error popup is kept from players (reward and between-games ads).
+- Telegram: when Adsgram has no ad (block in moderation, no fill) the reward button says so instead of hanging, in a small card in the game's look; Adsgram's developer error popup is kept from players (reward and between-games ads).
 
 ## 1.9.2 — 21.12.2026
 - Telegram: Adsgram увімкнено (платформа 62415, Mini App t.me/dovgi_nardy_bot/play): reward-блок 66980 у картці «Монети за рекламу» (500 × 3 на день, як у 1.9.1), interstitial int-66981 між партіями не частіше ніж раз на 3 хв
