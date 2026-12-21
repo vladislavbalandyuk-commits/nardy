@@ -11389,7 +11389,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.9.2';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.9.3';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13677,6 +13677,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.9.3',d:'21.12.2026',uk:['Якщо в Telegram зараз немає реклами, кнопка «Реклама · +500» більше не зависає і не показує технічне вікно помилки, а просто каже, що реклами поки немає'],en:['If Telegram has no ad right now, the «Ad · +500» button no longer hangs or shows a technical error window, it just says there is no ad yet']},
 {v:'1.9.2',d:'21.12.2026',uk:['У Telegram у магазині з’явилась картка «Монети за рекламу»: подивись ролик до кінця й отримай 500 монет, до 3 разів на день','Між партіями в Telegram іноді показується реклама, не частіше ніж раз на 3 хвилини, посеред ходу ніколи'],en:['In Telegram the shop has a «Coins for an ad» card: watch a video to the end for 500 coins, up to 3 times a day','Between games in Telegram an ad sometimes shows, at most once every 3 minutes and never mid-turn']},
 {v:'1.9.1',d:'21.12.2026',uk:['Гра готується до виходу на ігрові платформи: там за перегляд реклами можна буде отримати 500 монет, до 3 разів на день'],en:['The game is getting ready for game portals: there you can watch an ad for 500 coins, up to 3 times a day']},
 {v:'1.9.0',d:'21.12.2026',uk:['Гра на ставку: перед «Знайти гру» в нардах, Козлі й Дурні обери ставку 100, 500, 1000 або 5000 — усі кладуть у банк порівну, переможці забирають банк мінус 4%','Ставка 500 у грі вдвох: банк 1000, переможцю 960. За столом на кількох переможці ділять банк','Ставки 500 — з 3-го рівня, 1000 — з 10-го, 5000 — з 20-го; виграш зі ставок — до 30 000 монет на день','Новий баланс: скрині рівнів до 500 монет, нагороди за звичайну партію менші — великі гроші тепер у ставках','Якщо скасувати пошук до початку гри, ставка повертається'],en:['Stake games: before «Find a game» in nardy, Kozel and Durak pick a stake of 100, 500, 1000 or 5000 — everyone puts the same into the bank, the winners take the bank minus 4%','A 500 stake one-on-one: a 1000 bank, the winner gets 960. At bigger tables the winners share the bank','500 opens at level 3, 1000 at level 10, 5000 at level 20; stake winnings are capped at 30,000 coins a day','New balance: level chests up to 500 coins, smaller rewards for an ordinary game — the big money is in stakes now','Cancel the search before the game starts and the stake comes back']},
@@ -19971,12 +19972,21 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  function adPgHook(){ const B=P114.pg; if(!B || B.__adh) return; B.__adh=1;
    try{ B.advertisement.on((B.EVENT_NAME||{}).REWARDED_STATE_CHANGED||'rewarded_state_changed', st=>{ if(st==='opened') p114Mute(true); if(st==='rewarded') ADS.got=true;
      if(st==='closed'||st==='failed'){ p114Mute(false); const r=ADS.res; ADS.res=null; if(r) r(ADS.got); } }); }catch(e){} }
+ function adsQuiet(on){ // the Adsgram SDK reports setup errors (inactive block, wrong url) in a Telegram popup meant for developers: keep it from players
+   const W=(window.Telegram&&window.Telegram.WebApp)||null, pop0=W&&W.showPopup, al0=W&&W.showAlert, wal0=window.alert;
+   const q=t=>{ if(/adsgram/i.test(String(t||''))){ try{ on&&on(); }catch(e){} return true; } return false; };
+   if(W&&pop0) W.showPopup=function(o){ if(q((o&&o.title)+' '+(o&&o.message))) return; return pop0.apply(W,arguments); };
+   if(W&&al0) W.showAlert=function(m){ if(q(m)) return; return al0.apply(W,arguments); };
+   window.alert=function(m){ if(q(m)) return; return wal0.apply(window,arguments); };
+   return ()=>{ if(W&&pop0) W.showPopup=pop0; if(W&&al0) W.showAlert=al0; window.alert=wal0; }; }
  function adShow(k){ return new Promise(res=>{ ADS.got=false;
    if(k==='pg'){ adPgHook(); ADS.res=res; try{ P114.pg.advertisement.showRewarded('coins'); }catch(e){ ADS.res=null; res(false); }
      setTimeout(()=>{ if(ADS.res===res){ ADS.res=null; res(ADS.got); } }, 150000); return; }
-   if(k==='tg'){ let done=false; const fin=v=>{ if(done) return; done=true; p114Mute(false); res(v); }; setTimeout(()=>fin(false), 60000);  // a show() that never settles must not lock the button
-     adsgramLoad().then(ok=>{ if(!ok) return fin(false); try{ const C=window.Adsgram.init({blockId:String(window.ADSGRAM.rw)}); p114Mute(true);
-       C.show().then(()=>fin(true)).catch(()=>fin(false)); }catch(e){ fin(false); } }); return; }
+   if(k==='tg'){ let done=false; const unq=adsQuiet(()=>fin('none'));
+     const fin=v=>{ if(done) return; done=true; setTimeout(unq,2000); p114Mute(false); res(v); }; setTimeout(()=>fin('none'), 90000);  // a show() that never settles must not lock the button
+     adsgramLoad().then(ok=>{ if(!ok) return fin('none'); try{ const C=window.Adsgram.init({blockId:String(window.ADSGRAM.rw)}); p114Mute(true);
+     // Adsgram rejects with error:true when it has no ad to give (block in moderation, no fill); a skipped ad rejects with error:false
+     C.show().then(r=>fin(!!(r&&r.done))).catch(r=>fin(r&&r.error?'none':false)); }catch(e){ fin('none'); } }); return; }
    res(false); }); }
  async function adLoad(force){ if(!force && ADS.at && Date.now()-ADS.at<60e3) return; ADS.at=Date.now(); let r=null; try{ r=await srvCall('adrw',{op:'state'}); }catch(e){}
    if(r && r.ok){ const ch=ADS.n!==(r.n|0)||ADS.max!==(r.max|0); ADS.n=r.n|0; ADS.max=r.max|0; ADS.coin=r.coin|0; if(ch && Y.tab==='shop') render(); } }
@@ -19987,7 +19997,8 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  { const st=document.createElement('style'); st.textContent='body.inportal #yaApp .ydruzi,body.inportal #yaApp .yradw{display:none!important}#yaApp .yadrw{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 16px}#yaApp .yadrwT{display:grid;gap:4px;min-width:0}#yaApp .yadrw .ybtn{flex:none}@media (max-width:520px){#yaApp .yadrw{flex-direction:column;align-items:stretch}}'; document.head.appendChild(st); }
  document.addEventListener('click', async e=>{ const el=e.target.closest && e.target.closest('[data-ya="adrw"]'); if(!el) return; e.stopPropagation(); e.preventDefault();
    if(ADS.busy) return; const k=adKind(); if(!k) return; ADS.busy=true; el.disabled=true; let ok=false; try{ ok=await adShow(k); }catch(_){ }
-   if(ok){ let r=null; try{ r=await srvCall('adrw',{op:'claim',src:k}); }catch(_){ }
+   if(ok==='none') toast(L('Зараз реклами немає. Спробуй трохи пізніше','No ad right now. Try again a bit later'));
+   else if(ok){ let r=null; try{ r=await srvCall('adrw',{op:'claim',src:k}); }catch(_){ }
      if(r && r.ok){ ADS.n=r.n|0; try{ coinsPaint(); coinFly(r.got); }catch(_){ } toast(L('+'+r.got+' монет','+'+r.got+' coins')); }
      else if(r && r.error==='limit'){ ADS.n=r.max|0; toast(L('На сьогодні все','That’s all for today')); }
      else toast(L('Не вийшло зарахувати монети. Спробуй трохи пізніше','Couldn’t add the coins. Try again a bit later')); }
@@ -19995,7 +20006,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
    ADS.busy=false; render(); }, true);
  // an ad between games: Kozel and Tavern games end on the server, nardy through gs.phase
  function adBetween(){ if(PORTAL && PORTAL!=='crazygames'){ try{ p114Ad(); }catch(e){} return; }
-   if(TG && window.ADSGRAM.int && Date.now()-ADS.tgAt>180000){ ADS.tgAt=Date.now(); adsgramLoad().then(ok=>{ if(!ok) return; try{ const C=window.Adsgram.init({blockId:String(window.ADSGRAM.int)}); p114Mute(true); C.show().then(()=>p114Mute(false),()=>p114Mute(false)); }catch(e){ p114Mute(false); } }); } }
+   if(TG && window.ADSGRAM.int && Date.now()-ADS.tgAt>180000){ ADS.tgAt=Date.now(); adsgramLoad().then(ok=>{ if(!ok) return; const unq=adsQuiet(), off=()=>{ p114Mute(false); setTimeout(unq,2000); }; try{ const C=window.Adsgram.init({blockId:String(window.ADSGRAM.int)}); p114Mute(true); C.show().then(off,off); }catch(e){ off(); } }); } }
  window.__adBetween=adBetween;
  setInterval(()=>{ try{ if(typeof sb==='undefined' || !sb || !sb.functions) return; const F=Object.getPrototypeOf(sb.functions); if(!F || F.__adw || typeof F.invoke!=='function') return; const inv0=F.invoke; F.__adw=1; const inv=function(n,o){ return inv0.call(this,n,o); };
    F.invoke=async function(name,opt){ const r=await inv.call(this,name,opt); try{ const b=opt&&opt.body; if(b && (b.action==='kz'||b.action==='dur'||b.action==='tav') && b.args && b.args.op==='end' && r && r.data && !r.data.error) setTimeout(adBetween,2500); }catch(e){} return r; }; }catch(e){} },1000);
