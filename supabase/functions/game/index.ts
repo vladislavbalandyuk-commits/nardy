@@ -188,8 +188,11 @@ async function iceServers() {
 // coins per finished game: a random amount; a mars win +50 %, 5 % of full games pay double
 const COIN_START = 1000;
 // coins per game: rating games 120–180 a win / 40–60 a loss; practice bots 30–50 / 5–15; tournament games 50–150 whatever the result
+// 1.9.0 stakes: sizes, the level that opens each, the bank's cut and the daily cap on stake winnings
+const STK_S = [100, 500, 1000, 5000], STK_LV: any = { 100: 0, 500: 3, 1000: 10, 5000: 20 }, STK_CUT = 0.04, STK_DAY = 30000;
+function stakeWin(s: number, n: number, losers: number) { const w = Math.max(1, n - losers); return Math.floor(n * s * (1 - STK_CUT) / w); }
 function gameCoins(won: boolean, full: boolean, mars: boolean, tour = false) {
-  const R = tour ? [50, 150] : won ? (full ? [120, 180] : [30, 50]) : (full ? [40, 60] : [5, 15]);
+  const R = tour ? [50, 150] : won ? (full ? [40, 60] : [10, 20]) : (full ? [10, 20] : [2, 6]);   // 1.9.0 rebalance: the big money is in the stake tables now
   let c = R[0] + Math.floor(Math.random() * (R[1] - R[0] + 1)); if (won && mars) c = Math.round(c * 1.5);
   const lucky = full && Math.random() < 0.05; if (lucky) c *= 2; return { coins: c, lucky };
 }
@@ -915,8 +918,8 @@ const handle = async (req: Request): Promise<Response> => {
       const A = { ...(p.ach || {}) }; const L = lvOf(lvXp(p, A)); const m = Math.round(Number(args?.m)); A.lv = Array.isArray(A.lv) ? A.lv : [];
       if (!(m >= 2 && m <= 50) || m > L || A.lv.includes(m)) return json({ error: 'not_ready', lv: L, got: A.lv }, 400);
       A.lv.push(m); A.owned = Array.isArray(A.owned) ? A.owned : []; let got = 0, item: any = null, tier = 0;
-      if (m % 5 === 0) { const big = m === 25 || m === 50 ? 2 : 1; got = (500 + Math.floor(Math.random() * 501)) * big; tier = 3; const sk = LV_SKIN[m]; if (sk) { if (A.owned.includes(sk)) got += 300; else { A.owned = [...A.owned, sk]; item = sk; } } }
-      else { const x = Math.random(); if (x < 0.55) { got = 100 + Math.floor(Math.random() * 201); tier = 1; } else if (x < 0.85) { got = 200 + Math.floor(Math.random() * 301); tier = 2; } else { got = 400 + Math.floor(Math.random() * 601); tier = 3; } }
+      if (m % 5 === 0) { const big = m === 25 || m === 50 ? 2 : 1; got = (250 + Math.floor(Math.random() * 251)) * big; tier = 3; const sk = LV_SKIN[m]; if (sk) { if (A.owned.includes(sk)) got += 150; else { A.owned = [...A.owned, sk]; item = sk; } } }
+      else { const x = Math.random(); if (x < 0.55) { got = 50 + Math.floor(Math.random() * 101); tier = 1; } else if (x < 0.85) { got = 100 + Math.floor(Math.random() * 151); tier = 2; } else { got = 200 + Math.floor(Math.random() * 301); tier = 3; } }
       A.coins = (A.coins ?? COIN_START) + got; await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, got, item, tier, coins: A.coins, lv: L, claimed: A.lv, owned: A.owned }); }
     // 0.70: reports (kept for the admin, the last 400) and the block list (kept on the profile)
     if (action === 'report') { const to = String(args?.id || ''); if (!/^[0-9a-f-]{36}$/.test(to) || to === user.id) return json({ error: 'bad_args' }, 400);
@@ -944,6 +947,29 @@ const handle = async (req: Request): Promise<Response> => {
       const hall = (await lgFile(db, 'arena/hall.json')) || [];
       return json({ ok: true, run: A.arn || null, best: A.arnBest | 0, beat: A.arnBeat || {}, free: A.arnFree !== wk, cost: ARN_COST, lives: ARN_LIVES, coins: A.coins ?? COIN_START, ends: lgEnd(wk), hall: hall.slice(-30).reverse(),
         bosses: ARN.map((B) => ({ k: B.k, coins: B.coins, item: B.item || '', t: B.t || 0, blk: (B.blk || []).length, dbl: B.dbl || '', first: B.first ? 1 : 0, rr: B.rr ? 1 : 0, wind: B.wind ? 1 : 0, fog: B.fog ? 1 : 0, mir: B.mir ? 1 : 0, strict: B.strict ? 1 : 0 })) }); }
+    // 1.9.0 stake tables («банк»): everyone puts the same stake in; the winners share the bank minus 4%. Kozel/Durak report the result
+    // (≥ a minimum game time, a daily cap on winnings); nardy is settled by the server when the rated game ends (see rate()).
+    if (action === 'stake') { const { data: p } = await db.from('profiles').select('ach,played,won').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
+      const A = { ...(p.ach || {}) }; const op = String(args?.op || ''); const now = Date.now(); const S = A.stk && A.stk.st === 'on' ? A.stk : null;
+      const coins = () => A.coins ?? COIN_START; const save = async () => { await db.from('profiles').update({ ach: A }).eq('id', user.id); };
+      if (op === 'open') { const g = String(args?.g || ''), s = Number(args?.s) | 0, n = Math.max(2, Math.min(6, Number(args?.n) | 0));
+        if (!['nd', 'kz', 'dr'].includes(g) || !STK_S.includes(s)) return json({ error: 'bad_args' }, 400);
+        const L = lvOf(lvXp(p, A)); if (L < (STK_LV[s] | 0)) return json({ error: 'level', need: STK_LV[s] }, 400);
+        if (coins() < s) return json({ error: 'coins', coins: coins() }, 400);
+        if (S) A.stkH = [...(A.stkH || []), { ...S, st: 'lost', end: now }].slice(-20);   // an old stake that was never closed stays in the bank
+        const id = Math.random().toString(36).slice(2, 10); A.coins = coins() - s; A.stk = { id, g, s, n: g === 'nd' ? 2 : n, at: now, st: 'on' }; await save();
+        return json({ ok: true, id, coins: A.coins, bank: s * (g === 'nd' ? 2 : n) }); }
+      if (op === 'cancel') { if (!S || S.id !== String(args?.id || '')) return json({ error: 'no_stake' }, 400); if (now - S.at > 60e3 || S.go) return json({ error: 'late' }, 400);
+        A.coins = coins() + S.s; A.stk = { ...S, st: 'back', end: now }; await save(); return json({ ok: true, coins: A.coins }); }
+      if (op === 'go') { if (S && S.id === String(args?.id || '')) { A.stk = { ...S, go: now }; await save(); } return json({ ok: true }); }
+      if (op === 'close') { if (!S || S.id !== String(args?.id || '') || S.g === 'nd') return json({ error: 'no_stake' }, 400);
+        const res = String(args?.res || 'lose'), los = Math.max(0, Math.min(S.n - 1, Number(args?.l) | 0)); const minT = S.g === 'kz' ? 120e3 : 45e3;
+        let got = 0; if (now - S.at < minT) got = S.s;   // too short to count: the stake comes back
+        else if (res === 'draw' || los === 0) got = S.s; else if (res === 'win') got = stakeWin(S.s, S.n, los);
+        const day = kyivDay(); const sd = A.stkDay && A.stkDay.d === day ? A.stkDay : { d: day, net: 0 }; const net = got - S.s; if (net > 0 && sd.net + net > STK_DAY) got = S.s + Math.max(0, STK_DAY - sd.net); sd.net += got - S.s; A.stkDay = sd;
+        A.coins = coins() + got; A.stk = { ...S, st: 'done', got, end: now }; A.stkH = [...(A.stkH || []), A.stk].slice(-20); await save(); return json({ ok: true, got, coins: A.coins, bank: S.s * S.n }); }
+      if (op === 'last') { const X = A.stk || null; return json({ ok: true, stk: X ? { id: X.id, g: X.g, s: X.s, n: X.n, st: X.st, got: X.got | 0 } : null, coins: coins() }); }
+      return json({ error: 'bad_op' }, 400); }
     if (action === 'dur') { const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
       // Durak (bots, friends or players found online): counts for the tasks of the day, the contract, achievements and its own rating; 1.6.0: coins for a finished game (≥45 s), capped per day
       const A = { ...(p.ach || {}) }; const op = String(args?.op || '');
@@ -952,7 +978,7 @@ const handle = async (req: Request): Promise<Response> => {
         let d = 0, got = 0; if (Date.now() - T.at >= 45e3 && ['win', 'lose', 'draw'].includes(res)) { const n = Math.max(2, Math.min(6, Number(args?.n) | 0)), win = res !== 'lose', mode = String(args?.mode || '');
           const R0 = A.drR || { r: 0, g: 0, w: 0 }; d = res === 'lose' ? -5 : res === 'draw' ? 4 : 8 + 2 * (n - 2); A.drR = { r: Math.max(0, (R0.r | 0) + d), g: (R0.g | 0) + 1, w: (R0.w | 0) + (res === 'win' ? 1 : 0) };
           try { FAIR.durak(A, win, n, mode, !!args?.fr); } catch (_) { /* never block the game */ }
-          const day = kyivDay(); const td = A.drDay && A.drDay.d === day ? A.drDay : { d: day, n: 0 }; got = res === 'win' ? 100 + 20 * (n - 2) : res === 'draw' ? 40 : 0; got = Math.max(0, Math.min(got, 600 - td.n)); td.n += got; A.drDay = td; A.coins = (A.coins ?? COIN_START) + got; }
+          const day = kyivDay(); const td = A.drDay && A.drDay.d === day ? A.drDay : { d: day, n: 0 }; got = res === 'win' ? 30 + 10 * (n - 2) : res === 'draw' ? 10 : 0; if (A.stk && A.stk.g === 'dr' && Date.now() - A.stk.at < 3 * 3600e3) got = 0; got = Math.max(0, Math.min(got, 200 - td.n)); td.n += got; A.drDay = td; A.coins = (A.coins ?? COIN_START) + got; }
         await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, drR: A.drR || null, d, got, coins: A.coins ?? COIN_START }); }
       if (op === 'top') { const { data: rows } = await db.from('profiles').select('id,name,av,drR:ach->drR').not('ach->drR', 'is', null).limit(3000);
         const L = (rows || []).filter((x: any) => x.drR && (x.drR.g | 0) > 0).map((x: any) => ({ id: x.id, n: x.name || '', av: x.av || '', r: x.drR.r | 0, w: x.drR.w | 0, g: x.drR.g | 0 })).sort((a: any, b: any) => b.r - a.r || b.w - a.w || a.g - b.g);
@@ -961,9 +987,9 @@ const handle = async (req: Request): Promise<Response> => {
     if (action === 'kz') { const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
       // Kozel (vs bots): coins for a finished game, capped per day; daily quests and one-time achievements
       const A = { ...(p.ach || {}) }; const op = String(args?.op || ''); const day = new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
-      const KZ_PAY: any = { win: 150, mid: 75, goat: 0 }, KZ_CAP = 900;
+      const KZ_PAY: any = { win: 40, mid: 20, goat: 0 }, KZ_CAP = 300;
       if (op === 'start') { A.kz = { at: Date.now(), st: 'on' }; await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true }); }
-      if (op === 'end') { const T = A.kz; if (!T || T.st !== 'on') return json({ error: 'no_run' }, 400); const res = String(args?.res || 'goat'); let n = KZ_PAY[res] | 0; if (Date.now() - T.at < 120e3) n = 0;
+      if (op === 'end') { const T = A.kz; if (!T || T.st !== 'on') return json({ error: 'no_run' }, 400); const res = String(args?.res || 'goat'); let n = KZ_PAY[res] | 0; if (Date.now() - T.at < 120e3) n = 0; if (A.stk && A.stk.g === 'kz' && Date.now() - A.stk.at < 3 * 3600e3) n = 0;
         const td = A.kzDay && A.kzDay.d === day ? A.kzDay : { d: day, n: 0 }; n = Math.max(0, Math.min(n, KZ_CAP - td.n)); td.n += n; A.kzDay = td; A.coins = (A.coins ?? COIN_START) + n; A.kz = { ...T, st: 'done' };
         let rk: any = null; if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) { const np = Math.max(2, Math.min(4, Number(args?.n) | 0)); rk = kzRate(A.kzR, res, np, !!args?.clean && res === 'win', !!args?.fr); A.kzR = rk.R; }
         if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) try { FAIR.kozel(A, res, args?.ev, !!args?.boss, !!args?.fr); } catch (_) { /* never block the game */ }
@@ -1543,6 +1569,10 @@ const handle = async (req: Request): Promise<Response> => {
             ach.A.cal = cal; d[s] = rg + 1 >= CALIB ? cal.m - myR : 0; } }
         const dayN = ((ach.A.gd || []).find((x: any) => x.d === kyivDay()) || { h: 0, b: 0 }); const nToday = (dayN.h || 0) + (dayN.b || 0);
         const gc = gameCoins(won, fullGame && nToday < 20, !!st.result.mars, tourG); if (!tourG && fullGame && nToday >= 10 && nToday < 20) gc.coins = Math.round(gc.coins / 2); if (!tourG && fullGame && primeOn()) { (gc as any).hh = 1; gc.coins *= 2; const dd = kyivDay(); const o = ach.A.ar && ach.A.ar.d === dd ? ach.A.ar : { d: dd, p: 0, g: 0, w: 0 }; ach.A.ar = { ...o, p: o.p + (won ? (st.result.mars ? 4 : 3) : 1), g: o.g + 1, w: o.w + (won ? 1 : 0) }; } ach.A.coins = (ach.A.coins ?? COIN_START) + gc.coins; coinsPaid[s] = gc; markGame(ach.A, !vsBot); questTick(ach.A, { game: 1, win: won ? 1 : 0, human: fullGame ? 1 : 0, mars: won && st.result.mars ? 1 : 0 });
+        // 1.9.0: a nardy stake is settled here, by the server's own result
+        try { const K = ach.A.stk; if (K && K.st === 'on' && K.g === 'nd' && fullGame && !tourG && Date.now() - K.at < 3 * 3600e3) { let got = won ? stakeWin(K.s, 2, 1) : 0;
+            const day = kyivDay(); const sd = ach.A.stkDay && ach.A.stkDay.d === day ? ach.A.stkDay : { d: day, net: 0 }; if (got - K.s > 0 && sd.net + got - K.s > STK_DAY) got = K.s + Math.max(0, STK_DAY - sd.net); sd.net += got - K.s; ach.A.stkDay = sd;
+            ach.A.coins = (ach.A.coins ?? COIN_START) + got; ach.A.stk = { ...K, st: 'done', got, end: Date.now() }; ach.A.stkH = [...(ach.A.stkH || []), ach.A.stk].slice(-20); ach.A.coins -= gc.coins; gc.coins = 0; (gc as any).stk = { s: K.s, got }; } } catch (_) { /* never block the rating */ }
         try { const os0 = s === 'p1' ? 'p2' : 'p1'; FAIR.nardy(ach.A, won, !!st.result.mars, fullGame, !vsBot && (ach.A.friends || []).includes(st[os0]), (s === 'p1' ? oppR : (a?.rating ?? 1000)) >= 1100); } catch (_) { /* never block the rating */ }
         if (!calSkip && rg + 1 >= CALIB) ach.A.peak = Math.max(ach.A.peak || 0, Math.max(100, myR + d[s]));   // the best rating reached: unlocks rank frames
         { const os = s === 'p1' ? 'p2' : 'p1', cal = !calSkip && rg + 1 >= CALIB;   // the last 20 games for the profile (any device): opponent, result, rating change
