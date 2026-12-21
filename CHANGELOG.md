@@ -3,6 +3,11 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.9.2 — 21.12.2026
+- Telegram: Adsgram увімкнено (платформа 62415, Mini App t.me/dovgi_nardy_bot/play): reward-блок 66980 у картці «Монети за рекламу» (500 × 3 на день, як у 1.9.1), interstitial int-66981 між партіями не частіше ніж раз на 3 хв
+- Портали: нарди теж показують рекламу між партіями (спостерігач gs.phase раніше пропускав портали); у порталах немає ставок (stkOff)
+- tools/portal-assets/tg-miniapp-640x360.jpg — картинка Mini App для BotFather
+
 ## 1.9.1 — 21.12.2026
 - Реклама за монети (сервер): action 'adrw' — state / claim, 500 монет за переглянутий ролик, до 3 на день (київська доба), не частіше ніж раз на 20 с; лічильник у ach.adr, усього ach.adrN, за джерелом ach.adrS
 - Клієнт: картка «Монети за рекламу» в магазині Ярмарку (лише в збірці Playgama з Bridge rewarded або в Telegram з блоком Adsgram; на сайті не видно); монети лише після події rewarded / повного перегляду
