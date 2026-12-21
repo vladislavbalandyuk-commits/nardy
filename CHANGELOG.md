@@ -4,7 +4,7 @@ Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new feature
 The beta at `/beta` is not versioned until its features reach the main site.
 
 ## 1.9.1 — 21.12.2026
-- Реклама за монети (сервер): action 'adrw' — state / claim, 50 монет за переглянутий ролик, до 5 на день (київська доба), не частіше ніж раз на 20 с; лічильник у ach.adr, усього ach.adrN, за джерелом ach.adrS
+- Реклама за монети (сервер): action 'adrw' — state / claim, 500 монет за переглянутий ролик, до 3 на день (київська доба), не частіше ніж раз на 20 с; лічильник у ach.adr, усього ach.adrN, за джерелом ach.adrS
 - Клієнт: картка «Монети за рекламу» в магазині Ярмарку (лише в збірці Playgama з Bridge rewarded або в Telegram з блоком Adsgram; на сайті не видно); монети лише після події rewarded / повного перегляду
 - Реклама між партіями: після кінця Козла й Дурня на сервері (і нард через gs.phase) — у порталах p114Ad, у Telegram Adsgram не частіше ніж раз на 3 хв (блоки Adsgram ще не задані — вимкнено); у Playgama частоту вирішує Bridge
 - Портали: сховано картку бару Druzi й кнопку радіо (body.inportal); portal_zip кладе app2.css

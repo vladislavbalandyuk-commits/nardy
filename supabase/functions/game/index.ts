@@ -523,7 +523,7 @@ async function tgSession(db: any, tu: any) {
 }
 const TG_BONUS = 500, TG_FRAME = 'frame:tg';
 // 1.3.6: coins for a watched ad (Playgama rewarded ad in the Playgama build, Adsgram in the Telegram Mini App): a few a day
-const ADR_MAX = 5, ADR_COIN = 50;
+const ADR_MAX = 3, ADR_COIN = 500;
 
 // ---- CrazyGames accounts: the SDK gives a signed token (RS256); we check it with CrazyGames' public key and sign the player in ----
 let cgKey: any = null, cgKeyAt = 0;
