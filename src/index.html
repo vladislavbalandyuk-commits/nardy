@@ -19974,8 +19974,9 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  function adShow(k){ return new Promise(res=>{ ADS.got=false;
    if(k==='pg'){ adPgHook(); ADS.res=res; try{ P114.pg.advertisement.showRewarded('coins'); }catch(e){ ADS.res=null; res(false); }
      setTimeout(()=>{ if(ADS.res===res){ ADS.res=null; res(ADS.got); } }, 150000); return; }
-   if(k==='tg'){ adsgramLoad().then(ok=>{ if(!ok) return res(false); try{ const C=window.Adsgram.init({blockId:String(window.ADSGRAM.rw)}); p114Mute(true);
-       C.show().then(()=>{ p114Mute(false); res(true); }).catch(()=>{ p114Mute(false); res(false); }); }catch(e){ p114Mute(false); res(false); } }); return; }
+   if(k==='tg'){ let done=false; const fin=v=>{ if(done) return; done=true; p114Mute(false); res(v); }; setTimeout(()=>fin(false), 60000);  // a show() that never settles must not lock the button
+     adsgramLoad().then(ok=>{ if(!ok) return fin(false); try{ const C=window.Adsgram.init({blockId:String(window.ADSGRAM.rw)}); p114Mute(true);
+       C.show().then(()=>fin(true)).catch(()=>fin(false)); }catch(e){ fin(false); } }); return; }
    res(false); }); }
  async function adLoad(force){ if(!force && ADS.at && Date.now()-ADS.at<60e3) return; ADS.at=Date.now(); let r=null; try{ r=await srvCall('adrw',{op:'state'}); }catch(e){}
    if(r && r.ok){ const ch=ADS.n!==(r.n|0)||ADS.max!==(r.max|0); ADS.n=r.n|0; ADS.max=r.max|0; ADS.coin=r.coin|0; if(ch && Y.tab==='shop') render(); } }
