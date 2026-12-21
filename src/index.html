@@ -19531,11 +19531,12 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  // 1.6.0: bot level and your own numbers in the Kozel and Durak menus
  // 1.9.0 stake tables: choose a stake before «Знайти гру»
  const STKS=[100,500,1000,5000], STKLV={100:0,500:3,1000:10,5000:20};
- function stkOk(){ try{ return !!window.__tqOn||coinsOnline(); }catch(e){ return false; } }
+ function stkOff(){ try{ return !!(PORTAL && PORTAL!=='tg'); }catch(e){ return false; } }  // 1.9.1: no stake tables inside game portals (gambling rules)
+ function stkOk(){ try{ if(stkOff()) return false; return !!window.__tqOn||coinsOnline(); }catch(e){ return false; } }
  function stkSel(g){ const v=+store.get('stk_'+g,0)||0; if(!v||!stkOk()) return 0; if(lvInfo().L<(STKLV[v]|0)) return 0; return v; }
  async function stkOpen(g,v,n){ try{ const x=await window.srvCall('stake',{op:'open',g,s:v,n}); if(!x||!x.ok){ toast(x&&x.error==='coins'?L('Не вистачає монет на цю ставку','Not enough coins for this stake'):x&&x.error==='level'?L('Ця ставка відкривається з '+x.need+'-го рівня','This stake opens at level '+x.need):L('Не вдалося зробити ставку — спробуй ще раз','Could not place the stake — try again')); return false; }
    window.__stk={id:x.id,g,s:v,n,bank:x.bank,at:Date.now(),st:'on'}; try{ profile.ach=Object.assign({},profile.ach||{},{coins:x.coins}); coinsPaint(); }catch(_){ } return true; }catch(e){ return false; } }
- function stkRow(g){ const v=+store.get('stk_'+g,0)||0, on=stkOk(), lv=lvInfo().L, c=kn(coins()), mx=g==='nd'?2:(g==='kz'?(Y.kzN||4):(Y.drN||store.get('dr_n',2)));
+ function stkRow(g){ if(stkOff()) return ''; const v=+store.get('stk_'+g,0)||0, on=stkOk(), lv=lvInfo().L, c=kn(coins()), mx=g==='nd'?2:(g==='kz'?(Y.kzN||4):(Y.drN||store.get('dr_n',2)));
   const eff=stkSel(g); const chip=(k,lab)=>{ const lock=k&&(lv<(STKLV[k]|0)); const dis=!on&&k||lock||(k&&c<k); return `<button class="ybtn sm ${eff===k&&!dis?'cr':'dk'}${dis?' dis':''}" ${dis?'disabled':''} data-ya="stk" data-g="${g}" data-s="${k}" title="${lock?L('З '+STKLV[k]+'-го рівня','From level '+STKLV[k]):''}">${lock?ic('lock',13)+' ':''}${lab}</button>`; };
   const cur=stkSel(g); const win=cur?Math.floor(mx*cur*.96/(mx===4&&g==='kz'?2:Math.max(1,mx-1))):0;
   return `<div class="ystk"><div class="ystkr"><span class="ymu">${L('Ставка','Stake')}</span>${chip(0,L('Без','None'))}${STKS.map(k=>chip(k,k>=1000?(k/1000)+'K':String(k))).join('')}</div><span class="ymu ystkh">${!on?L('Ставки — для гравців з акаунтом','Stakes are for players with an account'):cur?L(`Банк ${sp(cur*mx)} · переможцю ${sp(win)}`,`Bank ${sp(cur*mx)} · winner gets ${sp(win)}`):L('Гра без ставки — звичайні нагороди','No stake — the usual rewards')}</span></div>`; }
