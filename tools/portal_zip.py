@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # A zip of the built site for a game portal.
 #   python3 tools/portal_zip.py crazygames|playgama|gd|itch [GD_GAME_ID]
+#   python3 tools/portal_zip.py y8 Y8_APP_ID [Y8_GAME_ID]   (app id from account.y8.com/applications, game id once Y8 assigns it)
 # Everything the game loads is inside (pictures, fonts, sounds); only the radio streams from the CDN.
 # playgama: the Playgama Bridge SDK (LGPL-3.0, unmodified) and its config sit next to index.html.
 # gd: the GameDistribution SDK with the game id from the GameDistribution dashboard.
@@ -31,6 +32,11 @@ if portal == 'playgama':
     extra['playgama-bridge.js'] = open(sdk, 'rb').read()
     extra['playgama-bridge-config.json'] = b'{}\n'
     extra['PLAYGAMA-BRIDGE-LICENSE.txt'] = open(os.path.join(root, 'tools', 'vendor', 'playgama-bridge-LICENSE'), 'rb').read()
+elif portal == 'y8':
+    y8_app = args[1] if len(args) > 1 else ''
+    y8_game = args[2] if len(args) > 2 else ''
+    head += ("<script>window.Y8CFG={appId:'" + re.sub(r'[^\w-]', '', y8_app) + "',gameId:'" + re.sub(r'[^\w-]', '', y8_game) + "'};</script>"
+             "<script src=\"https://cdn.y8.com/minimal-sdk/2-0/y8.min.js\" async></script>")
 elif portal == 'gd':
     head += ("<script>window.GD_OPTIONS={gameId:'" + gd_id + "',onEvent:function(e){try{window.p114Gd&&window.p114Gd(e)}catch(x){}}};</script>"
              "<script async src=\"https://html5.api.gamedistribution.com/main.min.js\"></script>")

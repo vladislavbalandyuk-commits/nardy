@@ -15154,7 +15154,7 @@ h1RenderNow=function(){ try{ h1NavExtras(); }catch(e){} let pg=$('h1Pg'); if(!pg
 // ================= 0.114: other game portals — Playgama Bridge, GameDistribution, itch.io =================
 // every portal: a guest plays online straight away; the portal SDK hears «ready», «playing», «stopped»; the portal can mute us;
 // an ad (where the portal has one) only between games, never more often than every 3 minutes
-const P114={pg:null, gd:false, playing:false, last:'', adAt:Date.now(), muted:false, was:null};
+const P114={pg:null, gd:false, y8:null, y8Next:false, playing:false, last:'', adAt:Date.now(), muted:false, was:null};
 function p114Mute(on){ if(on===P114.muted) return; P114.muted=on;
   if(on){ P114.was=prefs.sound; prefs.sound=false; try{ radSet(false); }catch(e){} }
   else if(P114.was!=null){ prefs.sound=P114.was; P114.was=null; } }
@@ -15175,12 +15175,21 @@ async function p114Init(){
       try{ B.platform.sendMessage('game_ready'); }catch(e){}
     }catch(e){ console.warn('playgama', e); } }
   if(PORTAL==='gd') P114.gd=true;
+  if(PORTAL==='y8') p114Y8();
   await p114Guest(); }
+// Y8: their SDK (ads through Google's H5 ad placement) comes in the portal build with window.Y8CFG={appId,gameId}
+function p114Y8(){ const C=window.Y8CFG||{}; const go=()=>{ try{ const S=window.y8.sdk(); S.init({appId:String(C.appId||''), autoLogin:false},
+    {gameId:String(C.gameId||''), preloadAdBreaks:'auto', sound:'on', onReady:()=>{ P114.y8=S; }}); P114.y8=S; }catch(e){ console.warn('y8', e); } };
+  window.addEventListener('y8sdk.ready', go, {once:true}); try{ if(window.y8 && window.y8.emitReadyEvent) window.y8.emitReadyEvent(); }catch(e){} }
+// Y8 asks that an interstitial follows a player's action: after a game ends the ad waits for the next tap
+document.addEventListener('pointerdown', ()=>{ if(!P114.y8Next || !P114.y8) return; P114.y8Next=false;
+  try{ P114.y8.showAd({type:'next', name:'between-games', beforeAd:()=>p114Mute(true), afterAd:()=>p114Mute(false), adBreakDone:()=>p114Mute(false)}).catch(()=>p114Mute(false)); }catch(e){ p114Mute(false); } }, true);
 // GameDistribution events come through GD_OPTIONS.onEvent (set in the portal build)
 window.p114Gd=function(ev){ const n=ev && ev.name; if(n==='SDK_GAME_PAUSE') p114Mute(true); else if(n==='SDK_GAME_START') p114Mute(false); };
 function p114Ad(){ if(!P114.pg && Date.now()-P114.adAt<180000) return; P114.adAt=Date.now();
   try{ if(P114.pg && P114.pg.advertisement && P114.pg.advertisement.isInterstitialSupported!==false) P114.pg.advertisement.showInterstitial(); }catch(e){}
-  try{ if(P114.gd && window.gdsdk && typeof gdsdk.showAd==='function') gdsdk.showAd('interstitial'); }catch(e){} }
+  try{ if(P114.gd && window.gdsdk && typeof gdsdk.showAd==='function') gdsdk.showAd('interstitial'); }catch(e){}
+  if(P114.y8) P114.y8Next=true; }
 setInterval(()=>{ if(!PORTAL || PORTAL==='crazygames') return; const ph=(typeof gs!=='undefined' && gs) ? gs.phase : ''; const on=ph==='play' || ph==='opening';
   if(on!==P114.playing){ P114.playing=on; try{ P114.pg && P114.pg.platform.sendMessage(on?'gameplay_started':'gameplay_stopped'); }catch(e){} }
   if(ph==='over' && P114.last!=='over') setTimeout(p114Ad, 2500);
@@ -19968,7 +19977,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  let adsgramP=null;
  function adsgramLoad(){ if(adsgramP) return adsgramP; adsgramP=new Promise(res=>{ if(window.Adsgram) return res(true); const sc=document.createElement('script'); sc.src='https://sad.adsgram.ai/js/sad.min.js'; sc.async=true; sc.onload=()=>res(!!window.Adsgram); sc.onerror=()=>{ adsgramP=null; res(false); }; document.head.appendChild(sc); }); return adsgramP; }
  if(TG && (window.ADSGRAM.rw||window.ADSGRAM.int)) setTimeout(adsgramLoad, 4000);
- function adKind(){ try{ if(P114.pg && P114.pg.advertisement && P114.pg.advertisement.isRewardedSupported) return 'pg'; }catch(e){} if(TG && window.ADSGRAM.rw) return 'tg'; return ''; }
+ function adKind(){ try{ if(P114.pg && P114.pg.advertisement && P114.pg.advertisement.isRewardedSupported) return 'pg'; }catch(e){} if(P114.y8) return 'y8'; if(TG && window.ADSGRAM.rw) return 'tg'; return ''; }
  function adPgHook(){ const B=P114.pg; if(!B || B.__adh) return; B.__adh=1;
    try{ B.advertisement.on((B.EVENT_NAME||{}).REWARDED_STATE_CHANGED||'rewarded_state_changed', st=>{ if(st==='opened') p114Mute(true); if(st==='rewarded') ADS.got=true;
      if(st==='closed'||st==='failed'){ p114Mute(false); const r=ADS.res; ADS.res=null; if(r) r(ADS.got); } }); }catch(e){} }
@@ -19992,6 +20001,10 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  function adShow(k){ return new Promise(res=>{ ADS.got=false;
    if(k==='pg'){ adPgHook(); ADS.res=res; try{ P114.pg.advertisement.showRewarded('coins'); }catch(e){ ADS.res=null; res(false); }
      setTimeout(()=>{ if(ADS.res===res){ ADS.res=null; res(ADS.got); } }, 150000); return; }
+   if(k==='y8'){ let done=false, got=false; const fin=v=>{ if(done) return; done=true; p114Mute(false); res(v); }; setTimeout(()=>fin(got||'none'), 120000);
+     try{ P114.y8.showAd({type:'reward', name:'coins', beforeReward:show=>{ p114Mute(true); show(); }, beforeAd:()=>p114Mute(true), afterAd:()=>p114Mute(false),
+       adViewed:()=>{ got=true; }, adDismissed:()=>{ fin(false); },
+       adBreakDone:i=>{ const st=i&&i.breakStatus; fin(got?true:(st==='dismissed'?false:'none')); } }).catch(()=>fin(got||'none')); }catch(e){ fin('none'); } return; }
    if(k==='tg'){ let done=false; const unq=adsQuiet(()=>fin('none'));
      const fin=v=>{ if(done) return; done=true; setTimeout(unq,2000); p114Mute(false); res(v); }; setTimeout(()=>fin('none'), 90000);  // a show() that never settles must not lock the button
      adsgramLoad().then(ok=>{ if(!ok) return fin('none'); try{ const C=window.Adsgram.init({blockId:String(window.ADSGRAM.rw)}); p114Mute(true);
