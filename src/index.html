@@ -19959,7 +19959,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  // 1.3.6: ads. Opt-in «coins for an ad» in the shop (Playgama rewarded ad in the Playgama build, Adsgram in the Telegram Mini App;
  // the server pays, a few a day), and an ad between games (Playgama: the Bridge decides how often; Telegram: Adsgram, at most every 3 minutes).
  // Nothing shows on the site itself, and nothing in Telegram until the Adsgram block ids are filled in below.
- window.ADSGRAM=window.ADSGRAM||{rw:'', int:''};
+ window.ADSGRAM=window.ADSGRAM||{rw:'66980', int:'int-66981'};  // Adsgram platform 62415 (t.me/dovgi_nardy_bot/play): reward block «Монети за рекламу», interstitial «Між партіями»
  // inside a game portal: no ad of the Druzi bar (an outside link) and no radio button (the radio is off there)
  try{ if(PORTAL && PORTAL!=='tg') document.body.classList.add('inportal'); }catch(e){}
  const ADS={n:0, max:3, coin:500, busy:false, at:0, tgAt:Date.now(), res:null, got:false};
