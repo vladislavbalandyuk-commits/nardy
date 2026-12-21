@@ -949,7 +949,7 @@ const handle = async (req: Request): Promise<Response> => {
       const A = { ...(p.ach || {}) }; const op = String(args?.op || '');
       if (op === 'start') { A.dur = { at: Date.now(), st: 'on' }; await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true }); }
       if (op === 'end') { const T = A.dur; if (!T || T.st !== 'on') return json({ error: 'no_run' }, 400); A.dur = { ...T, st: 'done' }; const res = String(args?.res || '');
-        let d = 0, got = 0; if (Date.now() - T.at >= 45e3 && ['win', 'lose', 'draw'].includes(res)) { const n = Math.max(2, Math.min(4, Number(args?.n) | 0)), win = res !== 'lose', mode = String(args?.mode || '');
+        let d = 0, got = 0; if (Date.now() - T.at >= 45e3 && ['win', 'lose', 'draw'].includes(res)) { const n = Math.max(2, Math.min(6, Number(args?.n) | 0)), win = res !== 'lose', mode = String(args?.mode || '');
           const R0 = A.drR || { r: 0, g: 0, w: 0 }; d = res === 'lose' ? -5 : res === 'draw' ? 4 : 8 + 2 * (n - 2); A.drR = { r: Math.max(0, (R0.r | 0) + d), g: (R0.g | 0) + 1, w: (R0.w | 0) + (res === 'win' ? 1 : 0) };
           try { FAIR.durak(A, win, n, mode, !!args?.fr); } catch (_) { /* never block the game */ }
           const day = kyivDay(); const td = A.drDay && A.drDay.d === day ? A.drDay : { d: day, n: 0 }; got = res === 'win' ? 100 + 20 * (n - 2) : res === 'draw' ? 40 : 0; got = Math.max(0, Math.min(got, 600 - td.n)); td.n += got; A.drDay = td; A.coins = (A.coins ?? COIN_START) + got; }

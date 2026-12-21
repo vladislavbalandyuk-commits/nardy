@@ -7868,7 +7868,7 @@ body.yar .rcline::before{content:'';width:12px;height:12px;flex:none;border:2px 
 #yaApp .yrkb:hover .yrk{outline:2px solid #E2412C;outline-offset:-2px}
 #yaApp .ylbg{display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;text-align:left}
 #yaApp .ytile .ydrart{width:104px!important;height:92px!important;flex:none;overflow:visible}
-@media (max-width:860px){ #yaApp .ytile .ydrart{width:66px!important;height:60px!important} #yaApp .ytile .yh2.big{font-size:clamp(20px,6.6vw,30px);overflow-wrap:anywhere} #yaApp .ytile .yc{min-width:0} }
+@media (max-width:860px){ #yaApp .ytile .ydrart{width:66px!important;height:60px!important} #yaApp .ytile .yh2.big{font-size:clamp(18px,5.6vw,30px);overflow-wrap:normal;word-break:keep-all} #yaApp .ytile .yc{min-width:0} }
 @media (orientation:landscape) and (max-height:540px){ #yaApp .ytile .ydrart{width:48px!important;height:44px!important} }
 
 /* 1.6.2 desktop fits one screen */
@@ -7910,6 +7910,9 @@ body.yar .rcline::before{content:'';width:12px;height:12px;flex:none;border:2px 
  #yaApp .ylbg{padding:8px 14px!important;margin-bottom:6px}
 }
 @media (min-width:861px) and (max-height:800px){ #yaApp .ylbw .ylb{height:38px} #yaApp .yhead h1{font-size:40px} }
+#yaApp .ydrn .ybtn{flex:1 1 0;min-width:0;padding:0 4px;font-size:16px}
+#drPg.port.many .kzopp{transform:translate(-50%,-50%) scale(.8)!important;transform-origin:50% 50%}
+#drPg.port.many .kzopp .tx b{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
 /*ND2CEND*/
 </style>
 </head>
@@ -11368,7 +11371,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.6.2';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.7.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13656,6 +13659,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.7.0',d:'21.12.2026',uk:['Дурень: новий режим «Молдавський» — підкидний і перекидний разом, першими підкидають сусіди того, хто відбивається','Дурень тепер і на 5–6 гравців: з ботами, з друзями й у пошуку','У меню Дурня кількість гравців — від 2 до 6'],en:['Durak: a new Moldovan mode — throw-in and transfer together, the defender’s neighbours throw in first','Durak now for 5–6 players too: with bots, friends and in search','Durak menu: 2 to 6 players']},
 {v:'1.6.2',d:'18.12.2026',uk:['Дурень: картка рангу в меню веде до таблиці рейтингу; без акаунта рейтинг рахується на цьому пристрої і видно своє місце','У меню Дурня — малюнок кожного режиму: одна карта, побита пара, дві однакові карти з переведенням','На комп’ютері все вміщається в один екран: магазин, колекція, рівні, рейтинг і досягнення — сторінками зі стрілками (працюють і клавіші ← →)','Статистика партій у Козлі й Дурні — у лівій колонці меню','Налаштування «Приховувати грубі ніки» більше не потрібне: лайливі ніки ховаються завжди'],en:['Durak: the rank card in the menu opens the rating table; without an account your rating is kept on this device and your place is shown','The Durak menu shows each mode: one card, a beaten pair, two cards of a rank passed on','On a computer everything fits one screen: shop, collection, levels, rating and achievements come in pages with arrows (← → keys work too)','Kozel and Durak game stats moved to the left column of the menu','The «Hide rude nicknames» switch is gone: swear nicknames are always hidden']},
 {v:'1.6.1',d:'18.12.2026',uk:['Завдання дня: текст більше не ламається, у Дурня своя позначка','Блок рівня на головній знову з повзунком, текст переноситься акуратно','Досягнення: «Отримано» більше не обрізається','Більше гравців онлайн'],en:['Tasks of the day: the text no longer breaks badly, Durak has its own label','The level block on the home screen has its progress bar back','Achievements: «Claimed» is no longer cut off','More players online']},
 {v:'1.6.0',d:'18.12.2026',uk:['Нові ніки суперників щоразу інші; ніки з лайкою показуються як «Гравець»','Козел: можна грати з ботами без пошуку; у Козлі й Дурні — рівень ботів (легкі, звичайні, сильні) і твоя статистика в меню','Дурень: монети за партію, рядок з рейтингом після гри і кнопка «Підказка»','Нічия в Дурні тепер так і показується; фінал Козла без зайвого','Телефон боком: вкладки збоку, більші карти й імена в Козлі та Дурні, імена в нардах видно повністю','Сайт менше вантажить телефон: зайві анімації в іграх більше не працюють у фоні'],en:['Opponent nicknames are different every time; nicknames with swearing show as «Player»','Kozel: play with bots without a search; bot level (easy, normal, strong) and your stats in the Kozel and Durak menus','Durak: coins for a game, a rating line after the game and a Hint button','A draw in Durak is shown as a draw; a cleaner Kozel result','Phone sideways: tabs on the side, bigger cards and names in Kozel and Durak, full names in nardy','Lighter on phones: hidden animations no longer run during games']},
@@ -18102,7 +18106,7 @@ let NET=null;
 const NICK_RUDE=[];
 const NICK_H=['Оксана_К','taras1987','Сашко з Житомира','Bohdana','Ivan_UA','Марічка','Дід Панас','Lesia_23','Andrii.k','Володимир','Kateryna_M','Roman_Lviv','Святослав','Nastya_kv','Petro44','Olena_V','Dmytro_O','Галинка','Serhii_P','Юля_Одеса','Max_Kharkiv','Ярослав','oleg.dnipro','Natalka'];
 const NICK_EN=['Olena_K','taras1987','Sasha_UA','Bohdana','Ivan_UA','Maria_L','Old_Panas','Lesia_23','Andrii.k','Volodymyr','Kateryna_M','Roman_Lviv','Sviatoslav','Nastya_kv','Petro44','Olena_V','Dmytro_O','Halyna','Serhii_P','Yulia_Odesa'];
-const FRIEND_SEATS={2:[1],3:[1,2],4:[2,1,3]};
+const FRIEND_SEATS={2:[1],3:[1,2],4:[2,1,3],5:[2,3,1,4],6:[3,2,4,1,5]};
 const NT=(u,e)=>isEn()?e:u;
 const rid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-3);
 const myNetId=()=>{ try{ if(uid) return String(uid); }catch(e){} if(!window.__kzNetId) window.__kzNetId='a'+rid(); return window.__kzNetId; };
@@ -18281,7 +18285,7 @@ function paintRoomOld(st){ // (portrait / old layout)
  if(K.phase==='search'){ const sr=el('kzsrch'); sr.append(el('dice'), sH('b','tm',srchTime())); tbl.appendChild(sr); }
  w.appendChild(tbl);
  const side=el('side');
- if(host&&K.phase==='room'){ side.append(sH('h3',null,T('players'))); const np=el('np'); [2,3,4].forEach(k=>{ const o=sH('button','kzopt'+(NET.n===k?' on':'')); o.type='button'; o.append(sH('b',null,String(k)), sH('small',null,T('p'+k))); o.onclick=()=>{ store.set('kz_n',k); K.n=k; netSeats(k); paint(); hostLobby(); }; np.appendChild(o); }); side.appendChild(np);
+ if(host&&K.phase==='room'){ side.append(sH('h3',null,T('players'))); const np=el('np'); [2,3,4,5,6].forEach(k=>{ const o=sH('button','kzopt'+(NET.n===k?' on':'')); o.type='button'; o.append(sH('b',null,String(k)), sH('small',null,T('p'+k))); o.onclick=()=>{ store.set('kz_n',k); K.n=k; netSeats(k); paint(); hostLobby(); }; np.appendChild(o); }); side.appendChild(np);
   side.append(sH('h3',null,NT('Запросити друга','Invite a friend'))); const link=roomLink(NET.room); const lk=el('link'); const inp=sH('input'); inp.readOnly=true; inp.value=link; inp.onclick=()=>inp.select(); lk.appendChild(inp); side.appendChild(lk);
   const br=el('invb'); const cp=sH('button','kzbtn',NT('Копіювати','Copy')); cp.type='button'; cp.onclick=()=>netCopy(link,cp,inp); const sh=sH('button','kzbtn hot',NT('Надіслати','Send')); sh.type='button'; sh.onclick=()=>netShare(link,cp,inp); br.append(cp,sh); side.appendChild(br);
   const fl=el('frl'); side.appendChild(fl); netFriends(fl,link);
@@ -18335,7 +18339,8 @@ window.__kzSim=function(n,rounds,gh){ const keep=K; kzNewMatch(n); K.pl.forEach(
 const RANKS=['6','7','8','9','10','J','Q','K','A'], SUITS=['s','c','h','d'], RV={'6':0,'7':1,'8':2,'9':3,'10':4,'J':5,'Q':6,'K':7,'A':8};
 const isEn=()=>{ try{ return lang==='en'; }catch(e){ return false; } };
 const NT=(u,e)=>isEn()?e:u;
-const MODES={simple:['Звичайний','Classic'],throw:['Підкидний','Throw-in'],transfer:['Перекидний','Transfer']};
+const MODES={simple:['Звичайний','Classic'],throw:['Підкидний','Throw-in'],transfer:['Перекидний','Transfer'],mold:['Молдавський','Moldovan']};
+const TRM=()=>!!D&&(D.mode==='transfer'||D.mode==='mold');
 const mName=m=>NT(MODES[m][0],MODES[m][1]);
 const SNAME={uk:{s:'♠ піка',c:'♣ трефа',h:'♥ чирва',d:'♦ бубна'},en:{s:'♠ spades',c:'♣ clubs',h:'♥ hearts',d:'♦ diamonds'}};
 const sName=s=>SNAME[isEn()?'en':'uk'][s];
@@ -18353,7 +18358,10 @@ const unc=()=>D.table.filter(x=>!x.d).length;
 const room=()=>Math.max(0,Math.min(cap6()-D.table.length,D.pl[D.def].hand.length-unc()));
 function ranksOn(){ const s=new Set(); D.table.forEach(x=>{ s.add(x.a.r); if(x.d) s.add(x.d.r); }); return s; }
 // who may throw in: in «звичайний» only the attacker, otherwise everyone but the defender, from the attacker clockwise
-function adders(){ if(D.mode==='simple') return [D.att]; const r=[]; let q=D.att; for(let g=0;g<D.n;g++){ if(q!==D.def&&!D.pl[q].out) r.push(q); q=(q+1)%D.n; } return r; }
+function prevAct(p){ for(let g=1;g<=D.n;g++){ const q=(p-g+D.n)%D.n; if(!D.pl[q].out) return q; } return p; }
+function adders(){ if(D.mode==='simple') return [D.att];
+ if(D.mode==='mold'){ const side=[...new Set([prevAct(D.def),nextAct(D.def)])].filter(q=>q!==D.def&&!D.pl[q].out); const r=side.slice(); let q=D.att; for(let g=0;g<D.n;g++){ if(q!==D.def&&!D.pl[q].out&&!r.includes(q)) r.push(q); q=(q+1)%D.n; } return r; }
+ const r=[]; let q=D.att; for(let g=0;g<D.n;g++){ if(q!==D.def&&!D.pl[q].out) r.push(q); q=(q+1)%D.n; } return r; }
 function drSetup(n,mode){ D={n,mode:MODES[mode]?mode:'throw',pl:[],phase:'setup',pid:0,me:0,table:[],deck:[],disc:0,ui:{sel:new Set()}}; }
 function drDeal(){ D.deck=newDeck(); D.trumpCard=D.deck[0]; D.trump=D.trumpCard.s; D.table=[]; D.disc=0; D.first=true; D.places=0; D.loser=null; D.taking=false; D.bouts=0; D.lastBout=null; D.collect=null; D.ev=null; D.pid=0;
  D.pl.forEach(P=>{ P.hand=[]; P.out=false; P.place=0; });
@@ -18362,11 +18370,11 @@ function drDeal(){ D.deck=newDeck(); D.trumpCard=D.deck[0]; D.trump=D.trumpCard.
  D.firstBy=a>=0?{p:a,c:D.pl[a].hand.find(c=>c.s===D.trump&&RV[c.r]===v)}:null; if(a<0) a=Math.floor(Math.random()*D.n);
  D.att=a; D.def=nextAct(a); D.step='lead'; D.turn=a; D.phase='deal'; D.start=Date.now(); }
 function canAddAny(q){ if(room()<=0) return false; const rs=ranksOn(); return D.pl[q].hand.some(c=>rs.has(c.r)); }
-function canTransferAny(p){ if(D.mode!=='transfer'||!D.table.length) return false; const r=D.table[0].a.r; const c=D.pl[p].hand.find(x=>x.r===r); return !!c&&legal(p,'transfer',[c]); }
+function canTransferAny(p){ if(!TRM()||!D.table.length) return false; const r=D.table[0].a.r; const c=D.pl[p].hand.find(x=>x.r===r); return !!c&&legal(p,'transfer',[c]); }
 function legal(p,kind,cards,t){ if(!D||D.phase!=='play'||D.turn!==p) return false; cards=cards||[]; const st=D.step;
  if(kind==='lead') return st==='lead'&&p===D.att&&cards.length>0&&cards.every(c=>c.r===cards[0].r)&&cards.length<=room();
  if(kind==='beat') return st==='defend'&&p===D.def&&!D.taking&&cards.length===1&&!!D.table[t]&&!D.table[t].d&&beats(cards[0],D.table[t].a,D.trump);
- if(kind==='transfer'){ if(D.mode!=='transfer'||st!=='defend'||p!==D.def||D.taking||!cards.length||!D.table.length||D.table.some(x=>x.d)) return false; const r=D.table[0].a.r; if(!cards.every(c=>c.r===r)) return false; const nd=nextAct(p); if(nd===p) return false; const k=D.table.length+cards.length; return k<=cap6()&&D.pl[nd].hand.length>=k; }
+ if(kind==='transfer'){ if(!TRM()||st!=='defend'||p!==D.def||D.taking||!cards.length||!D.table.length||D.table.some(x=>x.d)) return false; const r=D.table[0].a.r; if(!cards.every(c=>c.r===r)) return false; const nd=nextAct(p); if(nd===p) return false; const k=D.table.length+cards.length; return k<=cap6()&&D.pl[nd].hand.length>=k; }
  if(kind==='take') return st==='defend'&&p===D.def&&!D.taking&&unc()>0;
  if(kind==='add'){ if(st!=='add'||!cards.length||cards.length>room()) return false; const rs=ranksOn(); return cards.every(c=>rs.has(c.r)); }
  if(kind==='pass') return st==='add';
@@ -18420,7 +18428,7 @@ function botFallback(p){ if(D.step==='defend') return {kind:'take'}; if(D.step==
 // ---------- view ----------
 const nCards=n=>{ if(isEn()) return n+(n===1?' card':' cards'); const m=n%10,h=n%100; return n+(m===1&&h!==11?' карта':(m>=2&&m<=4&&(h<12||h>14))?' карти':' карт'); };
 const ME=()=>D?(D.me||0):0;
-const KEYS={2:['me','top'],3:['me','tl','tr'],4:['me','left','top','right']};
+const KEYS={2:['me','top'],3:['me','tl','tr'],4:['me','left','top','right'],5:['me','left','tl5','tr5','right'],6:['me','left','tl5','top6','tr5','right']};
 const vi=p=>(p-ME()+D.n)%D.n;
 const pName=p=>p===ME()?NT('Ти','You'):(D.pl[p]&&D.pl[p].name||'');
 const el=(cls,txt)=>sH('div',cls,txt);
@@ -18428,11 +18436,11 @@ const cardEl=(c,cls)=>{ const e=window.__kzCardEl(c,cls); if(c&&D&&c.s===D.trump
 let LAY=null;
 function layout(){ const W=innerWidth, H=innerHeight, port=H>W*1.05, n4=D&&D.n===4;
  if(port){ const sw=720, sh=Math.round(Math.max(1180,Math.min(1600,sw*H/W))), sc=Math.min(W/sw,H/sh), fb=sh-540, ft=n4?350:300, cy=Math.round((ft+fb)/2);
-  LAY={port,sw,sh,sc,felt:[24,ft,672,fb-ft],center:[410,cy+6],cw:92,colW:132,rowH:150,deck:[108,cy-112],disc:[108,cy+132],seats:{me:[360,sh-90],top:[360,n4?205:250],left:[140,n4?318:330],right:[580,n4?318:330],tl:[180,265],tr:[540,265]},hand:[360,sh-422,132],hint:[360,sh-505],acts:[360,sh-188],meBox:[24,sh-86]}; }
+  LAY={port,sw,sh,sc,felt:[24,ft,672,fb-ft],center:[410,cy+6],cw:92,colW:132,rowH:150,deck:[108,cy-112],disc:[108,cy+132],seats:{me:[360,sh-90],top:[360,n4?205:250],left:[140,n4?318:330],right:[580,n4?318:330],tl:[180,265],tr:[540,265],tl5:[D&&D.n>5?200:240,D&&D.n>5?262:236],tr5:[D&&D.n>5?520:480,D&&D.n>5?262:236],top6:[360,212]},hand:[360,sh-422,132],hint:[360,sh-505],acts:[360,sh-188],meBox:[24,sh-86]}; }
  else if(H<=540){ const sh=560, sw=Math.round(Math.max(1000,Math.min(1400,sh*W/H))), sc=Math.min(W/sw,H/sh), cx=sw/2;
-  LAY={port,land:1,sw,sh,sc,felt:[150,58,sw-300,326],center:[cx+20,222],cw:80,colW:128,rowH:112,deck:[cx-300,200],disc:[cx+320,200],seats:{me:[cx,545],top:[cx+210,62],left:[100,215],right:[sw-100,215],tl:[100,215],tr:[sw-100,215]},hand:[cx,386,112],hint:[cx,342],acts:[sw-28,505],meBox:[24,482]}; }
+  LAY={port,land:1,sw,sh,sc,felt:[150,58,sw-300,326],center:[cx+20,222],cw:80,colW:128,rowH:112,deck:[cx-300,200],disc:[cx+320,200],seats:{me:[cx,545],top:[cx+210,62],left:[100,215],right:[sw-100,215],tl:[100,215],tr:[sw-100,215],tl5:[cx-190,62],tr5:[cx+300,62],top6:[cx+55,62]},hand:[cx,386,112],hint:[cx,342],acts:[sw-28,505],meBox:[24,482]}; }
  else { const sh=720, sw=Math.round(Math.max(1180,Math.min(1560,sh*W/H))), sc=Math.min(W/sw,H/sh), cx=sw/2;
-  LAY={port,sw,sh,sc,felt:[150,96,sw-300,470],center:[cx+20,316],cw:84,colW:140,rowH:124,deck:[cx-300,300],disc:[cx+320,300],seats:{me:[cx,700],top:[cx,70],left:[100,300],right:[sw-100,300],tl:[100,300],tr:[sw-100,300]},hand:[cx,538,112],hint:[cx,468],acts:[sw-28,650],meBox:[24,630]}; }
+  LAY={port,sw,sh,sc,felt:[150,96,sw-300,470],center:[cx+20,316],cw:84,colW:140,rowH:124,deck:[cx-300,300],disc:[cx+320,300],seats:{me:[cx,700],top:[cx,70],left:[100,300],right:[sw-100,300],tl:[100,300],tr:[sw-100,300],tl5:[D&&D.n>5?cx-300:cx-170,104],tr5:[D&&D.n>5?cx+300:cx+250,104],top6:[cx,104]},hand:[cx,538,112],hint:[cx,468],acts:[sw-28,650],meBox:[24,630]}; }
  return LAY; }
 const seatPos=p=>LAY.seats[KEYS[D.n][vi(p)]];
 function avEl(p,sz){ const a=sH('span','kzav'); if(sz) a.style.setProperty('--s',sz+'px'); const P=D.pl[p]; try{ avatarInto(a,P.av,P.name); }catch(e){ a.textContent=(P.name||'?')[0]; } return a; }
@@ -18441,7 +18449,7 @@ function role(p){ const P=D.pl[p]; if(P.out) return NT('вийшов','out')+(P.
 // the table: a pair is the attack card and the card that beat it, three pairs to a row
 function pairPos(i,k){ const L=LAY; const rows=k>3?2:1, r=rows===2&&i>=3?1:0, m=rows===2?(r?k-3:3):k, j=r?i-3:i; return [L.center[0]+(j-(m-1)/2)*L.colW, L.center[1]+(rows===2?(r?.5:-.5)*L.rowH:0)]; }
 const ANIM=new Map(); function fresh(id){ if(!D||id==null) return false; const key=(D.start||0)+':'+id; const t=ANIM.get(key), now=Date.now(); if(t==null){ ANIM.set(key,now); if(ANIM.size>300) ANIM.clear(); return true; } return now-t<350; }
-function paint(){ try{ if(NET&&NET.role==='host') hostSnap(false); }catch(e){} const pg=$('drPg'); if(!pg||!D) return; layout(); const L=LAY; pg.innerHTML=''; pg.classList.toggle('port',L.port); pg.classList.toggle('dend',D.phase==='end'); try{ pg.dataset.tb=window.kzTableNow?kzTableNow():'green'; }catch(e){}
+function paint(){ try{ if(NET&&NET.role==='host') hostSnap(false); }catch(e){} const pg=$('drPg'); if(!pg||!D) return; layout(); const L=LAY; pg.innerHTML=''; pg.classList.toggle('port',L.port); pg.classList.toggle('dend',D.phase==='end'); pg.classList.toggle('many',(D.n|0)>=5); try{ pg.dataset.tb=window.kzTableNow?kzTableNow():'green'; }catch(e){}
  const st=el('kzst'); st.style.width=L.sw+'px'; st.style.height=L.sh+'px'; st.style.transform=`translate(-50%,-50%) scale(${L.sc})`; pg.appendChild(st);
  const fe=el('kzfelt'); Object.assign(fe.style,{left:L.felt[0]+'px',top:L.felt[1]+'px',width:L.felt[2]+'px',height:L.felt[3]+'px'}); st.appendChild(fe);
  const tb=el('kztop'); const bk=sH('button','kzib','‹'); bk.type='button'; bk.setAttribute('aria-label',NT('Назад','Back')); bk.onclick=()=>{ if(D.phase==='room'||D.phase==='search'||D.phase==='end'||confirm(NT('Вийти з партії?','Leave the game?'))) closeDurak(); };
@@ -18558,8 +18566,8 @@ function paintEnd(st){ const me=ME(), ov=el('kzmodal'), bx=el('box'); const L=D.
  else { const e=sH('button','kzbtn',NT('До меню','To menu')); e.type='button'; e.onclick=closeDurak; const a=sH('button','kzbtn go',NT('Ще партію','Play again')); a.type='button'; a.onclick=()=>{ if(NET&&NET.role==='host'){ netDealMatch(); return; } newMatch(D.n,D.mode,D.pl); }; ac.append(e,a); }
  bx.appendChild(ac); ov.appendChild(bx); st.appendChild(ov); }
 function modal(title,body){ const pg=$('drPg'); if(!pg) return; const ov=sH('div','kzmodal top'); const bx=el('box wide'); bx.append(sH('h2',null,title)); bx.appendChild(body); const c=sH('button','kzbtn',NT('Закрити','Close')); c.type='button'; c.onclick=()=>ov.remove(); const ac=el('acts'); ac.appendChild(c); bx.appendChild(ac); ov.appendChild(bx); ov.onclick=e=>{ if(e.target===ov) ov.remove(); }; pg.appendChild(ov); }
-const RULES={uk:['Колода 36 карт, від шістки до туза. Кожному роздають по 6. Нижня карта колоди лежить відкрито — її масть козирна, і цю карту беруть останньою.','Першим ходить той, у кого найменший козир. Ходять на гравця ліворуч: можна покласти одну карту або кілька однакових.','Хто відбивається, кладе на кожну карту старшу тієї ж масті або козир. Не можеш чи не хочеш — береш усі карти зі столу й пропускаєш свій хід.','Підкидати можна карти тих значень, що вже лежать на столі. У першому відбої — до 5 карт, далі до 6, і не більше, ніж карт у руці того, хто відбивається.','Звичайний: підкидає лише той, хто ходив. Підкидний: підкидають усі, крім того, хто відбивається. Перекидний: як підкидний, але поки нічого не побито, можна перевести хід — покласти карту того самого значення, і тоді відбивається наступний гравець.','Після відбою всі добирають до 6: спершу той, хто ходив, наостанок той, хто відбивався. Відбився — ходиш ти; взяв — хід переходить далі.','Коли колода скінчилась, хто скинув усі карти — вийшов. Останній з картами в руці — дурень. Якщо останні вийшли разом — нічия.'],
- en:['A 36-card deck, six to ace. Everyone gets 6. The bottom card lies face up: its suit is trump, and it is drawn last.','The player with the lowest trump goes first. You attack the player on your left with one card or several of the same rank.','The defender covers each card with a higher card of the same suit or with a trump. If you can’t or don’t want to, you take all the cards and lose your turn.','You may throw in cards of ranks already on the table: up to 5 in the first bout, then up to 6, and never more than the defender holds.','Classic: only the attacker throws in. Throw-in: everyone but the defender throws in. Transfer: like throw-in, but while nothing is beaten the defender may add a card of the same rank and pass the attack on to the next player.','After a bout everyone draws back to 6: the attacker first, the defender last. Beat it off and you attack next; take and the turn moves on.','Once the deck is gone, whoever plays out all their cards is out. The last one holding cards is the durak. If the last players go out together, it is a draw.']};
+const RULES={uk:['Колода 36 карт, від шістки до туза. Кожному роздають по 6. Нижня карта колоди лежить відкрито — її масть козирна, і цю карту беруть останньою.','Першим ходить той, у кого найменший козир. Ходять на гравця ліворуч: можна покласти одну карту або кілька однакових.','Хто відбивається, кладе на кожну карту старшу тієї ж масті або козир. Не можеш чи не хочеш — береш усі карти зі столу й пропускаєш свій хід.','Підкидати можна карти тих значень, що вже лежать на столі. У першому відбої — до 5 карт, далі до 6, і не більше, ніж карт у руці того, хто відбивається.','Звичайний: підкидає лише той, хто ходив. Підкидний: підкидають усі, крім того, хто відбивається. Перекидний: як підкидний, але поки нічого не побито, можна перевести хід — покласти карту того самого значення, і тоді відбивається наступний гравець. Молдавський: підкидний і перекидний разом, але першими підкидають сусіди того, хто відбивається (зліва й справа); решта — лише коли сусідам нічого підкинути.','Після відбою всі добирають до 6: спершу той, хто ходив, наостанок той, хто відбивався. Відбився — ходиш ти; взяв — хід переходить далі.','Коли колода скінчилась, хто скинув усі карти — вийшов. Останній з картами в руці — дурень. Якщо останні вийшли разом — нічия.'],
+ en:['A 36-card deck, six to ace. Everyone gets 6. The bottom card lies face up: its suit is trump, and it is drawn last.','The player with the lowest trump goes first. You attack the player on your left with one card or several of the same rank.','The defender covers each card with a higher card of the same suit or with a trump. If you can’t or don’t want to, you take all the cards and lose your turn.','You may throw in cards of ranks already on the table: up to 5 in the first bout, then up to 6, and never more than the defender holds.','Classic: only the attacker throws in. Throw-in: everyone but the defender throws in. Transfer: like throw-in, but while nothing is beaten the defender may add a card of the same rank and pass the attack on to the next player. Moldovan: throw-in and transfer together, but the defender’s neighbours throw in first; the others only when the neighbours have nothing to add.','After a bout everyone draws back to 6: the attacker first, the defender last. Beat it off and you attack next; take and the turn moves on.','Once the deck is gone, whoever plays out all their cards is out. The last one holding cards is the durak. If the last players go out together, it is a draw.']};
 function rulesBox(){ const ol=sH('ol','kzrules'); RULES[isEn()?'en':'uk'].forEach(x=>ol.appendChild(sH('li',null,x))); modal(NT('Як грати в дурня','How to play Durak'),ol); }
 // ---------- match ----------
 function buildPlayers(n,mode,keep){ const nicks=(window.nickGen?nickGen(6,isEn()):(window.__KZN||['Kozak_UA','Галя_з_Полтави','Мольфар']).slice().sort(()=>Math.random()-.5)); let avs=(window.__KZA||[]).slice(); if(avs.length<3){ avs=[]; for(let i=1;i<=12;i++) avs.push('n'+i,'m'+i); } avs.sort(()=>Math.random()-.5);
@@ -18684,7 +18692,7 @@ function paintRoom(st){ if(LAY.port) return paintRoomOld(st);
   if(host){ const c=yb('line dark',NT('Скасувати пошук','Cancel the search')); c.onclick=cancelSearch; po.appendChild(c); } }
  else { po.append(sH('small','ya-lab',mn0+' · '+NT('гра з друзями','with friends')));
   const h=sH('h1','ya-h'); h.append(NT('Стіл','A table')); po.appendChild(h);
-  if(host){ const np=el('ya-np'); [2,3,4].forEach(k=>{ const o=sH('button','ya-chip'+(NET.n===k?' on':''),k===2?'1 × 1':NT(k+' гравці',k+' players')); o.type='button'; o.onclick=()=>{ store.set('dr_n',k); netSeats(k); paint(); hostLobby(); }; np.appendChild(o); }); po.appendChild(np);
+  if(host){ const np=el('ya-np'); [2,3,4,5,6].forEach(k=>{ const o=sH('button','ya-chip'+(NET.n===k?' on':''),k===2?'1 × 1':NT(k+(k>4?' гравців':' гравці'),k+' players')); o.type='button'; o.onclick=()=>{ store.set('dr_n',k); netSeats(k); paint(); hostLobby(); }; np.appendChild(o); }); po.appendChild(np);
    const mp=el('ya-np'); Object.keys(MODES).forEach(k=>{ const o=sH('button','ya-chip'+(D.mode===k?' on':''),mName(k)); o.type='button'; o.onclick=()=>{ D.mode=k; try{ store.set('dr_mode',k); }catch(e){} paint(); hostLobby(); }; mp.appendChild(o); }); po.appendChild(mp); }
   po.appendChild(sH('p','ya-p',host?NT('Почніть своїм складом, або вільні місця займуть гравці з пошуку.','Play just with friends, or fill the free seats from the search.'):(NET&&NET.lobby?NT('Ти за столом. Господар обирає гру й починає.','You’re at the table. The host picks the game and starts.'):NT('Підключаємося до столу…','Connecting to the table…'))));
   if(host&&NET.room){ const link=roomLink(NET.room); const cb=el('ya-code'); cb.append(sH('small','ya-lab',NT('Код столу','Table code')), sH('b','ya-cd',String(NET.room).toUpperCase()));
@@ -18784,7 +18792,7 @@ window.openDurak=openDurak; window.closeDurak=closeDurak;
 try{ UI_PAGES.unshift('drPg'); }catch(e){}
 window.addEventListener('resize',()=>{ if(D&&$('drPg')){ clearTimeout(window._drRs); window._drRs=setTimeout(paint,150); } });
 // start from the hub: how = 'bots' (offline, at once), 'find' (search for opponents) or 'friend' (own table with a link)
-window.drLaunch=function(mode,n,how){ n=[2,3,4].includes(n|0)?n|0:2; mode=MODES[mode]?mode:'throw'; try{ store.set('dr_n',n); store.set('dr_mode',mode); }catch(e){}
+window.drLaunch=function(mode,n,how){ n=[2,3,4,5,6].includes(n|0)?n|0:2; mode=MODES[mode]?mode:'throw'; try{ store.set('dr_n',n); store.set('dr_mode',mode); }catch(e){}
  openDurak(); if(how==='find') netHost(true,n,mode); else if(how==='friend') netHost(false,n,mode); else newMatch(n,mode); };
 // test hooks
 window.__dr=()=>D; window.__drNet=()=>NET; botMove=(orig=>function(p){ const m=orig(p); try{ if(!D||p===ME()||D.pl.some(x=>x.remote)||D.pl[p].ghost) return m; const lv=store.get('dr_lvl','norm'), q=lv==='easy'?.4:lv==='norm'?.12:0; if(!q||Math.random()>=q) return m;
@@ -19463,11 +19471,12 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   return `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-17" y="-24" width="34" height="48" rx="3" fill="#F4EAD7" stroke="#121212" stroke-width="2"/><text x="-12" y="-11" font-family="Dela Gothic One,sans-serif" font-size="10" fill="${col}">${r}</text><path d="${SUITP[su]}" fill="${col}" transform="translate(-8 -4) scale(.68)"/></g>`; }
  function drArt(k){ const body=k==='simple'?mcard(36,30,-8,'К','h')
    :k==='throw'?mcard(30,32,-14,'7','c')+mcard(44,28,12,'10','c')
+   :k==='mold'?mcard(20,34,-18,'8','h')+mcard(37,30,-2,'8','c')+mcard(54,34,15,'8','s')+`<path d="M18 3c10-6 26-6 36 0" fill="none" stroke="#E2412C" stroke-width="2.6" stroke-linecap="round"/><path d="M51-1l4 5.2-6.4 1.9" fill="none" stroke="#E2412C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`
    :mcard(25,30,-10,'9','d')+mcard(47,30,8,'9','s')+`<path d="M22 4c8-5 22-5 30 1" fill="none" stroke="#E2412C" stroke-width="2.6" stroke-linecap="round"/><path d="M49 0l4 5.5-6.5 1.6" fill="none" stroke="#E2412C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
   return `<svg class="ydrart" viewBox="0 -4 72 64" aria-hidden="true">${body}</svg>`; }
  function vDurak(){ const n=Y.drN||store.get('dr_n',2), m=Y.drM||store.get('dr_mode','throw');
-  const modes=[['simple','ЗВИЧАЙНИЙ','CLASSIC','Підкидає лише той, хто ходив','Only the attacker throws in'],['throw','ПІДКИДНИЙ','THROW-IN','Підкидають усі, крім того, хто відбивається','Everyone but the defender throws in'],['transfer','ПЕРЕКИДНИЙ','TRANSFER','Як підкидний, і хід можна перевести на сусіда','Like throw-in, and you can pass the attack on']].map(([k,a,b,c,d])=>`<button class="ytile ${m===k?'on':''}" data-ya="dum" data-m="${k}">${drArt(k)}<span class="yc"><span class="yh2 big">${L(a,b)}</span><span>${L(c,d)}</span></span></button>`).join('');
-  const np=[2,3,4].map(k=>`<button class="ybtn sm ${n===k?'cr':'dk'}" data-ya="dun" data-n="${k}">${k===2?L('Двоє','Two'):k===3?L('Троє','Three'):L('Четверо','Four')}</button>`).join('');
+  const modes=[['simple','ЗВИЧАЙНИЙ','CLASSIC','Підкидає лише той, хто ходив','Only the attacker throws in'],['throw','ПІДКИДНИЙ','THROW-IN','Підкидають усі, крім того, хто відбивається','Everyone but the defender throws in'],['transfer','ПЕРЕКИДНИЙ','TRANSFER','Як підкидний, і хід можна перевести на сусіда','Like throw-in, and you can pass the attack on'],['mold','МОЛДАВСЬКИЙ','MOLDOVAN','Підкидний і перекидний разом: першими підкидають сусіди','Throw-in and transfer together: neighbours throw in first']].map(([k,a,b,c,d])=>`<button class="ytile ${m===k?'on':''}" data-ya="dum" data-m="${k}">${drArt(k)}<span class="yc"><span class="yh2 big">${L(a,b)}</span><span>${L(c,d)}</span></span></button>`).join('');
+  const np=[2,3,4,5,6].map(k=>`<button class="ybtn sm ${n===k?'cr':'dk'}" data-ya="dun" data-n="${k}" title="${[L('Двоє','Two'),L('Троє','Three'),L('Четверо','Four'),L('П’ятеро','Five'),L('Шестеро','Six')][k-2]}">${k}</button>`).join('');
   const fr=has(2)?`<button class="ybtn cr big" data-ya="du" data-m="friend">${L('ГРАТИ З ДРУГОМ','PLAY WITH A FRIEND')}</button>`:`<div class="ycard ylkrow"><span class="yh2">${L('ГРАТИ З ДРУГОМ','PLAY WITH A FRIEND')}</span>${lockC(2)}</div>`;
   return `<div class="ypage">${gtop(L('ДУРЕНЬ','DURAK'),`<span class="ychip">${COIN}${kn(coins())}</span>`)}<div class="ysetup"><section class="yc"><span class="yh2 big">${L('ЯКА ГРА?','WHICH GAME?')}</span>${modes}${stCard('dr')}</section>
   <section class="yc ynarrow"><button class="yrkb" data-ya="rkgo" data-g="dr" title="${L('Рейтинг Дурня','Durak rating')}">${rkCard(rkDr(),true)}</button><span class="yh2">${L('СКІЛЬКИ ГРАВЦІВ?','HOW MANY PLAYERS?')}</span><div class="yrow ydrn">${np}</div><button class="ybtn huge" data-ya="du" data-m="find">${L('ЗНАЙТИ ГРУ','FIND A GAME')}</button><span class="ymu" style="text-align:center">${L('Суперники знайдуться за кілька секунд','Rivals are found in a few seconds')}</span><button class="ybtn dk big" data-ya="du" data-m="bots">${L('З БОТАМИ','WITH BOTS')}</button>${lvRow('dr')}${fr}

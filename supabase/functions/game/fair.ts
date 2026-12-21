@@ -104,7 +104,7 @@ export function makeFair(D: any) {
     onGame(A, 'k', { k_game: 1, k_win: win ? 1 : 0, k_t30: Math.min(5, e.t30 | 0) ? 1 : 0, k_trump: Math.min(10, e.tr | 0), k_stop: Math.min(3, e.stop | 0) ? 1 : 0, k_clean: Math.min(5, e.clean | 0) ? 1 : 0 }, win, { boss, friend }); }
   // 1.4.0 Durak: win = not the one left with cards; n = players at the table
   function durak(A: any, win: boolean, n: number, mode: string, friend = false) {
-    onGame(A, 'd', { d_game: 1, d_win: win ? 1 : 0, d_tr: mode === 'transfer' ? 1 : 0, d_win3: win && n >= 3 ? 1 : 0, d_fr: friend ? 1 : 0 }, win, { friend }); }
+    onGame(A, 'd', { d_game: 1, d_win: win ? 1 : 0, d_tr: mode === 'transfer' || mode === 'mold' ? 1 : 0, d_win3: win && n >= 3 ? 1 : 0, d_fr: friend ? 1 : 0 }, win, { friend }); }
 
   function view(A: any) { const fd = fdState(A), F = fairState(A), d = kyivDay(), K = kolState(A);
     const day = fd.ids.map((k: string) => { const Q = ftOf(k); return { k, n: Q.n, r: Q.r, s: Q.s, p: Math.min(Q.n, fd.p[Q.ev] || 0), got: fd.got.includes(k) }; });
