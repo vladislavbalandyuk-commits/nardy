@@ -7913,6 +7913,7 @@ body.yar .rcline::before{content:'';width:12px;height:12px;flex:none;border:2px 
 #yaApp .ydrn .ybtn{flex:1 1 0;min-width:0;padding:0 4px;font-size:16px}
 #drPg.port.many .kzopp{transform:translate(-50%,-50%) scale(.8)!important;transform-origin:50% 50%}
 #drPg.port.many .kzopp .tx b{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+@media (max-width:700px){ #yaHub .mhshop{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} #yaHub .mhit{padding:10px} #yaHub .mhit b,#yaHub .mhit .mhn{font-size:13px;overflow-wrap:anywhere} }
 /*ND2CEND*/
 </style>
 </head>
@@ -11371,7 +11372,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.7.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.8.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13659,6 +13660,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.8.0',d:'21.12.2026',uk:['10 нових колод для Козла й Дурня: Петриківка, Перший сніг, Неон, Карпати, Кав’ярня, Газета, Бордо, Лаванда, М’ята, Шапіто','Свої сорочки отримали й колоди, що мали спільну червону: Нічний ярмарок, Бірюза, Коза, Вишиванка, Нічний потяг, Мозаїка, Колода Кози','Магазин колод на комп’ютері — сторінками, на телефоні — у дві колонки','Опис Дурня на головній оновлено: чотири режими, 2–6 гравців'],en:['10 new decks for Kozel and Durak: Petrykivka, First snow, Neon, Carpathians, Coffee house, Newspaper, Bordeaux, Lavender, Mint, Big top','Decks that shared the red back got their own: Night fair, Turquoise, Goat, Vyshyvanka, Night train, Mosaic, The Goat’s deck','The deck shop comes in pages on a computer and two columns on a phone','The Durak card on the home screen is up to date: four modes, 2–6 players']},
 {v:'1.7.0',d:'21.12.2026',uk:['Дурень: новий режим «Молдавський» — підкидний і перекидний разом, першими підкидають сусіди того, хто відбивається','Дурень тепер і на 5–6 гравців: з ботами, з друзями й у пошуку','У меню Дурня кількість гравців — від 2 до 6'],en:['Durak: a new Moldovan mode — throw-in and transfer together, the defender’s neighbours throw in first','Durak now for 5–6 players too: with bots, friends and in search','Durak menu: 2 to 6 players']},
 {v:'1.6.2',d:'18.12.2026',uk:['Дурень: картка рангу в меню веде до таблиці рейтингу; без акаунта рейтинг рахується на цьому пристрої і видно своє місце','У меню Дурня — малюнок кожного режиму: одна карта, побита пара, дві однакові карти з переведенням','На комп’ютері все вміщається в один екран: магазин, колекція, рівні, рейтинг і досягнення — сторінками зі стрілками (працюють і клавіші ← →)','Статистика партій у Козлі й Дурні — у лівій колонці меню','Налаштування «Приховувати грубі ніки» більше не потрібне: лайливі ніки ховаються завжди'],en:['Durak: the rank card in the menu opens the rating table; without an account your rating is kept on this device and your place is shown','The Durak menu shows each mode: one card, a beaten pair, two cards of a rank passed on','On a computer everything fits one screen: shop, collection, levels, rating and achievements come in pages with arrows (← → keys work too)','Kozel and Durak game stats moved to the left column of the menu','The «Hide rude nicknames» switch is gone: swear nicknames are always hidden']},
 {v:'1.6.1',d:'18.12.2026',uk:['Завдання дня: текст більше не ламається, у Дурня своя позначка','Блок рівня на головній знову з повзунком, текст переноситься акуратно','Досягнення: «Отримано» більше не обрізається','Більше гравців онлайн'],en:['Tasks of the day: the text no longer breaks badly, Durak has its own label','The level block on the home screen has its progress bar back','Achievements: «Claimed» is no longer cut off','More players online']},
@@ -17789,6 +17791,52 @@ function backSVG(dk0){ const dk=dk0||curDeck(); const key='back'+dk; if(CACHE[ke
   for(let y=26;y<270;y+=18) for(let x=22;x<184;x+=18) o+=`<path d="M${x} ${y-6} L${x+6} ${y} L${x} ${y+6} L${x-6} ${y}Z" fill="#f4ead7" fill-opacity="${((x+y)/18)%2?.08:.16}"/>`;
   o+=`<circle cx="100" cy="145" r="38" fill="#f4ead7" stroke="${ink}" stroke-width="3"/><text x="100" y="157" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="900" font-size="36" fill="${ink}">K</text>`; }
  return CACHE[key]=o+'</svg>'; }
+// 1.8.0: ten more decks — own palettes, corner ornaments and backs (all drawn here, nothing borrowed)
+(function(){ const F='Dela Gothic One,Unbounded,system-ui';
+ const ND={
+  petryk:{paper:'#F6EEDD',ink:'#1E1A16',red:'#C8302A',blk:'#1E1A16',acc:'#2F7A4E',font:F,fw:400,frame:'arch',orn:'petal',faces:KF.gunia,back:{bg:'#1E1A16',fg:'#F6EEDD',pat:'petal',acc:'#C8302A',acc2:'#2F7A4E'}},
+  snig:{paper:'#EEF3F8',ink:'#16304D',red:'#C73A3A',blk:'#16304D',acc:'#7FA3C7',font:F,fw:400,frame:'circle',orn:'snow',faces:FACE,back:{bg:'#16304D',fg:'#EEF3F8',pat:'snow',acc:'#C73A3A'}},
+  neon:{paper:'#101018',ink:'#E9F6FF',red:'#FF4D8D',blk:'#38E1D0',acc:'#38E1D0',font:F,fw:400,frame:'rect',orn:'grid',faces:KF.cosmos,dark:1,back:{bg:'#101018',fg:'#38E1D0',pat:'grid',acc:'#FF4D8D'}},
+  karpaty:{paper:'#1F3A2E',ink:'#EFE6D2',red:'#F08A6C',blk:'#EFE6D2',acc:'#8FB89A',font:F,fw:400,frame:'arch',orn:'mount',faces:KF.gunia,dark:1,back:{bg:'#1F3A2E',fg:'#EFE6D2',pat:'mount',acc:'#F08A6C'}},
+  kava:{paper:'#EFE3D0',ink:'#3B2416',red:'#A8361F',blk:'#3B2416',acc:'#8A5A3B',font:'Playfair Display,Georgia,serif',fw:900,frame:'circle',orn:'dots',faces:FACE,back:{bg:'#3B2416',fg:'#EFE3D0',pat:'dots',acc:'#A8361F'}},
+  gazeta:{paper:'#E8E4DC',ink:'#1A1A1A',red:'#C0281E',blk:'#1A1A1A',acc:'#1A1A1A',font:'Playfair Display,Georgia,serif',fw:900,frame:'rect',orn:'lines',faces:KF.medieval,back:{bg:'#E8E4DC',fg:'#1A1A1A',pat:'lines',acc:'#C0281E'}},
+  bordo:{paper:'#3A0F16',ink:'#F3E3D6',red:'#FF8F7E',blk:'#F3E3D6',acc:'#D9A0A0',font:'Playfair Display,Georgia,serif',fw:900,frame:'gothic',orn:'filigree',faces:KF.prestige,dark:1,metal:'#D9A0A0',back:{bg:'#3A0F16',fg:'#D9A0A0',pat:'rays',acc:'#F3E3D6'}},
+  lavanda:{paper:'#EEE7F5',ink:'#2D2040',red:'#C2324F',blk:'#3F3470',acc:'#8C7BB8',font:F,fw:400,frame:'gothic',orn:'double',faces:KF.medieval,back:{bg:'#3F3470',fg:'#EEE7F5',pat:'check',acc:'#C2324F'}},
+  myata:{paper:'#E4F2EA',ink:'#12332A',red:'#D2452E',blk:'#1F6B55',acc:'#1F6B55',font:F,fw:400,frame:'circle',orn:'corner',faces:FACE,back:{bg:'#1F6B55',fg:'#E4F2EA',pat:'chevron',acc:'#D2452E'}},
+  tsyrk:{paper:'#F7EFE3',ink:'#1B1B1B',red:'#D62F2F',blk:'#1B1B1B',acc:'#D62F2F',font:F,fw:400,frame:'rect',orn:'stripes',faces:FACE,back:{bg:'#F7EFE3',fg:'#D62F2F',pat:'stripes',acc:'#1B1B1B'}}};
+ Object.assign(DECKS,ND); window.__ND=ND;
+ // backs for the decks that only had the common red one
+ const BK={ynight:{bg:'#1E1E1E',fg:'#F4EAD7',pat:'dots',acc:'#EC6A52'},yteal:{bg:'#1F8A7A',fg:'#F4EAD7',pat:'chevron',acc:'#E2412C'},koza:{bg:'#B3261E',fg:'#F1E2BF',pat:'check',acc:'#F1E2BF'},vysh:{bg:'#161412',fg:'#C1271D',pat:'cross',acc:'#EDE3CF'},train:{bg:'#1C2A4A',fg:'#F4EAD7',pat:'rays',acc:'#E86A52'},mozaika:{bg:'#2456A6',fg:'#F1E6D0',pat:'dots',acc:'#C8553D'},kozab:{bg:'#2A1D14',fg:'#F1E2BF',pat:'mount',acc:'#E86A4A'}};
+ Object.keys(BK).forEach(k=>{ if(DECKS[k]&&!DECKS[k].back) DECKS[k].back=BK[k]; });
+ const fl=(x,y,r,c)=>`<g transform="translate(${x} ${y})"><g fill="${c}">${[0,72,144,216,288].map(a=>`<ellipse rx="${r*.42}" ry="${r*.58}" cy="${-r*.55}" transform="rotate(${a})"/>`).join('')}</g><circle r="${r*.3}" fill="#F6EEDD"/></g>`;
+ const flake=(x,y,r,c,w)=>`<g transform="translate(${x} ${y})" stroke="${c}" stroke-width="${w||1.4}" stroke-linecap="round" fill="none">${[0,60,120].map(a=>`<path transform="rotate(${a})" d="M0 ${-r} V${r} M${-r*.3} ${-r*.7} L0 ${-r*.45} L${r*.3} ${-r*.7}"/>`).join('')}</g>`;
+ const ornO=deckOrn;
+ deckOrn=function(D,col,dk){ const o=[]; const c=D.acc||col;
+  if(D.orn==='petal'){ o.push(`<rect x="10" y="10" width="180" height="270" rx="8" fill="none" stroke="${D.ink}" stroke-opacity=".5" stroke-width="1.5"/>`); [[100,20],[100,270],[16,145],[184,145]].forEach(([x,y],i)=>o.push(fl(x,y,8,i<2?D.red:D.acc))); return o.join(''); }
+  if(D.orn==='snow'){ o.push(`<rect x="10" y="10" width="180" height="270" rx="10" fill="none" stroke="${c}" stroke-width="1.5"/>`); [[100,19],[100,271],[17,145],[183,145],[60,19],[140,271]].forEach(([x,y])=>o.push(flake(x,y,5,c))); return o.join(''); }
+  if(D.orn==='grid'){ let g=''; for(let x=20;x<190;x+=20) g+=`M${x} 10V280`; for(let y=20;y<280;y+=20) g+=`M10 ${y}H190`; o.push(`<path d="${g}" stroke="${c}" stroke-opacity=".08" stroke-width="1"/><rect x="9" y="9" width="182" height="272" rx="4" fill="none" stroke="${c}" stroke-width="1.6"/><rect x="13" y="13" width="174" height="264" rx="3" fill="none" stroke="${D.red}" stroke-opacity=".6" stroke-width="1"/>`); return o.join(''); }
+  if(D.orn==='mount'){ o.push(`<rect x="10" y="10" width="180" height="270" rx="8" fill="none" stroke="${c}" stroke-opacity=".7" stroke-width="1.5"/><path d="M10 276 L40 252 L58 266 L88 238 L112 262 L136 244 L160 266 L190 248 V280 H10Z" fill="${c}" fill-opacity=".22"/>`); return o.join(''); }
+  if(D.orn==='dots'){ for(let x=18;x<=182;x+=12){ o.push(`<circle cx="${x}" cy="16" r="1.8" fill="${c}"/><circle cx="${x}" cy="274" r="1.8" fill="${c}"/>`); } for(let y=28;y<=262;y+=12){ o.push(`<circle cx="16" cy="${y}" r="1.8" fill="${c}"/><circle cx="184" cy="${y}" r="1.8" fill="${c}"/>`); } return o.join(''); }
+  if(D.orn==='lines'){ o.push(`<rect x="9" y="9" width="182" height="272" fill="none" stroke="${D.ink}" stroke-width="2.4"/><path d="M14 22H186M14 268H186" stroke="${D.ink}" stroke-width="1"/><path d="M14 26H186M14 264H186" stroke="${D.red}" stroke-width="1"/>`); return o.join(''); }
+  if(D.orn==='stripes'){ let g=''; for(let x=10;x<190;x+=12) g+=`<rect x="${x}" y="10" width="6" height="8" fill="${D.red}"/><rect x="${x}" y="272" width="6" height="8" fill="${D.red}"/>`; o.push(g+`<rect x="10" y="10" width="180" height="270" rx="4" fill="none" stroke="${D.ink}" stroke-width="1.6"/>`); return o.join(''); }
+  return ornO(D,col,dk); };
+ const backO=backSVG;
+ backSVG=function(dk0){ const dk=dk0||curDeck(), D=DECKS[dk]; if(!D||!D.back) return backO(dk0); const key='back'+dk; if(CACHE[key]) return CACHE[key]; const B=D.back, fg=B.fg, a=B.acc;
+  let o=`<svg viewBox="0 0 200 290" aria-hidden="true"><rect x="2" y="2" width="196" height="286" rx="12" fill="${B.bg}" stroke="${D.dark?'#000':D.ink}" stroke-width="4"/>`;
+  if(B.pat==='petal'){ for(let y=34;y<270;y+=40) for(let x=30;x<190;x+=40) o+=fl(x+(((y-34)/40)%2?20:0)-10,y,11,(x+y)%80?fg:a); }
+  if(B.pat==='snow'){ for(let y=28;y<280;y+=34) for(let x=24;x<190;x+=34) o+=flake(x+(((y-28)/34)%2?17:0),y,8,fg,1.3); }
+  if(B.pat==='grid'){ let g=''; for(let x=14;x<190;x+=14) g+=`M${x} 8V282`; for(let y=14;y<282;y+=14) g+=`M8 ${y}H192`; o+=`<path d="${g}" stroke="${fg}" stroke-opacity=".28" stroke-width="1"/><path d="M8 230 Q100 150 192 230" fill="none" stroke="${a}" stroke-width="2.2"/><path d="M8 250 Q100 170 192 250" fill="none" stroke="${a}" stroke-opacity=".6" stroke-width="2"/>`; }
+  if(B.pat==='mount'){ for(let k=0;k<6;k++){ const y=70+k*38; o+=`<path d="M8 ${y+24} L44 ${y} L70 ${y+16} L104 ${y-8} L136 ${y+18} L162 ${y+2} L192 ${y+20}" fill="none" stroke="${fg}" stroke-opacity="${.25+k*.1}" stroke-width="2"/>`; } }
+  if(B.pat==='dots'){ for(let y=20;y<280;y+=16) for(let x=18;x<190;x+=16) o+=`<circle cx="${x+(((y-20)/16)%2?8:0)}" cy="${y}" r="3" fill="${fg}" fill-opacity=".3"/>`; }
+  if(B.pat==='lines'){ for(let y=22;y<280;y+=8) o+=`<path d="M12 ${y}H188" stroke="${fg}" stroke-opacity="${(y/8)%4<1?.5:.15}" stroke-width="1"/>`; }
+  if(B.pat==='rays'){ for(let k=0;k<36;k++){ const t=k*Math.PI/18; o+=`<path d="M100 145 L${(100+180*Math.cos(t)).toFixed(1)} ${(145+180*Math.sin(t)).toFixed(1)}" stroke="${fg}" stroke-opacity="${k%2?.12:.3}" stroke-width="${k%2?3:1.4}"/>`; } }
+  if(B.pat==='check'){ for(let y=8;y<282;y+=16) for(let x=8;x<192;x+=16) if(((x+y)/16)%2<1) o+=`<rect x="${x}" y="${y}" width="16" height="16" fill="${fg}" fill-opacity=".14"/>`; }
+  if(B.pat==='chevron'){ for(let y=16;y<290;y+=18) o+=`<path d="M8 ${y} L40 ${y-10} L72 ${y} L104 ${y-10} L136 ${y} L168 ${y-10} L200 ${y}" fill="none" stroke="${fg}" stroke-opacity=".3" stroke-width="2.4"/>`; }
+  if(B.pat==='cross'){ for(let y=20;y<280;y+=14) for(let x=18;x<190;x+=14) if(((x+y)/14)%3<1.5) o+=`<path d="M${x-4} ${y-4}L${x+4} ${y+4}M${x+4} ${y-4}L${x-4} ${y+4}" stroke="${fg}" stroke-width="2.2" stroke-linecap="round"/>`; }
+  if(B.pat==='stripes'){ for(let x=-200;x<200;x+=22) o+=`<path d="M${x} 290 L${x+290} 0" stroke="${fg}" stroke-width="9" stroke-opacity=".85"/>`; o=o.replace(/(<rect x="2"[^>]*\/>)/,'$1<clipPath id="bk'+dk+'"><rect x="4" y="4" width="192" height="282" rx="10"/></clipPath><g clip-path="url(#bk'+dk+')">')+'</g>'; }
+  o+=`<rect x="12" y="12" width="176" height="266" rx="7" fill="none" stroke="${fg}" stroke-opacity=".6" stroke-width="2"/><circle cx="100" cy="145" r="34" fill="${B.bg}" stroke="${fg}" stroke-width="3"/><circle cx="100" cy="145" r="27" fill="none" stroke="${a}" stroke-width="1.6"/><text x="100" y="156" text-anchor="middle" font-family="Dela Gothic One,Unbounded,system-ui" font-size="30" fill="${fg}">К</text>`;
+  return CACHE[key]=o+'</svg>'; };
+})();
 window.__kzDeckSVG=(dk,r,s)=>{ const keep=deckNow; const g=curDeck; let out; try{ deckNow=dk; curDeck=()=>dk; out=r?cardSVG(r,s):backSVG(dk); } finally{ curDeck=g; deckNow=keep; } return out; };
 
 function cardEl(c,cls){ const d=sH('div','kzc'+(cls?' '+cls:'')); d.innerHTML=(c?cardSVG(c.r,c.s):backSVG())+'<i class="sh"></i>'; if(c){ d.dataset.id=c.id; if(K&&c.s===K.trump) d.classList.add('tr'); } return d; }
@@ -19045,7 +19093,7 @@ window.gpSet=gpSet;
 const GAMES=[
  {k:'nardy',img:'tb/gpnardy.webp',t:()=>L('Нарди','Nardy','Нарды'),s:()=>L('Онлайн, пригоди, арена, турнір','Online, adventures, arena, tournament','Онлайн, приключения, арена, турнир'),go:()=>gpSet('nardy')},
  {k:'kz',img:'tb/kozel.webp',t:()=>L('Козел','Kozel','Козёл'),s:()=>L('Карти на 2–4 гравці · пари','Cards for 2–4 players · pairs','Карты на 2–4 игрока · пары'),tag:()=>L('нове','new','новое'),go:()=>openHub('kz')},
- {k:'dr',img:'tb/kozel.webp',t:()=>L('Дурень','Durak','Дурак'),s:()=>L('Карти на 2–4 гравці · три режими','Cards for 2–4 players · three modes','Карты на 2–4 игрока · три режима'),tag:()=>L('нове','new','новое'),go:()=>window.openDurak&&openDurak()}];
+ {k:'dr',img:'tb/kozel.webp',t:()=>L('Дурень','Durak','Дурак'),s:()=>L('Карти на 2–6 гравців · чотири режими','Cards for 2–6 players · four modes','Карты на 2–6 игроков · четыре режима'),tag:()=>L('нове','new','новое'),go:()=>window.openDurak&&openDurak()}];
 function gpBuild(home){
   if(home.querySelector('.gpPick')) return;
   const pk=E('div','gpPick'); const hd=E('div','gpHd'); hd.append(E('h1',null,L('У що граємо сьогодні?','What are we playing today?','Во что играем сегодня?')), E('p',null,L('Три гри за одним столом. Монети, скіни й рівень — спільні.','Three games at one table. Coins, skins and level are shared.','Три игры за одним столом. Монеты, скины и уровень — общие.'))); pk.appendChild(hd);
@@ -19446,7 +19494,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
    <span class="t">${L('КОЗЕЛ','KOZEL')}</span><span class="d">${L('Двоє, троє або парами. Гра до 12 очок.','Two, three or in pairs. Game to 12.')}</span><span class="ybtn ink">${L('Грати','Play')} →</span></button>
   <div class="ycol">
    <button class="ymode mnd" data-ya="go" data-t="nardy">${onlTag('nd')}<span class="art fx fnd" aria-hidden="true"><img decoding="async" class="a1" src="img/fx/game_die.webp" alt=""><img decoding="async" class="a0" src="img/fx/game_die.webp" alt=""></span><span class="t">${L('НАРДИ','NARDY')}</span><span class="d">${L('Довгі нарди онлайн, з ботом або другом','Long nardy online, with a bot or a friend')}</span></button>
-   <button class="ymode mdr" data-ya="go" data-t="durak">${onlTag('dr')}<span class="art fx fdr" aria-hidden="true"><img decoding="async" class="a1" src="img/fx/club_suit.webp" alt=""><img decoding="async" class="a2" src="img/fx/diamond_suit.webp" alt=""><img decoding="async" class="a0" src="img/fx/joker.webp" alt=""></span><span class="t">${L('ДУРЕНЬ','DURAK')}</span><span class="d">${L('Звичайний, підкидний і перекидний. Від двох до чотирьох.','Classic, throw-in and transfer. Two to four players.')}</span></button>
+   <button class="ymode mdr" data-ya="go" data-t="durak">${onlTag('dr')}<span class="art fx fdr" aria-hidden="true"><img decoding="async" class="a1" src="img/fx/club_suit.webp" alt=""><img decoding="async" class="a2" src="img/fx/diamond_suit.webp" alt=""><img decoding="async" class="a0" src="img/fx/joker.webp" alt=""></span><span class="t">${L('ДУРЕНЬ','DURAK')}</span><span class="d">${L('Підкидний, перекидний, молдавський. Від двох до шести.','Throw-in, transfer, Moldovan. Two to six players.')}</span></button>
   </div>
   <aside class="ycol">${quests}
    <a class="ydruzi" href="https://druzi-menu.vercel.app" target="_blank" rel="noopener"><span class="ysm">${L('РЕКЛАМА · МОГИЛІВ-ПОДІЛЬСЬКИЙ','AD · MOHYLIV-PODILSKYI')}</span><span class="ydt">DRUZI <em>${L('бар','bar')}</em></span><span class="ymu">${L('Подивись меню й замов наперед','See the menu and order ahead')}</span><span class="ybtn cr sm">${L('Приходь','Come over')} →</span><img class="i1" src="img/fx/teapot.webp" alt=""></a>
@@ -19496,8 +19544,8 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  function thumb(c,k){ const w=document.createElement('div'); try{ w.appendChild(shThumb(c,k)); }catch(e){} return w.innerHTML; }
 
  // ---- 1.0.15: Kozel items in our shop ----
- try{ Object.assign(SHOP_R.kzd,{ynight:'r',yteal:'e',classic:'r',casino:'e',french:'l'}); Object.assign(SHOP_R.kzt,{terra:'c',plum:'r',cobalt:'r',rtavern:'r',rlomber:'r',rrustic:'r',rmarble:'e',rleather:'e',rwine:'e'}); Object.assign(SHOP_R.kzd,{koza:'r',vysh:'r',train:'r',mozaika:'r',kozab:'x'}); Object.assign(SHOP_R.kzt,{koza:'r',vysh:'r',train:'e',mozaika:'e'}); }catch(e){}
- const NEWN={kzd:{koza:['Коза','Goat'],vysh:['Вишиванка','Vyshyvanka'],train:['Нічний потяг','Night train'],mozaika:['Мозаїка','Mosaic'],kozab:['Колода Кози','The Goat\'s deck'],ynight:['Нічний ярмарок','Night fair'],yteal:['Бірюза','Turquoise'],classic:['Класична англійська','Classic English'],casino:['Казино','Casino'],french:['Французький двір','French court']},kzt:{koza:['Червоне сукно','Red cloth'],vysh:['Чорне з хрестиком','Black cross-stitch'],train:['Вікно купе','Compartment window'],mozaika:['Тераццо','Terrazzo'],terra:['Теракота','Terracotta'],plum:['Слива','Plum'],cobalt:['Кобальт','Cobalt'],rtavern:['Стіл корчми','Inn table'],rlomber:['Ломберний','Card table'],rrustic:['Сільський','Rustic'],rmarble:['Мармур і дуб','Marble and oak'],rleather:['Палісандр і шкіра','Rosewood and leather'],rwine:['Винний оксамит','Wine velvet']}};
+ try{ Object.assign(SHOP_R.kzd,{ynight:'r',yteal:'e',classic:'r',casino:'e',french:'l'}); Object.assign(SHOP_R.kzt,{terra:'c',plum:'r',cobalt:'r',rtavern:'r',rlomber:'r',rrustic:'r',rmarble:'e',rleather:'e',rwine:'e'}); Object.assign(SHOP_R.kzd,{koza:'r',vysh:'r',train:'r',mozaika:'r',kozab:'x'}); Object.assign(SHOP_R.kzd,{petryk:'r',snig:'c',neon:'e',karpaty:'r',kava:'c',gazeta:'c',bordo:'l',lavanda:'r',myata:'c',tsyrk:'e'}); Object.assign(SHOP_R.kzt,{koza:'r',vysh:'r',train:'e',mozaika:'e'}); }catch(e){}
+ const NEWN={kzd:{koza:['Коза','Goat'],vysh:['Вишиванка','Vyshyvanka'],train:['Нічний потяг','Night train'],mozaika:['Мозаїка','Mosaic'],kozab:['Колода Кози','The Goat\'s deck'],ynight:['Нічний ярмарок','Night fair'],yteal:['Бірюза','Turquoise'],classic:['Класична англійська','Classic English'],casino:['Казино','Casino'],french:['Французький двір','French court'],petryk:['Петриківка','Petrykivka'],snig:['Перший сніг','First snow'],neon:['Неон','Neon'],karpaty:['Карпати','Carpathians'],kava:['Кав’ярня','Coffee house'],gazeta:['Газета','Newspaper'],bordo:['Бордо','Bordeaux'],lavanda:['Лаванда','Lavender'],myata:['М’ята','Mint'],tsyrk:['Шапіто','Big top']},kzt:{koza:['Червоне сукно','Red cloth'],vysh:['Чорне з хрестиком','Black cross-stitch'],train:['Вікно купе','Compartment window'],mozaika:['Тераццо','Terrazzo'],terra:['Теракота','Terracotta'],plum:['Слива','Plum'],cobalt:['Кобальт','Cobalt'],rtavern:['Стіл корчми','Inn table'],rlomber:['Ломберний','Card table'],rrustic:['Сільський','Rustic'],rmarble:['Мармур і дуб','Marble and oak'],rleather:['Палісандр і шкіра','Rosewood and leather'],rwine:['Винний оксамит','Wine velvet']}};
  function hubFill(){ const host=$y('yaHub'); if(!host) return; const c=host.dataset.c, m='kz', order=['kzd','kzt','tve'];
   const tmp=document.createElement('div'); try{ window.__q171.shopIn(tmp,m); }catch(e){ host.innerHTML='<div class="ymu">—</div>'; return; }
   const grids=tmp.querySelectorAll('.mhshop'); const g=grids[order.indexOf(c)]; host.innerHTML=''; if(!g) return;
@@ -19910,7 +19958,7 @@ try{ addEventListener('pageshow',e=>{ if(e.persisted && mode==='online' && ref){
 // 1.6.2 desktop: long grids and lists (shop, collection, levels, rating, achievements) go into pages that fit the screen — no page scrolling
 (function(){ const S={}; let tmr=0;
   function fit(){ try{ const app=document.getElementById('yaApp'); if(!app) return; const old=app.querySelector('.ypgr'); if(old) old.remove();
-    const C=app.querySelector('.ymain .ygrid, .ymain .ylvls2, .ymain .ylbw, .ymain .yacg'); if(!C) return;
+    const C=app.querySelector('.ymain .ygrid, .ymain .ylvls2, .ymain .ylbw, .ymain .yacg, .ymain .mhshop'); if(!C) return;
     const items=[...C.children].filter(e=>!e.classList.contains('yhd')&&!e.classList.contains('ylbg')&&!e.classList.contains('ymu'));
     items.forEach(e=>{ e.style.display=''; });
     if(innerWidth<=860||innerHeight<=540||items.length<4) return;

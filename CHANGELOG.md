@@ -3,6 +3,12 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.8.0 — 21.12.2026
+- 10 нових колод (процедурні, власний малюнок): petryk, snig, neon, karpaty, kava, gazeta, bordo, lavanda, myata, tsyrk — нові орнаменти (petal, snow, grid, mount, dots, lines, stripes) і сорочки (D.back: petal, snow, grid, mount, dots, lines, rays, check, chevron, stripes, cross); у магазині з рідкісностями c/r/e/l (клієнт і сервер SHOP_R.kzd)
+- Сорочки для ynight, yteal, koza, vysh, train, mozaika, kozab (раніше спільна червона)
+- Пейджер десктопа охоплює й магазин колод/столів (.mhshop); на телефоні .mhshop у дві колонки
+- Головна й старий хаб: опис Дурня — чотири режими, 2–6 гравців
+
 ## 1.7.0 — 21.12.2026
 - Дурень, режим «Молдавський» (mold): перевід як у перекидному (TRM()), підкидають усі; черга підкидання — спершу сусіди того, хто відбивається (prevAct/nextAct), далі решта за годинниковою; перший відбій до 5 карт, далі до 6 (cap6, як і раніше). SVG-картинка режиму, рядок у правилах
 - Дурень на 5–6 гравців: KEYS 5/6 (tl5/top6/tr5) у трьох макетах (десктоп, телефон, телефон боком), FRIEND_SEATS 5/6, вибір 2–6 у меню й у кімнаті з друзями; сервер dur приймає n до 6; на телефоні при 5–6 гравцях картки суперників зменшені
