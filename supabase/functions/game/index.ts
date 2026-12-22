@@ -535,6 +535,8 @@ async function tgSession(db: any, tu: any) {
 }
 const TG_BONUS = 500, TG_FRAME = 'frame:tg';
 // 1.3.6: coins for a watched ad (Playgama rewarded ad in the Playgama build, Adsgram in the Telegram Mini App): a few a day
+// 1.14.0: how many ads were really shown: one line a day in ach.adl {d, r: rewarded, i: between games, n: no ad to give, s: tg|pg}
+function adNote(A: any, k: string, src: string) { const d = kyivDay(); const L = Array.isArray(A.adl) ? A.adl.slice(-29) : []; let x = L.find((e: any) => e.d === d && e.s === src); if (!x) { x = { d, s: src }; L.push(x); } x[k] = Math.min(999, (x[k] | 0) + 1); A.adl = L; }
 const ADR_L = [1000, 500, 250], ADR_MAX = ADR_L.length;   // 1.13.0: the first ad of the day pays most
 
 // ---- CrazyGames accounts: the SDK gives a signed token (RS256); we check it with CrazyGames' public key and sign the player in ----
@@ -898,6 +900,8 @@ const handle = async (req: Request): Promise<Response> => {
       A.tgb = 1; A.coins = (A.coins ?? COIN_START) + TG_BONUS; A.owned = Array.isArray(A.owned) ? A.owned : []; if (!A.owned.includes(TG_FRAME)) A.owned = [...A.owned, TG_FRAME];
       await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, got: TG_BONUS, frame: TG_FRAME, coins: A.coins });
     }
+    if (action === 'adev') { const k = args?.k === 'i' ? 'i' : args?.k === 'n' ? 'n' : ''; if (!k) return json({ error: 'bad_args' }, 400); const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ ok: false });
+      const A = { ...(p.ach || {}) }; adNote(A, k, args?.src === 'pg' ? 'pg' : 'tg'); await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true }); }
     if (action === 'adrw') { const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
       const A = { ...(p.ach || {}) }; const day = kyivDay(); const R = A.adr && A.adr.d === day ? { ...A.adr } : { d: day, n: 0, t: 0 };
       const out = (x: any = {}) => json({ ok: true, n: R.n, max: ADR_MAX, coin: ADR_L[R.n] ?? 0, coins: A.coins ?? COIN_START, ...x });
@@ -905,7 +909,7 @@ const handle = async (req: Request): Promise<Response> => {
       if (R.n >= ADR_MAX) return json({ error: 'limit', n: R.n, max: ADR_MAX }, 400);
       if (Date.now() - (R.t || 0) < 20e3) return json({ error: 'too_often', n: R.n, max: ADR_MAX }, 429);
       const src = String(args?.src || '').replace(/[^a-z]/g, '').slice(0, 4);
-      const pay = ADR_L[R.n]; R.n += 1; R.t = Date.now(); A.adr = R; A.adrN = (A.adrN | 0) + 1; if (src) A.adrS = { ...(A.adrS || {}), [src]: ((A.adrS || {})[src] | 0) + 1 };
+      adNote(A, 'r', src === 'pg' ? 'pg' : 'tg'); const pay = ADR_L[R.n]; R.n += 1; R.t = Date.now(); A.adr = R; A.adrN = (A.adrN | 0) + 1; if (src) A.adrS = { ...(A.adrS || {}), [src]: ((A.adrS || {})[src] | 0) + 1 };
       A.coins = (A.coins ?? COIN_START) + pay;
       await db.from('profiles').update({ ach: A }).eq('id', user.id); return out({ got: pay }); }
     if (action === 'ice') return json({ ice: await iceServers().catch(() => null) });
@@ -1261,8 +1265,8 @@ const handle = async (req: Request): Promise<Response> => {
         users.forEach((u) => { const d = kyivDay(new Date(u.created_at).getTime()); if (per[d]) { per[d][u.is_anonymous ? 'newGuest' : 'newReg']++; if (isTgMail(u)) per[d].newTg++; } });
         const tgIds = new Set(users.filter(isTgMail).map((u) => u.id)), tgReg = tgIds.size; let tgLinked = 0; const wk = days.slice(-7); const pl7: any = { tg: new Set(), web: new Set(), app: new Set(), cg: new Set() };
         let coins = 0, tut = 0, treg = 0, refBy = 0, calib = 0, played = 0; const rich: any[] = []; let casesN = 0, itemsN = 0; const cb = [0, 0, 0, 0];
-        const anon = new Set(guests.map((u) => u.id));
-        (profs || []).forEach((r: any) => { const A = r.ach || {}; const g = anon.has(r.id);
+        const anon = new Set(guests.map((u) => u.id)); const adD: any = {}; days.forEach((d) => adD[d] = { d, r: 0, i: 0, n: 0, tg: 0, pg: 0, u: 0 }); let adOld = 0;
+        (profs || []).forEach((r: any) => { const A = r.ach || {}; const g = anon.has(r.id); adOld += A.adrN | 0; { const seen = new Set(); (Array.isArray(A.adl) ? A.adl : []).forEach((e: any) => { const x = adD[e.d]; if (!x) return; x.r += e.r | 0; x.i += e.i | 0; x.n += e.n | 0; x[e.s === 'pg' ? 'pg' : 'tg'] += (e.r | 0) + (e.i | 0); if (((e.r | 0) + (e.i | 0)) && !seen.has(e.d)) { seen.add(e.d); x.u++; } }); }
           (A.days || []).forEach((d: string) => { if (per[d]) per[d][g ? 'actGuest' : 'actReg']++; });
           (A.gd || []).forEach((e: any) => { if (per[e.d]) { per[e.d].hum += e.h || 0; per[e.d].bot += e.b || 0; } });
           for (const k of ['tg', 'web', 'app', 'cg']) (A[k + 'd'] || []).forEach((d: string) => { if (per[d]) per[d][k]++; if (wk.includes(d)) pl7[k].add(r.id); });
@@ -1289,7 +1293,7 @@ const handle = async (req: Request): Promise<Response> => {
         (OL || []).forEach((r: any) => { const t = new Date(r.b).getTime(), d = kyivDay(t); const o = onl[d] || (onl[d] = { d, peak: 0, at: 0 }); if ((r.n | 0) > o.peak) { o.peak = r.n | 0; o.at = t; }
           if (d === today) { const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Kyiv', hour: '2-digit', hourCycle: 'h23' }).format(new Date(t))) % 24; hrs[h] = Math.max(hrs[h], r.n | 0); } });
         const online = { days: days.slice(-7).map((d) => onl[d] || { d, peak: 0, at: 0 }), hours: hrs };
-        return json({ ok: true, today, days: days.map((d) => per[d]),
+        return json({ ok: true, today, ads: { days: days.map((d) => adD[d]), rwAll: adOld }, days: days.map((d) => per[d]),
           totals: { reg: reg.length, guests: guests.length, coins, tut, treg, refBy, calib, played },
           last: { d1: { newReg: per[today].newReg, act: per[today].actReg, hum: per[today].hum, bot: per[today].bot },
                   d7: { newReg: sum('newReg', 7), hum: sum('hum', 7), bot: sum('bot', 7) }, d30: { newReg: sum('newReg', 30), hum: sum('hum', 30), bot: sum('bot', 30) } },

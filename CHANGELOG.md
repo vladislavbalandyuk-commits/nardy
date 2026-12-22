@@ -3,6 +3,11 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.14.0 — 2026-12-22
+- Admin: an «Ads» tab — views by day, type and place, fill, viewers, links to the networks' accounts. The game counts shown ads in ach.adl (action adev + adrw).
+- Portals: ads also when an unfinished game is left after a minute and between Kozel rounds (before: only after a finished game, so short Playgama sessions saw none); at most one in 90 s.
+- The reward video is offered on the result screens.
+
 ## 1.13.0 — 2026-12-22
 - Card tables: 19 tops redrawn as vector pictures (img/tb2), the photo textures are gone.
 - Twelve New Year avatars (img/ps/39–50), open to everybody.
