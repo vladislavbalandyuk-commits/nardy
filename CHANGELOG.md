@@ -3,6 +3,10 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.16.0 — 2026-12-22
+- Gifts page: one of five skins for an account (existing players too) + 500 coins after three games; Telegram → the Origami deck; a confirmed e-mail → the Postage stamp checkers + 300 coins (hidden until e-mail is on). Each once: ach.gf, and a hash per e-mail.
+- The offer comes up on the home screen after the first game, never on the way in, at most three times; not inside portals.
+
 ## 1.15.0 — 2026-12-22
 - Accounts (acc.ts): «Forgot password?» works again (its window had been lost; the bot's link led nowhere). Recovery e-mail with a 6-digit code, sign-in by e-mail, reset links by e-mail — on as soon as BREVO_API_KEY and MAIL_FROM are set in Supabase; hidden until then. The e-mail is kept in auth app_metadata and the private bucket, never in profiles.
 - Personal links /u/nick (→ /?u=nick) with a public player card.

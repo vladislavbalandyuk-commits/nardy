@@ -4,7 +4,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import * as TR from './tour.ts';
 import { makeFair, FP_R, SH_DUP } from './fair.ts';
-import { makeAcc } from './acc.ts';
+import { makeAcc, mailReady, mailHash } from './acc.ts';
 // ---- rules (same as the client) ----
 // Authoritative long-nardy rules for the server. Pure functions, no I/O.
 // The same rules as the client (index.html): every action is validated here.
@@ -534,6 +534,7 @@ async function tgSession(db: any, tu: any) {
   const { data: L, error } = await db.auth.admin.generateLink({ type: 'magiclink', email }); if (error || !L?.properties?.hashed_token) return null;
   return { ok: true, token_hash: L.properties.hashed_token, isNew, tg: { id: tu.id, first: tu.first_name || '', last: tu.last_name || '', username: tu.username || '', lang: tu.language_code || '' } };
 }
+const GIFT5 = ['board:rosewood', 'ck:retro', 'dice:ruby', 'kzd:karpaty', 'kzt:cobalt'];   // 1.16.0: one of these for an account (the site shows the same five)
 const TG_BONUS = 500, TG_FRAME = 'frame:tg';
 // 1.3.6: coins for a watched ad (Playgama rewarded ad in the Playgama build, Adsgram in the Telegram Mini App): a few a day
 // 1.14.0: how many ads were really shown: one line a day in ach.adl {d, r: rewarded, i: between games, n: no ad to give, s: tg|pg}
@@ -895,6 +896,19 @@ const handle = async (req: Request): Promise<Response> => {
       await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, got: TG_BONUS, frame: TG_FRAME, coins: A.coins });
     }
     if (action === 'acc') return json(await ACC.mine(db, user, String(args?.op || 'state'), args || {}));
+    // 1.16.0 gifts: an account → one of five skins + 500 coins after three games; Telegram → the origami deck; a confirmed e-mail → the stamp checkers + 300 coins
+    if (action === 'gift') { const op = String(args?.op || 'state'); if (user.is_anonymous) return json({ ok: false, why: 'guest' });
+      const { data: p } = await db.from('profiles').select('ach,played').eq('id', user.id).maybeSingle(); if (!p) return json({ ok: false, why: 'no_profile' });
+      const A = { ...(p.ach || {}) }, G = { ...(A.gf || {}) }; A.owned = Array.isArray(A.owned) ? A.owned : []; const isTg = !!A.tg || /^tg-\d+@telegram\.invalid$/.test(user.email || ''), mail = user.app_metadata?.mail || '';
+      const games = (p.played | 0) + (A.kzR?.g | 0) + (A.drR?.g | 0); const view = (x: any = {}) => json({ ok: true, pick: G.p || '', reg: G.r ? 1 : 0, games: Math.min(3, games), tg: isTg ? 1 : 0, tgGot: G.t ? 1 : 0, mailOn: mailReady() ? 1 : 0, mail: mail ? 1 : 0, mailGot: G.m ? 1 : 0, coins: A.coins ?? COIN_START, owned: A.owned, ...x });
+      if (op === 'state') return view(); const save = async () => { A.gf = G; await db.from('profiles').update({ ach: A }).eq('id', user.id); }; const coin = (n: number) => { A.coins = (A.coins ?? COIN_START) + n; };
+      if (op === 'pick') { const id = String(args?.id || ''); if (G.p) return view({ already: 1 }); const all = GIFT5.every((x) => A.owned.includes(x)); if (all) { G.p = 'coins'; coin(500); await save(); return view({ got: 500 }); }
+        if (!GIFT5.includes(id) || A.owned.includes(id)) return json({ ok: false, why: 'item' }); G.p = id; A.owned = [...A.owned, id]; await save(); return view({ item: id }); }
+      if (op === 'reg') { if (G.r) return view({ already: 1 }); if (games < 3) return json({ ok: false, why: 'games' }); G.r = 1; coin(500); await save(); return view({ got: 500 }); }
+      if (op === 'tg') { if (G.t) return view({ already: 1 }); if (!isTg) return json({ ok: false, why: 'tg' }); G.t = 1; if (!A.owned.includes('kzd:plane')) A.owned = [...A.owned, 'kzd:plane']; await save(); return view({ item: 'kzd:plane' }); }
+      if (op === 'mail') { if (G.m) return view({ already: 1 }); if (!mail) return json({ ok: false, why: 'mail' }); const f = 'mailgift/' + await mailHash(mail) + '.json', o = await lgFile(db, f); if (o && o.uid !== user.id) return json({ ok: false, why: 'used' });
+        await lgSave(db, f, { uid: user.id }); G.m = 1; coin(300); if (!A.owned.includes('ck:stamp')) A.owned = [...A.owned, 'ck:stamp']; await save(); return view({ item: 'ck:stamp', got: 300 }); }
+      return json({ ok: false, why: 'op' }); }
     if (action === 'adev') { const k = args?.k === 'i' ? 'i' : args?.k === 'n' ? 'n' : ''; if (!k) return json({ error: 'bad_args' }, 400); const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ ok: false });
       const A = { ...(p.ach || {}) }; adNote(A, k, args?.src === 'pg' ? 'pg' : 'tg'); await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true }); }
     if (action === 'adrw') { const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);

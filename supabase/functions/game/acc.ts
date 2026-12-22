@@ -8,6 +8,7 @@ export const mailNorm = (v: unknown) => { const m = String(v || '').trim().toLow
 export const mailMask = (m: string) => { const [a, b] = m.split('@'); return (a.length < 3 ? a[0] + '•' : a.slice(0, 2) + '•••' + a.slice(-1)) + '@' + b; };
 const hex = (b: ArrayBuffer) => Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, '0')).join('');
 const sha = async (s: string) => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('kk-mail:' + s)));
+export const mailHash = (m: string) => sha(m);
 const code6 = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return String(a[0] % 1000000).padStart(6, '0'); };
 const escH = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 
