@@ -1,0 +1,69 @@
+// 1.15.0 accounts: a recovery e-mail, sign-in by e-mail, «forgot password» by e-mail or Telegram, and the public player card.
+// The e-mail is never written to the profiles table (other players can read it): it lives in the auth user's app_metadata and,
+// as a hash → user id, in the private «srv» storage bucket. Letters go through Brevo; without its key e-mail is simply switched off.
+//   Secrets (Supabase → Edge Functions → Secrets): BREVO_API_KEY, MAIL_FROM (the sender address confirmed in Brevo)
+export const mailReady = () => !!(Deno.env.get('BREVO_API_KEY') && Deno.env.get('MAIL_FROM'));
+const EMAIL = /^[^\s@<>"',;:]{1,64}@[^\s@<>"',;:]{1,190}\.[a-z\p{L}]{2,24}$/iu;
+export const mailNorm = (v: unknown) => { const m = String(v || '').trim().toLowerCase(); return m.length <= 200 && EMAIL.test(m) && !m.endsWith('.invalid') ? m : ''; };
+export const mailMask = (m: string) => { const [a, b] = m.split('@'); return (a.length < 3 ? a[0] + '•' : a.slice(0, 2) + '•••' + a.slice(-1)) + '@' + b; };
+const hex = (b: ArrayBuffer) => Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, '0')).join('');
+const sha = async (s: string) => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('kk-mail:' + s)));
+const code6 = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return String(a[0] % 1000000).padStart(6, '0'); };
+const escH = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+
+async function sendMail(to: string, subject: string, title: string, text: string, big: string, btn?: { t: string; u: string }) {
+  const html = '<div style="background:#F4EAD7;padding:28px 14px;font-family:Arial,sans-serif;color:#121212"><div style="max-width:440px;margin:0 auto;background:#fff;padding:28px"><p style="margin:0 0 18px;font-weight:800;font-size:18px">КУБИК<span style="color:#E2412C">/</span>КОЗИР</p><h1 style="font-size:21px;margin:0 0 10px">' + escH(title) + '</h1><p style="font-size:15px;line-height:1.5;margin:0 0 18px">' + escH(text) + '</p>'
+    + (big ? '<p style="font-size:32px;letter-spacing:8px;font-weight:800;margin:0 0 18px">' + escH(big) + '</p>' : '') + (btn ? '<p style="margin:0 0 18px"><a href="' + escH(btn.u) + '" style="background:#E2412C;color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;display:inline-block">' + escH(btn.t) + '</a></p>' : '') + '</div></div>';
+  try { const r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': Deno.env.get('BREVO_API_KEY')!, 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ sender: { name: 'Кубик і Козир', email: Deno.env.get('MAIL_FROM') }, to: [{ email: to }], subject, htmlContent: html, textContent: title + '\n\n' + text + (big ? '\n\n' + big : '') + (btn ? '\n\n' + btn.u : '') }) });
+    if (!r.ok) console.log('mail', r.status, (await r.text()).slice(0, 200)); return r.ok; } catch (e) { console.log('mail', String(e).slice(0, 120)); return false; } }
+
+export function makeAcc(D: any) { // D: { createClient, lgFile, lgSave, rndTok, tgApi, tgTok, userByNick, lvOf, lvXp }
+  const SITE = 'https://kubyk-kozyr.vercel.app/';
+  const byMail = async (db: any, m: string) => { const x = await D.lgFile(db, 'mail/' + await sha(m) + '.json'); if (!x?.uid) return null; const { data } = await db.auth.admin.getUserById(x.uid); const u = data?.user; return u && u.app_metadata?.mail === m ? u : null; };
+  const meta = (db: any, id: string, patch: any) => db.auth.admin.updateUserById(id, { app_metadata: patch });
+
+  // before sign-in
+  async function open(db: any, body: any): Promise<any | null> {
+    const a = body.args || {};
+    if (body.action === 'acc_cfg') return { ok: true, mail: mailReady() ? 1 : 0 };
+    if (body.action === 'mail_login') { const m = mailNorm(a.mail), pw = String(a.pw || ''); if (!m || pw.length < 6 || pw.length > 72) return { ok: false, why: 'bad' };
+      const tp = 'mailtry/' + await sha(m) + '.json', T = (await D.lgFile(db, tp)) || { n: 0, at: 0 }; const fresh = Date.now() - T.at < 10 * 60e3; if (fresh && T.n >= 8) return { ok: false, why: 'wait' };
+      const u = await byMail(db, m); let s: any = null;
+      if (u?.email) { const c = D.createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY') ?? Deno.env.get('SUPABASE_PUBLISHABLE_KEY') ?? '', { auth: { persistSession: false } }); const r = await c.auth.signInWithPassword({ email: u.email, password: pw }); s = r.data?.session || null; }
+      if (!s) { await D.lgSave(db, tp, { n: fresh ? T.n + 1 : 1, at: Date.now() }); return { ok: false, why: 'bad' }; }
+      return { ok: true, at: s.access_token, rt: s.refresh_token }; }
+    if (body.action === 'pw_forgot') { const v = String(a.nick || '').trim().slice(0, 200), m = mailNorm(v);
+      if (m && !mailReady()) return { ok: false, why: 'nomail' };
+      let u: any = null; if (m) { u = await byMail(db, m); if (!u) return { ok: true, via: ['mail'] }; }   // the same answer whether the address is known or not
+      else { if (v.length < 2) return { ok: false, why: 'nick' }; u = await D.userByNick(db, v.slice(0, 20)); if (!u) return { ok: false, why: 'nouser' }; }
+      const { data: pf } = await db.from('profiles').select('ach,name').eq('id', u.id).maybeSingle(); const en = pf?.ach?.lang === 'en', nm = pf?.name || v; const chat = !m && D.tgTok() ? pf?.ach?.tg : null, mail = mailReady() ? u.app_metadata?.mail : '';
+      if (!chat && !mail) return { ok: false, why: 'noway' };
+      const cdP = 'pwreset/u_' + u.id + '.json', cd = await D.lgFile(db, cdP); if (cd && Date.now() - cd.at < 90e3) return m ? { ok: true, via: ['mail'] } : { ok: false, why: 'wait' };
+      const tok = D.rndTok(24); await D.lgSave(db, 'pwreset/' + tok + '.json', { uid: u.id, exp: Date.now() + 20 * 60e3 }); await D.lgSave(db, cdP, { at: Date.now() }); const link = SITE + '#pw-' + tok; const via: string[] = [];
+      if (chat) { const r = await D.tgApi('sendMessage', { chat_id: Number(chat), parse_mode: 'HTML', text: en ? '🔑 <b>New password for ' + escH(nm) + '</b>\nTap the button to set a new password. The link works for 20 minutes.\nIf it was not you — just ignore this message.' : '🔑 <b>Новий пароль для ' + escH(nm) + '</b>\nНатисніть кнопку, щоб задати новий пароль. Посилання діє 20 хвилин.\nЯкщо це були не ви — просто ігноруйте це повідомлення.', reply_markup: { inline_keyboard: [[{ text: en ? 'Set a new password' : 'Задати новий пароль', url: link }]] } }).catch(() => null); if (r?.ok) via.push('tg'); }
+      if (mail) { const ok = await sendMail(mail, en ? 'New password — Kubyk i Kozyr' : 'Новий пароль — Кубик і Козир', en ? 'New password for ' + nm : 'Новий пароль для ' + nm, en ? 'Press the button to set a new password. The link works for 20 minutes. If it was not you, just ignore this letter.' : 'Натисни кнопку, щоб задати новий пароль. Посилання діє 20 хвилин. Якщо це не ти, просто не зважай на цей лист.', '', { t: en ? 'Set a new password' : 'Задати новий пароль', u: link }); if (ok) via.push('mail'); }
+      return m ? { ok: true, via: ['mail'] } : via.length ? { ok: true, via } : { ok: false, why: 'fail' }; }
+    // everybody's own link: /?u=nick — only what the rating table shows anyway
+    if (body.action === 'pub') { const n = String(a.nick || '').trim().slice(0, 24); if (n.length < 2) return { ok: false }; const q = n.replace(/[%_\\]/g, (c: string) => '\\' + c);
+      const { data: L } = await db.from('profiles').select('id,name,av,rating,rgames,played,won,ach').ilike('name', q).order('played', { ascending: false }).limit(5); const p = (L || []).find((x: any) => x.name === n) || (L || [])[0]; if (!p) return { ok: false };
+      const A = p.ach || {}; return { ok: true, p: { id: p.id, name: p.name, av: p.av, rating: p.rating, rgames: p.rgames, played: p.played, won: p.won, lv: D.lvOf(D.lvXp(p, A)), kz: A.kzR ? { r: A.kzR.r | 0, g: A.kzR.g | 0, w: A.kzR.w | 0 } : null, dr: A.drR ? { r: A.drR.r | 0, g: A.drR.g | 0, w: A.drR.w | 0 } : null, role: A.role || '' } }; }
+    return null; }
+
+  // signed in
+  async function mine(db: any, user: any, op: string, a: any) {
+    const M = user.app_metadata || {};
+    if (op === 'state') return { ok: true, on: mailReady() ? 1 : 0, mail: M.mail ? mailMask(M.mail) : '', wait: M.mailc && Date.now() < M.mailc.exp ? mailMask(M.mailc.m) : '' };
+    if (user.is_anonymous) return { ok: false, why: 'guest' };
+    if (op === 'set') { if (!mailReady()) return { ok: false, why: 'nomail' }; const m = mailNorm(a.mail); if (!m) return { ok: false, why: 'mail' }; if (m === M.mail) return { ok: true, done: 1, mail: mailMask(m) };
+      const day = new Date().toISOString().slice(0, 10), N = M.mailn && M.mailn.d === day ? M.mailn.n : 0; if (N >= 5) return { ok: false, why: 'many' }; if (M.mailc && Date.now() - M.mailc.at < 60e3) return { ok: false, why: 'wait' };
+      const c = code6(), en = a.lang === 'en'; const sent = await sendMail(m, (en ? 'Your code: ' : 'Код: ') + c, en ? 'Confirm your e-mail' : 'Підтвердь пошту', en ? 'Type this code in the game. It works for 15 minutes. If it was not you, just ignore this letter.' : 'Введи цей код у грі. Він діє 15 хвилин. Якщо це не ти, просто не зважай на цей лист.', c); if (!sent) return { ok: false, why: 'fail' };
+      await meta(db, user.id, { mailc: { m, h: await sha(user.id + c), at: Date.now(), exp: Date.now() + 15 * 60e3, n: 0 }, mailn: { d: day, n: N + 1 } }); return { ok: true, wait: mailMask(m) }; }
+    if (op === 'ok') { const { data } = await db.auth.admin.getUserById(user.id); const C = data?.user?.app_metadata?.mailc; if (!C || Date.now() > C.exp) return { ok: false, why: 'expired' }; if (C.n >= 5) return { ok: false, why: 'many' };
+      if (C.h !== await sha(user.id + String(a.code || '').trim())) { await meta(db, user.id, { mailc: { ...C, n: C.n + 1 } }); return { ok: false, why: 'code' }; }
+      const o = await byMail(db, C.m); if (o && o.id !== user.id) return { ok: false, why: 'used' };
+      if (M.mail && M.mail !== C.m) await db.storage.from('srv').remove(['mail/' + await sha(M.mail) + '.json']);
+      await D.lgSave(db, 'mail/' + await sha(C.m) + '.json', { uid: user.id }); await meta(db, user.id, { mail: C.m, mailc: null }); return { ok: true, mail: mailMask(C.m) }; }
+    if (op === 'del') { if (M.mail) await db.storage.from('srv').remove(['mail/' + await sha(M.mail) + '.json']); await meta(db, user.id, { mail: null, mailc: null }); return { ok: true, mail: '' }; }
+    return { ok: false, why: 'op' }; }
+  return { open, mine }; }

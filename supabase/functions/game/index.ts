@@ -4,6 +4,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import * as TR from './tour.ts';
 import { makeFair, FP_R, SH_DUP } from './fair.ts';
+import { makeAcc } from './acc.ts';
 // ---- rules (same as the client) ----
 // Authoritative long-nardy rules for the server. Pure functions, no I/O.
 // The same rules as the client (index.html): every action is validated here.
@@ -792,6 +793,7 @@ async function lgAdd(db: any, id: string, A: any, name: string, av: string, pts:
     A.lg.p = (A.lg.p || 0) + pts; const path = 'league/' + wk + '/' + A.lg.g + '.json'; const F = (await lgFile(db, path)) || { m: {} };
     F.m[id] = { n: String(name || '').slice(0, 20), av: av || '', p: A.lg.p }; await lgSave(db, path, F);
   } catch (_) {} }
+const ACC = makeAcc({ createClient, lgFile, lgSave, rndTok, tgApi, tgTok, userByNick, lvOf, lvXp });
 const handle = async (req: Request): Promise<Response> => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   try {
@@ -822,16 +824,8 @@ const handle = async (req: Request): Promise<Response> => {
           list.push({ id, fmt: draw.fmt || 'g', n: Pl.length, reals: Pl.filter((p: any) => !p.bot).length, top, pl }); } catch (_) {} }
       const out = { at: Date.now(), list }; await lgSave(db, 'tour/hist.json', out); return json(out);
     }
-    if (body0.action === 'pw_forgot') {
-      const nick = String(body0.args?.nick || '').trim().slice(0, 20); if (nick.length < 2) return json({ ok: false, why: 'nick' });
-      const u = await userByNick(db, nick); if (!u) return json({ ok: false, why: 'nouser' });
-      const { data: pf } = await db.from('profiles').select('ach,name').eq('id', u.id).maybeSingle(); const chat = pf?.ach?.tg, en = pf?.ach?.lang === 'en';
-      if (!chat || !tgTok()) return json({ ok: false, why: 'notg' });
-      const cdP = 'pwreset/u_' + u.id + '.json', cd = await lgFile(db, cdP); if (cd && Date.now() - cd.at < 90e3) return json({ ok: false, why: 'wait' });
-      const tok = rndTok(24); await lgSave(db, 'pwreset/' + tok + '.json', { uid: u.id, exp: Date.now() + 20 * 60e3 }); await lgSave(db, cdP, { at: Date.now() });
-      const link = 'https://kubyk-kozyr.vercel.app/#pw-' + tok;
-      const r = await tgApi('sendMessage', { chat_id: Number(chat), parse_mode: 'HTML', text: en ? '🔑 <b>New password for ' + (pf?.name || nick) + '</b>\nTap the button to set a new password. The link works for 20 minutes.\nIf it was not you — just ignore this message.' : '🔑 <b>Новий пароль для ' + (pf?.name || nick) + '</b>\nНатисніть кнопку, щоб задати новий пароль. Посилання діє 20 хвилин.\nЯкщо це були не ви — просто ігноруйте це повідомлення.', reply_markup: { inline_keyboard: [[{ text: en ? 'Set a new password' : 'Задати новий пароль', url: link }]] } }).catch(() => null);
-      return json(r?.ok ? { ok: true } : { ok: false, why: 'tgfail' }); }
+    // 1.15.0: accounts — e-mail, «forgot password», the public card (acc.ts)
+    if (['acc_cfg', 'mail_login', 'pw_forgot', 'pub'].includes(body0.action)) { const r = await ACC.open(db, body0); if (r) return json(r); }
     if (body0.action === 'pw_reset') {
       const tok = String(body0.args?.token || ''), pw = String(body0.args?.pw || ''); if (!/^[a-z0-9]{24}$/.test(tok)) return json({ ok: false, why: 'bad' });
       if (pw.length < 6 || pw.length > 72) return json({ ok: false, why: 'short' });
@@ -900,6 +894,7 @@ const handle = async (req: Request): Promise<Response> => {
       A.tgb = 1; A.coins = (A.coins ?? COIN_START) + TG_BONUS; A.owned = Array.isArray(A.owned) ? A.owned : []; if (!A.owned.includes(TG_FRAME)) A.owned = [...A.owned, TG_FRAME];
       await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, got: TG_BONUS, frame: TG_FRAME, coins: A.coins });
     }
+    if (action === 'acc') return json(await ACC.mine(db, user, String(args?.op || 'state'), args || {}));
     if (action === 'adev') { const k = args?.k === 'i' ? 'i' : args?.k === 'n' ? 'n' : ''; if (!k) return json({ error: 'bad_args' }, 400); const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ ok: false });
       const A = { ...(p.ach || {}) }; adNote(A, k, args?.src === 'pg' ? 'pg' : 'tg'); await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true }); }
     if (action === 'adrw') { const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
@@ -1230,7 +1225,7 @@ const handle = async (req: Request): Promise<Response> => {
       const A = { ...(p.ach || {}) }; const day = kyivDay();
       // where the player plays from: tg = Telegram Mini App, app = the site installed as an app, web = browser
       const plat = ['tg', 'app', 'web', 'cg'].includes(args?.plat) ? args.plat : 'web', pf = plat + 'd';
-      if (!(A.days || []).includes(day) || !(A[pf] || []).includes(day) || A.plat !== plat) { markDay(A, 'days', day); markDay(A, pf, day); A.plat = plat; await db.from('profiles').update({ ach: A }).eq('id', user.id); }
+      if (!(A.days || []).includes(day) || !(A[pf] || []).includes(day) || A.plat !== plat || (A.role || '') !== (isAdminUser(user) ? 'a' : A.tester ? 't' : '')) { const role = isAdminUser(user) ? 'a' : A.tester ? 't' : ''; if (role) A.role = role; else delete A.role; markDay(A, 'days', day); markDay(A, pf, day); A.plat = plat; await db.from('profiles').update({ ach: A }).eq('id', user.id); }
       return json({ ok: true, admin: isAdminUser(user), tester: !!A.tester });
     }
     if (action === 'test') {
@@ -1244,10 +1239,16 @@ const handle = async (req: Request): Promise<Response> => {
       if (!isAdminUser(user)) return json({ error: 'forbidden' }, 403);
       const op = String(args?.op || '');
       if (op === 'me') return json({ ok: true });
+      // 1.15.0: the admin's own list of what the ad networks have earned (typed in by hand from their accounts)
+      if (op === 'earn') { const E: any = (await lgFile(db, 'earn.json')) || { list: [] }; const L: any[] = Array.isArray(E.list) ? E.list : [];
+        if (args?.add) { const n = Math.round(Number(args.add.n) * 100) / 100, s = ['adsgram', 'playgama', 'other'].includes(args.add.s) ? args.add.s : 'other', d = /^\d{4}-\d\d-\d\d$/.test(args.add.d || '') ? args.add.d : kyivDay(); if (!(n > 0 && n < 1e6)) return json({ error: 'bad_args' }, 400); L.push({ id: rndTok(8), d, s, n }); }
+        if (args?.del) { const i = L.findIndex((x) => x.id === args.del); if (i >= 0) L.splice(i, 1); }
+        if (args?.add || args?.del) await lgSave(db, 'earn.json', { list: L.slice(-1000) });
+        return json({ ok: true, list: L.slice().sort((a, b) => a.d < b.d ? 1 : -1) }); }
       if (op === 'reports') { const R: any = (await lgFile(db, 'reports.json')) || { list: [] }; return json({ ok: true, list: (R.list || []).slice(-200) }); }
       // 0.33.2: the tester role — set by the admin; testers get the test mode (all skins on their device, campaign progress) and a badge
       if (op === 'tester') { const id = String(args?.id || ''); if (!/^[0-9a-f-]{36}$/.test(id)) return json({ error: 'bad_args' }, 400); const { data: p } = await db.from('profiles').select('ach,name').eq('id', id).maybeSingle(); if (!p) return json({ ok: false });
-        const A = { ...(p.ach || {}) }; if (args?.on) A.tester = true; else delete A.tester; await db.from('profiles').update({ ach: A }).eq('id', id);
+        const A = { ...(p.ach || {}) }; if (args?.on) { A.tester = true; if (A.role !== 'a') A.role = 't'; } else { delete A.tester; if (A.role === 't') delete A.role; } await db.from('profiles').update({ ach: A }).eq('id', id);
         if (id !== user.id) { const { data: me } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); const M = { ...(me?.ach || {}) }; M.alog = [...(M.alog || []), { at: Date.now(), to: id, name: p.name, n: 0, note: args?.on ? 'tester +' : 'tester −' }].slice(-200); await db.from('profiles').update({ ach: M }).eq('id', user.id); }
         return json({ ok: true, tester: !!A.tester }); }
       // 0.33.1: the admin sets their own campaign progress (to test the chapters and the story)

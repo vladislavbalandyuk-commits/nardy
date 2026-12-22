@@ -3,6 +3,13 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.15.0 — 2026-12-22
+- Accounts (acc.ts): «Forgot password?» works again (its window had been lost; the bot's link led nowhere). Recovery e-mail with a 6-digit code, sign-in by e-mail, reset links by e-mail — on as soon as BREVO_API_KEY and MAIL_FROM are set in Supabase; hidden until then. The e-mail is kept in auth app_metadata and the private bucket, never in profiles.
+- Personal links /u/nick (→ /?u=nick) with a public player card.
+- Roles: ach.role ('a'/'t', written by the server on «seen»), badges by account id at the tables, in the rating, friends and player cards; an admin button in the header.
+- Exclusive sets: «Корона» (admin) and «Креслення» (testers): board, checkers, dice, deck, table.
+- Admin → Ads: a list of earnings, typed in by hand.
+
 ## 1.14.1 — 2026-12-22
 - Admin: an «Ads» tab — views by day, type and place, fill, viewers, links to the networks' accounts. The game counts shown ads in ach.adl (action adev + adrw).
 - Portals: ads also when an unfinished game is left after a minute and between Kozel rounds (before: only after a finished game, so short Playgama sessions saw none); at most one in 90 s.

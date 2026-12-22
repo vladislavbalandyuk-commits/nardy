@@ -79,6 +79,11 @@
       "source": "/beta/(.*)",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/u/:nick",
+      "destination": "/?u=:nick",
+      "permanent": false
     }
   ]
 }
