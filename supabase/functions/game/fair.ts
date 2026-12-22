@@ -153,7 +153,7 @@ export function makeFair(D: any) {
       else { if (!kolOn(d) && ti >= KOL.length + 3) return bad('over'); if ((K.cu | 0) < 2) return bad('not_ready'); K.cu -= 2; }
       K.o = [...(K.o || []), i]; A.kol = K; const out: any = {}; if (T.r.coins) { add(A, T.r.coins); out.coins = T.r.coins; } if (T.r.chest) out.chest = chest(A, T.r.chest === 2);
       if (K.o.length >= KOL.length) out.all = give(A, KOL_ALL); return ok({ prize: out }); }
-    if (op === 'craft') { const id = String(args?.id || ''); const inPack = Object.values(FPACKS).some((L: any) => L.includes(id)); if (!(D.shopPrice(id) || inPack) || own(A, id)) return bad('not_for_craft');
+    if (op === 'craft') { const id = String(args?.id || ''); const inPack = Object.values(FPACKS).some((L: any) => L.includes(id)); if (!(D.shopPrice(id) || inPack) || own(A, id) || D.rarOf(id) === 'm') return bad('not_for_craft');
       const cost = SH_CRAFT[D.rarOf(id)] || SH_CRAFT.c; if ((A.sh | 0) < cost) return bad('no_shards'); A.sh = (A.sh | 0) - cost; give(A, id); return ok({ id, cost }); }
     if (op === 'show') { const ids = (Array.isArray(args?.ids) ? args.ids : []).map(String).filter((id: string) => own(A, id)).slice(0, 3); A.show = ids; return ok(); }
     if (op === 'fpack') { const b = String(args?.id || ''); if (!FPACKS[b]) return bad('not_for_sale'); const c = packCost(b, A); if (!c.miss.length) return ok({ got: [] });

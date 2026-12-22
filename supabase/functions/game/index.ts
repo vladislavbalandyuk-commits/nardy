@@ -191,8 +191,16 @@ const COIN_START = 1000;
 // coins per game: rating games 120–180 a win / 40–60 a loss; practice bots 30–50 / 5–15; tournament games 50–150 whatever the result
 // 1.9.0 stakes: sizes, the level that opens each, the bank's cut and the daily cap on stake winnings
 // 1.10.0: 250 … 50 000, opened by level; the bank keeps 5% (500 + 500 → the winner gets 950); the daily cap only guards Kozel/Durak, whose result the browser reports
-const STK_S = [250, 500, 1000, 2500, 5000, 10000, 25000, 50000], STK_LV: any = { 250: 1, 500: 3, 1000: 5, 2500: 10, 5000: 15, 10000: 20, 25000: 30, 50000: 40 }, STK_CUT = 0.05, STK_DAY = 150000;
-function stakeWin(s: number, n: number, losers: number) { const w = Math.max(1, n - losers); return Math.floor(n * s * (1 - STK_CUT) / w); }
+const STK_S = [250, 500, 1000, 2500, 5000, 10000, 25000, 50000], STK_LV: any = { 250: 1, 500: 3, 1000: 5, 2500: 10, 5000: 15, 10000: 20, 25000: 30, 50000: 40 }, STK_DAY = 150000, STK_BOT_DAY = 10000;
+// 1.13.0: the bank keeps 5% up to 2 500, 7% from 5 000, 10% from 25 000
+const stkCut = (s: number) => s >= 25000 ? 0.10 : s >= 5000 ? 0.07 : 0.05;
+function stakeWin(s: number, n: number, losers: number) { const w = Math.max(1, n - losers); return Math.floor(n * s * (1 - stkCut(s)) / w); }
+// 1.13.0: what comes back from the bank. A day's net win from bots is at most STK_BOT_DAY; so that it stays fair both ways, only the part of the
+// stake that can still win its full share is played against a bot, the rest comes back whether the game is won or lost
+function stkSettle(A: any, s: number, n: number, los: number, res: string, live: boolean, cap: number) { const day = kyivDay(); const sd = A.stkDay && A.stkDay.d === day ? { ...A.stkDay } : { d: day, net: 0 }; const mult = stakeWin(s, n, los) / s;
+  let got = s, part = 0; if (res !== 'draw' && los > 0) { let eff = s; if (!live && mult > 1) { eff = Math.min(s, Math.floor(Math.max(0, STK_BOT_DAY - (sd.bot | 0)) / (mult - 1))); if (eff < s) part = 1; }
+    got = s - eff + (res === 'win' ? Math.floor(eff * mult) : 0); if (live && cap && got > s && sd.net + got - s > cap) got = s + Math.max(0, cap - sd.net); }
+  sd.net = (sd.net | 0) + got - s; if (!live) sd.bot = (sd.bot | 0) + got - s; A.stkDay = sd; return { got, part }; }
 function gameCoins(won: boolean, full: boolean, mars: boolean, tour = false) {
   const R = tour ? [50, 150] : won ? (full ? [40, 60] : [10, 20]) : (full ? [10, 20] : [2, 6]);   // 1.9.0 rebalance: the big money is in the stake tables now
   let c = R[0] + Math.floor(Math.random() * (R[1] - R[0] + 1)); if (won && mars) c = Math.round(c * 1.5);
@@ -271,6 +279,8 @@ const CASES: any = {
   night: { price: 350, items: ['board:modern','board:midnight','board:carbon','board:synth','board:holo','ck:flat','ck:glass','ck:neon','ck:galaxy','ck:vitrazh','ck:holo','dice:onyx','dice:glass','dice:neon','dice:metro','dice:skyline','dice:disco','table:stone','table:felt','fx:lanterns','fx:neonsign','fx:delivery','fx:stars','fx:bolt','av:dj'] } };
 const CASE_ODDS: any = { c: 55, r: 30, e: 12, l: 3 }, CASE_REFUND: any = { c: 60, r: 120, e: 300, l: 700 };
 // 1.3: the pack items join the shop tables; pack-only things and rewards get their rarity here
+// 1.13.0: the mythic set — the dearest things in the shop; never in chests, cases or for shards
+for (const [c, v] of [['board', 20000], ['ck', 12000], ['dice', 10000], ['kzd', 25000], ['kzt', 15000]] as any) { SHOP_P[c].m = v; SHOP_R[c].malachit = 'm'; }
 for (const c in FP_R) SHOP_R[c] = { ...(SHOP_R[c] || {}), ...FP_R[c] };
 Object.assign(CASE_R, { 'fx:koza': 'e', 'ph:vo:shchedryi': 'r', 'av:kozam': 'e', 'av:koza': 'l', 'kzd:kozab': 'e', 'frm:pkkoza': 'e', 'frm:pkvysh': 'e', 'frm:pktrain': 'e', 'frm:pkmozaika': 'e', 'ph:chPkVysh': 'c', 'ph:chPkTea': 'c', 'av:mzsun': 'e' });
 const rarOf = (id: string) => { if (CASE_R[id]) return CASE_R[id]; const [c, k] = id.split(':'); return SHOP_R[c]?.[k] || 'c'; };
@@ -525,7 +535,7 @@ async function tgSession(db: any, tu: any) {
 }
 const TG_BONUS = 500, TG_FRAME = 'frame:tg';
 // 1.3.6: coins for a watched ad (Playgama rewarded ad in the Playgama build, Adsgram in the Telegram Mini App): a few a day
-const ADR_MAX = 3, ADR_COIN = 1000;
+const ADR_L = [1000, 500, 250], ADR_MAX = ADR_L.length;   // 1.13.0: the first ad of the day pays most
 
 // ---- CrazyGames accounts: the SDK gives a signed token (RS256); we check it with CrazyGames' public key and sign the player in ----
 let cgKey: any = null, cgKeyAt = 0;
@@ -890,14 +900,14 @@ const handle = async (req: Request): Promise<Response> => {
     }
     if (action === 'adrw') { const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
       const A = { ...(p.ach || {}) }; const day = kyivDay(); const R = A.adr && A.adr.d === day ? { ...A.adr } : { d: day, n: 0, t: 0 };
-      const out = (x: any = {}) => json({ ok: true, n: R.n, max: ADR_MAX, coin: ADR_COIN, coins: A.coins ?? COIN_START, ...x });
+      const out = (x: any = {}) => json({ ok: true, n: R.n, max: ADR_MAX, coin: ADR_L[R.n] ?? 0, coins: A.coins ?? COIN_START, ...x });
       if (String(args?.op || 'state') !== 'claim') return out();
       if (R.n >= ADR_MAX) return json({ error: 'limit', n: R.n, max: ADR_MAX }, 400);
       if (Date.now() - (R.t || 0) < 20e3) return json({ error: 'too_often', n: R.n, max: ADR_MAX }, 429);
       const src = String(args?.src || '').replace(/[^a-z]/g, '').slice(0, 4);
-      R.n += 1; R.t = Date.now(); A.adr = R; A.adrN = (A.adrN | 0) + 1; if (src) A.adrS = { ...(A.adrS || {}), [src]: ((A.adrS || {})[src] | 0) + 1 };
-      A.coins = (A.coins ?? COIN_START) + ADR_COIN;
-      await db.from('profiles').update({ ach: A }).eq('id', user.id); return out({ got: ADR_COIN }); }
+      const pay = ADR_L[R.n]; R.n += 1; R.t = Date.now(); A.adr = R; A.adrN = (A.adrN | 0) + 1; if (src) A.adrS = { ...(A.adrS || {}), [src]: ((A.adrS || {})[src] | 0) + 1 };
+      A.coins = (A.coins ?? COIN_START) + pay;
+      await db.from('profiles').update({ ach: A }).eq('id', user.id); return out({ got: pay }); }
     if (action === 'ice') return json({ ice: await iceServers().catch(() => null) });
     // coins live in profiles.ach.coins (start 1000); the tutorial pays 200 once
     // 1.3: the fair — tasks of the day, the week of seals, the contract, the carol calendar, dice, shards, packs, showcase
@@ -979,10 +989,8 @@ const handle = async (req: Request): Promise<Response> => {
       if (op === 'close') { if (!S || S.id !== String(args?.id || '') || S.g === 'nd') return json({ error: 'no_stake' }, 400);
         const res = String(args?.res || 'lose'), los = Math.max(0, Math.min(S.g === 'dr' ? 1 : S.n - 1, Number(args?.l) | 0));   // 1.12.0: Durak has one loser, whatever the browser says
         const minT = S.g === 'kz' ? 120e3 : 45e3;
-        let got = 0; if (now - S.at < minT) got = S.s;   // too short to count: the stake comes back
-        else if (res === 'draw' || los === 0) got = S.s; else if (res === 'win') got = stakeWin(S.s, S.n, los);
-        const day = kyivDay(); const sd = A.stkDay && A.stkDay.d === day ? A.stkDay : { d: day, net: 0 }; const net = got - S.s; if (net > 0 && sd.net + net > STK_DAY) got = S.s + Math.max(0, STK_DAY - sd.net); sd.net += got - S.s; A.stkDay = sd;
-        A.coins = coins() + got; A.stk = { ...S, st: 'done', got, end: now }; A.stkH = [...(A.stkH || []), A.stk].slice(-20); await save(); return json({ ok: true, got, coins: A.coins, bank: S.s * S.n }); }
+        const Z = now - S.at < minT ? { got: S.s, part: 0 } : stkSettle(A, S.s, S.n, los, res, !!args?.live, STK_DAY), got = Z.got;   // too short to count: the stake comes back
+        A.coins = coins() + got; A.stk = { ...S, st: 'done', got, end: now }; A.stkH = [...(A.stkH || []), A.stk].slice(-20); await save(); return json({ ok: true, got, part: Z.part, coins: A.coins, bank: S.s * S.n }); }
       if (op === 'last') { const X = A.stk || null; return json({ ok: true, stk: X ? { id: X.id, g: X.g, s: X.s, n: X.n, st: X.st, got: X.got | 0 } : null, coins: coins() }); }
       return json({ error: 'bad_op' }, 400); }
     if (action === 'dur') { const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
@@ -1585,9 +1593,8 @@ const handle = async (req: Request): Promise<Response> => {
         const dayN = ((ach.A.gd || []).find((x: any) => x.d === kyivDay()) || { h: 0, b: 0 }); const nToday = (dayN.h || 0) + (dayN.b || 0);
         const gc = gameCoins(won, fullGame && nToday < 20, !!st.result.mars, tourG); if (!tourG && fullGame && nToday >= 10 && nToday < 20) gc.coins = Math.round(gc.coins / 2); if (!tourG && fullGame && primeOn()) { (gc as any).hh = 1; gc.coins *= 2; const dd = kyivDay(); const o = ach.A.ar && ach.A.ar.d === dd ? ach.A.ar : { d: dd, p: 0, g: 0, w: 0 }; ach.A.ar = { ...o, p: o.p + (won ? (st.result.mars ? 4 : 3) : 1), g: o.g + 1, w: o.w + (won ? 1 : 0) }; } ach.A.coins = (ach.A.coins ?? COIN_START) + gc.coins; coinsPaid[s] = gc; markGame(ach.A, !vsBot); questTick(ach.A, { game: 1, win: won ? 1 : 0, human: fullGame ? 1 : 0, mars: won && st.result.mars ? 1 : 0 });
         // 1.9.0: a nardy stake is settled here, by the server's own result
-        try { const K = ach.A.stk; if (K && K.st === 'on' && K.g === 'nd' && fullGame && !tourG && Date.now() - K.at < 3 * 3600e3) { let got = won ? stakeWin(K.s, 2, 1) : 0;
-            const day = kyivDay(); const sd = ach.A.stkDay && ach.A.stkDay.d === day ? ach.A.stkDay : { d: day, net: 0 }; sd.net += got - K.s; ach.A.stkDay = sd;   // nardy: the server's own result, no cap
-            ach.A.coins = (ach.A.coins ?? COIN_START) + got; ach.A.stk = { ...K, st: 'done', got, end: Date.now() }; ach.A.stkH = [...(ach.A.stkH || []), ach.A.stk].slice(-20); ach.A.coins -= gc.coins; gc.coins = 0; (gc as any).stk = { s: K.s, got }; } } catch (_) { /* never block the rating */ }
+        try { const K = ach.A.stk; if (K && K.st === 'on' && K.g === 'nd' && fullGame && !tourG && Date.now() - K.at < 3 * 3600e3) { const Z = stkSettle(ach.A, K.s, 2, 1, won ? 'win' : 'lose', !vsBot, 0), got = Z.got;   // nardy: the server's own result; against people there is no cap
+            ach.A.coins = (ach.A.coins ?? COIN_START) + got; ach.A.stk = { ...K, st: 'done', got, end: Date.now() }; ach.A.stkH = [...(ach.A.stkH || []), ach.A.stk].slice(-20); ach.A.coins -= gc.coins; gc.coins = 0; (gc as any).stk = { s: K.s, got, part: Z.part }; } } catch (_) { /* never block the rating */ }
         try { const os0 = s === 'p1' ? 'p2' : 'p1'; FAIR.nardy(ach.A, won, !!st.result.mars, fullGame, !vsBot && (ach.A.friends || []).includes(st[os0]), (s === 'p1' ? oppR : (a?.rating ?? 1000)) >= 1100); } catch (_) { /* never block the rating */ }
         if (!calSkip && rg + 1 >= CALIB) ach.A.peak = Math.max(ach.A.peak || 0, Math.max(100, myR + d[s]));   // the best rating reached: unlocks rank frames
         { const os = s === 'p1' ? 'p2' : 'p1', cal = !calSkip && rg + 1 >= CALIB;   // the last 20 games for the profile (any device): opponent, result, rating change

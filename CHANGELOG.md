@@ -3,6 +3,13 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.13.0 — 2026-12-22
+- Card tables: 19 tops redrawn as vector pictures (img/tb2), the photo textures are gone.
+- Twelve New Year avatars (img/ps/39–50), open to everybody.
+- Mythic rarity and the Malachite set (board, checkers, dice, deck, table), 10 000 – 25 000 coins; not in chests, cases or for shards.
+- Stakes: the fee is 5 / 7 / 10% by size; a day's net win from bots is at most 10 000 (only the part of a stake that fits the limit is played, win or lose).
+- Ads pay 1000 / 500 / 250.
+
 ## 1.12.0 — 2026-12-22
 - Bots: adaptive level «Під тебе» (kz/dr/nd), fixed inside a game, not used at stake tables. Kozel and Durak: fair look-ahead over random deals of the unseen cards; the all-seeing online fill-in bot is gone. Durak bots remember beaten and picked-up cards. Characters and tempo.
 - Nardy: bot noise re-measured by simulation (7 changed nothing), practice levels are now really different.
