@@ -3,6 +3,10 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.21.0 — 2026-12-22
+- Winter home cards, a strip «Try the New Year mode» (pick a game or random), the New Year table in Durak. Off by itself when the season ends.
+- Admin → Tools: one Telegram message about the mode (to yourself first; to everybody once).
+
 ## 1.20.0 — 2026-12-22
 - Stakes are a mode of their own (regular / for coins). Fixed: a stake left open by leaving could be closed by the next free game; the stake and the end of a game were saved at once and could wipe each other; nardy could pair a stake with no stake; free games paid nothing for 3 h after a stake game; old stake lines on the result screen. Card tables ignore «live» from the browser.
 - Gift window, coin messages. Letters with a picture.

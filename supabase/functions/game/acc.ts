@@ -16,7 +16,7 @@ const escH = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
 const IMG = 'https://kubyk-kozyr.vercel.app/img/mail/';
 async function sendMail(to: string, subject: string, title: string, text: string, big: string, btn?: { t: string; u: string }, o: { en?: boolean; pic?: string; alt?: string; extra?: string } = {}) {
   const en = !!o.en, F = "font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;";
-  const game = (n: string, k: string) => '<td width="33%" align="center" style="padding:0 4px"><a href="https://kubyk-kozyr.vercel.app/?src=mail" style="' + F + 'text-decoration:none;color:#F4EAD7;font-size:14px;font-weight:700"><img src="' + IMG + k + '.png" width="64" height="64" alt="" style="display:block;margin:0 auto 6px;border:0">' + n + '</a></td>';
+  const game = (n: string, k: string) => '<td width="33%" align="center" style="padding:0 4px"><a href="https://kubyk-kozyr.vercel.app/?src=mail&amp;ny=1" style="' + F + 'text-decoration:none;color:#F4EAD7;font-size:14px;font-weight:700"><img src="' + IMG + k + '.png" width="64" height="64" alt="" style="display:block;margin:0 auto 6px;border:0">' + n + '</a></td>';
   const html = '<!doctype html><html lang="' + (en ? 'en' : 'uk') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>' + escH(subject) + '</title></head><body style="margin:0;padding:0;background:#F4EAD7">'
     + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4EAD7"><tr><td align="center" style="padding:24px 12px">'
     + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff">'
