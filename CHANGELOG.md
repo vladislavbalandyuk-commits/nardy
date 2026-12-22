@@ -3,6 +3,13 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.12.0 — 2026-12-22
+- Bots: adaptive level «Під тебе» (kz/dr/nd), fixed inside a game, not used at stake tables. Kozel and Durak: fair look-ahead over random deals of the unseen cards; the all-seeing online fill-in bot is gone. Durak bots remember beaten and picked-up cards. Characters and tempo.
+- Nardy: bot noise re-measured by simulation (7 changed nothing), practice levels are now really different.
+- Seventeen decks redrawn with their own layouts, court pictures and backs.
+- One item card for the shop and the collection.
+- Stakes: no hint button at a stake table; the server counts one loser in Durak.
+
 ## 1.11.0 — 22.12.2026
 - Новорічний стіл (nyOn(): сезон winterNow() 1.12–14.01 + перемикач store 'ny', типово вимкнено; картка nyCard у меню нард і Козла). Сцена — власний рендер у Blender (img/ny/: table, tl/tr/bl/br, sprig, ckw/ckb; текстура дощок — Poly Haven CC0); #nyBg під грою, #nySnow (canvas, ~30 к/с) над нею; вогники мерехтять (CSS opacity). Сніг і мерехтіння вимикаються зі «спокійним» режимом, prefers-reduced-motion і налаштуванням снігу
 - Козел: LAY.tcw і більша рука (164 замість 112 на десктопі, 190 замість 132 на телефоні), вишита скатертина; Дурень не зачеплено

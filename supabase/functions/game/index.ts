@@ -42,7 +42,7 @@ function eloDelta(my,opp,score,mars){ const E=1/(1+Math.pow(10,(opp-my)/ELO_D));
 
 
 // ---- server-side bots (practice bots and online personas) ----
-const BOTS={ c2:{r:1250,noise:1,factor:.4}, marta:{r:900,noise:7,factor:.4}, ostap:{r:1000,noise:3,factor:.4,sty:'run'}, taras:{r:1100,noise:.8,factor:.4,sty:'wall'}, lida:{r:1050,noise:2,factor:.4,sty:'safe'}, prof:{r:1350,noise:0,factor:.4,lvl:1}, hryts:{r:1250,noise:0,factor:.4}, snowman:{r:1000,noise:3,factor:.4}, ghost:{r:null,noise:0,factor:1}, camp:{r:null,noise:0,factor:0} };
+const BOTS={ c2:{r:1250,noise:1,factor:.4}, marta:{r:900,noise:110,factor:.4}, ostap:{r:1000,noise:45,factor:.4,sty:'run'}, taras:{r:1100,noise:10,factor:.4,sty:'wall'}, lida:{r:1050,noise:28,factor:.4,sty:'safe'}, prof:{r:1350,noise:0,factor:.4,lvl:2}, hryts:{r:1250,noise:0,factor:.4,lvl:1}, snowman:{r:1000,noise:45,factor:.4}, ghost:{r:null,noise:0,factor:1}, camp:{r:null,noise:0,factor:0} };
 function botEval(st,c,sty){ const o=OPP(c); let made=0,run=0,best=0,stack=0,back=0,zone=0;
   for(let p=0;p<24;p++){ const k=mine(st.board,c,p); if(k>0){ made++; run++; if(run>best) best=run; if(k>3) stack+=k-3; if(p<12) back+=k; if(p>=4&&p<=16) zone++; } else run=0; }
   let oppPips=0; for(let p=0;p<24;p++){ const k=mine(st.board,o,p); if(k>0) oppPips+=k*(24-p); } const head=Math.max(0,mine(st.board,c,0)-1);
@@ -61,6 +61,7 @@ function botFinals(st,c,cap){ const total=maxUse(st,c), out=[]; if(!total) retur
     const key=s.board.join()+'|'+s.off[c]+'|'+s.remaining.join()+'|'+s.headMoved; if(seen.has(key)) return; seen.add(key);
     const cand=first?legalMoves(s,c):[].concat(...[...new Set(s.remaining)].map(d=>genSingles(s,c,d))); for(const m of cand) dfs(applyMove(s,c,m),path.concat([m]),false); })(st,[],true);
   return out; }
+const adLevel=(l)=>l>=.95?{n:0,v:2}:l>=.8?{n:0,v:1}:{n:Math.round(140*Math.pow(1-l/.8,1.6)),v:0};   // same table as the client
 const botDiff=(s,c)=>botEval(s,c)-botEval(s,OPP(c));
 function botRollout(s,toMove,me,maxPly,rnd){ let st=s, c=toMove; const d=()=>1+Math.floor(rnd()*6);
   for(let n=0;n<maxPly;n++){ const a=d(),b=d(); st={...st,remaining:a===b?[a,a,a,a]:[a,b],headMoved:0,headLimit:1}; const path=botBestPath(st,c,0.3,rnd); if(path) for(const m of path) st=applyMove(st,c,m);
@@ -117,7 +118,7 @@ function act(state, uid, action, args, env){
       st.trail=[]; if(st.snap){ st.board=st.snap.board; st.off=st.snap.off; } passTurn(st,now); return st; }
     if(st.phase!=='play') err('bad_phase'); const c=colorOfSlot(st,'p2'); if(st.turn!==c) err('not_bot_turn');
     if(!st.rolled){ let a=d6(),b=d6(); if(st.arn && st.arn.rr && !st.rrUsed && a!==b && a+b<=5){ st.rrUsed=1; a=d6(); b=d6(); st.note={c, rr:1, at:now}; } st.dice=[a,b]; st.remaining=a===b?[a,a,a,a]:[a,b]; st.headLimit=(st.first[c]&&a===b&&[3,4,6].includes(a))?2:1; st.first[c]=false; st.headMoved=0; st.rolled=true; st.trail=[]; st.rollId++; st.snap=null; st.turnAt=now;
-      const LV=st.botLvl||(st.arn?0:(B.lvl||0)); st.botPlan = (LV ? botPathPro(st,c,LV,rnd) : botBestPath(st,c,NZ,rnd,st.arn?null:B.sty))||[]; if(!st.botPlan.length){ st.botPlan=null; passTurn(st,now); } return st; }
+      const LV=st.botLvl!=null?st.botLvl:(st.arn?0:(B.lvl||0)); st.botPlan = (LV ? botPathPro(st,c,LV,rnd) : botBestPath(st,c,NZ,rnd,st.arn?null:B.sty))||[]; if(!st.botPlan.length){ st.botPlan=null; passTurn(st,now); } return st; }
     const m=(st.botPlan||[]).shift(); const ok=m&&legalMoves(st,c).find(x=>x.from===m.from&&x.to===m.to&&x.die===m.die); if(!ok){ st.botPlan=null; passTurn(st,now); return st; }
     Object.assign(st,applyMove(st,c,ok)); st.trail=(st.trail||[]).concat([b2(c,ok.from),ok.to===24?-1:b2(c,ok.to)]);
     if(st.off[c]===15){ pushHist(st); finish(st,c,st.off[OPP(c)]===0); st.botPlan=null; return st; }
@@ -166,7 +167,7 @@ function achUpdate(prev, st, slot, myR, oppR){ const A={c:{won:0,mars:0,streak:0
     if(oppR>=myR+300) c.giant++; } else c.streak=0;
   const T={first:c.won>=1,ten:c.won>=10,mars:c.mars>=1,mars5:c.mars>=5,streak3:c.bestStreak>=3,streak5:c.bestStreak>=5,comeback:c.comeback>=1,nodouble:c.nodouble>=1,games50:c.games>=50,giant:c.giant>=1};
   const fresh=[]; for(const k in T) if(T[k]&&!A.got[k]){ A.got[k]=Date.now(); fresh.push(k); } return {A,fresh}; }
-const api={BOTS,isBotId,botBestPath,act,newGame,legalMoves,applyMove,ratingChanges,colorOfSlot,slotOfColor,achUpdate,TURN_MS,MAX_STRIKES,CLAIM_MS};
+const api={BOTS,adLevel,isBotId,botBestPath,act,newGame,legalMoves,applyMove,ratingChanges,colorOfSlot,slotOfColor,achUpdate,TURN_MS,MAX_STRIKES,CLAIM_MS};
 (globalThis as any).NardyCore=api;
 
 const C = (globalThis as any).NardyCore;
@@ -976,7 +977,8 @@ const handle = async (req: Request): Promise<Response> => {
         A.coins = coins() + S.s; A.stk = { ...S, st: 'back', end: now }; await save(); return json({ ok: true, coins: A.coins }); }
       if (op === 'go') { if (S && S.id === String(args?.id || '')) { A.stk = { ...S, go: now }; await save(); } return json({ ok: true }); }
       if (op === 'close') { if (!S || S.id !== String(args?.id || '') || S.g === 'nd') return json({ error: 'no_stake' }, 400);
-        const res = String(args?.res || 'lose'), los = Math.max(0, Math.min(S.n - 1, Number(args?.l) | 0)); const minT = S.g === 'kz' ? 120e3 : 45e3;
+        const res = String(args?.res || 'lose'), los = Math.max(0, Math.min(S.g === 'dr' ? 1 : S.n - 1, Number(args?.l) | 0));   // 1.12.0: Durak has one loser, whatever the browser says
+        const minT = S.g === 'kz' ? 120e3 : 45e3;
         let got = 0; if (now - S.at < minT) got = S.s;   // too short to count: the stake comes back
         else if (res === 'draw' || los === 0) got = S.s; else if (res === 'win') got = stakeWin(S.s, S.n, los);
         const day = kyivDay(); const sd = A.stkDay && A.stkDay.d === day ? A.stkDay : { d: day, net: 0 }; const net = got - S.s; if (net > 0 && sd.net + net > STK_DAY) got = S.s + Math.max(0, STK_DAY - sd.net); sd.net += got - S.s; A.stkDay = sd;
@@ -1635,7 +1637,7 @@ const handle = async (req: Request): Promise<Response> => {
       if (bot === 'camp' && (!CH || ((me?.ach?.camp | 0) < cn - 1))) return json({ error: 'camp_locked' }, 400);
       const cStep = bot === 'camp' && Number(args?.step) === 2 ? 2 : 3, cDone = me?.ach?.camp | 0, cs = me?.ach?.cs | 0;
       if (bot === 'camp' && cn === cDone + 1 && cs < cStep - 1) return json({ error: 'camp_step' }, 400);
-      const st = C.newGame(user.id, bot ? 'bot:' + bot : null); if (bot && bot !== 'ghost' && bot !== 'camp' && args?.pr) st.unrated = 1;   // 0.58: practice with a bot — no rating
+      const st = C.newGame(user.id, bot ? 'bot:' + bot : null); if (bot && bot !== 'ghost' && bot !== 'camp' && args?.pr) { st.unrated = 1; const l = Number(args?.ad); if (args?.ad != null && l >= 0 && l <= 1) { const A = C.adLevel(l); st.botNoise = A.n; st.botLvl = A.v; } }   // 1.12.0: «Під тебе» — practice only, the level is fixed when the game starts; 0.58: practice with a bot — no rating
       // 0.76: a match to 3/5/7 points and/or blitz (10 s a move) against a bot — practice, no rating
       if (bot && bot !== 'ghost' && bot !== 'camp' && args?.fmt && typeof args.fmt === 'object') { const to = [1, 3, 5, 7].includes(Number(args.fmt.to)) ? Number(args.fmt.to) : 1, bz = !!args.fmt.bz;
         if (to > 1 || bz) { st.rules = { to, t: bz ? 10 : 0, dbl: 'norm', head: 'one', noMars: false, noOdds: false, open: false, first: 'roll' }; st.unrated = 1; } }
