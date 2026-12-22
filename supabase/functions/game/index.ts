@@ -189,7 +189,8 @@ async function iceServers() {
 const COIN_START = 1000;
 // coins per game: rating games 120–180 a win / 40–60 a loss; practice bots 30–50 / 5–15; tournament games 50–150 whatever the result
 // 1.9.0 stakes: sizes, the level that opens each, the bank's cut and the daily cap on stake winnings
-const STK_S = [100, 500, 1000, 5000], STK_LV: any = { 100: 0, 500: 3, 1000: 10, 5000: 20 }, STK_CUT = 0.04, STK_DAY = 30000;
+// 1.10.0: 250 … 50 000, opened by level; the bank keeps 5% (500 + 500 → the winner gets 950); the daily cap only guards Kozel/Durak, whose result the browser reports
+const STK_S = [250, 500, 1000, 2500, 5000, 10000, 25000, 50000], STK_LV: any = { 250: 1, 500: 3, 1000: 5, 2500: 10, 5000: 15, 10000: 20, 25000: 30, 50000: 40 }, STK_CUT = 0.05, STK_DAY = 150000;
 function stakeWin(s: number, n: number, losers: number) { const w = Math.max(1, n - losers); return Math.floor(n * s * (1 - STK_CUT) / w); }
 function gameCoins(won: boolean, full: boolean, mars: boolean, tour = false) {
   const R = tour ? [50, 150] : won ? (full ? [40, 60] : [10, 20]) : (full ? [10, 20] : [2, 6]);   // 1.9.0 rebalance: the big money is in the stake tables now
@@ -370,7 +371,7 @@ function kzRate(R0: any, res: string, n: number, clean: boolean, fr: boolean) { 
 const KZ_ACH: any = { first: 300, letter: 500, stop: 300, eggs: 400, clean5: 500, team: 400, streak5: 800, big40: 600 };
 const SHOP_OPEN = Date.UTC(2026, 10, 7, 10, 0);   // accounts made before the shop opened get 3000 coins once, for the skins that became paid
 // ---- daily gift (7-day streak) and quests of the day; quest progress is counted on the server in rate() ----
-const DAILY = [50, 70, 90, 110, 130, 150, 300];
+const DAILY = [150, 200, 250, 300, 400, 500, 1000];   // 1.10.0: the daily reward is the steady way in (3 000 a full week)
 // 0.56: the challenge of the day — one harder task with a bigger prize, the same for everyone on a Kyiv day
 const CHALS: any[] = [{ k: 'c_mars', ev: 'mars', n: 1, r: 200, ch: 1 }, { k: 'c_human2', ev: 'human', n: 2, r: 150, ch: 1 }, { k: 'c_win3', ev: 'win', n: 3, r: 150, ch: 1 }, { k: 'c_game6', ev: 'game', n: 6, r: 120, ch: 1 }];
 function chalId(day: string) { let h = 7; for (const ch of day) h = (h * 131 + ch.charCodeAt(0)) >>> 0; const used = new Set(questIds(day).map((k) => QUESTS.find((q) => q.k === k)?.ev));
@@ -523,7 +524,7 @@ async function tgSession(db: any, tu: any) {
 }
 const TG_BONUS = 500, TG_FRAME = 'frame:tg';
 // 1.3.6: coins for a watched ad (Playgama rewarded ad in the Playgama build, Adsgram in the Telegram Mini App): a few a day
-const ADR_MAX = 3, ADR_COIN = 500;
+const ADR_MAX = 3, ADR_COIN = 1000;
 
 // ---- CrazyGames accounts: the SDK gives a signed token (RS256); we check it with CrazyGames' public key and sign the player in ----
 let cgKey: any = null, cgKeyAt = 0;
@@ -1583,7 +1584,7 @@ const handle = async (req: Request): Promise<Response> => {
         const gc = gameCoins(won, fullGame && nToday < 20, !!st.result.mars, tourG); if (!tourG && fullGame && nToday >= 10 && nToday < 20) gc.coins = Math.round(gc.coins / 2); if (!tourG && fullGame && primeOn()) { (gc as any).hh = 1; gc.coins *= 2; const dd = kyivDay(); const o = ach.A.ar && ach.A.ar.d === dd ? ach.A.ar : { d: dd, p: 0, g: 0, w: 0 }; ach.A.ar = { ...o, p: o.p + (won ? (st.result.mars ? 4 : 3) : 1), g: o.g + 1, w: o.w + (won ? 1 : 0) }; } ach.A.coins = (ach.A.coins ?? COIN_START) + gc.coins; coinsPaid[s] = gc; markGame(ach.A, !vsBot); questTick(ach.A, { game: 1, win: won ? 1 : 0, human: fullGame ? 1 : 0, mars: won && st.result.mars ? 1 : 0 });
         // 1.9.0: a nardy stake is settled here, by the server's own result
         try { const K = ach.A.stk; if (K && K.st === 'on' && K.g === 'nd' && fullGame && !tourG && Date.now() - K.at < 3 * 3600e3) { let got = won ? stakeWin(K.s, 2, 1) : 0;
-            const day = kyivDay(); const sd = ach.A.stkDay && ach.A.stkDay.d === day ? ach.A.stkDay : { d: day, net: 0 }; if (got - K.s > 0 && sd.net + got - K.s > STK_DAY) got = K.s + Math.max(0, STK_DAY - sd.net); sd.net += got - K.s; ach.A.stkDay = sd;
+            const day = kyivDay(); const sd = ach.A.stkDay && ach.A.stkDay.d === day ? ach.A.stkDay : { d: day, net: 0 }; sd.net += got - K.s; ach.A.stkDay = sd;   // nardy: the server's own result, no cap
             ach.A.coins = (ach.A.coins ?? COIN_START) + got; ach.A.stk = { ...K, st: 'done', got, end: Date.now() }; ach.A.stkH = [...(ach.A.stkH || []), ach.A.stk].slice(-20); ach.A.coins -= gc.coins; gc.coins = 0; (gc as any).stk = { s: K.s, got }; } } catch (_) { /* never block the rating */ }
         try { const os0 = s === 'p1' ? 'p2' : 'p1'; FAIR.nardy(ach.A, won, !!st.result.mars, fullGame, !vsBot && (ach.A.friends || []).includes(st[os0]), (s === 'p1' ? oppR : (a?.rating ?? 1000)) >= 1100); } catch (_) { /* never block the rating */ }
         if (!calSkip && rg + 1 >= CALIB) ach.A.peak = Math.max(ach.A.peak || 0, Math.max(100, myR + d[s]));   // the best rating reached: unlocks rank frames

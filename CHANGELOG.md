@@ -3,6 +3,12 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.10.0 — 22.12.2026
+- Економіка: ставки STK_S 250/500/1000/2500/5000/10000/25000/50000, рівні 1/3/5/10/15/20/30/40; комісія банку 5% (STK_CUT 0.05 — 500+500 → 950); денна межа виграшу 150 000 лише для Козла/Дурня (результат від браузера), нарди без межі (результат сервера)
+- Щоденна нагорода (сервер 'rewards' daily, 7-денна серія з одним прощеним пропуском на тиждень): DAILY 150/200/250/300/400/500/1000; на головній картка «Щоденна нагорода» замість банера Druzi bar (гостям — з кнопкою «Увійти»)
+- Реклама за монети (Telegram/портали): ADR_COIN 500 → 1000, як і раніше до 3 на день
+- Рядок ставок — сітка 5 колонок (дев'ять варіантів); на десктопі з висотою ≤860 сховано підказки під «Знайти гру», ≤760 — компактніші завдання дня. 1280×720 — без прокрутки
+
 ## 1.9.3 — 21.12.2026
 - Telegram: when Adsgram has no ad (block in moderation, no fill) the reward button says so instead of hanging, in a small card in the game's look; Adsgram's developer error popup is kept from players (reward and between-games ads).
 

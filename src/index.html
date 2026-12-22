@@ -7931,6 +7931,27 @@ body.stkon #kzPg .kztop .kzpill,body.stkon #drPg .kztop .kzpill{position:relativ
 body.stkon #kzPg .kztop .kzpill::after,body.stkon #drPg .kztop .kzpill::after{content:var(--stkbank,"");position:absolute;left:0;top:calc(100% + 4px);padding:4px 10px;background:#E2412C;color:#fff;font:800 12px 'Rubik',sans-serif;white-space:nowrap}
 body.stkon #plBot::after,body.stkon #gBot::after{content:var(--stkbank,"");display:inline-block;margin-top:4px;padding:3px 8px;background:#E2412C;color:#fff;font:700 12px 'Rubik',sans-serif;white-space:nowrap}
 @media (min-width:861px) and (max-height:760px){ #yaApp .ysetup.ndset .ytile{min-height:68px;padding:8px 20px} #yaApp .ysetup.ndset .ytile .yh2.big{font-size:22px} #yaApp .ysetup.ndset .ndbots{margin-top:10px} }
+
+/* 1.10.0 stakes in a grid; daily reward */
+#yaApp .ystkr{display:grid!important;grid-template-columns:auto repeat(9,minmax(0,1fr));gap:4px}
+#yaApp .ystkr .ybtn{padding:0 2px!important;font-size:12px;height:30px}
+@media (max-width:1100px){ #yaApp .ystkr{grid-template-columns:repeat(5,minmax(0,1fr))} #yaApp .ystkr .ymu{grid-column:1/-1} }
+#yaApp .ysetup .ynarrow .ystkr{grid-template-columns:repeat(5,minmax(0,1fr))}
+#yaApp .ysetup .ynarrow .ystkr .ymu{grid-column:1/-1}
+#yaApp .ydly{display:flex;flex-direction:column;gap:10px}
+#yaApp .ydlyh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#yaApp .ydlyh .ybtn{white-space:nowrap}
+#yaApp .ydlyr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+#yaApp .ydc{display:flex;align-items:center;justify-content:center;padding:6px 0;background:#1E1E1E;color:#9A9188;min-width:0}
+#yaApp .ydly .yh2{font-size:14px}#yaApp .ydlyh .ymu{white-space:nowrap;font-size:12px}#yaApp .ydlyb{width:100%;justify-content:center}#yaApp .ydlyt{font-size:12px}
+#yaApp .ydc small{font-size:10px;white-space:nowrap}
+#yaApp .ydc b{font:400 11px 'Dela Gothic One',sans-serif;color:#F4EAD7;letter-spacing:-.02em}
+#yaApp .ydc.got{opacity:.45}
+#yaApp .ydc.got b{text-decoration:line-through}
+#yaApp .ydc.now{background:#E2412C;color:#fff}
+#yaApp .ydc.now b{color:#fff}
+@media (min-width:861px) and (max-height:860px){ #yaApp .ysetup .ynarrow>.ymu[style*="center"]{display:none} #yaApp .ystkh{display:none} }
+@media (min-width:861px) and (max-height:760px){ #yaApp .yquest .yfq{padding:2px 0;gap:8px} #yaApp .yquest .yfqt{font-size:12.5px;line-height:1.25} #yaApp .ylvl .ylvn{display:none} #yaApp .ydly{gap:7px;padding-top:10px;padding-bottom:10px} #yaApp .yquest{gap:6px} }
 /*ND2CEND*/
 </style>
 </head>
@@ -11389,7 +11410,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.9.3';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.10.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13677,6 +13698,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.10.0',d:'22.12.2026',uk:['Щоденна нагорода на головній: 150, 200, 250, 300, 400, 500 і 1 000 монет на 7-й день — заходь щодня','Ставки тепер від 250 до 50 000: 250, 500, 1K, 2.5K, 5K, 10K, 25K, 50K — більші відкриваються з рівнями (до 40-го)','Банк забирає 5%: 500 + 500 → переможцю 950','Реклама за монети в Telegram — 1 000 монет за ролик, до 3 на день'],en:['A daily reward on the home screen: 150, 200, 250, 300, 400, 500 and 1,000 coins on day 7 — come back every day','Stakes now go from 250 to 50,000: 250, 500, 1K, 2.5K, 5K, 10K, 25K, 50K — the bigger ones open with your level (up to 40)','The bank keeps 5%: 500 + 500 → the winner gets 950','Coins for an ad in Telegram — 1,000 coins per video, up to 3 a day']},
 {v:'1.9.3',d:'21.12.2026',uk:['Якщо в Telegram зараз немає реклами, кнопка «Реклама · +500» більше не зависає і не показує технічне вікно помилки, а показує картку, що ролика поки немає'],en:['If Telegram has no ad right now, the «Ad · +500» button no longer hangs or shows a technical error window, it shows a card saying there is no video yet']},
 {v:'1.9.2',d:'21.12.2026',uk:['У Telegram у магазині з’явилась картка «Монети за рекламу»: подивись ролик до кінця й отримай 500 монет, до 3 разів на день','Між партіями в Telegram іноді показується реклама, не частіше ніж раз на 3 хвилини, посеред ходу ніколи'],en:['In Telegram the shop has a «Coins for an ad» card: watch a video to the end for 500 coins, up to 3 times a day','Between games in Telegram an ad sometimes shows, at most once every 3 minutes and never mid-turn']},
 {v:'1.9.1',d:'21.12.2026',uk:['Гра готується до виходу на ігрові платформи: там за перегляд реклами можна буде отримати 500 монет, до 3 разів на день'],en:['The game is getting ready for game portals: there you can watch an ad for 500 coins, up to 3 times a day']},
@@ -14197,7 +14219,7 @@ function refInfo(){ const A=profile.ach||{}, n=A.refN|0, w=document.createElemen
 
 // ================= rewards: daily gift (7-day streak) and quests of the day — the server pays =================
 let rwState=null, rwBusy=false;
-const RW_DAILY=[50,70,90,110,130,150,300];
+const RW_DAILY=[150,200,250,300,400,500,1000];
 function rwDot(){ const b=$('coinPill'); if(!b) return; const S=rwState; const qs=S?(S.quests||[]).filter(q=>!q.got && q.p>=q.n):[]; const gift=!!(S&&S.daily&&S.daily.ready); const ready=gift||qs.length>0;
   const on=coinsOnline() ? ready : !store.get('rwSeen',0); b.classList.toggle('ready', on); const dot=b.querySelector('.gdot');
   if(dot){ const sum=(gift?S.daily.list[S.daily.day-1]:0)+qs.reduce((a,q)=>a+q.r,0); dot.textContent = coinsOnline()&&ready ? (gift?'🎁 ':'')+'+'+sum : ''; dot.classList.toggle('tx', !!dot.textContent); b.title = coinsOnline()&&ready ? (gift?t('cbGift',{n:S.daily.list[S.daily.day-1]}):'')+(gift&&qs.length?' · ':'')+(qs.length?t('cbQuests',{n:qs.length}):'') : ''; } }
@@ -19505,6 +19527,14 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
    <div class="yfrw"><section class="yc"><span class="yh2">${L('ТВОЇ ДРУЗІ','YOUR FRIENDS')}</span>${Y.frBusy?`<div class="ymu">${L('Завантажую…','Loading…')}</div>`:rows.length?rows.map(r=>row(r,false)).join(''):`<div class="ycard yp"><b>${L('Список поки порожній','No friends yet')}</b><span class="ymu">${L('Знайди друга за ніком або надішли йому своє посилання','Find a friend by nickname or send them your link')}</span></div>`}</section>
    <section class="yc"><span class="yh2">${L('ДОДАТИ ДРУГА','ADD A FRIEND')}</span><div class="yrow" style="gap:10px"><input id="yaFrQ" class="yfld" maxlength="24" placeholder="${L('Нік друга','Friend’s nickname')}" value="${esc(Y.frQ||'')}"><button class="ybtn sm" data-ya="frq">${L('Знайти','Find')}</button></div>${Y.frFound?(found||`<div class="ymu">${L('Нікого не знайшли','Nobody found')}</div>`):''}
     <div class="ycard yp"><b>${L('Твоє посилання','Your link')}</b><span class="ymu">${L('Хто відкриє його, стане твоїм другом','Whoever opens it becomes your friend')}</span><button class="ybtn cr sm" data-ya="frlink">${L('Поділитись посиланням','Share the link')}</button></div></section></div>`; }
+ // 1.10.0 daily reward: a 7-day row on the home screen (the server's «rewards» daily; a missed day restarts the week, one miss a week is forgiven)
+ function dlyOn(){ try{ return !!window.__tqOn||coinsOnline(); }catch(e){ return false; } }
+ function dlyLoad(force){ if(!dlyOn()) return; if(!force&&Y.dlyAt&&Date.now()-Y.dlyAt<60e3) return; Y.dlyAt=Date.now(); try{ rwCall('get').then(r=>{ if(r&&r.daily){ Y.dly=r.daily; if(Y.tab==='home') render(); } }).catch(()=>{}); }catch(e){} }
+ function dlyCard(){ const head=`<div class="ydlyh"><span class="yh2">${L('ЩОДЕННА НАГОРОДА','DAILY REWARD')}</span></div>`, pre=[150,200,250,300,400,500,1000].map(v=>`<span class="ydc"><b>${v>=1000?(v/1000)+'K':v}</b></span>`).join('');
+  if(!dlyOn()) return `<div class="ybox ydly">${head}<div class="ydlyr">${pre}</div><span class="ymu ydlyt">${L('Заходь щодня й забирай монети — до 1 000 на 7-й день. Потрібен акаунт.','Come back daily for coins — up to 1,000 on day 7. Needs an account.')}</span><button class="ybtn sm ydlyb" data-ya="login">${L('Увійти','Sign in')}</button></div>`;
+  setTimeout(()=>dlyLoad(false),0); const D=Y.dly; if(!D||!Array.isArray(D.list)) return `<div class="ybox ydly">${head}<div class="ydlyr">${pre}</div><span class="ymu ydlyt">${L('Завантажуємо…','Loading…')}</span></div>`;
+  const cur=D.day|0, cells=D.list.map((v,i)=>{ const d=i+1, st=d<cur||(d===cur&&!D.ready)?'got':d===cur?'now':''; return `<span class="ydc ${st}" title="${L('День','Day')} ${d}"><b>${v>=1000?(v/1000)+'K':v}</b></span>`; }).join('');
+  return `<div class="ybox ydly"><div class="ydlyh"><span class="yh2">${L('ЩОДЕННА НАГОРОДА','DAILY REWARD')}</span><span class="ymu">${L('день','day')} ${cur} / 7</span></div><div class="ydlyr">${cells}</div>${D.ready?`<button class="ybtn cr sm ydlyb" data-ya="dly" ${Y.dlyBusy?'disabled':''}>${L('Забрати','Claim')} +${sp(D.list[cur-1]|0)}</button>`:`<span class="ymu ydlyt">${L('Завтра','Tomorrow')} +${sp(D.list[cur%7]|0)}</span>`}</div>`; }
  function vHome(){
   if(has(4)) setTimeout(()=>{ try{ fairLoad(); }catch(e){} },Y.fair?0:1200);
   const I=lv(); const next=LEVELS.find(x=>x[0]>I.L);
@@ -19521,7 +19551,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
    <button class="ymode mdr" data-ya="go" data-t="durak">${onlTag('dr')}<span class="art fx fdr" aria-hidden="true"><img decoding="async" class="a1" src="img/fx/club_suit.webp" alt=""><img decoding="async" class="a2" src="img/fx/diamond_suit.webp" alt=""><img decoding="async" class="a0" src="img/fx/joker.webp" alt=""></span><span class="t">${L('ДУРЕНЬ','DURAK')}</span><span class="d">${L('Підкидний, перекидний, молдавський. Від двох до шести.','Throw-in, transfer, Moldovan. Two to six players.')}</span></button>
   </div>
   <aside class="ycol">${quests}
-   <a class="ydruzi" href="https://druzi-menu.vercel.app" target="_blank" rel="noopener"><span class="ysm">${L('РЕКЛАМА · МОГИЛІВ-ПОДІЛЬСЬКИЙ','AD · MOHYLIV-PODILSKYI')}</span><span class="ydt">DRUZI <em>${L('бар','bar')}</em></span><span class="ymu">${L('Подивись меню й замов наперед','See the menu and order ahead')}</span><span class="ybtn cr sm">${L('Приходь','Come over')} →</span><img class="i1" src="img/fx/teapot.webp" alt=""></a>
+   ${dlyCard()}
    <button class="ylvl" data-ya="go" data-t="levels"><span class="yrow" style="justify-content:space-between;align-items:baseline"><span class="yh2 big">${I.L}</span><span class="ymu ylvx">${I.xp} / ${I.need} ${L('до '+(I.L+1)+'‑го рівня','to level '+(I.L+1))}</span></span><span class="ybar"><i style="width:${Math.round(I.xp/I.need*100)}%"></i></span><span class="ymu ylvn">${next?L(`${next[0]}-й рівень відкриває: ${nbsp(next[2])}`,`Level ${next[0]} opens: ${nbsp(next[3])}`):L('Усе відкрито','Everything is open')}</span></button>
   </aside></div>`; }
  function seats(n,on){ const P={2:[[60,14],[60,106]],3:[[60,14],[14,78],[106,78]],4:[[60,14],[14,60],[106,60],[60,106]]}[n]; return `<svg width="96" height="96" viewBox="0 0 120 120" aria-hidden="true"><rect x="28" y="28" width="64" height="64" fill="#1F8A7A"/>${P.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="11" fill="${i===P.length-1||(n===4&&i===0)?'#E2412C':(on?'#121212':'#F4EAD7')}"/>`).join('')}</svg>`; }
@@ -19532,7 +19562,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   <div class="ycard yp yrules"><b>${L('Гра до 12 очок','Game to 12 points')}</b><span class="ymu">${L('Хто першим набере 12 штрафних — той козел. Правила — кнопка «?» за столом.','First to 12 penalty points is the goat. Rules: the «?» button at the table.')}</span></div></section></div></div>`; }
  // 1.6.0: bot level and your own numbers in the Kozel and Durak menus
  // 1.9.0 stake tables: choose a stake before «Знайти гру»
- const STKS=[100,500,1000,5000], STKLV={100:0,500:3,1000:10,5000:20};
+ const STKS=[250,500,1000,2500,5000,10000,25000,50000], STKLV={250:1,500:3,1000:5,2500:10,5000:15,10000:20,25000:30,50000:40}, STKCUT=.05;
  function stkOff(){ try{ return !!(PORTAL && PORTAL!=='tg'); }catch(e){ return false; } }  // 1.9.1: no stake tables inside game portals (gambling rules)
  function stkOk(){ try{ if(stkOff()) return false; return !!window.__tqOn||coinsOnline(); }catch(e){ return false; } }
  function stkSel(g){ const v=+store.get('stk_'+g,0)||0; if(!v||!stkOk()) return 0; if(lvInfo().L<(STKLV[v]|0)) return 0; return v; }
@@ -19540,7 +19570,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
    window.__stk={id:x.id,g,s:v,n,bank:x.bank,at:Date.now(),st:'on'}; try{ profile.ach=Object.assign({},profile.ach||{},{coins:x.coins}); coinsPaint(); }catch(_){ } return true; }catch(e){ return false; } }
  function stkRow(g){ if(stkOff()) return ''; const v=+store.get('stk_'+g,0)||0, on=stkOk(), lv=lvInfo().L, c=kn(coins()), mx=g==='nd'?2:(g==='kz'?(Y.kzN||4):(Y.drN||store.get('dr_n',2)));
   const eff=stkSel(g); const chip=(k,lab)=>{ const lock=k&&(lv<(STKLV[k]|0)); const dis=!on&&k||lock||(k&&c<k); return `<button class="ybtn sm ${eff===k&&!dis?'cr':'dk'}${dis?' dis':''}" ${dis?'disabled':''} data-ya="stk" data-g="${g}" data-s="${k}" title="${lock?L('З '+STKLV[k]+'-го рівня','From level '+STKLV[k]):''}">${lock?ic('lock',13)+' ':''}${lab}</button>`; };
-  const cur=stkSel(g); const win=cur?Math.floor(mx*cur*.96/(mx===4&&g==='kz'?2:Math.max(1,mx-1))):0;
+  const cur=stkSel(g); const win=cur?Math.floor(mx*cur*(1-STKCUT)/(mx===4&&g==='kz'?2:Math.max(1,mx-1))):0;
   return `<div class="ystk"><div class="ystkr"><span class="ymu">${L('Ставка','Stake')}</span>${chip(0,L('Без','None'))}${STKS.map(k=>chip(k,k>=1000?(k/1000)+'K':String(k))).join('')}</div><span class="ymu ystkh">${!on?L('Ставки — для гравців з акаунтом','Stakes are for players with an account'):cur?L(`Банк ${sp(cur*mx)} · переможцю ${sp(win)}`,`Bank ${sp(cur*mx)} · winner gets ${sp(win)}`):L('Гра без ставки — звичайні нагороди','No stake — the usual rewards')}</span></div>`; }
  function lvRow(g){ const v=store.get(g+'_lvl','norm'); return `<div class="ybotlv"><span class="ymu">${L('Боти','Bots')}</span>${[['easy',L('Легкі','Easy')],['norm',L('Звичайні','Normal')],['hard',L('Сильні','Strong')]].map(([k,n])=>`<button class="ybtn sm ${v===k?'cr':'dk'}" data-ya="botlv" data-g="${g}" data-l="${k}">${n}</button>`).join('')}</div>`; }
  function stCard(g){ const S=store.get(g+'St',{g:0,w:0,l:0,h:[]}); const R=(()=>{ try{ return (profile.ach&&profile.ach[g+'R'])||null; }catch(e){ return null; } })();
@@ -19912,6 +19942,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   if(a==='dum'){ Y.drM=d.m; store.set('dr_mode',d.m); render(); return; }
   if(a==='rkgo'){ Y.rg=d.g; Y.tab='rating'; render(); try{ app.scrollTop=0; }catch(_){ } return; }
   if(a==='stk'){ store.set('stk_'+d.g,+d.s||0); render(); return; }
+  if(a==='dly'){ if(Y.dlyBusy) return; Y.dlyBusy=1; render(); rwCall('daily').then(r=>{ Y.dlyBusy=0; if(r&&r.daily) Y.dly=r.daily; if(r&&r.coins!=null){ profile.ach=Object.assign({},profile.ach||{},{coins:r.coins}); try{ coinsPaint(); if(r.got) coinFly(r.got); }catch(_){ } } if(r&&r.got) toast('+'+r.got+' '+L('монет','coins')); render(); }).catch(()=>{ Y.dlyBusy=0; toast(L('Не вдалося — спробуй ще раз','Failed — try again')); render(); }); return; }
   if(a==='botlv'){ store.set(d.g+'_lvl',d.l); render(); return; }
   if(a==='dun'){ Y.drN=+d.n; store.set('dr_n',Y.drN); render(); return; }
   if(a==='du'){ if(d.m==='find'&&stkSel('dr')){ const n=Y.drN||store.get('dr_n',2); stkOpen('dr',stkSel('dr'),n).then(ok=>{ if(ok) try{ window.drLaunch(Y.drM||store.get('dr_mode','throw'),n,d.m); }catch(_){ } }); return; } try{ window.drLaunch(Y.drM||store.get('dr_mode','throw'),Y.drN||store.get('dr_n',2),d.m); }catch(_){ } return; }
@@ -19964,7 +19995,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  window.ADSGRAM=window.ADSGRAM||{rw:'66980', int:'int-66981'};  // Adsgram platform 62415 (t.me/dovgi_nardy_bot/play): reward block «Монети за рекламу», interstitial «Між партіями»
  // inside a game portal: no ad of the Druzi bar (an outside link) and no radio button (the radio is off there)
  try{ if(PORTAL && PORTAL!=='tg') document.body.classList.add('inportal'); }catch(e){}
- const ADS={n:0, max:3, coin:500, busy:false, at:0, tgAt:Date.now(), res:null, got:false};
+ const ADS={n:0, max:3, coin:1000, busy:false, at:0, tgAt:Date.now(), res:null, got:false};
  let adsgramP=null;
  function adsgramLoad(){ if(adsgramP) return adsgramP; adsgramP=new Promise(res=>{ if(window.Adsgram) return res(true); const sc=document.createElement('script'); sc.src='https://sad.adsgram.ai/js/sad.min.js'; sc.async=true; sc.onload=()=>res(!!window.Adsgram); sc.onerror=()=>{ adsgramP=null; res(false); }; document.head.appendChild(sc); }); return adsgramP; }
  if(TG && (window.ADSGRAM.rw||window.ADSGRAM.int)) setTimeout(adsgramLoad, 4000);
