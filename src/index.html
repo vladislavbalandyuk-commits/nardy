@@ -8053,6 +8053,7 @@ body.yar:not(.nykz) #kzPg .kzfelt:not(#_y1):not(#_y2):not(#_y3):not(#_y4):not(#_
 #winOv .ndstk small{display:block;font-size:12px;opacity:.75}
 .adres{display:block;width:100%;margin:12px 0 0;height:46px;border:0!important;background:#36B5A0!important;color:#121212!important;font:700 15px/1 'Rubik',sans-serif;cursor:pointer;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}.adres:disabled{opacity:.6}
 #admPg .admlinks a.ghost{text-decoration:none;color:inherit;border:1px solid currentColor;padding:6px 12px;border-radius:6px;flex:none}
+#yaApp .ycd-c{position:absolute;right:0;bottom:0;z-index:3;height:28px;padding:0 10px 0 14px;background:#121212;color:#F4EAD7;font:700 12px/1 'Rubik',sans-serif;clip-path:polygon(8px 0,100% 0,100% 100%,0 100%)}#yaApp .ycd-c:hover{background:#36B5A0;color:#121212}
 /*ND2CEND*/
 </style>
 </head>
@@ -8385,7 +8386,8 @@ const t_ = (k, vars) => t(k, vars);
 const t = (k, vars) => { if(PORTAL==='crazygames' && k==='login') k='cg73B'; if(PORTAL && PORTAL!=='crazygames' && (k==='cgInvHint'||k==='p75GuestD')) k=k==='cgInvHint'?'p114Inv':'p114GuestD'; let s = (T[lang][k] ?? T.en[k] ?? k); if(vars) for(const [a,b] of Object.entries(vars)) s=s.split('{'+a+'}').join(b); if(s.includes('{g}')||s.includes('{p}')){ try{ s=s.split('{g}').join(evG()).split('{p}').join(evP()); }catch(e){} } return s; };
 function applyLang(){ setTimeout(()=>{ try{ ntfPaint(); }catch(e){} },0); setTimeout(()=>{ try{ renderOnline(); }catch(e){} },0);
   document.documentElement.lang = lang;
-  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+  document.querySelectorAll('[data-t]').forEach(el=>{ if(!el.hasAttribute('data-ya')) el.textContent=t(el.dataset.t); });   // [data-ya] buttons use data-t for the page they open, not for a text
+  try{ window.__yaRe&&window.__yaRe(); }catch(e){}
   document.querySelectorAll('[data-th]').forEach(el=>el.innerHTML=t(el.dataset.th));
   document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on', b.dataset.l===lang));
   { const rl=document.getElementById('btnRulesPg'); if(rl) rl.href=lang==='uk'?'/uk/pravyla/':lang==='ru'?'/ru/pravila/':'/en/rules/'; }
@@ -11516,7 +11518,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.14.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.14.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -11835,7 +11837,7 @@ async function onSignedIn(u, wantedName){
   setTimeout(seenPing, 1500); setTimeout(tgBonusCheck, 1200); setTimeout(()=>{ frLoad(true).then(()=>{ try{ if(!gs) frHome($('vHome')); }catch(e){} }); lgLoad(true).then(()=>{ try{ if(!gs) lgHome($('vHome')); }catch(e){} }); }, 2500);
   bootState='ok'; bootNote(); renderMe(); coinsPaint(); setTimeout(coinsCatchUp, 800); setTimeout(refOnSignIn, 1000); setTimeout(shopMigrate, 1200); setTimeout(rwRefresh, 1600); $('btnCreate').disabled=false; lastTracked=''; lobbyTrack();
   const h=location.hash.replace('#',''); if(h.startsWith('g-') && h.slice(2)!==gameId) joinGame(h.slice(2));
-  if(!profile.name) openProfile();
+  if(!profile.name && !(PORTAL&&PORTAL!=='tg')) openProfile();   // 1.14.0: inside a portal nobody is stopped by a window before the first game
 }
 // Accounts are nickname + password. Supabase needs an email, so the nickname is encoded into a
 // placeholder address on the reserved ".invalid" domain (never receives mail). Login is case-insensitive.
@@ -13804,7 +13806,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
-{v:'1.14.0',d:'22.12.2026',uk:['Монети за рекламу (Telegram і Playgama) тепер можна забрати й з екрана результату партії, а не лише в магазині'],en:['Coins for an ad (Telegram and Playgama) can now be claimed from the result screen too, not only in the shop']},
+{v:'1.14.1',d:'22.12.2026',uk:['Монети за рекламу (Telegram і Playgama) тепер можна забрати й з екрана результату партії, а не лише в магазині','З магазину прибрано вкладку «Паки»: усі дошки, шашки, кубики, колоди й столи з них продаються окремо','Магазин перемикає категорії без миготіння','Крафт з уламків тепер на картці речі: кнопка з’являється, коли уламків вистачає'],en:['Coins for an ad (Telegram and Playgama) can now be claimed from the result screen too, not only in the shop','The Packs tab is gone from the shop: every board, checker set, dice, deck and table from them is sold on its own','The shop switches categories without a flash','Crafting from shards is on the item card now: the button shows up when you have enough']},
 {v:'1.13.0',d:'22.12.2026',uk:['12 новорічних аватарів для всіх: Святий Миколай, ельф, сніговик, олень, пінгвін, колядник та інші','Усі столи для Козла й Дурня намальовано заново: паркет, орбіта, графіт, терацо, вишивка та інші','Міфічний набір «Малахіт»: дошка, шашки, кубики, колода й стіл для тих, хто назбирав багато монет','Комісія банку залежить від ставки: 5% до 2 500, 7% від 5 000, 10% від 25 000','Чистий виграш у ботів на ставках — до 10 000 на день. Що понад ліміт, те не грає й повертається. Між людьми такого ліміту немає','Реклама: 1000 монет за перший ролик дня, 500 за другий, 250 за третій'],en:['12 New Year avatars for everyone: St Nicholas, an elf, a snowman, a reindeer, a penguin, a caroler and more','All Kozel and Durak tables redrawn: parquet, orbit, graphite, terrazzo, embroidery and more','The mythic Malachite set: board, checkers, dice, deck and table for those with a lot of coins','The bank fee depends on the stake: 5% up to 2,500, 7% from 5,000, 10% from 25,000','Net stake wins from bots are limited to 10,000 a day. Anything beyond is not played and comes back. Between people there is no such limit','Ads: 1000 coins for the first video of the day, 500 for the second, 250 for the third']},
 {v:'1.12.0',d:'22.12.2026',uk:['Боти «Під тебе» в усіх трьох іграх: після перемоги наступна партія складніша, після поразки легша','Боти в Козлі й Дурні думають на кілька ходів уперед, памʼятають карти, що вийшли, і мають різні характери. У чужі карти більше ніхто не заглядає','Рівні ботів у нардах тепер справді різні: від легкої Марти до Професора','17 колод намальовано заново: вишивка хрестиком, квиток на потяг, газета, неонова вивіска, гори, петриківка, цирк та інші','Магазин і колекція: однакові картки, більші превʼю, рідкість кожної речі'],en:['«Match me» bots in all three games: harder after a win, easier after a loss','Kozel and Durak bots look several moves ahead, remember played cards and have different characters. Nobody peeks at your hand any more','Nardy bot levels are now really different, from easy Marta to the Professor','17 decks redrawn: cross-stitch, a train ticket, a newspaper, a neon sign, mountains, Petrykivka, a circus and more','Shop and collection: equal cards, bigger previews, rarity on every item']},
 {v:'1.11.0',d:'22.12.2026',uk:['Новорічний стіл у нардах і Козлі: ялинка, мандарини, гірлянда й сніг над столом — увімкни в меню гри','Козел: великі карти на вишитій скатертині','Нарди: пункти-ялинки й шашки — новорічні кульки','Режим працює до 14 січня; твої куплені дошки, столи й шашки повернуться, щойно його вимкнеш'],en:['A New Year table in nardy and Kozel: fir, tangerines, lights and snow above the table — switch it on in the game menu','Kozel: big cards on an embroidered cloth','Nardy: fir-tree points and bauble checkers','Available until 14 January; your own boards, tables and checkers come back when you switch it off']},
@@ -19417,7 +19419,7 @@ window.__drT={beats,legal,act,botMove,finishBout,doAct,loop,botFallback,paint,le
    if(d[0]>1&&!ok){ const bar=el('div','bar'); const f=el('i'); f.style.width=(p/d[0]*100)+'%'; bar.appendChild(f); c.appendChild(bar); }
    const btn=el('button','mhclaim',a.c[k]?L('Отримано','Claimed'):ok?L('Забрати ','Claim ')+d[1]:d[1]+' 🪙'); btn.type='button'; btn.disabled=!ok||!!a.c[k]; btn.onclick=async()=>{ btn.disabled=true; if(await claim(m,'ach',k,d[1])){ const s=aState(m); s.c[k]=1; store.set('a171'+m,s); hubPaint(true); } else btn.disabled=false; }; c.appendChild(btn); g.appendChild(c); }); body.appendChild(g); }
  const RN={m:['Міфічний','Mythic'],c:['Звичайний','Common'],r:['Рідкісний','Rare'],e:['Епічний','Epic'],l:['Легендарний','Legendary'],b:['Базовий','Basic'],x:['Особливий','Special']};
- function thumb(c,k){ const w=el('div','mhth th-'+c);
+ function thumb(c,k){ const w=el('div','mhth th-'+c); if(window.__noTh) return w;
   if(c==='kzd'){ const g=window.__kzDeckSVG; if(g){ const a=el('span','cd b'); a.innerHTML=g(k,null,null); const b=el('span','cd'); b.innerHTML=g(k,'K','h'); const d=el('span','cd'); d.innerHTML=g(k,'A','s'); w.append(a,b,d); } }
   else if(c==='kzt'){ const f=el('span','felt'); f.dataset.tb=k; w.appendChild(f); }
   else if(c==='tve'){ w.appendChild(el('span','emos',k==='voice'?'🔊 🐐 😂 🃏':EMO[k].join(' '))); if(k==='voice'){ w.style.cursor='pointer'; w.title=L('Послухати','Listen'); w.onclick=ev=>{ ev.stopPropagation(); const a=EMO.voice; vPlay(a[Math.floor(Math.random()*a.length)],Math.floor(Math.random()*5)); }; } }
@@ -19935,24 +19937,24 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  try{ ['board','ck','dice','kzd','kzt'].forEach(c=>{ SHOP_R[c].malachit='m'; }); T.uk.rar_m='Міфічне'; T.en.rar_m='Mythic'; if(T.ru) T.ru.rar_m='Мифическое'; ['uk','en','ru'].forEach(l=>{ if(T[l]) ['st_','ck_','dc_','dice_','kzd_','kzt_'].forEach(x=>{ T[l][x+'malachit']=l==='en'?'Malachite':'Малахіт'; }); }); }catch(e){}
  const NEWN={kzd:{malachit:['Малахіт','Malachite'],koza:['Коза','Goat'],vysh:['Вишиванка','Vyshyvanka'],train:['Нічний потяг','Night train'],mozaika:['Мозаїка','Mosaic'],kozab:['Колода Кози','The Goat\'s deck'],ynight:['Нічний ярмарок','Night fair'],yteal:['Бірюза','Turquoise'],classic:['Класична англійська','Classic English'],casino:['Казино','Casino'],french:['Французький двір','French court'],petryk:['Петриківка','Petrykivka'],snig:['Перший сніг','First snow'],neon:['Неон','Neon'],karpaty:['Карпати','Carpathians'],kava:['Кав’ярня','Coffee house'],gazeta:['Газета','Newspaper'],bordo:['Бордо','Bordeaux'],lavanda:['Лаванда','Lavender'],myata:['М’ята','Mint'],tsyrk:['Шапіто','Big top']},kzt:{malachit:['Малахіт','Malachite'],green:['Ярмарковий','Fairground'],blue:['Хвилі','Waves'],wine:['Бордо','Bordeaux'],black:['Чорний графіт','Graphite'],wood:['Дубовий паркет','Oak parquet'],night:['Орбіта','Orbit'],koza:['Червоне сукно','Red cloth'],vysh:['Чорне з хрестиком','Black cross-stitch'],train:['Нічний краєвид','Night view'],mozaika:['Тераццо','Terrazzo'],terra:['Теракота','Terracotta'],plum:['Слива','Plum'],cobalt:['Кобальт','Cobalt'],rtavern:['Стіл корчми','Inn table'],rlomber:['Ломберний','Card table'],rrustic:['Лляна скатертина','Linen cloth'],rmarble:['Темний мармур','Dark marble'],rleather:['Синя шкіра','Blue leather'],rwine:['Театральна завіса','Theatre curtain']}};
  function hubFill(){ const host=$y('yaHub'); if(!host) return; const c=host.dataset.c, m='kz', order=['kzd','kzt','tve'];
-  const tmp=document.createElement('div'); try{ window.__q171.shopIn(tmp,m); }catch(e){ host.innerHTML='<div class="ymu">—</div>'; return; }
+  const tmp=document.createElement('div'); try{ window.__noTh=1; window.__q171.shopIn(tmp,m); window.__noTh=0; }catch(e){ window.__noTh=0; host.innerHTML='<div class="ymu">—</div>'; return; }
   const grids=tmp.querySelectorAll('.mhshop'); const g=grids[order.indexOf(c)]; host.innerHTML=''; if(!g) return;
-  try{ const keys=(c==='kzd'?['korchma']:c==='kzt'?['green']:[]).concat(Object.keys(SHOP_R[c])); const out=document.createElement('div'); out.className='mhshop ycg'; let cds=''; if(c==='kzt'){ const f=window.__kzDeckSVG, dk='type'; if(f) cds=`<span class="cd">${f(dk,'K','h')}</span><span class="cd">${f(dk,'A','s')}</span>`; }
-   [...g.children].forEach((card,i)=>{ const k=keys[i], nm=NEWN[c]&&NEWN[c][k], b=card.querySelector('b'), th=card.querySelector('.mhth'), btn=card.querySelector('.mhbuy'); const own=owns(c,k), on=card.classList.contains('on'), pr=own?0:shopPrice(c,k); if(th&&cds) th.insertAdjacentHTML('beforeend',cds);
-    const w=document.createElement('div'); w.innerHTML=itCard(c,k,{name:nm?L(nm[0],nm[1]):(b?b.textContent:''),own,on,th:th?th.outerHTML:'',left:own?itMu(L('Твоє','Yours')):pr>0?itPrice(pr):itMu(btn?btn.textContent:'')}); const el=w.firstElementChild;
+  try{ const keys=(c==='kzd'?['korchma']:c==='kzt'?['green']:[]).concat(Object.keys(SHOP_R[c])); const out=document.createElement('div'); out.className='mhshop ycg'; 
+   [...g.children].forEach((card,i)=>{ const k=keys[i], nm=NEWN[c]&&NEWN[c][k], b=card.querySelector('b'), th=card.querySelector('.mhth'), btn=card.querySelector('.mhbuy'); const own=owns(c,k), on=card.classList.contains('on'), pr=own?0:shopPrice(c,k);
+    const w=document.createElement('div'); w.innerHTML=itCard(c,k,{name:nm?L(nm[0],nm[1]):(b?b.textContent:''),own,on,th:`<div class="mhth th-${c}" data-lz="${c}:${k}"></div>`,left:own?itMu(L('Твоє','Yours')):pr>0?itPrice(pr):itMu(btn?btn.textContent:'')}); const el=w.firstElementChild;
     if(btn&&(own||pr>0)){ if(own) btn.classList.add(on?'yon':'use'); else { btn.textContent=L('Купити','Buy'); if(coins()<pr) btn.classList.add('poor'); } if(on) btn.textContent=L('Вибрано','Selected'); el.querySelector('.ycd-f').appendChild(btn); } out.appendChild(el); });
-   host.appendChild(out); return; }catch(e){ console.warn('shop',e); }
+   host.appendChild(out); try{ window.__ypFit&&__ypFit(); }catch(e){} return; }catch(e){ console.warn('shop',e); }
   host.appendChild(g); }
  document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#yaHub .mhbuy')) setTimeout(()=>{ hubFill(); try{ const m=document.querySelector('#yaApp .ymoney'); if(m) m.innerHTML=COIN+kn(coins()); }catch(_){ } },700); });
  // 1.12.0 the one card of the shop and the collection
  const RARN={b:['База','Basic'],c:['Звичайна','Common'],r:['Рідкісна','Rare'],e:['Епічна','Epic'],l:['Легендарна','Legendary'],x:['Особлива','Special'],m:['Міфічна','Mythic']};
  const ITNEW=new Set(['board:malachit','ck:malachit','dice:malachit','kzd:malachit','kzt:malachit'].concat(['petryk','snig','neon','karpaty','kava','gazeta','bordo','lavanda','myata','tsyrk'].map(k=>'kzd:'+k)));
- function itCard(c,k,o){ let r='b'; try{ r=k===SH_BASE[c]?'b':(shopRar(c,k)||'b'); }catch(e){} const n=RARN[r]||RARN.b;
-  return `<div class="ycd ${o.on?'on':''} ${o.dim?'dim':''}" style="--rc:${SH_RC[r]||'#9aa3ad'}"><div class="ycd-p">${o.th==null?thumb(c,k):o.th}<span class="ycd-r">${L(n[0],n[1])}</span>${ITNEW.has(c+':'+k)&&!o.own?`<span class="ycd-n">${L('Нове','New')}</span>`:''}</div><div class="ycd-b"><span class="ycd-t" title="${esc(o.name)}">${esc(o.name)}</span><div class="ycd-f">${o.left||'<span></span>'}${o.act||''}</div></div></div>`; }
+ const shNow=()=>{ try{ return Math.max((profile.ach&&profile.ach.sh)|0,(Y.fair&&Y.fair.sh)|0); }catch(e){ return 0; } };
+ function itCard(c,k,o){ let cr=''; try{ if(!o.own&&Y.tab==='shop'&&shopPrice(c,k)>0&&shopRar(c,k)!=='m'){ const n=pkCraft(c+':'+k); if(shNow()>=n) cr=`<button class="ycd-c" data-ya="fcraft" data-id="${esc(c+':'+k)}">${L('За уламки','For shards')} · ${n}</button>`; } }catch(e){} let r='b'; try{ r=k===SH_BASE[c]?'b':(shopRar(c,k)||'b'); }catch(e){} const n=RARN[r]||RARN.b;
+  return `<div class="ycd ${o.on?'on':''} ${o.dim?'dim':''}" style="--rc:${SH_RC[r]||'#9aa3ad'}"><div class="ycd-p">${o.th==null?thumb(c,k):o.th}<span class="ycd-r">${L(n[0],n[1])}</span>${ITNEW.has(c+':'+k)&&!o.own?`<span class="ycd-n">${L('Нове','New')}</span>`:''}${cr}</div><div class="ycd-b"><span class="ycd-t" title="${esc(o.name)}">${esc(o.name)}</span><div class="ycd-f">${o.left||'<span></span>'}${o.act||''}</div></div></div>`; }
  const itPrice=p=>`<span class="ycd-s">${COIN}${sp(p)}</span>`, itMu=x=>`<span class="ycd-s mu">${x}</span>`;
  const itSel=()=>`<span class="ybtn yon">${L('Вибрано','Selected')}</span>`;
- function vShop(){ const tabs=[['packs',L('Паки','Packs')],['board',L('Дошки','Boards')],['ck',L('Шашки','Checkers')],['dice',L('Кубики','Dice')],['kzd',L('Колоди','Decks')],['kzt',L('Столи','Tables')]];
-  if(Y.shop==='packs') return `<div class="yhead"><h1>${L('МАГАЗИН','SHOP')}</h1><span class="ymu">${L('Монети спільні для всіх ігор. Скіни лише змінюють вигляд','Coins are shared by all games. Skins only change the look')}</span></div><div class="ytabs">${tabs.map(([k,n])=>`<button class="${Y.shop===k?'on':''}" data-ya="shop" data-k="${k}">${n}</button>`).join('')}</div>${vPacks()}`;
+ function vShop(){ if(Y.shop==='packs') Y.shop='board'; const tabs=[['board',L('Дошки','Boards')],['ck',L('Шашки','Checkers')],['dice',L('Кубики','Dice')],['kzd',L('Колоди','Decks')],['kzt',L('Столи','Tables')]];
   if(['kzd','kzt'].includes(Y.shop)) return `<div class="yhead"><h1>${L('МАГАЗИН','SHOP')}</h1><span class="ymu">${L('Монети спільні для всіх ігор. Скіни лише змінюють вигляд','Coins are shared by all games. Skins only change the look')}</span></div><div class="ytabs">${tabs.map(([k,n])=>`<button class="${Y.shop===k?'on':''}" data-ya="shop" data-k="${k}">${n}</button>`).join('')}</div><div id="yaHub" data-c="${Y.shop}"></div>`;
   const items=YL[Y.shop].map(k=>{ const c=Y.shop, own=owns(c,k), pr=shopPrice(c,k), worn=prefs[c]===k; const poor=!own&&pr>0&&coins()<pr;
    return itCard(c,k,{name:L(YN[c][k][0],YN[c][k][1]),own,on:worn,left:own?itMu(L('Твоє','Yours')):pr>0?itPrice(pr):itMu(L('За досягнення','Achievement')),act:own?(worn?itSel():`<button class="ybtn use" data-ya="put" data-c="${c}" data-k="${k}">${L('Вибрати','Use')}</button>`):pr>0?`<button class="ybtn ${poor?'poor':''}" data-ya="buy" data-c="${c}" data-k="${k}">${L('Купити','Buy')}</button>`:''}); }).join('');
@@ -19963,7 +19965,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  const SRV_R={'fx:koza':'e','ph:vo:shchedryi':'r','av:kozam':'e','av:koza':'l','av:mzsun':'e','ph:chPkVysh':'c','ph:chPkTea':'c'}, CRAFT={c:60,r:120,e:300,l:700};
  const pkItName=id=>{ const x=XN[id]; if(x) return L(x[0],x[1]); const i=id.indexOf(':'), c=id.slice(0,i), k=id.slice(i+1); if(c==='frm') return L('Рамка','Frame')+' «'+t('frm_'+k)+'»'; return itName(id); };
  const pkOwn=id=>{ const i=id.indexOf(':'), c=id.slice(0,i), k=id.slice(i+1); if(['board','ck','dice','kzd','kzt','frm'].includes(c)&&!admSkins()) return myOwned().includes(id)||k===SH_BASE[c]; try{ return admSkins()||myOwned().includes(id); }catch(e){ return false; } };
- const pkCraft=id=>{ const i=id.indexOf(':'), c=id.slice(0,i), k=id.slice(i+1); return CRAFT[SRV_R[id]||((SHOP_R[c]||{})[k])||'c']||60; };
+ const pkCraft=id=>{ const i=id.indexOf(':'), c=id.slice(0,i), k=id.slice(i+1); let r=SRV_R[id]||(SHOP_R[c]||{})[k]; try{ const q=shopRar(c,k); if(q&&CRAFT[q]) r=q; }catch(e){} return CRAFT[r||'c']||60; };
  const PKK={koza:['koza','koza','koza','koza'],vysh:['vysh','vstitch','vysh','vysh'],train:['train','train','train','train'],mozaika:['mozaika','mozaika','mozaika','mozaika']};
  function pkPrev(b){ const k=PKK[b]; if(!k) return ''; let card=''; try{ const g=window.__kzDeckSVG; if(g) card=`<span class="ypkcd" style="width:46px;display:block">${g(k[3],'K','h')}</span>`; }catch(e){} return thumb('board',k[0])+thumb('ck',k[1])+thumb('dice',k[2])+card; }
  function vPacks(){ const on=(()=>{ try{ return coinsOnline(); }catch(e){ return false; } })(); const F=Y.fair;
@@ -19984,7 +19986,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   Object.keys(AV13).filter(k=>mine('av:'+k)).forEach(k=>cards.push(`<div class="yitem"><div class="ypv"><span class="yavx">${AV13[k]}</span></div><div class="ybd"><span class="yh2 sm">${esc(pkItName('av:'+k).replace(/^[^«]*«|»$/g,'')).toUpperCase()}</span><span class="ymu">${L('Аватар','Avatar')}</span>${av===k?`<span class="ybtn sm yon">✓ ${L('Вибрано','Selected')}</span>`:`<button class="ybtn cr sm" data-ya="avx" data-k="${k}">${L('Вибрати','Use')}</button>`}</div></div>`));
   let wh=[]; try{ wh=wheelGet(); }catch(e){}
   ['vo:shchedryi','chPkVysh','chPkTea'].filter(x=>mine('ph:'+x)).forEach(x=>{ let tx=''; try{ tx=x.startsWith('vo:')?t('vo_'+x.slice(3)):t(x); }catch(e){} cards.push(`<div class="yitem"><div class="ypv"><span class="yphb">${esc(tx)}</span></div><div class="ybd"><span class="ymu">${L('Фраза для колеса в нардах','A phrase for the nardy wheel')}</span><div class="yrow" style="gap:6px">${x.startsWith('vo:')?`<button class="ybtn dk sm" data-ya="xphp" data-k="${x.slice(3)}">${L('Слухати','Listen')}</button>`:''}${wh.includes(x)?`<button class="ybtn sm yon" data-ya="xph" data-k="${x}">✓ ${L('Зняти','Take off')}</button>`:`<button class="ybtn cr sm" data-ya="xph" data-k="${x}">${L('На колесо','To the wheel')}</button>`}</div></div></div>`); });
-  if(!cards.length) return `<div class="ycard yp"><b>${L('Тут з’являться рамки, анімації, аватари й фрази','Frames, animations, avatars and phrases will show up here')}</b><span class="ymu">${L('Вони є в паках, у ярмарковому тижні й у Колядному календарі.','They come in packs, in the fair week and in the carol calendar.')}</span><button class="ybtn cr sm" data-ya="go" data-t="shop" data-s="packs" style="align-self:flex-start">${L('До паків','To the packs')}</button></div>`;
+  if(!cards.length) return `<div class="ycard yp"><b>${L('Тут з’являться рамки, анімації, аватари й фрази','Frames, animations, avatars and phrases will show up here')}</b><span class="ymu">${L('Вони є в ярмарковому тижні й у Колядному календарі.','They come in the fair week and in the carol calendar.')}</span><button class="ybtn cr sm" data-ya="go" data-t="events" style="align-self:flex-start">${L('До подій','To the events')}</button></div>`;
   return `<div class="ygrid ymore">${cards.join('')}</div>`; }
  function vCol(){ const cats=[['avatar',L('Аватари','Avatars')],['board',L('Дошки','Boards')],['ck',L('Шашки','Checkers')],['dice',L('Кубики','Dice')]];
   // 1.3.1: «Рамки й ефекти» is hidden until frames and win effects are finished
@@ -20102,7 +20104,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   fairBusy=true; let r=null; try{ r=await srvCall('fair',{op:'view'}); }catch(e){} fairBusy=false; Y.fairAt=Date.now(); if(r&&r.tasks){ Y.fairErr=0; fairSet(r); } else Y.fairErr=1; if(Y.tab==='events'||Y.tab==='home') render(); }
  window.__fairDirty=()=>{ Y.fairAt=0; setTimeout(()=>fairLoad(true),400); };
  // local checks only (perf screenshots on 127.0.0.1): show the fair with made-up data
- if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__fairMock=(r,sub,tab)=>{ Y.fair=r; Y.fairAt=Date.now()+864e5; Y.mockOn=1; Y.ev=sub||'week'; Y.tab='events'; if(r.owned) try{ store.set('owned',r.owned); }catch(e){} if(tab==='shop'){ Y.tab='shop'; Y.shop='packs'; } if(tab==='col'){ Y.tab='col'; Y.col='more'; } render(); };
+ if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__fairMock=(r,sub,tab)=>{ Y.fair=r; Y.fairAt=Date.now()+864e5; Y.mockOn=1; Y.ev=sub||'week'; Y.tab='events'; if(r.owned) try{ store.set('owned',r.owned); }catch(e){} if(tab==='shop'){ Y.tab='shop'; Y.shop='board'; } if(tab==='col'){ Y.tab='col'; Y.col='more'; } render(); };
  const FERR={no_coins:L('Не вистачає монет','Not enough coins'),no_shards:L('Не вистачає уламків','Not enough shards'),done:L('Сьогодні вже кидав','Already rolled today'),over:L('Календар уже закінчився','The calendar is over')};
  async function fairDo(op,args){ let r=null; try{ r=await srvCall('fair',Object.assign({op},args||{})); }catch(e){} if(r&&r.tasks) fairSet(r);
   if(!r||r.error){ toast((r&&FERR[r.error])||L('Не вийшло. Спробуй ще раз','That didn’t work. Try again')); render(); return null; }
@@ -20217,11 +20219,13 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  // ---- render ----
  // 1.3.4: a returning player on a new address (the Telegram Mini App now opens kubyk-kozyr, whose storage starts empty) skips the first-launch screen,
  // so «Далі» never overwrites their nickname and avatar
- function view(){ if(!store.get('yaOn',0)){ let back=false; try{ back=!isGuestNow() && profile && (profile.played|0)>0; }catch(_){ }
+ function view(){ if(!store.get('yaOn',0)&&typeof PORTAL!=='undefined'&&PORTAL&&PORTAL!=='tg'){ store.set('yaOn',1); try{ store.set('tutDone',1); }catch(_){ } }   // portals: straight to the three games, the guest name is given by itself
+  if(!store.get('yaOn',0)){ let back=false; try{ back=!isGuestNow() && profile && (profile.played|0)>0; }catch(_){ }
    if(back){ store.set('yaOn',1); try{ store.set('tutDone',1); }catch(_){ } } else return vFirst(); }
   const t=Y.tab; if(t==='kozel') return vKozel(); if(t==='durak') return vDurak(); if(t==='nardy') return vNardy();
   const body=t==='events'?vEvents():t==='shop'?vShop():t==='col'?vCol():t==='rating'?vRating():t==='levels'?vLevels():t==='profile'?vProfile():t==='acc'?vAcc():t==='friends'?vFriends():vHome();
   return header()+`<main class="ymain">${body}</main>`+tabbar(); }
+ window.__yaRe=()=>{ if(app&&!(document.activeElement&&app.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))) render(); };
  function render(){ ensureApp(); const sy=app.scrollTop; app.innerHTML=view(); app.scrollTop=sy; if(Y.tab==='shop') hubFill(); if(Y.tab==='events'){ const h=$y('yaLv'); if(h) try{ h.appendChild(lv57Card()); }catch(e){} } const tg=$y('yaTg'); if(tg) try{ if(!TG) tg.appendChild(tgButton('login',$y('yaMsg'))); }catch(e){} }
  window.__yaRender=render;
  // ---- show only when no game or search is on screen ----
@@ -20317,7 +20321,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   if(a==='fdone'){ store.set('yaOn',1); try{ store.set('tutDone',1); }catch(_){ } Y.tab=d.t||'home'; render(); return; }
  }
  // old pages open only when a button of ours asks for them (sign-in for online play, account)
-  try{ const _op=openProfile; openProfile=function(){ try{ if(PORTAL||!sb) return _op.apply(this,arguments); }catch(_){ } if(Date.now()-(window.__yaAsk||0)>2500 && !document.body.classList.contains('ingame')) return; yaOpen('acc'); }; }catch(e){}
+  try{ const _op=openProfile; openProfile=function(){ try{ if((PORTAL||!sb)&&(!PORTAL||PORTAL==='tg'||Date.now()-(window.__yaAsk||0)<2500)) return _op.apply(this,arguments); if(PORTAL&&PORTAL!=='tg') return; }catch(_){ } if(Date.now()-(window.__yaAsk||0)>2500 && !document.body.classList.contains('ingame')) return; yaOpen('acc'); }; }catch(e){}
  try{ openShopPg=function(){ yaOpen('shop'); }; }catch(e){}
  try{ openEvents=function(){ yaOpen('events'); }; openAch=function(){ yaOpen('events'); }; }catch(e){}
  try{ openLeaderboard=function(){ yaOpen('rating'); }; openRankPage=function(){ yaOpen('rating'); }; }catch(e){}
@@ -20430,8 +20434,15 @@ try{ addEventListener('pageshow',e=>{ if(e.persisted && mode==='online' && ref){
   document.addEventListener('resume',()=>{ if(mode==='online' && ref){ try{ subscribe(); }catch(_){} rcSync(true); } }); }catch(e){}
 
 // 1.6.2 desktop: long grids and lists (shop, collection, levels, rating, achievements) go into pages that fit the screen — no page scrolling
-(function(){ const S={}; let tmr=0;
-  function fit(){ try{ const app=document.getElementById('yaApp'); if(!app) return; const old=app.querySelector('.ypgr'); if(old) old.remove();
+(function(){ const S={}; let tmr=0, io=null;
+  // 1.14.1: decks and tables are drawn only for the cards on the screen
+  function draw(e){ const id=e.dataset.lz; if(!id) return; e.removeAttribute('data-lz'); const i=id.indexOf(':'), c=id.slice(0,i), k=id.slice(i+1), g=window.__kzDeckSVG; if(!g) return; const cd=x=>'<span class="cd">'+x+'</span>';
+    e.innerHTML=c==='kzd'?cd(g(k,null,null))+cd(g(k,'K','h'))+cd(g(k,'A','s')):c==='kzt'?'<span class="felt" data-tb="'+k+'"></span>'+cd(g('type','K','h'))+cd(g('type','A','s')):''; }
+  function lz(){ const L=[...document.querySelectorAll('#yaApp [data-lz]')]; if(!L.length) return; if(io){ io.disconnect(); io=null; } if(innerWidth>860&&innerHeight>540){ L.forEach(e=>{ if(e.offsetParent) draw(e); }); return; }
+    L.slice(0,6).forEach(draw); if(!window.IntersectionObserver){ L.forEach(draw); return; } io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ io&&io.unobserve(x.target); draw(x.target); } }),{rootMargin:'700px 0px'}); L.slice(6).forEach(e=>io.observe(e)); }
+  function fit(){ fit0(); try{ lz(); }catch(e){} }
+  window.__ypFit=fit;
+  function fit0(){ try{ const app=document.getElementById('yaApp'); if(!app) return; const old=app.querySelector('.ypgr'); if(old) old.remove();
     const C=app.querySelector('.ymain .ygrid, .ymain .ylvls2, .ymain .ylbw, .ymain .yacg, .ymain .mhshop'); if(!C) return;
     const items=[...C.children].filter(e=>!e.classList.contains('yhd')&&!e.classList.contains('ylbg')&&!e.classList.contains('ymu'));
     items.forEach(e=>{ e.style.display=''; });
@@ -20456,7 +20467,7 @@ try{ addEventListener('pageshow',e=>{ if(e.persisted && mode==='online' && ref){
     C.after(bar);
   }catch(e){} }
   const go=()=>{ clearTimeout(tmr); tmr=setTimeout(()=>requestAnimationFrame(fit),40); };
-  const hook=()=>{ const app=document.getElementById('yaApp'); if(!app){ setTimeout(hook,500); return; } if(app.__pgObs) return; app.__pgObs=1; new MutationObserver(go).observe(app,{childList:true}); go(); };
+  const hook=()=>{ const app=document.getElementById('yaApp'); if(!app){ setTimeout(hook,500); return; } if(app.__pgObs) return; app.__pgObs=1; new MutationObserver(()=>{ clearTimeout(tmr); fit(); }).observe(app,{childList:true}); fit(); };   // 1.14.1: at once, before the browser paints — no flash of the whole list
   hook(); addEventListener('resize',go);
   document.addEventListener('keydown',e=>{ if(!document.querySelector('.ypgr')||/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')) return; const b=document.querySelector('.ypgr .'+(e.key==='ArrowRight'||e.key==='PageDown'?'next':e.key==='ArrowLeft'||e.key==='PageUp'?'prev':'x')); if(b&&!b.disabled) b.click(); });
   document.addEventListener('wheel',e=>{ const bar=document.querySelector('.ypgr'); if(!bar||innerWidth<=860||document.querySelector('.ymodal,#kzPg,#drPg')||e.ctrlKey) return; const app=document.getElementById('yaApp'); if(app&&app.scrollHeight>app.clientHeight+4) return; if(Math.abs(e.deltaY)<30) return; const t=Date.now(); if(t-(window.__pgW||0)<450) return; window.__pgW=t; const b=bar.querySelector(e.deltaY>0?'.next':'.prev'); if(b&&!b.disabled) b.click(); },{passive:true});

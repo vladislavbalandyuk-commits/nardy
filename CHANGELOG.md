@@ -3,10 +3,14 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
-## 1.14.0 — 2026-12-22
+## 1.14.1 — 2026-12-22
 - Admin: an «Ads» tab — views by day, type and place, fill, viewers, links to the networks' accounts. The game counts shown ads in ach.adl (action adev + adrw).
 - Portals: ads also when an unfinished game is left after a minute and between Kozel rounds (before: only after a finished game, so short Playgama sessions saw none); at most one in 90 s.
 - The reward video is offered on the result screens.
+- Portals start on the three games: no name form, no «You play as a guest» window (70 launches had given 6 plays).
+- The shop has no Packs tab; crafting from shards moved to the item cards.
+- Shop: switching categories no longer flashes the whole list; decks and tables are drawn only for the visible cards.
+- Language change no longer overwrites the menu buttons with page ids (portal players with another language saw «home / shop / col»).
 
 ## 1.13.0 — 2026-12-22
 - Card tables: 19 tops redrawn as vector pictures (img/tb2), the photo textures are gone.
