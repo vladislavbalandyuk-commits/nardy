@@ -3,6 +3,13 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.23.0 — 2026-12-22
+- Performance: snow and home flakes move by transform (no canvas, no repaint), lights switch by a timer, no animation inside filters; effects switch off by themselves on slow devices for the day.
+- skins.css is published again: it had been left out of the releases since 1.3.0, so newer boards, checkers and dice had no look on the live site. Always commit skins.css.
+- «Undo» no longer stays over the home screen after leaving a game.
+- Home cards on small desktops: no description, a button instead.
+- The bot greets with a New Year picture in the season; a better text of the Telegram message.
+
 ## 1.22.1 — 2026-12-22
 - Phones and Telegram: a strip leading to the ads on the home screen and in the shop.
 

@@ -7300,7 +7300,7 @@ body.yar #yaApp #yaAch .acg h3 span{font-family:'Rubik',sans-serif!important;fon
 #yaApp .ymode .yonl b{font-weight:700}
 #yaApp .ymode .yonl i{width:8px;height:8px;border-radius:50%!important;background:#36B5A0;box-shadow:0 0 0 0 rgba(54,181,160,.6);animation:yonp 2s infinite}
 #yaApp .mnd .yonl{background:#121212}
-@keyframes yonp{0%{box-shadow:0 0 0 0 rgba(54,181,160,.55)}70%{box-shadow:0 0 0 8px rgba(54,181,160,0)}100%{box-shadow:0 0 0 0 rgba(54,181,160,0)}}
+@keyframes yonp{50%{opacity:.35}}
 @media (max-width:860px){ #yaApp .ymode .yonl{left:14px;top:12px;height:26px;font-size:12px} }
 @media (max-width:860px){ #yaApp .ymode:has(.yonl){padding-top:50px!important} }
 /* 1.0.8 hover motion */
@@ -7961,7 +7961,7 @@ body.stkon #plBot::after,body.stkon #gBot::after{content:var(--stkbank,"");displ
 #nyBg .tl{left:0;top:0;background-image:url(img/ny/tl.webp)} #nyBg .tr{right:0;top:0;background-image:url(img/ny/tr.webp)}
 #nyBg .bl{left:0;bottom:0;background-image:url(img/ny/bl.webp)} #nyBg .br{right:0;bottom:0;background-image:url(img/ny/br.webp)}
 @media (orientation:portrait){ #nyBg b{width:min(64vw,44vh)} }
-#nyBg i{position:absolute;inset:0;animation:nyTw 3.6s ease-in-out infinite} #nyBg i:nth-child(2){animation-delay:-1.2s} #nyBg i:nth-child(3){animation-delay:-2.4s}
+#nyBg i{position:absolute;inset:0;opacity:.95}#nyBg[data-t="0"] i:nth-child(1),#nyBg[data-t="1"] i:nth-child(2),#nyBg[data-t="2"] i:nth-child(3){opacity:.2}
 @keyframes nyTw{0%,100%{opacity:1}50%{opacity:.15}}
 #nyBg .tl i:nth-child(1){background:radial-gradient(circle at 5.7% 8.2%,rgba(255,106,74,.75) 0,rgba(255,106,74,.28) 2.2%,transparent 5%),radial-gradient(circle at 34.6% 19.2%,rgba(255,106,74,.75) 0,rgba(255,106,74,.28) 2.2%,transparent 5%),radial-gradient(circle at 66.0% 5.5%,rgba(255,106,74,.75) 0,rgba(255,106,74,.28) 2.2%,transparent 5%),radial-gradient(circle at 6.0% 5.9%,rgba(255,106,74,.75) 0,rgba(255,106,74,.28) 2.2%,transparent 5%),radial-gradient(circle at 18.9% 35.7%,rgba(255,106,74,.75) 0,rgba(255,106,74,.28) 2.2%,transparent 5%),radial-gradient(circle at 7.5% 64.1%,rgba(255,106,74,.75) 0,rgba(255,106,74,.28) 2.2%,transparent 5%)}
 #nyBg .tl i:nth-child(2){background:radial-gradient(circle at 16.8% 5.7%,rgba(255,226,196,.75) 0,rgba(255,226,196,.28) 2.2%,transparent 5%),radial-gradient(circle at 46.1% 16.0%,rgba(255,226,196,.75) 0,rgba(255,226,196,.28) 2.2%,transparent 5%),radial-gradient(circle at 77.4% 8.4%,rgba(255,226,196,.75) 0,rgba(255,226,196,.28) 2.2%,transparent 5%),radial-gradient(circle at 6.0% 17.6%,rgba(255,226,196,.75) 0,rgba(255,226,196,.28) 2.2%,transparent 5%),radial-gradient(circle at 17.1% 44.2%,rgba(255,226,196,.75) 0,rgba(255,226,196,.28) 2.2%,transparent 5%),radial-gradient(circle at 6.6% 75.8%,rgba(255,226,196,.75) 0,rgba(255,226,196,.28) 2.2%,transparent 5%)}
@@ -7975,7 +7975,6 @@ body.stkon #plBot::after,body.stkon #gBot::after{content:var(--stkbank,"");displ
 #nyBg .br i:nth-child(1){background:radial-gradient(circle at 94.1% 94.7%,rgba(255,106,74,.75) 0,rgba(255,106,74,.28) 2.2%,transparent 5%),radial-gradient(circle at 62.7% 86.4%,rgba(255,106,74,.75) 0,rgba(255,106,74,.28) 2.2%,transparent 5%),radial-gradient(circle at 33.1% 93.5%,rgba(255,106,74,.75) 0,rgba(255,106,74,.28) 2.2%,transparent 5%),radial-gradient(circle at 95.2% 94.0%,rgba(255,106,74,.75) 0,rgba(255,106,74,.28) 2.2%,transparent 5%),radial-gradient(circle at 82.3% 64.0%,rgba(255,106,74,.75) 0,rgba(255,106,74,.28) 2.2%,transparent 5%),radial-gradient(circle at 93.0% 33.0%,rgba(255,106,74,.75) 0,rgba(255,106,74,.28) 2.2%,transparent 5%)}
 #nyBg .br i:nth-child(2){background:radial-gradient(circle at 82.2% 96.0%,rgba(255,226,196,.75) 0,rgba(255,226,196,.28) 2.2%,transparent 5%),radial-gradient(circle at 53.6% 85.0%,rgba(255,226,196,.75) 0,rgba(255,226,196,.28) 2.2%,transparent 5%),radial-gradient(circle at 21.6% 90.6%,rgba(255,226,196,.75) 0,rgba(255,226,196,.28) 2.2%,transparent 5%),radial-gradient(circle at 95.8% 81.8%,rgba(255,226,196,.75) 0,rgba(255,226,196,.28) 2.2%,transparent 5%),radial-gradient(circle at 84.8% 54.4%,rgba(255,226,196,.75) 0,rgba(255,226,196,.28) 2.2%,transparent 5%),radial-gradient(circle at 91.3% 21.0%,rgba(255,226,196,.75) 0,rgba(255,226,196,.28) 2.2%,transparent 5%)}
 #nyBg .br i:nth-child(3){background:radial-gradient(circle at 71.4% 94.5%,rgba(79,214,192,.75) 0,rgba(79,214,192,.28) 2.2%,transparent 5%),radial-gradient(circle at 43.8% 91.8%,rgba(79,214,192,.75) 0,rgba(79,214,192,.28) 2.2%,transparent 5%),radial-gradient(circle at 10.5% 93.7%,rgba(79,214,192,.75) 0,rgba(79,214,192,.28) 2.2%,transparent 5%),radial-gradient(circle at 91.3% 71.9%,rgba(79,214,192,.75) 0,rgba(79,214,192,.28) 2.2%,transparent 5%),radial-gradient(circle at 91.3% 44.2%,rgba(79,214,192,.75) 0,rgba(79,214,192,.28) 2.2%,transparent 5%),radial-gradient(circle at 94.8% 9.6%,rgba(79,214,192,.75) 0,rgba(79,214,192,.28) 2.2%,transparent 5%)}
-#nySnow{position:fixed;inset:0;width:100%;height:100%;z-index:41;pointer-events:none}
 body.calm #nyBg i{animation:none} @media (prefers-reduced-motion:reduce){#nyBg i{animation:none}}
 body.nynd{background:transparent!important}
 body.nynd #stage{background:none!important}
@@ -8164,7 +8163,7 @@ body.nydr #drPg .hc{filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
 #yaApp .yhome.ny .ymode>.t,#yaApp .yhome.ny .ymode>.d,#yaApp .yhome.ny .ymode>.ybtn{position:relative;z-index:2}#yaApp .yhome.ny .ymode{padding-bottom:52px}
 #yaApp .yhome.ny .mkz{background:radial-gradient(90% 70% at 62% 34%,#C93436,#8E1526)!important;color:#FFF3E4}#yaApp .yhome.ny .mkz .ybtn.ink{background:#FFF3E4;color:#8E1526}
 #yaApp .yhome.ny .mnd{background:radial-gradient(90% 90% at 74% 24%,#3E86B4,#123B5E)!important;color:#F3FAFF}#yaApp .yhome.ny .mdr{background:radial-gradient(90% 90% at 74% 24%,#1F7B5A,#0B3B2C)!important}
-#yaApp .yhome.ny .nys{position:absolute;inset:0;background:url(img/ny2/flakes.svg) 0 0/300px;animation:nyFall 16s linear infinite;pointer-events:none;opacity:.75}@keyframes nyFall{to{background-position:60px 300px}}
+#yaApp .yhome.ny .nys{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.75}#yaApp .yhome.ny .nys::before{content:"";position:absolute;left:-60px;right:0;top:-300px;bottom:0;background:url(img/ny2/flakes.svg) 0 0/300px;animation:nyFall 16s linear infinite;will-change:transform}@keyframes nyFall{to{transform:translate3d(60px,300px,0)}}
 #yaApp .yhome.ny .art.fx{z-index:1}#yaApp .yhome.ny .art .nyh,#yaApp .yhome.ny .art .nyb{transition:none}
 #yaApp .yhome.ny .fkz{top:64px}#yaApp .yhome.ny .fkz .a2{display:none}#yaApp .fkz .nyb{width:92px;right:0;top:0}#yaApp .fkz .nyh{width:98px;left:66px;top:34px;transform:rotate(-16deg)}
 #yaApp .yhome.ny .fnd{top:44px}#yaApp .yhome.ny .fnd .a1{display:none}#yaApp .fnd .nyb{width:78px;right:4px;top:26px}#yaApp .fnd .nyh{width:92px;left:14px;top:-14px;transform:rotate(-12deg)}
@@ -8173,7 +8172,7 @@ body.nydr #drPg .hc{filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
 .ynyr{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer;min-height:32px}.ynyr input{width:22px;height:22px;accent-color:#36B5A0;margin:0}.ynym .yamdC{border-top-color:#36B5A0}.ynyg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ynyg button{border:0;background:#12324A url(img/ny2/flakes.svg) 0 0/160px;color:#F3FAFF;padding:14px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;font:700 15px 'Rubik',sans-serif}.ynyg button:hover{background-color:#1D4A6B}.ynyg img{width:76px;height:76px;object-fit:contain}
 @media (max-width:860px){#yaApp .ynybM{padding:10px 48px 10px 12px;gap:12px}#yaApp .ynybM img{width:46px}#yaApp .ynybM b{font-size:16px}#yaApp .ynybM small{font-size:13.5px}#yaApp .ynybM em{padding:10px 14px}#yaApp .yhome.ny .ymode .yonl{top:48px}#yaApp .yhome.ny .ymode:has(.yonl){padding-top:86px!important}#yaApp .yhome.ny .mkz .art.fkz{bottom:24px;top:auto}}
 @media (min-width:861px) and (max-height:820px){#yaApp .ynyb{margin-bottom:10px}#yaApp .yhome.ny .art.fx{transform:scale(.72);transform-origin:top right}#yaApp .yhome.ny .art.fkz{transform:scale(.8);top:56px}#yaApp .yhome.ny .fnd{top:40px}#yaApp .yhome.ny .fdr{top:44px}#yaApp .yhome.ny{gap:14px}#yaApp .yhome.ny .ycol{gap:12px}#yaApp .yhome.ny aside .yp,#yaApp .yhome.ny aside .ybox{padding-top:10px;padding-bottom:10px}#yaApp .yhome.ny aside .yfwk{padding-top:5px;padding-bottom:5px}#yaApp .yhome.ny aside .ybtn.sm{height:36px}#yaApp .ynybM{min-height:48px;padding-top:4px;padding-bottom:4px}#yaApp .ynybM img{width:50px}#yaApp .yhome{min-height:0}#yaApp .yhome.ny .ymode{padding:18px 24px 44px}#yaApp .yhome.ny .ymode .d{font-size:15.5px}}
-@media (prefers-reduced-motion:reduce){#yaApp .yhome.ny .nys{animation:none}}body.calm #yaApp .yhome.ny .nys{animation:none}
+@media (prefers-reduced-motion:reduce){#yaApp .yhome.ny .nys::before{animation:none}}body.calm #yaApp .yhome.ny .nys::before,body.lowfx #yaApp .yhome.ny .nys::before{animation:none}
 #yaApp .ycd[data-ya=itv]{cursor:pointer}
 .ivm .yamdC{width:min(460px,100%);padding-top:0;border-top:0;gap:12px}.ivm .yamdX{z-index:4}.ivP{position:relative;margin:0 -26px;height:270px;background:#262626;border-bottom:4px solid var(--rc);overflow:hidden;container-type:size;display:flex;align-items:center;justify-content:center}
 .ivD{display:grid;grid-template-columns:repeat(3,82px);gap:10px 14px;justify-content:center}.ivD svg{width:100%;height:auto;display:block}.ivT{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px}.ivT .felt{position:absolute;inset:0}body.yar .ivT .felt{background:var(--tb) center/cover!important}.ivT .cd{position:relative;width:88px}.ivT .cd svg{width:100%;height:auto;display:block}
@@ -8187,6 +8186,20 @@ body.nydr #drPg .hc{filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
 @media (min-width:861px) and (max-height:820px){#yaApp .ylvP{padding:6px 22px 6px 14px;min-width:80px}#yaApp .ylvP b{font-size:28px}#yaApp .ylvM{padding:8px 0;gap:7px}#yaApp .ylvS i{height:10px}#yaApp .ylvN{padding:5px 14px}#yaApp .ylvN svg{width:30px;height:30px}#yaApp .ylvN b{font-size:14px}}
 #yaApp .yads1{display:none}
 @media (max-width:860px){#yaApp .yads1{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:#1F8A7A;color:#fff;text-align:left;min-height:68px}#yaApp .yads1i{position:relative;flex:none;width:46px;height:46px}#yaApp .yads1i .ycoin{width:46px;height:46px;margin:0}#yaApp .yads1i img{position:absolute;width:32px;left:0;top:0}#yaApp .yads1i img+img{left:auto;right:0;top:auto;bottom:0}#yaApp .yads1t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}#yaApp .yads1t b{font:700 16px/1.2 'Rubik',sans-serif}#yaApp .yads1t small{font-size:13.5px;line-height:1.3;color:#DDF3EE}#yaApp .yads1 em{flex:none;font:700 14px/1 'Rubik',sans-serif;font-style:normal;background:#121212;color:#F4EAD7;padding:11px 14px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}}
+/* 1.23.0: a new address for skins.css — the old one was published without the newer sets and browsers keep it for a year */
+[data-ck=_v2]{--v:2}
+/* 1.23.0 light effects */
+#nySnow{position:fixed;inset:0;z-index:41;pointer-events:none;overflow:hidden}#nySnow i{position:absolute;left:-90px;right:0;top:-520px;bottom:0;background:url(img/ny2/snowfall.svg) 0 0/520px;animation:nyS1 17s linear infinite;will-change:transform;opacity:.85}#nySnow i+i{top:-340px;background-size:340px;animation:nyS2 19s linear infinite;opacity:.45}@keyframes nyS1{to{transform:translate3d(80px,520px,0)}}@keyframes nyS2{to{transform:translate3d(40px,340px,0)}}
+body:not(.ingame) #ndUndo{display:none!important}
+@media (max-width:860px){#nySnow i+i{display:none}}
+#yaApp .art.fx{filter:none!important}#yaApp .art.fx img:not(.nyh){filter:drop-shadow(0 12px 14px rgba(0,0,0,.28))}
+#yaApp .yhome.ny .art.fx img,body.lowfx #yaApp .art.fx img{animation:none!important}body.yar #coinPill .coin{animation:none!important}
+#yaApp .ymode .ygo{display:none}
+@media (min-width:861px) and (max-height:830px),(min-width:861px) and (max-width:1240px){#yaApp .yhome .ymode .d{display:none!important}#yaApp .yhome .ymode .ygo{display:inline-flex;position:absolute;right:24px;bottom:30px;z-index:2;align-items:center;height:44px;padding:0 20px;background:#121212;color:#F4EAD7;font:700 15px 'Rubik',sans-serif;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}#yaApp .yhome.ny .ymode .ygo{background:#FFF3E4;color:#123B2C;bottom:46px}#yaApp .yhome.ny .mnd .ygo{color:#123B5E}#yaApp .yhome .mnd .t,#yaApp .yhome .mdr .t{font-size:clamp(24px,2.9vw,42px)}#yaApp .yhome .mkz .t{font-size:clamp(48px,6vw,84px)}}
+@media (min-width:861px) and (max-width:1160px){#yaApp .yhome .ymode .ygo{font-size:0;padding:0 16px;gap:0}#yaApp .yhome .ymode .ygo::after{content:"→";font-size:18px}#yaApp .yhome.ny .art.fkz{transform:scale(.62)}#yaApp .yhome .ydlyh .yh2{font-size:12.5px;white-space:normal}}
+@media (min-width:861px) and (max-width:1240px){#yaApp .ytop{gap:12px!important;padding-left:24px;padding-right:24px}#yaApp .ytop .ylogo{font-size:18px;flex:none}#yaApp .ytop .ynav{gap:0!important;flex:1 1 auto;min-width:0}#yaApp .ytop .ynav button{padding-left:10px!important;padding-right:10px!important;font-size:15px!important}#yaApp .ytop .yrn,#yaApp .ytop .ychev{display:none}#yaApp .ytop .ymoney{padding:0 10px;font-size:15px}}
+@media (min-width:861px) and (max-width:1010px){#yaApp .ytop .ylogo{font-size:15px}#yaApp .ytop .ynav button{padding-left:7px!important;padding-right:7px!important;font-size:14px!important}}
+@media (max-width:380px){#yaApp .yhome.ny .mnd .art.fx,#yaApp .yhome.ny .mdr .art.fx{transform:scale(.46);top:46px}#yaApp .ymode .t{font-size:32px}#yaApp .yhome .mdr .t{margin-top:20px}}
 html body .coin,html body .hsCoin{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='8' fill='%23D9A93B'/%3E%3Ccircle cx='9' cy='9' r='5.3' fill='none' stroke='%238A6514' stroke-width='1.4'/%3E%3C/svg%3E") center/contain no-repeat!important;border-radius:0!important;box-shadow:none!important}
 /*ND2CEND*/
 </style>
@@ -11675,7 +11688,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.22.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.23.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13974,6 +13987,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.23.0',d:'22.12.2026',uk:['Новорічні ефекти стали набагато легшими: гра більше не пригальмовує','Виправлено вигляд новорічної дошки та наборів «Малахіт», «Кіно», «Поштова марка» в нардах','Кнопка «Скасувати хід» зникає одразу, коли виходиш із партії','На менших екранах картки ігор без опису: лише назва, картинка й кнопка'],en:['The New Year effects are much lighter: the game no longer stutters','Fixed how the New Year board and the Malachite, Cinema and Postage stamp sets look in nardy','The «Undo move» button goes away as soon as you leave the game','On smaller screens the game cards show just the name, the picture and a button']},
 {v:'1.22.1',d:'22.12.2026',uk:['Плашка «Монети за рекламу» знову на видноті: на головній і в магазині на телефоні'],en:['«Coins for ads» is easy to find again: on the home screen and in the shop on phones']},
 {v:'1.22.0',d:'22.12.2026',uk:['Нова картка рівня на головній: скільки досвіду лишилося і яка нагорода попереду'],en:['A new level card on the home screen: how much XP is left and what reward is ahead']},
 {v:'1.21.1',d:'22.12.2026',uk:['Під ніками за столом більше немає титулів','Монета всюди однакова: і в меню, і в партії','У магазині натисни на річ, якої ще не маєш, щоб роздивитися її ближче'],en:['No more titles under the nicknames at the table','The coin looks the same in the menu and in the game','Press a thing you don’t own in the shop to see it up close']},
@@ -20119,8 +20133,8 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   <button class="ymode mkz" data-ya="go" data-t="kozel">${onlTag('kz')}<span class="art fx fkz" aria-hidden="true"><img decoding="async" class="a1" src="img/fx/spade_suit.webp" alt=""><img decoding="async" class="a2" src="img/fx/heart_suit.webp" alt=""><img decoding="async" class="a0" src="img/fx/goat.webp" alt="">${nyA('b2',1)}</span>${nyS}
    <span class="t">${L('КОЗЕЛ','KOZEL')}</span><span class="d">${window.nySeason&&nySeason()?L('Двоє, троє або парами. Є новорічний стіл.','Two, three or in pairs. With a New Year table.'):L('Двоє, троє або парами. Гра до 12 очок.','Two, three or in pairs. Game to 12.')}</span><span class="ybtn ink">${L('Грати','Play')} →</span></button>
   <div class="ycol">
-   <button class="ymode mnd" data-ya="go" data-t="nardy">${onlTag('nd')}<span class="art fx fnd" aria-hidden="true"><img decoding="async" class="a1" src="img/fx/game_die.webp" alt=""><img decoding="async" class="a0" src="img/fx/game_die.webp" alt="">${nyA('b1',1)}</span>${nyS}<span class="t">${L('НАРДИ','NARDY')}</span><span class="d">${L('Довгі нарди онлайн, з ботом або другом','Long nardy online, with a bot or a friend')}</span></button>
-   <button class="ymode mdr" data-ya="go" data-t="durak">${onlTag('dr')}<span class="art fx fdr" aria-hidden="true"><img decoding="async" class="a1" src="img/fx/club_suit.webp" alt=""><img decoding="async" class="a2" src="img/fx/diamond_suit.webp" alt=""><img decoding="async" class="a0" src="img/fx/joker.webp" alt="">${nyA('b3',1)}</span>${nyS}<span class="t">${L('ДУРЕНЬ','DURAK')}</span><span class="d">${L('Підкидний, перекидний, молдавський. Від двох до шести.','Throw-in, transfer, Moldovan. Two to six players.')}</span></button>
+   <button class="ymode mnd" data-ya="go" data-t="nardy">${onlTag('nd')}<span class="art fx fnd" aria-hidden="true"><img decoding="async" class="a1" src="img/fx/game_die.webp" alt=""><img decoding="async" class="a0" src="img/fx/game_die.webp" alt="">${nyA('b1',1)}</span>${nyS}<span class="t">${L('НАРДИ','NARDY')}</span><span class="d">${L('Довгі нарди онлайн, з ботом або другом','Long nardy online, with a bot or a friend')}</span><span class="ygo">${L('Грати','Play')} →</span></button>
+   <button class="ymode mdr" data-ya="go" data-t="durak">${onlTag('dr')}<span class="art fx fdr" aria-hidden="true"><img decoding="async" class="a1" src="img/fx/club_suit.webp" alt=""><img decoding="async" class="a2" src="img/fx/diamond_suit.webp" alt=""><img decoding="async" class="a0" src="img/fx/joker.webp" alt="">${nyA('b3',1)}</span>${nyS}<span class="t">${L('ДУРЕНЬ','DURAK')}</span><span class="d">${L('Підкидний, перекидний, молдавський. Від двох до шести.','Throw-in, transfer, Moldovan. Two to six players.')}</span><span class="ygo">${L('Грати','Play')} →</span></button>
   </div>
   <aside class="ycol">${adStrip()}${quests}
    ${dlyCard()}
@@ -20807,18 +20821,10 @@ try{ addEventListener('pageshow',e=>{ if(e.persisted && mode==='online' && ref){
 
 // 2.0 New Year table: the scene under the game and the snow above it. Both exist only while a nardy or Kozel game is on the screen.
 (function(){ let bg=null, cv=null, raf=0, was=false;
-  const calm=()=>document.body.classList.contains('calm')||store.get('snow',true)===false||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
-  function sprite(r,soft){ const c=document.createElement('canvas'); c.width=c.height=r*2; const x=c.getContext('2d'), g=x.createRadialGradient(r,r,0,r,r,r); g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(soft,'rgba(255,255,255,.85)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(0,0,r*2,r*2); return c; }
-  function star(){ const c=document.createElement('canvas'); c.width=c.height=48; const x=c.getContext('2d'); x.translate(24,24); x.strokeStyle='#fff'; x.lineWidth=2.6; x.lineCap='round'; for(let k=0;k<6;k++){ x.rotate(Math.PI/3); x.beginPath(); x.moveTo(0,0); x.lineTo(0,-20); x.moveTo(-5,-17); x.lineTo(0,-12); x.lineTo(5,-17); x.moveTo(-4,-10); x.lineTo(0,-6); x.lineTo(4,-10); x.stroke(); } return c; }
-  function snow(on){ if(!on){ if(cv){ cancelAnimationFrame(raf); cv._off&&cv._off(); cv.remove(); cv=null; } return; } if(cv) return;
-    cv=document.createElement('canvas'); cv.id='nySnow'; document.body.appendChild(cv); const me=cv, x=cv.getContext('2d'), dpr=Math.min(1.5,devicePixelRatio||1); let W=0,H=0,last=0;
-    const size=()=>{ W=innerWidth; H=innerHeight; me.width=W*dpr; me.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0); }; size(); addEventListener('resize',size); me._off=()=>removeEventListener('resize',size);
-    const small=sprite(16,.35), big=sprite(32,.05), st=star(), n=Math.round(Math.max(38,Math.min(95,W*H/13000))), F=[];
-    for(let i=0;i<n;i++){ const u=Math.random(), k=u<.72?0:u<.92?1:2; F.push({k,x:Math.random()*W,y:Math.random()*H,r:k===0?1.6+Math.random()*2.2:k===1?6+Math.random()*5:9+Math.random()*9,v:k===0?20+Math.random()*26:k===1?26+Math.random()*22:55+Math.random()*30,p:Math.random()*6.28,a:k===0?.55+Math.random()*.35:k===1?.55:.16,s:Math.random()-.5}); }
-    const loop=now=>{ if(cv!==me) return; raf=requestAnimationFrame(loop); if(now-last<30||document.hidden) return; const dt=Math.min(.06,(now-last)/1000); last=now; x.clearRect(0,0,W,H); const wind=Math.sin(now/5200)*14;
-      for(const f of F){ f.y+=f.v*dt; f.x+=(Math.sin(now/1500+f.p)*10+wind)*dt; if(f.y>H+20){ f.y=-20; f.x=Math.random()*W; } if(f.x<-20) f.x=W+18; else if(f.x>W+20) f.x=-18; x.globalAlpha=f.a;
-        if(f.k===1){ x.save(); x.translate(f.x,f.y); x.rotate(now/2400*f.s*2+f.p); x.drawImage(st,-f.r,-f.r,f.r*2,f.r*2); x.restore(); } else x.drawImage(f.k===2?big:small,f.x-f.r,f.y-f.r,f.r*2,f.r*2); } };
-    raf=requestAnimationFrame(loop); }
+  const calm=()=>document.body.classList.contains('calm')||document.body.classList.contains('lowfx')||store.get('snow',true)===false||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+  // 1.23.0: the snow is two pictures moved by the graphics card (it was a canvas redrawn by the script 30 times a second)
+  function snow(on){ if(!on){ if(cv){ cv.remove(); cv=null; } return; } if(cv) return; cv=document.createElement('div'); cv.id='nySnow'; cv.setAttribute('aria-hidden','true'); cv.innerHTML='<i></i><i></i>'; document.body.appendChild(cv); }
+  let tw=0; setInterval(()=>{ if(bg&&!document.hidden&&!calm()){ tw=(tw+1)%3; bg.dataset.t=tw; } },2200);
   function tick(){ try{ const on=nyOn(), kz=on&&!!document.getElementById('kzPg'), dr=on&&!kz&&!!document.getElementById('drPg'), nd=on&&!kz&&!dr&&!!(typeof gs!=='undefined'&&gs), any=kz||nd||dr;
     if(on!==was){ was=on; try{ window._applyTheme&&_applyTheme(); }catch(e){} }
     document.body.classList.toggle('nykz',kz); document.body.classList.toggle('nynd',nd); document.body.classList.toggle('nydr',dr);
@@ -20826,6 +20832,10 @@ try{ addEventListener('pageshow',e=>{ if(e.persisted && mode==='online' && ref){
     if(!any&&bg){ bg.remove(); bg=null; } if(bg) bg.classList.toggle('kz',kz||dr);
     snow(any&&!calm()); }catch(e){} }
   window.__nyTick=tick; setInterval(tick,400); tick();
+  // the scene goes away together with the table, not a moment later
+  { const _l=leave; leave=function(){ const u=document.getElementById('ndUndo'); if(u) u.classList.remove('on'); const r=_l.apply(this,arguments); tick(); return r; }; const _k=window.closeKozel; if(_k) window.closeKozel=function(){ const r=_k.apply(this,arguments); tick(); return r; }; }
+  // a slow device: two seconds are measured now and then while the winter effects are on; three slow readings in a row switch them off until tomorrow
+  { const D=()=>{ try{ return kyivDay(); }catch(e){ return ''; } }; if(store.get('lowfx','')===D()) document.body.classList.add('lowfx'); let bad=0; setInterval(()=>{ if(document.hidden||document.body.classList.contains('lowfx')||!(bg||document.querySelector('#yaApp .yhome.ny'))) return; let n=0, t0=performance.now(); const f=now=>{ n++; if(now-t0<2000) return requestAnimationFrame(f); if(document.hidden) return; const fps=n*1000/(now-t0); bad=fps<40?bad+1:0; if(bad>=3){ document.body.classList.add('lowfx'); store.set('lowfx',D()); tick(); } }; requestAnimationFrame(f); },7000); }
 })();
 // 1.12.0 «Під тебе» in nardy: one step after every finished game
 setInterval(()=>{ try{ const A=window.__ndAd; if(!A||!gs||mode!=='bot') return; if(!gs.winner){ A.d=0; return; } if(A.d) return; A.d=1; botAd.upd('nd',slotOfColor(gs.winner)==='p1'?'win':'lose',2); }catch(e){} },700);
