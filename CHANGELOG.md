@@ -3,6 +3,11 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.19.0 — 2026-12-22
+- Online per mode: popularity moves through the day (slow waves), each mode +3…15%.
+- Bot nicknames from many countries; half of the rating list and 38 nardy ghosts renamed.
+- Recovery e-mail switched on (Brevo).
+
 ## 1.18.0 — 2026-12-22
 - Ads: 3 × 500–1000 coins, the 4th 25% for a «Cinema» thing (never sold), else 1000 coins; certain after 5 misses; 1500 with the whole set. Odds are shown before the ad.
 - Shop → Ads, on the open site too (leads to Telegram until H5ADS.pub is set); result screens: a ten-second ad button.

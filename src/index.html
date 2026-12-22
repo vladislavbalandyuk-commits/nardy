@@ -8347,7 +8347,28 @@ body.yar :is(#yaApp .ycl-i,#yaApp .yclp-t,#yaApp .ydlyi,#yaApp .yad1i,.yadw) .fe
   function one(en){ const r=Math.random();
     if(en){ if(r<.3) return pick(FL)+'_'+pick(CT); if(r<.55) return pick(FL)+num(); if(r<.75) return pick(NE)+pick(NN); if(r<.9) return pick(FL).toLowerCase()+'.'+pick(FL)[0].toLowerCase(); return pick(NN)+'_'+num(); }
     if(r<.18) return pick(F)+' '+pick(CU); if(r<.34) return pick(AD)+'_'+pick(NO); if(r<.5) return pick(FL)+'_'+pick(CT); if(r<.64) return pick(F)+'_'+num(); if(r<.76) return pick(FL).toLowerCase()+num(); if(r<.81) return 'Дід '+pick(['Панас','Степан','Микола','Іван','Петро','Грицько']); if(r<.94) return pick(NO)+'_UA'; return pick(F)+'_'+pick(FL)[0]; }
-  window.nickGen=function(n,en){ const out=new Set(); let g=0; while(out.size<n&&g++<n*20){ const x=one(en); if(x.length<=22) out.add(x); } return [...out]; };
+  // 1.19.0: people from everywhere — English, Russian, Turkish, Turkmen and Azerbaijani, Polish, German, Italian, Spanish, French, Romanian, Czech, Georgian nicknames
+  const W={
+   en:[['Jack','Emma','Oliver','Mia','Harry','Chloe','Liam','Ruby','Noah','Grace','Ethan','Alice','Ryan','Kate','Mason','Sophie','Tyler','Megan','Lucas','Amy'],['London','Leeds','Texas','Dublin','York','Boston','Ohio']],
+   ru:[['Алексей','Марина','Женя','Света','Кирилл','Лена','Паша','Наташа','Игорь','Таня','Миша','Ксюша','Антон','Рита','Костя','Вера','Гоша','Алина','Stepa','Kirill','Sveta','Egor','Nikita','Marina'],[]],
+   tr:[['Mehmet','Ayşe','Emre','Elif','Burak','Zeynep','Can','Deniz','Murat','Selin','Kerem','Esra','Ozan','Merve','Hakan','Yusuf','Ece','Serkan'],['Izmir','Bursa','Ankara','Adana','Konya','34','35','06']],
+   tm:[['Maksat','Aýna','Merdan','Jeren','Begenç','Ogulgerek','Serdar','Bahar','Döwlet','Aýgül','Kerim','Oguljan','Rejep','Maral','Batyr','Gözel'],['Mary','Lebap','Balkan','Ahal','TM']],
+   az:[['Elvin','Aysel','Rəşad','Nigar','Orxan','Günel','Tural','Ləman','Kamran','Sevinc'],['Baku','Ganja','AZ']],
+   pl:[['Kacper','Zosia','Michał','Ola','Piotrek','Kasia','Bartek','Magda','Tomek','Ania','Wojtek','Gosia'],['Krk','Gdynia','Lodz','PL']],
+   de:[['Lukas','Hannah','Jonas','Lena','Felix','Klara','Moritz','Greta','Stefan','Anja'],['Berlin','Koeln','HH','DE']],
+   it:[['Marco','Giulia','Luca','Chiara','Matteo','Sara','Nico','Elena'],['Roma','Napoli','Bari','IT']],
+   es:[['Pablo','Lucia','Diego','Carmen','Javi','Marta','Hugo','Ines'],['Madrid','Cadiz','BCN','ES']],
+   fr:[['Hugo','Camille','Theo','Lea','Antoine','Manon','Jules','Clara'],['Lyon','Paris','Nice','FR']],
+   ro:[['Andrei','Ioana','Mihai','Elena','Vlad','Bianca','Radu','Irina'],['Cluj','Iasi','RO','MD']],
+   cz:[['Honza','Tereza','Jirka','Petra','Tomas','Lucie'],['Brno','Praha','CZ']],
+   ge:[['Giorgi','Nino','Luka','Mariam','Dato','Salome'],['Batumi','Tbilisi','GE']]};
+  const WX={en:['CardShark','MidnightRoll','LazyPanda','DoubleSix','CoffeeFirst','JustOneMore','RedKing','SilentAce','OldSchool','NoLuckToday','PixelFox','RainyDay'],ru:['Тихий_Дон','Рыжий_Кот','ночной_гость','просто_Лёха','Чайник','Капитан','Вахтёрша','Седой','Домовой','Мандарин'],tr:['TavlaUstasi','CayKeyfi','KaraKartal','SariKanarya','DuSes','Pasa34','DeliDolu','KahveSefasi'],tm:['Garagum','Ahalteke','AkBugdaý','Çaý_ýoldaş'],az:['NardUstasi','QaraQartal','XezerYeli'],pl:['Karciarz','SpokojnyMis','KawaIKarty'],de:['Kartenhai','Glueckspilz','Feierabend'],it:['AssoPiglia','CaffeNero'],es:['LaSuerte','ReyDeCopas'],fr:['AsDeCoeur','PetitRenard'],ro:['ZarNorocos','VulpeRosie'],cz:['ZrzavaKocka','KralKaret'],ge:['NardiMaster','Khachapuri']};
+  const WT=[['en',24],['ru',15],['tr',16],['tm',9],['az',7],['pl',7],['de',5],['it',4],['es',4],['fr',3],['ro',3],['cz',1.5],['ge',1.5]], WS=WT.reduce((a,x)=>a+x[1],0);
+  const yr=()=>pick(['77','88','91','95','99','01','03','07','2001','1987','1993','23','42','100']);
+  function world(en){ let q=Math.random()*WS, k='en'; for(const [c,w] of WT){ q-=w; if(q<=0){ k=c; break; } } if(en&&k==='ru') k='en'; const [N,C]=W[k], r=Math.random(), n=pick(N), low=/^[A-Za-z]+$/.test(n)?n.toLowerCase():n;
+    if(r<.24) return pick(WX[k])+(Math.random()<.25?yr():''); if(r<.42) return n+yr(); if(r<.56) return low+'_'+yr(); if(r<.72&&C.length) return n+'_'+pick(C); if(r<.82&&/^[A-Za-z]/.test(n)) return low+'.'+pick('abcdefgklmnoprstvz'.split('')); if(r<.9) return n+' '+pick((k==='ru'?'АБВГДКЛМНПРСТ':'ABCDEGHKLMNPRSTVZ').split(''))+'.'; return n; }
+  { const _o=one; one=function(en){ return Math.random()<(en?.72:.56)?world(en):_o(en); }; }
+  window.nickGen=function(n,en){ const out=new Set(); let g=0; while(out.size<n&&g++<n*20){ const x=one(en); if(x.length<=18&&x.length>=3&&!window.__nickBad(x)) out.add(x); } return [...out]; };
 })();
 (function(){ try{
   const ICX=/\p{Extended_Pictographic}\uFE0F?|\uFE0F/gu, nrmT=x=>String(x).replace(ICX,'').replace(/\s+/g,' ').trim();
@@ -8883,21 +8904,21 @@ function newMatch(){
 const BOT_R=1000, BOT_FACTOR=0.4;
 // strong players that show up online, in matchmaking and on the leaderboard
 const GHOSTS=[
-  {n:'olezhka_kyiv',av:'m1',r:3460},{n:'Marta L.',av:'n2',r:3169},{n:'Dmytro_77',av:'m4',r:3329},{n:'sanya.lviv',av:'m7',r:2691},{n:'Ira Koval',av:'n5',r:2322},{n:'nardist',av:'m9',r:3714},
-  {n:'Bogdan V',av:'m2',r:3224},{n:'yulka_od',av:'n8',r:2529},{n:'MaxPetrenko',av:'m11',r:3394},{n:'artem23',av:'m5',r:2904},{n:'Vika_Dnipro',av:'n11',r:2136},{n:'Serhii K',av:'m12',r:3283},
-  {n:'kostya_zp',av:'n4',r:3102},{n:'Anya M.',av:'n11',r:3019},{n:'vovan',av:'m6',r:2973},{n:'Oksana_T',av:'n1',r:2813},{n:'Ruslan88',av:'m3',r:2875},{n:'lesia.k',av:'n10',r:2746},
-  {n:'Nazar',av:'m10',r:2625},{n:'den_kharkiv',av:'m6',r:2589},{n:'Sofiia',av:'n12',r:2411},{n:'andriy_lutsk',av:'m7',r:2462},{n:'Yaroslav P',av:'m9',r:2375},{n:'katia_kyiv',av:'n9',r:2271},
-  {n:'Mykhailo',av:'m4',r:2238},{n:'tolik_nardy',av:'m11',r:2167},{n:'Olena R.',av:'n6',r:2035},{n:'dima.ua',av:'m1',r:2066},{n:'Vitalik',av:'m8',r:1976},{n:'zhenya_rivne',av:'n3',r:1856},
-  {n:'Halyna',av:'n10',r:1905},{n:'Pasha_K',av:'m5',r:1948},{n:'ivanko',av:'m12',r:1815},{n:'Liza V.',av:'n7',r:1715},{n:'Roma Shevchuk',av:'m2',r:1756},{n:'oleg_ternopil',av:'m9',r:1676},
-  {n:'Natalka',av:'n9',r:1647},{n:'stas_1990',av:'m10',r:1576},{n:'Valentyn',av:'m6',r:1597},{n:'marichka',av:'n1',r:1506},{n:'Yurii Bondar',av:'n3',r:1491},{n:'kolia_poltava',av:'m3',r:1442},
-  {n:'Tania',av:'n5',r:1385},{n:'igor.vn',av:'m2',r:1424},{n:'Nadiia_S',av:'n12',r:1342},{n:'borys',av:'m7',r:1292},{n:'Vlad_Kh',av:'m5',r:1259},{n:'Alina Moroz',av:'n9',r:1245},
-  {n:'petro_ch',av:'m4',r:1182},{n:'Khrystyna',av:'n12',r:1174},{n:'Gevorg_A',av:'m9',r:4759},{n:'Rustam N.',av:'m10',r:4682},{n:'Elmira',av:'n12',r:4621},{n:'tavla_pro',av:'m5',r:4536},
+  {n:'olezhka_kyiv',av:'m1',r:3460},{n:'Kate W.',av:'n2',r:3169},{n:'Dmytro_77',av:'m4',r:3329},{n:'sanya.lviv',av:'m7',r:2691},{n:'zeynep.k',av:'n5',r:2322},{n:'nardist',av:'m9',r:3714},
+  {n:'Bogdan V',av:'m2',r:3224},{n:'Света_77',av:'n8',r:2529},{n:'MaxPetrenko',av:'m11',r:3394},{n:'Emre_Izmir',av:'m5',r:2904},{n:'Marina K.',av:'n11',r:2136},{n:'Serhii K',av:'m12',r:3283},
+  {n:'Aysel_AZ',av:'n4',r:3102},{n:'giulia.r',av:'n11',r:3019},{n:'vovan',av:'m6',r:2973},{n:'Elif34',av:'n1',r:2813},{n:'Ruslan88',av:'m3',r:2875},{n:'Camille',av:'n10',r:2746},
+  {n:'Nazar',av:'m10',r:2625},{n:'jack_dublin',av:'m6',r:2589},{n:'Sofiia',av:'n12',r:2411},{n:'Tomek_PL',av:'m7',r:2462},{n:'Yaroslav P',av:'m9',r:2375},{n:'Aýna',av:'n9',r:2271},
+  {n:'Mykhailo',av:'m4',r:2238},{n:'Kirill_89',av:'m11',r:2167},{n:'Lucia_BCN',av:'n6',r:2035},{n:'dima.ua',av:'m1',r:2066},{n:'Lukas_Berlin',av:'m8',r:1976},{n:'zhenya_rivne',av:'n3',r:1856},
+  {n:'Наташа М.',av:'n10',r:1905},{n:'Maksat_TM',av:'m5',r:1948},{n:'ivanko',av:'m12',r:1815},{n:'mia.york',av:'n7',r:1715},{n:'Roma Shevchuk',av:'m2',r:1756},{n:'OldSchool',av:'m9',r:1676},
+  {n:'Zosia',av:'n9',r:1647},{n:'stas_1990',av:'m10',r:1576},{n:'Burak_06',av:'m6',r:1597},{n:'Hannah_DE',av:'n1',r:1506},{n:'Yurii Bondar',av:'n3',r:1491},{n:'merdan77',av:'m3',r:1442},
+  {n:'Ксюша',av:'n5',r:1385},{n:'igor.vn',av:'m2',r:1424},{n:'Bahar',av:'n12',r:1342},{n:'borys',av:'m7',r:1292},{n:'Radu_Cluj',av:'m5',r:1259},{n:'Женя_Т',av:'n9',r:1245},
+  {n:'petro_ch',av:'m4',r:1182},{n:'Jeren',av:'n12',r:1174},{n:'Gevorg_A',av:'m9',r:4759},{n:'Rustam N.',av:'m10',r:4682},{n:'Elmira',av:'n12',r:4621},{n:'tavla_pro',av:'m5',r:4536},
   {n:'Vano',av:'m10',r:4466},{n:'Lado K.',av:'n3',r:4379},{n:'Karen A.',av:'m1',r:4307},{n:'Nugzar',av:'m1',r:4246},{n:'Tigran_7',av:'m6',r:4177},{n:'Ayten',av:'n12',r:4102},
   {n:'Murad',av:'n4',r:4041},{n:'dice_king',av:'m6',r:3981},{n:'Zurab',av:'m2',r:3914},{n:'Anush',av:'n6',r:3851},{n:'Fazil',av:'m12',r:3793},{n:'Samvel',av:'m10',r:3670},
   {n:'Leyla B.',av:'n10',r:3582},{n:'Arsen_kyiv',av:'m3',r:3518},{n:'misha_bila',av:'m4',r:1133},{n:'Taras P.',av:'m8',r:1099},{n:'nina_vin',av:'n1',r:1050},{n:'Kolya',av:'m2',r:1032},
-  {n:'roma.ternopil',av:'m11',r:994},{n:'Halyna',av:'n6',r:947},{n:'stas_99',av:'m5',r:906},{n:'Dasha K.',av:'n9',r:874},{n:'ivan_ch',av:'m12',r:817},{n:'Lilia',av:'n10',r:801},
-  {n:'yarik',av:'m7',r:764},{n:'Olena S.',av:'n10',r:705},{n:'petro_uzh',av:'m9',r:684},{n:'katya_poltava',av:'n1',r:634},{n:'Vitalik',av:'m6',r:597},{n:'zhenya_rv',av:'n4',r:576},
-  {n:'Hrant M.',av:'pt23',r:4820},{n:'shesh_besh',av:'pt28',r:4895},{n:'Kamran_baku',av:'pt16',r:4973},{n:'Nika Tbilisi',av:'pt13',r:5039},{n:'Aram_888',av:'pt34',r:5147},{n:'Davit G.',av:'pt6',r:5267},
+  {n:'roma.ternopil',av:'m11',r:994},{n:'Halyna',av:'n6',r:947},{n:'Serdar',av:'m5',r:906},{n:'Dasha K.',av:'n9',r:874},{n:'Diego91',av:'m12',r:817},{n:'Selin',av:'n10',r:801},
+  {n:'yarik',av:'m7',r:764},{n:'chloe.b',av:'n10',r:705},{n:'petro_uzh',av:'m9',r:684},{n:'katya_poltava',av:'n1',r:634},{n:'Bartek95',av:'m6',r:597},{n:'zhenya_rv',av:'n4',r:576},
+  {n:'LazyPanda',av:'pt23',r:4820},{n:'shesh_besh',av:'pt28',r:4895},{n:'Kerem.can',av:'pt16',r:4973},{n:'Nika Tbilisi',av:'pt13',r:5039},{n:'oliver_23',av:'pt34',r:5147},{n:'Honza_CZ',av:'pt6',r:5267},
   {n:'long_nardy_pro',av:'pt25',r:5370},{n:'Ilham',av:'pt20',r:5482},{n:'Sevil',av:'pt21',r:5579},{n:'Arevik',av:'pt9',r:5690},{n:'Gela',av:'pt17',r:5795},{n:'Rafael_T',av:'pt26',r:5918},
   {n:'Mariam K.',av:'pt12',r:6009},{n:'Teymur',av:'pt33',r:6116},{n:'Levan_ge',av:'pt8',r:6243},{n:'Narine',av:'pt1',r:6343}];
 // labelled practice bots of different strength
@@ -11595,7 +11616,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.18.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.19.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -13894,6 +13915,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.19.0',d:'22.12.2026',uk:['За столами тепер трапляються гравці з ніками з різних країн','Пошту можна прив’язати до акаунта: повернеш доступ, якщо забудеш пароль, і отримаєш шашки «Поштова марка» та 300 монет'],en:['Nicknames from many countries at the tables','You can add an e-mail to your account: get back in if you forget the password, and receive the Postage stamp checkers and 300 coins']},
 {v:'1.18.0',d:'22.12.2026',uk:['Реклама тепер має свою вкладку в магазині: три ролики на день дають по 500–1 000 монет','Четвертий ролик: 25% на скін із колекції «Кіно», інакше 1 000 монет. Після п’яти невдач скін випаде точно','П’ять нових речей «Кіно»: дошка, шашки, кубики, колода й стіл. Їх не продають'],en:['Ads now have their own tab in the shop: three ads a day give 500–1,000 coins each','The fourth ad: a 25% chance of a skin from the Cinema set, otherwise 1,000 coins. After five misses the skin is certain','Five new Cinema things: a board, checkers, dice, a deck and a table. They are not for sale']},
 {v:'1.17.0',d:'22.12.2026',uk:['Новий календар: п’ять днів монети, на шостий день колода на вибір, на сьомий — стіл на вибір','Щотижня обираєш із того, що лишилося. За чотири тижні збереш усі чотири колоди й чотири столи','У «Подіях» тепер лише календар і досягнення. Скриня за завдання дня переїхала на головну'],en:['A new calendar: coins for five days, a deck of your choice on day six, a table of your choice on day seven','Every week you choose from what is left. In four weeks all four decks and four tables are yours','Events now hold only the calendar and achievements. The chest for the tasks of the day moved to the home screen']},
 {v:'1.16.0',d:'22.12.2026',uk:['Подарунки за акаунт: один із п’яти скінів на вибір і 500 монет після трьох партій. Нинішні гравці теж можуть забрати','За прив’язаний Telegram — колода «Паперовий літачок», якої немає в продажу','Забрати подарунки можна в профілі'],en:['Gifts for an account: one of five skins and 500 coins after three games. Current players can claim them too','For a linked Telegram — the Origami deck, which is not for sale','Claim the gifts in your profile']},
@@ -19952,9 +19974,12 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
  function gNow(){ return $y('drPg')?'dr':$y('kzPg')?'kz':'nd'; }
  try{ const _pm=presenceMeta; presenceMeta=function(){ const m=_pm.apply(this,arguments); m.g=gNow(); return m; }; }catch(e){}
  let gLast=''; setInterval(()=>{ const g=gNow(); if(g!==gLast){ gLast=g; try{ lobbyTrack(); }catch(e){} } },1500);
+ // 1.19.0: what is popular changes through the day (slow waves, the same for everyone), and every mode gets its own +3…15%
+ const ONW={nd:[0,2.1,4.4,1.3],kz:[2.2,5.0,.7,3.9],dr:[4.3,.4,2.6,5.6]};
+ function onlShare(now){ const h=now/3600e3, sn=(p,f)=>Math.sin(2*Math.PI*h/p+f), w={}; let t=0; for(const g in ONW){ const P=ONW[g]; w[g]=1+.30*sn(5.3,P[0])+.20*sn(13.7,P[1])+.12*sn(37,P[2]); t+=w[g]; } const o={}; for(const g in ONW) o[g]={s:w[g]/t,b:1.09+.06*sn(3.7,ONW[g][3])}; return o; }
+ window.__onlShare=onlShare;
  function onlMode(){ const R={nd:0,kz:0,dr:0}; let real=0; try{ if(lobby&&lobby._ready){ const st=lobby.presenceState(), seen=new Set(); Object.entries(st).forEach(([k,arr])=>{ const m=arr[0]||{}, id=m.uid||k; if(seen.has(id)) return; seen.add(id); R[m.g in R?m.g:'nd']++; real++; }); } }catch(e){}
-  let tot=0; try{ tot=Math.max(1,onlineN)+ghostsOnline().length+crowdOnline(); }catch(e){ tot=real; } const f=Math.max(0,tot-real);
-  const a=Math.round(f*.5), b=Math.round(f*.33); R.nd+=a; R.kz+=b; R.dr+=Math.max(0,f-a-b); if(real===0&&R.nd===0) R.nd=1; return R; }
+  let tot=0; try{ tot=Math.max(1,onlineN)+ghostsOnline().length+crowdOnline(); }catch(e){ tot=real; } const f=Math.max(0,tot-real), S=onlShare(Date.now()); ['nd','kz','dr'].forEach(g=>{ R[g]+=Math.round(f*S[g].s*S[g].b); }); if(real===0&&R.nd===0) R.nd=1; return R; }
  window.__yaOnl=onlMode;
  // 2.0 the New Year table switch (only in the season)
  function nyCard(){ if(!(window.nySeason&&nySeason())) return ''; const on=nyOn(); return `<button class="yny ${on?'on':''}" data-ya="ny" role="switch" aria-checked="${on}"><span class="yc"><span class="yh2">${L('НОВОРІЧНИЙ СТІЛ','NEW YEAR TABLE')}</span><small>${Y.tab==='kozel'?L('Сніг, гірлянда і великі карти','Snow, lights and big cards'):L('Сніг, ялинкові пункти, шашки-кульки','Snow, fir points, bauble checkers')}</small></span><i class="ysw2"></i></button>`; }
@@ -20266,7 +20291,7 @@ setInterval(()=>{ try{ build(); }catch(e){} },400);
   const tabs=[['nd',L('Нарди','Nardy')],['kz',L('Козел','Kozel')],['dr',L('Дурень','Durak')]].map(([k,t])=>`<button class="yrgt ${k===g?'on':''}" data-ya="rg" data-g="${k}">${t}</button>`).join('');
   const sub={nd:L('Рейтингові партії онлайн','Rated online games'),kz:L('Слава корчми: перемоги, серії, сухі матчі','Inn glory: wins, streaks, clean matches'),dr:L('Не дурень +8 (за столом на 3–4 більше), дурень −5','Not the fool +8 (more at a table of 3–4), the fool −5')}[g];
   return `<div class="yhead"><h1>${L('РЕЙТИНГ','RATING')}</h1><span class="ymu">${sub}</span></div><div class="ytabs">${tabs}</div><div class="ylbw"><div class="ylb yhd"><span class="yn">#</span><span class="ylav"></span><span class="ynm">${L('Гравець','Player')}</span><span class="ylw"></span><b>${unit}</b></div>${body}</div>`; }
- const BOTN=['Олежка','Taras_77','Марічка','Ярик','Den4ik','Сашко','Bodya','Ірина К.','Макс','Vitalik','Оксана','Stepan','Юля','Андрій П.','Kostya','Ната','Roman_ua','Діма','Віка','Petro','Ліза','Artem','Святослав','Mykola','Аня','Ihor','Соломія','Yura','Галя','Bohdan','Лєра','Vova','Тетяна','Pasha','Даня','Olya','Микита','Serhiy','Христина','Zhenya','Оля Н.','Mark','Влада','Igor_lviv','Назар','Katya','Остап','Lesia','Тимур','Sofiia','Валентин','Anton','Іра','Dmytro','Роксолана','Ruslan','Захар','Maks_k','Софа','Vasyl','Єва','Oleg','Маргарита','Nazarii','Ілля','Tania','Ростик','Andrii','Дарина','Yaroslav','Люба','Fedir','Нікіта','Alina','Семен','Viktor','Мирослава','Kyrylo','Ганна','Ostap_if','Тарасик','Dasha','Левко','Inna','Матвій','Volodymyr','Зоряна','Hlib','Вероніка','Orest','Кіра','Danylo','Устим','Mila','Арсен','Svitlana','Гнат','Liuba','Богдана','Myron'];
+ const BOTN=['Олежка','jack_leeds','Марічка','Mehmet34','Den4ik','Кирилл Д.','Bodya','Zeynep','Макс','Maksat_TM','Оксана','Kasia_PL','Юля','DoubleSix','Kostya','Emre_Izmir','Roman_ua','Рыжий_Кот','Віка','Lukas88','Ліза','Aýna','Святослав','oliver.t','Аня','Marco_Roma','Соломія','Света77','Галя','Burak','Лєра','CardShark','Тетяна','Elvin_Baku','Даня','Tomek95','Микита','Merdan','Христина','Chloe','Оля Н.','Наташа М.','Влада','Elif_35','Назар','Pablo_ES','Остап','TavlaUstasi','Тимур','Antoine','Валентин','egor_03','Іра','Ruby','Роксолана','Serdar','Захар','Radu_Cluj','Софа','MidnightRoll','Єва','Женя','Маргарита','Selin','Ілля','Bartek','Ростик','Hannah','Дарина','Nino_GE','Люба','Deniz06','Нікіта','liam.k','Семен','Паша99','Мирослава','Döwlet','Ганна','Giulia','Тарасик','SilentAce','Левко','Kerem','Матвій','Honza_CZ','Зоряна','Игорь С.','Вероніка','Aysel','Кіра','Mia_York','Устим','Garagum','Арсен','Theo','Гнат','Murat_Bursa','Богдана','Sveta'];
  function botLb(g){ g=g||'nd'; const day=Math.floor(Date.now()/864e5); let h={nd:7,kz:131,dr:977}[g]; const rnd=()=>{ h=(h*1103515245+12345)%2147483648; return h/2147483648; };
   const SC={nd:[1020,1350,30],kz:[20,780,14],dr:[10,560,10]}[g]; return BOTN.map((n,i)=>{ const q=Math.pow(rnd(),2.2), base=SC[0]+Math.round(q*SC[1]); let d=0, s=(i+1)*9973+day*31; for(let k=0;k<3;k++){ s=(s*1103515245+12345)%2147483648; d+=(s/2147483648-.5)*SC[2]; } const r=Math.max(0,Math.round(base+d+(day%40)*(i%3)*SC[2]/30)); return {id:'b'+g+i,name:n,av:'ps'+((i*7+(g==='nd'?0:g==='kz'?3:11))%24),rating:r,w:g==='nd'?null:Math.round(4+q*(g==='kz'?260:90)+(i%5))}; }); }
  async function loadLb(g){ const LB=(Y.lbs=Y.lbs||{}); if(LB['_'+g]) return; LB['_'+g]=1; let rows=[];

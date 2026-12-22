@@ -1,0 +1,3 @@
+-- 1.19.0: nicknames from many countries; ratings and records stay
+update public.ghosts g set name = v.n from (values (1,'Kate W.'),(4,'zeynep.k'),(7,'Света_77'),(9,'Emre_Izmir'),(10,'Marina K.'),(12,'Aysel_AZ'),(13,'giulia.r'),(15,'Elif34'),(17,'Camille'),(19,'jack_dublin'),(21,'Tomek_PL'),(23,'Aýna'),(25,'Kirill_89'),(26,'Lucia_BCN'),(28,'Lukas_Berlin'),(30,'Наташа М.'),(31,'Maksat_TM'),(33,'mia.york'),(35,'OldSchool'),(36,'Zosia'),(38,'Burak_06'),(39,'Hannah_DE'),(41,'merdan77'),(42,'Ксюша'),(44,'Bahar'),(46,'Radu_Cluj'),(47,'Женя_Т'),(49,'Jeren'),(74,'Serdar'),(76,'Diego91'),(77,'Selin'),(79,'chloe.b'),(82,'Bartek95'),(84,'LazyPanda'),(86,'Kerem.can'),(88,'oliver_23'),(89,'Honza_CZ')) as v(i,n) where g.id = v.i;
+select count(*) from public.ghosts;
