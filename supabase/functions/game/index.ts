@@ -283,6 +283,7 @@ const CASE_ODDS: any = { c: 55, r: 30, e: 12, l: 3 }, CASE_REFUND: any = { c: 60
 // 1.13.0: the mythic set — the dearest things in the shop; never in chests, cases or for shards
 for (const [c, v] of [['board', 20000], ['ck', 12000], ['dice', 10000], ['kzd', 25000], ['kzt', 15000]] as any) { SHOP_P[c].m = v; SHOP_R[c].malachit = 'm'; }
 for (const c in FP_R) SHOP_R[c] = { ...(SHOP_R[c] || {}), ...FP_R[c] };
+delete SHOP_R.kzt.blue;   // 1.17.0: the old blue cloth shared its key with the tester's table; it is not sold or dropped any more
 Object.assign(CASE_R, { 'fx:koza': 'e', 'ph:vo:shchedryi': 'r', 'av:kozam': 'e', 'av:koza': 'l', 'kzd:kozab': 'e', 'frm:pkkoza': 'e', 'frm:pkvysh': 'e', 'frm:pktrain': 'e', 'frm:pkmozaika': 'e', 'ph:chPkVysh': 'c', 'ph:chPkTea': 'c', 'av:mzsun': 'e' });
 const rarOf = (id: string) => { if (CASE_R[id]) return CASE_R[id]; const [c, k] = id.split(':'); return SHOP_R[c]?.[k] || 'c'; };
 // campaign tables: only the one in this 3-day window is for sale
@@ -383,6 +384,11 @@ function kzRate(R0: any, res: string, n: number, clean: boolean, fr: boolean) { 
 const KZ_ACH: any = { first: 300, letter: 500, stop: 300, eggs: 400, clean5: 500, team: 400, streak5: 800, big40: 600 };
 const SHOP_OPEN = Date.UTC(2026, 10, 7, 10, 0);   // accounts made before the shop opened get 3000 coins once, for the skins that became paid
 // ---- daily gift (7-day streak) and quests of the day; quest progress is counted on the server in rate() ----
+// 1.17.0 the calendar: five days of coins, day 6 — one deck out of four, day 7 — one table out of four. What is taken leaves the four, so in four weeks all of them are yours;
+// then the next four come. The four are the first ones the player does not own, and are kept in ach.dpk so that they stay the same through the weeks
+const CAL_POOL: any = { d: ['petryk', 'sea', 'lavanda', 'kava', 'train', 'vysh', 'classic', 'snig', 'mozaika', 'gunia', 'neon', 'myata', 'koza', 'ynight', 'gazeta', 'type', 'yteal', 'medieval', 'tsyrk', 'cosmos', 'casino'].map((k) => 'kzd:' + k), t: ['plum', 'wood', 'rtavern', 'vysh', 'rrustic', 'black', 'rlomber', 'koza', 'terra', 'night', 'wine', 'train', 'mozaika', 'rmarble', 'rleather', 'rwine'].map((k) => 'kzt:' + k) };
+const calFour = (A: any, g: string): string[] => { const has = (id: string) => (A.owned || []).includes(id), L = (A.dpk || {})[g]; return Array.isArray(L) && L.some((id: string) => !has(id)) ? L : CAL_POOL[g].filter((id: string) => shopPrice(id) > 0 && !has(id)).slice(0, 4); };
+const calView = (A: any) => { const o: any = {}; for (const g of ['d', 't']) o[g] = calFour(A, g).map((id) => ({ id, own: (A.owned || []).includes(id) ? 1 : 0 })); return o; };
 const DAILY = [150, 200, 250, 300, 400, 500, 1000];   // 1.10.0: the daily reward is the steady way in (3 000 a full week)
 // 0.56: the challenge of the day — one harder task with a bigger prize, the same for everyone on a Kyiv day
 const CHALS: any[] = [{ k: 'c_mars', ev: 'mars', n: 1, r: 200, ch: 1 }, { k: 'c_human2', ev: 'human', n: 2, r: 150, ch: 1 }, { k: 'c_win3', ev: 'win', n: 3, r: 150, ch: 1 }, { k: 'c_game6', ev: 'game', n: 6, r: 120, ch: 1 }];
@@ -845,8 +851,9 @@ const handle = async (req: Request): Promise<Response> => {
           const seen0 = new Set(); const RR = [...(R1 || []), ...(R2 || [])].filter((r: any) => !seen0.has(r.id) && seen0.add(r.id));
           for (const r of RR) { const A = r.ach || {}; const D = A.daily || {}; if (A.noRem || D.d === day || D.d !== prevDay(day) || (D.s | 0) < 2) continue;
             const s2 = (D.s % 7) + 1, n = DAILY[s2 - 1], uk = A.lang !== 'en', ru = A.lang === 'ru';
+            const gw = s2 === 6 ? ['колода карт на вибір', 'a deck of your choice'] : s2 === 7 ? ['стіл на вибір', 'a table of your choice'] : ['+' + n + ' монет', '+' + n + ' coins'];
             const ttl = ru ? '🔥 Серия ' + (D.s | 0) + ' дн. — не дайте ей сгореть' : uk ? '🔥 Серія ' + (D.s | 0) + ' дн. — не дайте їй згоріти' : '🔥 ' + (D.s | 0) + '-day streak — keep it alive';
-            const body = ru ? 'Подарок дня ждёт: +' + n + ' монет. А в 21:00 — прайм-тайм: монеты ×2 и арена с призами.' : uk ? 'Подарунок дня чекає: +' + n + ' монет. А о 21:00 — прайм-тайм: монети ×2 і арена з призами.' : 'Your daily gift is waiting: +' + n + ' coins. And at 21:00 Kyiv — prime time: coins ×2 and an arena with prizes.';
+            const body = ru ? 'Подарок дня ждёт: +' + n + ' монет. А в 21:00 — прайм-тайм: монеты ×2 и арена с призами.' : uk ? 'Подарунок дня чекає: ' + gw[0] + '. А о 21:00 — прайм-тайм: монети ×2 і арена з призами.' : 'Your daily gift is waiting: ' + gw[1] + '. And at 21:00 Kyiv — prime time: coins ×2 and an arena with prizes.';
             if (A.tg) remSent += await tgTell(A.tg, '<b>' + ttl + '</b>\n' + body + (uk ? '\n\n<i>Вимкнути: /stop</i>' : '\n\n<i>Turn off: /stop</i>'), uk ? '🎁 Забрати' : '🎁 Claim', 'gift');
             else if (A.push) remSent += await pushTo(db, [r], { title: ttl, body, tag: 'rem-' + day, url: '/?gift=1' }); } } } } catch (_) {}
       const ev = pushEvents(Date.now()); if (!ev.length) return json({ ok: true, events: 0, rem: remSent });
@@ -931,13 +938,16 @@ const handle = async (req: Request): Promise<Response> => {
       const op = String(args?.op || 'get'), day = kyivDay();
       const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
       const A = { ...(p.ach || {}) }; const D = A.daily || { d: '', s: 0 };
+      if (Array.isArray(A.owned) && A.owned.includes('kzt:blue') && A.role !== 'a' && A.role !== 't') { A.owned = A.owned.filter((x: string) => x !== 'kzt:blue'); A.coins = (A.coins ?? COIN_START) + 200; await db.from('profiles').update({ ach: A }).eq('id', user.id); }
       // 0.56: a «freeze» — one missed day a week does not break the streak
       const fzOk = !A.dfz || A.dfz <= kyivDay(Date.now() - 7 * 864e5), gap2 = !!D.d && D.d === prevDay(prevDay(day));
       const streakNext = D.d === day ? D.s : (D.d === prevDay(day) || (gap2 && fzOk) ? (D.s % 7) + 1 : 1);
       const fzNow = D.d !== day && D.d !== prevDay(day) && gap2 && fzOk;
-      const view = () => { const q = questState(A, day); return { day, coins: A.coins ?? COIN_START, daily: { ready: D.d !== day, day: streakNext, list: DAILY, fz: fzOk ? 1 : 0, fzNow: fzNow ? 1 : 0, max: A.dmax | 0 }, quests: questIds(day).concat([chalId(day)]).map((k) => { const Q = QUESTS.find((x) => x.k === k) || CHALS.find((x) => x.k === k); return { k, ev: Q.ev, n: Q.n, r: Q.r, p: Math.min(Q.n, q.p[Q.ev] || 0), got: q.got.includes(k), ch: Q.ch ? 1 : 0 }; }), week: (() => { const w = wqState(A); return { w: w.w, rr: w.rr === day ? 1 : 0, list: w.ids.map((k: string) => { const Q = WQ.find((x) => x.k === k); return { k, ev: Q.ev, n: Q.n, r: Q.r, p: Math.min(Q.n, w.p[Q.ev] || 0), got: w.got.includes(k) }; }) }; })() }; };
-      if (op === 'daily') { if (D.d === day) return json({ ok: true, already: true, ...view() }); const n = DAILY[streakNext - 1]; if (fzNow) A.dfz = day; A.dmax = Math.max(A.dmax | 0, streakNext); A.daily = { d: day, s: streakNext }; A.coins = (A.coins ?? COIN_START) + n; Object.assign(D, A.daily);
-        await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, got: n, fz: fzNow ? 1 : 0, ...view() }); }
+      const view = () => { const q = questState(A, day); return { day, coins: A.coins ?? COIN_START, daily: { ready: D.d !== day, day: streakNext, list: DAILY, pick: calView(A), fz: fzOk ? 1 : 0, fzNow: fzNow ? 1 : 0, max: A.dmax | 0 }, quests: questIds(day).concat([chalId(day)]).map((k) => { const Q = QUESTS.find((x) => x.k === k) || CHALS.find((x) => x.k === k); return { k, ev: Q.ev, n: Q.n, r: Q.r, p: Math.min(Q.n, q.p[Q.ev] || 0), got: q.got.includes(k), ch: Q.ch ? 1 : 0 }; }), week: (() => { const w = wqState(A); return { w: w.w, rr: w.rr === day ? 1 : 0, list: w.ids.map((k: string) => { const Q = WQ.find((x) => x.k === k); return { k, ev: Q.ev, n: Q.n, r: Q.r, p: Math.min(Q.n, w.p[Q.ev] || 0), got: w.got.includes(k) }; }) }; })() }; };
+      if (op === 'daily') { if (D.d === day) return json({ ok: true, already: true, ...view() }); let n = DAILY[streakNext - 1], item = ''; A.owned = Array.isArray(A.owned) ? A.owned : []; const four: any = { d: calFour(A, 'd'), t: calFour(A, 't') };
+        if (streakNext >= 6) { const L = four[streakNext === 6 ? 'd' : 't'].filter((id: string) => !A.owned.includes(id)), id = String(args?.k || ''); if (L.length) { if (!L.includes(id)) return json({ ok: false, why: 'pick', ...view() }); item = id; n = 0; A.owned = [...A.owned, id]; } }
+        A.dpk = four; if (fzNow) A.dfz = day; A.dmax = Math.max(A.dmax | 0, streakNext); A.daily = { d: day, s: streakNext }; A.coins = (A.coins ?? COIN_START) + n; Object.assign(D, A.daily);
+        await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, got: n, item, owned: A.owned, fz: fzNow ? 1 : 0, ...view() }); }
       if (op === 'quest') { const k = String(args?.k || ''); const q = questState(A, day); const Q = QUESTS.find((x) => x.k === k) || CHALS.find((x) => x.k === k);
         if (!Q || !(questIds(day).includes(k) || chalId(day) === k) || q.got.includes(k) || (q.p[Q.ev] || 0) < Q.n) return json({ error: 'not_ready', ...view() }, 400);
         q.got.push(k); A.q = q; A.coins = (A.coins ?? COIN_START) + Q.r; await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, got: Q.r, ...view() }); }

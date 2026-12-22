@@ -3,6 +3,11 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.17.0 — 2026-12-22
+- Calendar: days 1–5 coins, day 6 one deck of four, day 7 one table of four; taken things leave the four (ach.dpk), then the next four come; coins if nothing is left to give.
+- Events: only Calendar and Achievements. Fair week and carols are gone; the chest of the day is on the home screen; what was earned this week is handed out by itself.
+- Bigger daily card on the home screen.
+
 ## 1.16.0 — 2026-12-22
 - Gifts page: one of five skins for an account (existing players too) + 500 coins after three games; Telegram → the Origami deck; a confirmed e-mail → the Postage stamp checkers + 300 coins (hidden until e-mail is on). Each once: ach.gf, and a hash per e-mail.
 - The offer comes up on the home screen after the first game, never on the way in, at most three times; not inside portals.
