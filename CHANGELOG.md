@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.22.1 — 2026-12-22
+- Phones and Telegram: a strip leading to the ads on the home screen and in the shop.
+
 ## 1.22.0 — 2026-12-22
 - Home: a new level card (plate, ten steps, next reward or a waiting one).
 
