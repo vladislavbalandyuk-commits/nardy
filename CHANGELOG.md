@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.22.0 — 2026-12-22
+- Home: a new level card (plate, ten steps, next reward or a waiting one).
+
 ## 1.21.1 — 2026-12-22
 - No titles under nicknames at the nardy table; one coin icon everywhere. A preview window for things you do not own in the shop.
 
