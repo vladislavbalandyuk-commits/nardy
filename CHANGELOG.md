@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.21.1 — 2026-12-22
+- No titles under nicknames at the nardy table; one coin icon everywhere. A preview window for things you do not own in the shop.
+
 ## 1.21.0 — 2026-12-22
 - Winter home cards, a strip «Try the New Year mode» (pick a game or random), the New Year table in Durak. Off by itself when the season ends.
 - Admin → Tools: one Telegram message about the mode (to yourself first; to everybody once).
