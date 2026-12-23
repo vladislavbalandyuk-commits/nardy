@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.33.1 (23.12.2026)
+- Level gates removed from play with a friend, private tables and tournaments
+
 ## 1.33.0 (23.12.2026)
 - Friends: companies (crews, crew_m), messages (msgs, msg_read), supabase/functions/game/crew.ts, supabase/run/v12_crews.sql
 - Jokes while loading and searching; the search page of nardy fits low screens; phrases removed from nardy
