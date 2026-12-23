@@ -3,6 +3,10 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.29.0 (23.12.2026)
+- Three new sets for coins (`sakura`, `osin`, `akva`): board, checkers, dice, deck, table; prices on the server too.
+- Effects of the sets (`FXS`, `#tbFx`, img/fx): two pictures moved by the graphics card, only during a game, a switch for each (`fxOff`); off with the New Year table, calm mode and reduced motion.
+
 ## 1.28.0 (23.12.2026)
 - The ads tab is the same try-on page (it no longer jumps on desktop): a strip of the day's ads, all fifteen rewards on the table.
 - New ad-only sets «Vinyl» and «Arcade»: board, checkers, dice, deck and table each. Server: ADR_MAX 6, chances on the 3rd and 6th ad (`sk`).
