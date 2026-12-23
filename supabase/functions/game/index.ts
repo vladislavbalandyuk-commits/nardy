@@ -930,7 +930,7 @@ const handle = async (req: Request): Promise<Response> => {
         await lgSave(db, f, { uid: user.id }); G.m = 1; coin(300); if (!A.owned.includes('ck:stamp')) A.owned = [...A.owned, 'ck:stamp']; await save(); return view({ item: 'ck:stamp', got: 300 }); }
       return json({ ok: false, why: 'op' }); }
     if (action === 'adev') { const k = args?.k === 'i' ? 'i' : args?.k === 'n' ? 'n' : ''; if (!k) return json({ error: 'bad_args' }, 400); const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ ok: false });
-      const A = { ...(p.ach || {}) }; adNote(A, k, args?.src === 'pg' ? 'pg' : 'tg'); await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true }); }
+      const A = { ...(p.ach || {}) }; adNote(A, k, args?.src === 'pg' ? 'pg' : 'tg'); if (k === 'n' && args?.w) A.adw = [...(Array.isArray(A.adw) ? A.adw : []).slice(-4), { at: Date.now(), w: String(args.w).slice(0, 160) }]; await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true }); }
     if (action === 'adrw') { const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
       const A = { ...(p.ach || {}) }; const day = kyivDay(); const R = A.adr && A.adr.d === day ? { ...A.adr } : { d: day, n: 0, t: 0 };
       const out = (x: any = {}) => json({ ok: true, n: R.n, max: ADR_MAX, sk: ADR_SK, coin: ADR_SK.includes(R.n + 1) ? 1000 : 500, lo: 500, hi: 1000, p: KINO_P, miss: Math.min(KINO_SURE, A.adm | 0), sure: KINO_SURE, left: KINO.filter((x) => !(A.owned || []).includes(x)).length, coins: A.coins ?? COIN_START, ...x });

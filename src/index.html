@@ -11866,7 +11866,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.29.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.29.2';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -14166,6 +14166,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.29.2',d:'23.12.2026',uk:['Реклама: якщо ролика немає або його блокує VPN, гра тепер прямо про це каже. Раніше кнопка просто мовчала'],en:['Ads: when there is no video or a VPN blocks it, the game now says so. Before, the button just stayed silent']},
 {v:'1.29.1',d:'23.12.2026',uk:['У каталозі шашки більше не налазять на кубики'],en:['In the catalogue the checkers no longer cover the dice']},
 {v:'1.29.0',d:'23.12.2026',uk:['П’ятнадцять нових речей: «Вишневий сад», «Осінь» і «Акваріум». У кожному стилі дошка, шашки, кубики, колода й стіл','У нових речей є ефект за столом: пелюстки, листя або бульбашки. У наборів за рекламу це ноти, пікселі й попкорн','Кожен ефект можна вимкнути перемикачем на картинці речі в магазині чи колекції'],en:['Fifteen new things: Cherry orchard, Autumn and Aquarium. Each style has a board, checkers, dice, a deck and a table','The new things have an effect at the table: petals, leaves or bubbles. The sets from ads have notes, pixels and popcorn','Every effect can be switched off right on the picture of the thing in the shop or the collection']},
 {v:'1.28.0',d:'23.12.2026',uk:['Вкладка «Реклама» тепер така сама, як увесь каталог: дивись кожну нагороду на столі, перш ніж її отримати','Два нові набори лише за рекламу: «Вініл» і «Аркада». Разом із «Кіно» це 15 речей','Шість роликів на день замість чотирьох, і два з них із шансом на скін','Із заставки прибрано сніг'],en:['The Ads tab now looks like the rest of the catalogue: see every reward on the table before you get it','Two new sets only from ads: Vinyl and Arcade. With Cinema that makes 15 things','Six ads a day instead of four, and two of them have a skin chance','No more snow over the opening film']},
@@ -15710,7 +15711,7 @@ async function p114Init(){
   await p114Guest(); }
 // GameDistribution events come through GD_OPTIONS.onEvent (set in the portal build)
 window.p114Gd=function(ev){ const n=ev && ev.name; if(n==='SDK_GAME_PAUSE') p114Mute(true); else if(n==='SDK_GAME_START') p114Mute(false); };
-window.adNote=function(k,src){ try{ if(sb&&uid) sb.functions.invoke('game',{body:{action:'adev',args:{k,src}}}).catch(()=>{}); }catch(e){} };
+window.adNote=function(k,src,w){ try{ if(sb&&uid) sb.functions.invoke('game',{body:{action:'adev',args:{k,src,w}}}).catch(()=>{}); }catch(e){} };
 function p114Ad(){ if(Date.now()-P114.adAt<(P114.pg?90000:180000)) return; P114.adAt=Date.now(); P114.ask=1;
   try{ if(P114.pg && P114.pg.advertisement && P114.pg.advertisement.isInterstitialSupported!==false) P114.pg.advertisement.showInterstitial(); }catch(e){}
   try{ if(P114.gd && window.gdsdk && typeof gdsdk.showAd==='function') gdsdk.showAd('interstitial'); }catch(e){} }
@@ -20921,31 +20922,31 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  function adPgHook(){ const B=P114.pg; if(!B || B.__adh) return; B.__adh=1;
    try{ B.advertisement.on((B.EVENT_NAME||{}).REWARDED_STATE_CHANGED||'rewarded_state_changed', st=>{ if(st==='opened') p114Mute(true); if(st==='rewarded') ADS.got=true;
      if(st==='closed'||st==='failed'){ p114Mute(false); const r=ADS.res; ADS.res=null; if(r) r(ADS.got); } }); }catch(e){} }
- function adNone(){ // no ad to give right now: a small card in the game's look instead of a bare line
+ function adNone(){ const blk=ADS.why==='script'; // no ad to give right now: a small card in the game's look instead of a bare line
    const app=document.getElementById('yaApp')||document.body; const old=app.querySelector('.yadno'); if(old) old.remove();
    const left=Math.max(0,ADS.max-ADS.n), ov=document.createElement('div'); ov.className='yadno'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
    ov.innerHTML=`<div class="yadnoC"><div class="yadnoS">${COIN}${COIN}${COIN}</div><span class="yadnoT">${L('Реклама','Ads')}</span>
-     <b class="yadnoH">${L('Ролика поки немає','No video yet')}</b>
-     <span class="yadnoP">${L('Рекламодавці ще не підвезли ролик. Зазирни трохи пізніше: 500–1 000 монет за перегляд тебе дочекаються'+(left?', сьогодні ще '+left+' з '+ADS.max:'')+'.','The advertisers haven’t brought a video yet. Come back a bit later: 500–1,000 coins per video will wait for you'+(left?', '+left+' of '+ADS.max+' left today':'')+'.')}</span>
+     <b class="yadnoH">${blk?L('Рекламу заблоковано','The ad is blocked'):L('Ролика поки немає','No video yet')}</b>
+     <span class="yadnoP">${blk?L('Ролик не завантажився. Зазвичай це VPN, блокувальник реклами або приватний DNS. Вимкни їх і спробуй ще раз.','The video did not load. It is usually a VPN, an ad blocker or a private DNS. Turn them off and try again.'):L('Рекламна мережа зараз не дала ролика для твого Telegram. Спроба не згоріла'+(left?': сьогодні ще '+left+' з '+ADS.max:'')+'. Зазирни трохи пізніше.','The ad network has no video for your Telegram right now. The try is not lost'+(left?': '+left+' of '+ADS.max+' left today':'')+'. Come back a bit later.')}</span>
      <button class="ybtn ink" type="button">${L('Зрозуміло','Got it')}</button></div>`;
    const close=()=>{ ov.remove(); document.removeEventListener('keydown',esc,true); }, esc=e=>{ if(e.key==='Escape') close(); };
    ov.addEventListener('click',e=>{ if(e.target===ov||e.target.closest('.ybtn')) close(); }); document.addEventListener('keydown',esc,true);
    app.appendChild(ov); try{ ov.querySelector('.ybtn').focus(); }catch(e){} }
  function adsQuiet(on){ // the Adsgram SDK reports setup errors (inactive block, wrong url) in a Telegram popup meant for developers: keep it from players
    const W=(window.Telegram&&window.Telegram.WebApp)||null, pop0=W&&W.showPopup, al0=W&&W.showAlert, wal0=window.alert;
-   const q=t=>{ if(/adsgram/i.test(String(t||''))){ try{ on&&on(); }catch(e){} return true; } return false; };
+   const q=t=>{ if(/adsgram/i.test(String(t||''))){ ADS.why='setup: '+String(t).replace(/^undefined /,'').slice(0,160); try{ on&&on(); }catch(e){} return true; } return false; };
    if(W&&pop0) W.showPopup=function(o){ if(q((o&&o.title)+' '+(o&&o.message))) return; return pop0.apply(W,arguments); };
    if(W&&al0) W.showAlert=function(m){ if(q(m)) return; return al0.apply(W,arguments); };
    window.alert=function(m){ if(q(m)) return; return wal0.apply(window,arguments); };
    return ()=>{ if(W&&pop0) W.showPopup=pop0; if(W&&al0) W.showAlert=al0; window.alert=wal0; }; }
- function adShow(k){ return new Promise(res=>{ ADS.got=false;
+ function adShow(k){ return new Promise(res=>{ ADS.got=false; ADS.why='';
    if(k==='pg'){ adPgHook(); ADS.res=res; try{ P114.pg.advertisement.showRewarded('coins'); }catch(e){ ADS.res=null; res(false); }
      setTimeout(()=>{ if(ADS.res===res){ ADS.res=null; res(ADS.got); } }, 150000); return; }
    if(k==='tg'){ let done=false; const unq=adsQuiet(()=>fin('none'));
-     const fin=v=>{ if(done) return; done=true; setTimeout(unq,2000); p114Mute(false); res(v); }; setTimeout(()=>fin('none'), 90000);  // a show() that never settles must not lock the button
-     adsgramLoad().then(ok=>{ if(!ok) return fin('none'); try{ const C=window.Adsgram.init({blockId:String(window.ADSGRAM.rw)}); p114Mute(true);
+     const fin=v=>{ if(done) return; done=true; setTimeout(unq,2000); p114Mute(false); res(v); }; setTimeout(()=>{ if(!done&&!ADS.why) ADS.why='timeout'; fin('none'); }, 90000);  // a show() that never settles must not lock the button
+     adsgramLoad().then(ok=>{ if(!ok){ ADS.why='script'; return fin('none'); } try{ const C=window.Adsgram.init({blockId:String(window.ADSGRAM.rw)}); p114Mute(true);
      // Adsgram rejects with error:true when it has no ad to give (block in moderation, no fill); a skipped ad rejects with error:false
-     C.show().then(r=>fin(!!(r&&r.done))).catch(r=>fin(r&&r.error?'none':false)); }catch(e){ fin('none'); } }); return; }
+     C.show().then(r=>fin(!!(r&&r.done))).catch(r=>{ if(!ADS.why) ADS.why=(r&&(r.state||'')+': '+(r.description||r.message||''))||'reject'; fin(r&&(r.error||r instanceof Error)?'none':false); }); }catch(e){ ADS.why='init: '+(e&&e.message||''); fin('none'); } }); return; }
    if(k==='h5'){ let done=false, seen=false; const fin=v=>{ if(done) return; done=true; p114Mute(false); res(v); }; setTimeout(()=>{ if(!seen) fin('none'); },12000);
      h5Load().then(ok=>{ if(!ok) return fin('none'); window.adBreak({type:'reward',name:'coins',beforeAd:()=>{ seen=true; p114Mute(true); },afterAd:()=>p114Mute(false),beforeReward:show=>{ if(!done){ seen=true; show(); } },adDismissed:()=>fin(false),adViewed:()=>fin(true),adBreakDone:i=>{ if(!i||i.breakStatus!=='viewed') fin(i&&i.breakStatus==='dismissed'?false:'none'); }}); }); return; }
    res(false); }); }
@@ -20973,14 +20974,14 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
    const e=h.indexOf('</div>',i); const tab=`<button class="${A?'on':''}" data-ya="shop" data-k="ads">${L('Реклама','Ads')}${b}</button>`; return A?h.slice(0,e)+tab+'</div>'+vAds():h.slice(0,e)+tab+'</div>'+adStrip()+h.slice(e+6); }; }
  { const st=document.createElement('style'); st.textContent='body.inportal #yaApp .ydruzi,body.inportal #yaApp .yradw{display:none!important}#yaApp .yadrw{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 16px}#yaApp .yadrwT{display:grid;gap:4px;min-width:0}#yaApp .yadrw .ybtn{flex:none}#yaApp .yadno{position:fixed;inset:0;z-index:9000;background:rgba(12,12,12,.74);display:flex;align-items:center;justify-content:center;padding:20px;animation:yadnoF .18s ease-out}#yaApp .yadnoC{position:relative;width:min(380px,100%);box-sizing:border-box;background:#F4EAD7;color:#121212;padding:30px 28px 26px;display:flex;flex-direction:column;gap:12px;clip-path:polygon(0 0,100% 0,100% 92%,95% 100%,0 100%);animation:yadnoU .22s ease-out}#yaApp .yadnoS{position:absolute;right:22px;top:16px;display:flex}#yaApp .yadnoS .ycoin{width:40px;height:40px;margin-left:-20px;transform:rotate(-8deg)}#yaApp .yadnoS .ycoin:nth-child(2){margin-top:14px;transform:rotate(6deg)}#yaApp .yadnoS .ycoin:nth-child(3){margin-top:26px}#yaApp .yadnoT{align-self:flex-start;background:#E2412C;color:#F4EAD7;font:700 12px/1 Rubik,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:6px 12px;transform:skewX(-10deg)}#yaApp .yadnoH{font:400 28px/1.02 "Dela Gothic One",sans-serif;max-width:250px}#yaApp .yadnoP{font:400 16px/1.4 Rubik,sans-serif;color:#3A3530}#yaApp .yadnoC .ybtn{align-self:flex-start;margin-top:6px}@keyframes yadnoF{from{opacity:0}}@keyframes yadnoU{from{transform:translateY(14px);opacity:0}}@media (max-width:520px){#yaApp .yadrw{flex-direction:column;align-items:stretch}}'; document.head.appendChild(st); }
  document.addEventListener('click', async e=>{ const el=e.target.closest && e.target.closest('[data-ya="adrw"]'); if(!el) return; e.stopPropagation(); e.preventDefault();
-   if(ADS.busy) return; const k=adKind(); if(!k) return; ADS.busy=true; el.disabled=true; let ok=false; try{ ok=await adShow(k); }catch(_){ }
-   if(ok==='none'){ adNote('n',k==='pg'?'pg':'tg'); adNone(); }
+   if(ADS.busy) return; const k=adKind(); if(!k) return; ADS.busy=true; el.disabled=true; if(el.classList.contains('trb')) el.textContent=L('Шукаю ролик…','Looking for an ad…'); let ok=false; try{ ok=await adShow(k); }catch(_){ }
+   if(ok==='none'){ adNote('n',k==='pg'?'pg':'tg',ADS.why); }
    else if(ok){ let r=null; try{ r=await srvCall('adrw',{op:'claim',src:k}); }catch(_){ }
      if(r && r.ok){ adSet(r); if(r.owned) profile.ach=Object.assign({},profile.ach||{},{owned:r.owned,coins:r.coins}); try{ coinsPaint(); if(r.got) coinFly(r.got); }catch(_){ } if(r.item){ Y.sel=Y.sel||{}; Y.sel['shop:ads']=r.item; } if(r.item) adWin(r.item,{kick:L('Випав скін','You got a skin'),note:L('Лише за рекламу, у магазині такого немає','Only from ads, the shop does not have it')}); else toast(L('+'+r.got+' монет','+'+r.got+' coins')+((r.sk||[4]).includes(r.n)&&r.left?' · '+L('скін цього разу не випав','no skin this time'):'')); }
      else if(r && r.error==='limit'){ ADS.n=r.max|0; toast(L('На сьогодні все','That’s all for today')); }
      else toast(L('Не вийшло зарахувати монети. Спробуй трохи пізніше','Couldn’t add the coins. Try again a bit later')); }
    else toast(L('Ролик не додивився до кінця, тож без монет','The ad didn’t finish, so no coins'));
-   ADS.busy=false; render(); }, true);
+   ADS.busy=false; render(); if(ok==='none') adNone(); }, true);   // the card after render(), which would wipe it
  // 1.20.0 one window for every thing you receive: rays, the thing itself, confetti
  function adWin(id,o){ o=o||{}; const [c,k]=id.split(':'); try{ sfx('win'); }catch(_){ } const conf=Array.from({length:22},(_,i)=>`<i style="--x:${Math.round(Math.cos(i*2.4)*(110+i*7))}px;--y:${Math.round(Math.sin(i*2.4)*(70+i*5)-40)}px;--r:${i*47}deg;--c:${['#E2412C','#36B5A0','#F4EAD7','#F58A74'][i%4]};--d:${(i%6)*.03}s"></i>`).join('');
   const use=!o.noUse&&['board','ck','dice','kzd','kzt'].includes(c); const m=yaM(`<div class="ygwS"><span class="ygwR"></span><div class="yadw">${gfTh(c,k)}</div>${conf}</div><span class="ygwK">${o.kick||L('Новий скін','New skin')}</span><h2>${gfNm(c,k)}</h2><p>${gfKind(c)||''}${o.note?'. '+o.note:''}</p>${o.coins?`<span class="ygwC">${COIN}+${sp(o.coins)}</span>`:''}<div class="ygwB">${use?`<button class="ybtn" type="button">${L('Поставити','Use it')}</button>`:''}<button class="ybtn dk" type="button">${L('Забрати','Take it')}</button></div>`,'ygw');
