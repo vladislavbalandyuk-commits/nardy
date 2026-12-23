@@ -83,7 +83,7 @@ F=bpy.data.fonts.load('/tmp/bl/dela.ttf')
 def text(t,m,sz):
     c=bpy.data.curves.new(t,'FONT'); c.body=t; c.font=F; c.size=sz; c.extrude=.16; c.bevel_depth=.018; c.bevel_resolution=2; c.align_x='CENTER'; o=bpy.data.objects.new(t,c); S.collection.objects.link(o); c.materials.append(m); return o
 sz=1.12 if not P else 1.12
-T1=text('КУБИК',CREAM,sz); T2=text('КОЗИР',CREAM,sz); TS=text('/',RED,sz*1.12)
+T1=text('КУБИК',CREAM,sz); T2=text('КОЗИР',CREAM,sz); TS=text('і',mat('teal','#3FB8A4',.38,coat=.3),sz)
 bpy.context.view_layer.update(); w1,w2,ws=T1.dimensions.x,T2.dimensions.x,TS.dimensions.x
 # --- light
 def area(n,loc,tgt,size,pw,h):
@@ -130,7 +130,7 @@ for fr in range(1,N+2):
     s=2.45; gap=.1
     if not P:
         tot=w1+ws+w2+2*gap; xs=[-tot/2+w1/2,-tot/2+w1+gap+ws/2,tot/2-w2/2]; L=[(T1,xs[0],0,-4.0,0),(TS,xs[1],0,-4.0,.1),(T2,xs[2],0,-4.0,.2)]
-    else: gw=w1+.08+ws; L=[(T1,-gw/2+w1/2,0,-4.35,0),(TS,gw/2-ws/2,0,-4.35,.12),(T2,0,0,-6.0,.22)]
+    else: gw=ws+.32+w2; L=[(T1,0,0,-4.35,0),(TS,-gw/2+ws/2,0,-6.0,.12),(T2,gw/2-w2/2,0,-6.0,.22)]
     for o,x,z,y,d in L:
         k=back((t-s-d)/.62,1.5); pose(o,(x,y,lerp(-2.6,z+.06,k)),(math.radians(lerp(20,76,cl(k))),0,0),fr)
     # camera: close to the falling die, then back and down to the whole table

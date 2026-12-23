@@ -3,6 +3,10 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.32.0 (23.12.2026)
+- Logo (LOGO), favicon, app icons, og.png; tab icons (TBI) in a fixed box, only colours change.
+- No rank cards on the account page.
+
 ## 1.31.0 (23.12.2026)
 - Avatars 51–74 (img/ps, img/av): 12 on Personas parts, 12 of our own.
 - achWin: one window for claimed achievements; the old badge pop-ups are gone.
