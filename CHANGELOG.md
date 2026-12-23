@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.35.0 (23.12.2026)
+- Durak «mold»: D.hid — open trump second from the bottom, hidden last card changes D.trump when drawn (not with 6 players); banner D.nt/D.ntOn is part of the state, so guests and a restored game see it; bots’ look-ahead handles it
+
 ## 1.34.0 (23.12.2026)
 - Card tables survive a reload: the host page keeps the state in localStorage, guests keep the room; a bar offers to return (30 minutes)
 - Guests wait for a lost host for 3 minutes, a leave is not trusted while the own connection is down
