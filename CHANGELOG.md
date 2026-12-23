@@ -3,6 +3,10 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.38.0 (24.12.2026)
+- New home: kubyk-kozyr.com on Cloudflare Pages (project kubyk-kozyr, tools/cf_build.sh → _site); the vercel.app addresses and www hand the progress over (#kkmig) and move to it, except inside Telegram and portals
+- Site links, SEO pages, sitemap, letters and the bot's buttons use the new address
+
 ## 1.37.0 (23.12.2026)
 - Lessons: LS.kz (9 steps), LS.dr (10 steps), window.__lsOpen; nardy keeps its story lesson; server action «learn» gives 500 coins + LEARN[g] once (an owned thing becomes 200 coins); tut_reward no longer pays by itself
 - New deck and table «blaz» (common, 300 / 200 coins); checkers and dice «wood» are in the lists

@@ -13,10 +13,10 @@ const code6 = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); r
 const escH = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 
 // 1.20.0: a letter with a picture; tables and inline styles, because mail programs know nothing else
-const IMG = 'https://kubyk-kozyr.vercel.app/img/mail/';
+const IMG = 'https://kubyk-kozyr.com/img/mail/';
 async function sendMail(to: string, subject: string, title: string, text: string, big: string, btn?: { t: string; u: string }, o: { en?: boolean; pic?: string; alt?: string; extra?: string } = {}) {
   const en = !!o.en, F = "font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;";
-  const game = (n: string, k: string) => '<td width="33%" align="center" style="padding:0 4px"><a href="https://kubyk-kozyr.vercel.app/?src=mail&amp;ny=1" style="' + F + 'text-decoration:none;color:#F4EAD7;font-size:14px;font-weight:700"><img src="' + IMG + k + '.png" width="64" height="64" alt="" style="display:block;margin:0 auto 6px;border:0">' + n + '</a></td>';
+  const game = (n: string, k: string) => '<td width="33%" align="center" style="padding:0 4px"><a href="https://kubyk-kozyr.com/?src=mail&amp;ny=1" style="' + F + 'text-decoration:none;color:#F4EAD7;font-size:14px;font-weight:700"><img src="' + IMG + k + '.png" width="64" height="64" alt="" style="display:block;margin:0 auto 6px;border:0">' + n + '</a></td>';
   const html = '<!doctype html><html lang="' + (en ? 'en' : 'uk') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>' + escH(subject) + '</title></head><body style="margin:0;padding:0;background:#F4EAD7">'
     + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4EAD7"><tr><td align="center" style="padding:24px 12px">'
     + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff">'
@@ -32,7 +32,7 @@ async function sendMail(to: string, subject: string, title: string, text: string
     if (!r.ok) console.log('mail', r.status, (await r.text()).slice(0, 200)); return r.ok; } catch (e) { console.log('mail', String(e).slice(0, 120)); return false; } }
 
 export function makeAcc(D: any) { // D: { createClient, lgFile, lgSave, rndTok, tgApi, tgTok, userByNick, lvOf, lvXp }
-  const SITE = 'https://kubyk-kozyr.vercel.app/';
+  const SITE = 'https://kubyk-kozyr.com/';
   const byMail = async (db: any, m: string) => { const x = await D.lgFile(db, 'mail/' + await sha(m) + '.json'); if (!x?.uid) return null; const { data } = await db.auth.admin.getUserById(x.uid); const u = data?.user; return u && u.app_metadata?.mail === m ? u : null; };
   const meta = (db: any, id: string, patch: any) => db.auth.admin.updateUserById(id, { app_metadata: patch });
 
