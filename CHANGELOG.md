@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.33.3 (23.12.2026)
+- Phone rooms of Kozel and Durak: one scrolling page, equal 56 px buttons fixed at the bottom, the page keeps its scroll
+
 ## 1.33.2 (23.12.2026)
 - Kozel and Durak: loop() no longer cancels the deal; a watchdog finishes it
 - Kozel rooms 2-4 players, Durak rooms 2-6 (friend seats for 5 and 6 were missing and crashed)

@@ -8479,6 +8479,14 @@ body.nosnow #yaApp .nys,body.nosnow #yaApp .ynyb::before{display:none!important}
  #yaApp #yaCrew.open>.crC{display:flex;flex:1}#yaApp #yaCrew.open.inf>.crC{flex:none;order:-1}#yaApp #yaCrew.open.inf .crMs,#yaApp #yaCrew.open.inf .crF{display:none}#yaApp #yaCrew.open.inf>.crI{display:flex;flex:1;min-height:0;overflow-y:auto;padding:14px;gap:10px!important}#yaApp #yaCrew.open.inf .crI>*{flex:none}
  #yaApp .crBk{display:inline-flex!important}#yaApp .crCh .nm b{font-size:15px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.15}#yaApp .crCh{padding:calc(10px + env(safe-area-inset-top)) 12px 10px}#yaApp .crCh.k{background:var(--b);border:0}#yaApp .crCh.k .nm small{color:#E4EAF4}#yaApp .crMs{padding:12px 14px}#yaApp .crF{padding:4px 14px calc(12px + env(safe-area-inset-bottom))}#yaApp .crI>.crH{display:none}
 }
+/* 1.33.3: the table of friends on phones: one page that scrolls, big equal buttons always at the bottom */
+body.yar #kzPg .kzbtn{clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+body.yar #kzPg>.kzroom.port{bottom:0;padding-bottom:0}body.yar #kzPg>.kzroom.port>*{flex:none}body.yar #kzPg>.kzroom.port .side{max-height:none!important;overflow:visible!important}body.yar #kzPg>.kzroom.port .side>*{flex:none}body.yar #kzPg>.kzroom.port .frl{max-height:none!important;overflow:visible;height:auto!important;display:flex!important}
+body.yar #kzPg>.kzroom.port .kzgo{position:sticky;bottom:0;z-index:6;margin:auto -14px 0;padding:12px 14px calc(16px + env(safe-area-inset-bottom));background:#121212;border-top:2px solid #2C2C2C;display:flex;flex-direction:column;gap:8px}
+body.yar #kzPg>.kzroom.port .kzgo .kzbtn.big{width:100%;height:56px!important;min-height:56px;margin:0!important;padding:0 18px!important;font-size:17px!important;line-height:1.1;display:flex;align-items:center;justify-content:center}
+body.yar #kzPg>.kzroom.port .kzgo .kzlink{width:100%;height:56px;align-self:stretch;background:#2A2A2A;color:#F4EAD7;font:700 17px/1 'Rubik',sans-serif;text-decoration:none;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+@media (max-height:800px){html body.yar .kzroom.port .tbl{aspect-ratio:1.95!important;margin-bottom:84px!important}html body.yar .kzroom.port .tbl .seat:is(.p2-1,.p4-2,.p5-2,.p5-3,.p6-2,.p6-3,.p6-4){top:-54%!important}html body.yar .kzroom.port .tbl .seat:is(.p3-1,.p3-2,.p4-1,.p4-3,.p5-1,.p5-4,.p6-1,.p6-5){top:26%!important}}
+body.yar #kzPg>.kzroom.port .invb .kzbtn{height:48px;font-size:15px;padding:0 10px}body.yar #kzPg>.kzroom.port .fr{min-height:48px}body.yar #kzPg>.kzroom.port .fr .kzbtn{height:40px!important;padding:0 16px!important;font:700 14px/1 'Rubik',sans-serif!important}
 /* 1.33.2: small things found in a walk through every screen: air above headings, upright words in slanted chips, whole names, nothing cut at the edge */
 #yaApp .ymain.yh1{padding-top:20px}
 #yaApp .ytabs button.on,#yaApp .yrgt.on{transform:none!important;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}#yaApp .ymode .yonl{transform:none!important;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);padding:0 15px}#yaApp .ycd-n,#yaApp .yfg{transform:none!important;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}
@@ -11974,7 +11982,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.33.2';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.33.3';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -14274,6 +14282,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.33.3',d:'23.12.2026',uk:['За столом з друзями кнопки однакові, великі й завжди внизу екрана'],en:['At the table with friends the buttons are equal, big and always at the bottom']},
 {v:'1.33.2',d:'23.12.2026',uk:['Роздача карт більше не зупиняється, якщо хтось вийшов з-за столу','За столом Козла від 2 до 4 гравців, у Дурні до 6','На телефоні ніки, колода й підказки за картковим столом більше не накладаються','Вирівняно відступи, написи й кнопки на всіх сторінках'],en:['Dealing no longer stops when somebody leaves the table','Kozel tables are for 2 to 4 players, Durak for up to 6','On phones names, the deck and hints no longer overlap at the card table','Spacing, labels and buttons tidied on every page']},
 {v:'1.33.1',d:'23.12.2026',uk:['Усі ігри відкриті з першого рівня: онлайн, з ботом, з другом і турніри'],en:['All games are open from level 1: online, with a bot, with a friend and tournaments']},
 {v:'1.33.0',d:'23.12.2026',uk:['Нова вкладка «Друзі»: збирай свою компанію до 20 людей зі спільною розмовою, гербом і таблицею кращих за тиждень','Особисті повідомлення один на один, запрошення за стіл прямо в розмові, рахунок між вами','Скриня тижня: коли компанія набирає потрібну кількість перемог, кожен забирає по 500 монет','На телефоні «Друзі» тепер унизу, а рейтинг відкривається з друзів і профілю','Смішні фрази під смужкою завантаження й під час пошуку суперника','З нард прибрано фрази'],en:['The new Friends tab: gather your own company of up to 20 people with a shared chat, a crest and a table of the week','Private messages, calls to a table right in the chat, the score between you','A weekly chest: when the company wins enough games, everybody takes 500 coins','On phones Friends is now at the bottom, the rating opens from Friends and the profile','Small jokes under the loading line and while an opponent is being found','Phrases are gone from nardy']},
@@ -19030,7 +19039,7 @@ try{ UI_PAGES.unshift('kzPg'); }catch(e){}
 window.addEventListener('resize',()=>{ if(K&&$('kzPg')){ clearTimeout(window._kzRs); window._kzRs=setTimeout(paint,150); } });
 window.__kzCardEl=(c,cls)=>{ if(!document.getElementById('kzDefs')){ const defs=document.createElementNS('http://www.w3.org/2000/svg','svg'); defs.setAttribute('width','0'); defs.setAttribute('height','0'); defs.style.position='absolute'; defs.innerHTML='<defs><linearGradient id="kzPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ead7"/><stop offset="1" stop-color="#efe1c6"/></linearGradient></defs>'; defs.id='kzDefs'; document.body.appendChild(defs); } return cardEl(c,cls); };
 // start Kozel straight from the hub: mode 'find' (search) or 'friend' (own table), n players
-window.kzLaunch=function(mode,n){ n=n|0?Math.max(2,Math.min(4,n|0)):0; /* 1.33.2: Kozel is for 2 to 4 players */ try{ window.__kzFairReset&&__kzFairReset(); }catch(e){} window.__kzBoss=mode==='boss'?1:0; try{ store.set('kz_n',n|0||2); }catch(e){} window.openKozel(); try{ K.n=n|0||K.n; }catch(e){} if(mode==='find') netHost(true); else if(mode==='friend') netHost(); else if(mode==='bots'){ try{ K.n=n|0||K.n; startMatch(); }catch(e){} } };
+window.kzLaunch=function(mode,n){ window._kzSc=0; n=n|0?Math.max(2,Math.min(4,n|0)):0; /* 1.33.2: Kozel is for 2 to 4 players */ try{ window.__kzFairReset&&__kzFairReset(); }catch(e){} window.__kzBoss=mode==='boss'?1:0; try{ store.set('kz_n',n|0||2); }catch(e){} window.openKozel(); try{ K.n=n|0||K.n; }catch(e){} if(mode==='find') netHost(true); else if(mode==='friend') netHost(); else if(mode==='bots'){ try{ K.n=n|0||K.n; startMatch(); }catch(e){} } };
 const _snm=kzNewMatch; kzNewMatch=function(n){ try{ store.set('kz_n',n); }catch(e){} return _snm(n); };
 // ---------- play with friends ----------
 // A room is a Supabase broadcast channel «kz-<id>». The host runs the whole game (engine + bots) and sends the table
@@ -19207,7 +19216,7 @@ function paintRoom(st){ if(LAY.port) return paintRoomOld(st);
  ($('kzPg')||st).appendChild(w); }
 function paintRoomOld(st){ // (portrait / old layout)
  const host=NET&&NET.role==='host'; const lob=host?lobbyMsg():(NET&&NET.lobby); const w=el('kzroom'+(LAY.port?' port':''));
- const hd=el('hd'); hd.append(sH('small',null,NET&&NET.solo?NT('Козел · пошук гри','Kozel · finding a game'):NT('Козел · гра з друзями','Kozel · play with friends')), sH('h1',null,K.phase==='search'?NT('Шукаємо гравців у корчмі','Looking for players at the inn'):NT('Стіл у корчмі','A table at the inn')));
+ const hd=el('hd'); hd.append(sH('small',null,NET&&NET.solo?NT('Козел · пошук гри','Kozel · finding a game'):NT('Козел · гра з друзями','Kozel · play with friends')), sH('h1',null,K.phase==='search'?NT('Шукаємо гравців','Looking for players'):NT('Стіл у корчмі','A table at the inn')));
  const sub=K.phase==='search'?NT('Вільні місця займуть гравці, що зараз шукають гру.','Free seats go to players who are looking for a game right now.'):host?NT('Поклич друзів за посиланням. Почнете своїм складом або доберете гравців з пошуку.','Invite friends with the link. Play just with them or fill the free seats from the search.'):NT('Ти за столом. Чекаємо, поки господар почне гру.','You’re at the table. Waiting for the host to start.');
  hd.append(sH('p',null,sub)); w.appendChild(hd);
  const tbl=el('tbl n'+(lob?lob.n:2)); tbl.appendChild(el('felt')); const seats=lob?lob.seats:[{kind:'me',name:myName(),av:myAv()}];
@@ -19230,7 +19239,8 @@ function paintRoomOld(st){ // (portrait / old layout)
   const bk=sH('button','kzlink',NT('Назад','Back')); bk.type='button'; bk.onclick=()=>{ netClose(true); K.phase='setup'; paint(); }; side.appendChild(bk); }
  else if(K.phase==='search'){ side.append(sH('p','funl',__fun.now('s')),sH('p','note',NET&&NET.solo?NT('Шукаємо суперників твого рівня…','Looking for opponents at your level…'):NT('Зазвичай пошук триває 10–15 секунд.','The search usually takes 10–15 seconds.'))); if(host){ const c=sH('button','kzlink',NT('Скасувати пошук','Cancel the search')); c.type='button'; c.onclick=()=>{ if(NET.solo){ netClose(true); K.phase='setup'; paint(); return; } NET.timers.forEach(clearTimeout); NET.timers=[]; NET.sEnd=0; NET.seats.forEach((x,i)=>{ if(x.kind==='bot') NET.seats[i]={kind:'empty'}; }); K.phase='room'; paint(); hostLobby(); }; side.appendChild(c); } }
  else { side.append(sH('p','note',NET&&NET.lobby?NT('Господар столу обирає кількість гравців і починає гру.','The host picks the number of players and starts.'):NT('Підключаємося до столу…','Connecting to the table…'))); const bk=sH('button','kzlink',NT('Вийти','Leave')); bk.type='button'; bk.onclick=()=>window.closeKozel(); side.appendChild(bk); }
- w.appendChild(side); ($('kzPg')||st).appendChild(w); }
+ const ft=el('kzgo'); side.querySelectorAll(':scope>.kzbtn.big,:scope>.kzlink').forEach(x=>ft.appendChild(x)); if(ft.querySelector('.big')) ft.querySelectorAll('.kzlink').forEach(x=>x.remove()); w.append(side,ft); ($('kzPg')||st).appendChild(w); kzKeep(w); }
+function kzKeep(w){ /* the page stays where it was scrolled when the table is drawn again */ try{ const y=window._kzSc||0; if(y) w.scrollTop=y; w.addEventListener('scroll',()=>{ window._kzSc=w.scrollTop; },{passive:true}); }catch(e){} } window.__kzKeep=kzKeep;
 function netCopy(link,btn,inp){ const ok=()=>{ try{ toast(NT('Посилання скопійовано','Link copied')); }catch(e){} if(btn){ const t0=btn.textContent; btn.textContent=NT('Скопійовано ✓','Copied ✓'); setTimeout(()=>{ btn.textContent=t0; },1600); } };
  const old=()=>{ try{ const ta=document.createElement('textarea'); ta.value=link; ta.style.cssText='position:fixed;left:-9999px;top:0'; document.body.appendChild(ta); ta.select(); const r=document.execCommand('copy'); ta.remove(); if(r) ok(); else if(inp){ inp.select(); } }catch(e){ if(inp) inp.select(); } };
  try{ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(ok,old); else old(); }catch(e){ old(); } }
@@ -19706,7 +19716,7 @@ function paintRoomOld(st){
   const bk=sH('button','kzlink',NT('Назад','Back')); bk.type='button'; bk.onclick=closeDurak; side.appendChild(bk); }
  else if(srch){ side.append(sH('p','funl',__fun.now('s')),sH('p','note',NET&&NET.solo?NT('Шукаємо суперників твого рівня…','Looking for opponents at your level…'):NT('Зазвичай пошук триває 10–15 секунд.','The search usually takes 10–15 seconds.'))); if(host){ const c=sH('button','kzlink',NT('Скасувати пошук','Cancel the search')); c.type='button'; c.onclick=cancelSearch; side.appendChild(c); } }
  else { side.append(sH('p','note',NET&&NET.lobby?NT('Господар столу обирає гру й починає.','The host picks the game and starts.'):NT('Підключаємося до столу…','Connecting to the table…'))); const bk=sH('button','kzlink',NT('Вийти','Leave')); bk.type='button'; bk.onclick=closeDurak; side.appendChild(bk); }
- w.appendChild(side); ($('drPg')||st).appendChild(w); }
+ const ft=el('kzgo'); side.querySelectorAll(':scope>.kzbtn.big,:scope>.kzlink').forEach(x=>ft.appendChild(x)); if(ft.querySelector('.big')) ft.querySelectorAll('.kzlink').forEach(x=>x.remove()); w.append(side,ft); ($('drPg')||st).appendChild(w); window.__kzKeep&&__kzKeep(w); }
 function netCopy(link,btn,inp){ const ok=()=>{ try{ toast(NT('Посилання скопійовано','Link copied')); }catch(e){} if(btn){ const t0=btn.textContent; btn.textContent=NT('Скопійовано','Copied'); setTimeout(()=>{ btn.textContent=t0; },1600); } };
  const old=()=>{ try{ const ta=document.createElement('textarea'); ta.value=link; ta.style.cssText='position:fixed;left:-9999px;top:0'; document.body.appendChild(ta); ta.select(); const r=document.execCommand('copy'); ta.remove(); if(r) ok(); else if(inp){ inp.select(); } }catch(e){ if(inp) inp.select(); } };
  try{ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(ok,old); else old(); }catch(e){ old(); } }
@@ -19755,7 +19765,7 @@ window.openDurak=openDurak; window.closeDurak=closeDurak;
 try{ UI_PAGES.unshift('drPg'); }catch(e){}
 window.addEventListener('resize',()=>{ if(D&&$('drPg')){ clearTimeout(window._drRs); window._drRs=setTimeout(paint,150); } });
 // start from the hub: how = 'bots' (offline, at once), 'find' (search for opponents) or 'friend' (own table with a link)
-window.drLaunch=function(mode,n,how){ n=[2,3,4,5,6].includes(n|0)?n|0:2; mode=MODES[mode]?mode:'throw'; try{ store.set('dr_n',n); store.set('dr_mode',mode); }catch(e){}
+window.drLaunch=function(mode,n,how){ window._kzSc=0; n=[2,3,4,5,6].includes(n|0)?n|0:2; mode=MODES[mode]?mode:'throw'; try{ store.set('dr_n',n); store.set('dr_mode',mode); }catch(e){}
  openDurak(); if(how==='find') netHost(true,n,mode); else if(how==='friend') netHost(false,n,mode); else newMatch(n,mode); };
 // test hooks
 window.__dr=()=>D; window.__drNet=()=>NET; const drBase=botMove;
