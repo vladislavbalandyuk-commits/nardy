@@ -8675,10 +8675,11 @@ const PORTAL=(()=>{ try{ const q=new URLSearchParams(location.search).get('porta
 const store={ get(k,d){ try{ const v=localStorage.getItem('nardy_'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }, set(k,v){ try{localStorage.setItem('nardy_'+k,JSON.stringify(v));}catch(e){} } };
 let lang = store.get('lang', (()=>{ const n=(navigator.language||'en').toLowerCase(); return n.startsWith('uk')?'uk':/^(ru|be|kk|ky)/.test(n)?'ru':'en'; })());
 // 0.63: Russian — ru.js (window.__RU); anything missing falls back to Ukrainian
+if(!T.uk.back) T.uk.back='Назад'; if(!T.en.back) T.en.back='Back';
 T.ru=Object.assign({}, T.uk, window.__RU||{});
 const LOC=()=>lang==='uk'?'uk-UA':lang==='ru'?'ru-RU':'en-GB';
 const t_ = (k, vars) => t(k, vars);
-const t = (k, vars) => { if(PORTAL==='crazygames' && k==='login') k='cg73B'; if(PORTAL && PORTAL!=='crazygames' && (k==='cgInvHint'||k==='p75GuestD')) k=k==='cgInvHint'?'p114Inv':'p114GuestD'; let s = (T[lang][k] ?? T.en[k] ?? k); if(vars) for(const [a,b] of Object.entries(vars)) s=s.split('{'+a+'}').join(b); if(s.includes('{g}')||s.includes('{p}')){ try{ s=s.split('{g}').join(evG()).split('{p}').join(evP()); }catch(e){} } return s; };
+const t = (k, vars) => { if(PORTAL==='crazygames' && k==='login') k='cg73B'; if(PORTAL && PORTAL!=='crazygames' && (k==='cgInvHint'||k==='p75GuestD')) k=k==='cgInvHint'?'p114Inv':'p114GuestD'; let s = (T[lang][k] ?? (lang!=='en' && window.__ct ? __ct(k) : undefined) ?? T.en[k] ?? k); if(vars) for(const [a,b] of Object.entries(vars)) s=s.split('{'+a+'}').join(b); if(s.includes('{g}')||s.includes('{p}')){ try{ s=s.split('{g}').join(evG()).split('{p}').join(evP()); }catch(e){} } return s; };
 function applyLang(){ setTimeout(()=>{ try{ ntfPaint(); }catch(e){} },0); setTimeout(()=>{ try{ renderOnline(); }catch(e){} },0);
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-t]').forEach(el=>{ if(!el.hasAttribute('data-ya')) el.textContent=t(el.dataset.t); });   // [data-ya] buttons use data-t for the page they open, not for a text
@@ -9397,7 +9398,7 @@ function storyPlace(){ const ov=$('storyOv'), bd=$('board'); if(!ov||!bd) return
 addEventListener('resize', ()=>{ try{ storyPlace(); }catch(e){} });
 // the board settles (scroll, layout, fonts) after a line is shown: place the bubble again so it never sits on stale coordinates
 addEventListener('scroll', ()=>{ try{ if(story) storyPlace(); }catch(e){} }, {passive:true, capture:true});
-setInterval(()=>{ try{ if(story && $('storyOv')) storyPlace(); }catch(e){} }, 400);
+setInterval(()=>{ try{ if(story && $('storyOv')) storyPlace(); }catch(e){} }, 1000);
 function storyNext(){ if(!story) return; const p=$('storyOv').querySelector('p'); const L=storyLine();
   if(p && L && p.textContent.length < t(L.k).length){ clearInterval(p._t); p.textContent=t(L.k); return; }   // first tap shows the whole line
   const S=STORY[tut.i];
@@ -10130,7 +10131,7 @@ setTimeout(()=>{ try{ if(!TG || typeof TG.addToHomeScreen!=='function' || store.
 // ================= 0.62: app shortcuts (?go=bot / ?go=pz), the window colour follows the theme =================
 setTimeout(()=>{ try{ const m=location.search.match(/[?&]go=(bot|pz)\b/); if(!m) return; try{ history.replaceState(null,'',location.pathname); }catch(e){} setTimeout(()=>{ try{ if(m[1]==='bot') bp58Open(); else startPuzzle(); }catch(e){} }, 1200); }catch(e){} }, 300);
 function tc62(){ try{ const bg=getComputedStyle(document.body).backgroundColor; const mm=document.querySelector('meta[name="theme-color"]'); if(mm && bg && mm.content!==bg) mm.content=bg; }catch(e){} }
-setInterval(tc62, 2000); setTimeout(tc62, 500);
+setInterval(tc62, 15000); setTimeout(tc62, 500);
 // ================= 0.65: evening prime time =================
 // 21:00–22:00 Kyiv: coins ×2 and the arena (the server counts the points); shown in the player's own clock
 const kyH65=()=>(new Date().getUTCHours()+2)%24;
@@ -11786,7 +11787,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.25.2';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.26.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -11837,6 +11838,7 @@ function build2D(){
   function pickBtn(on,label,preview,onclick,rar){ const e=document.createElement('button'); e.className='pick'+(on?' on':''); const pv=document.createElement('div'); pv.className='pv'; pv.appendChild(preview); const l=document.createElement('span'); l.textContent=label; e.append(pv,l);
     if(rar){ const r=document.createElement('small'); r.className='rar r-'+rar; r.textContent=t('rar_'+rar); e.appendChild(r); } e.onclick=onclick; return e; }
   function buildPreview(){
+    return;   // 1.26.0: looks are chosen in the collection
     const pv=$('setPrev'); if(!pv) return; pv.innerHTML=''; pv.className='spv2'; pv.dataset.b=prefs.board;
     const src=$('board'); if(!src) return;
     const bd=src.cloneNode(true); bd.removeAttribute('id'); bd.querySelectorAll('[id]').forEach(e=>{ if(e.tagName.toLowerCase()!=='mask') e.removeAttribute('id'); }); neonIds(bd);
@@ -14085,6 +14087,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.26.0',d:'23.12.2026',uk:['Сторінки відкриваються швидше: календар нагород, аватари, магазин і колекція більше не підвисають','Гра ще трохи легша й менше навантажує телефон під час партії'],en:['Pages open faster: the reward calendar, avatars, shop and collection no longer freeze','The game is a little lighter again and works the phone less during play']},
 {v:'1.25.2',d:'23.12.2026',uk:['Сніг падає плавно, без стрибків, із справжніми сніжинками. Взимку він іде й на заставці'],en:['The snow falls smoothly, without jumps, with real snowflakes. In winter it also falls over the opening film']},
 {v:'1.25.1',d:'23.12.2026',uk:['Заставка тепер показується щоразу, коли відкриваєш гру'],en:['The opening film now plays every time you open the game']},
 {v:'1.25.0',d:'23.12.2026',uk:['Заставка при вході: короткий 3D-ролик, поки гра завантажується. Можна пропустити або вимкнути в налаштуваннях','Нарди, Козел і Дурень починаються однаково: обираєш, з ким граєш, за потреби змінюєш налаштування в одному вікні й тиснеш «Грати»','Колоди, столи й новорічний стіл тепер теж у колекції: увесь вигляд гри в одному місці','На комп’ютері в магазині й колекції видно вдвічі більше речей на сторінці'],en:['An opening film: a short 3D clip while the game loads. It can be skipped or switched off in the settings','Nardy, Kozel and Durak now start the same way: pick who you play with, change the settings in one window if you need to, press Play','Decks, tables and the New Year table are in the collection too: the whole look of the game in one place','Twice as many items on a page of the shop and the collection on computers']},
@@ -17570,7 +17573,7 @@ function gm2Sync(){ const on=GM2(); document.body.classList.toggle('gm2',on); co
   const sub=(gs&&gs.rules&&gs.rules.t)?(gs.rules.t+' '+(lang==='en'?'s a move':lang==='ru'?'с на ход':'с на хід')):''; if(s.textContent!==sub) s.textContent=sub; }
 setInterval(gm2Sync, 600);
 // game tips from Pasha belong to the game: they go when the game does
-setInterval(()=>{ if(!document.body.classList.contains('ingame')) document.querySelectorAll('.ptip').forEach(e=>e.remove()); }, 800);
+setInterval(()=>{ if(!document.body.classList.contains('ingame')) document.querySelectorAll('.ptip').forEach(e=>e.remove()); }, 2000);
 
 // 0.136: odds shown big — the percentage on each player's card and a chart of how the chances moved through the game
 function oddsPaint(){ try{ if(!gs || !document.body.classList.contains('ingame')) return; const el=$('odds'); const on=el && !el.classList.contains('hidden');
@@ -18136,7 +18139,7 @@ function tvSnd(kind){ if(typeof sfxMute!=='undefined' && sfxMute) return; try{ i
  try{ ntfTourCheck=function(){}; }catch(e){}
  try{ tregOpen=function(){ try{ toast(msg()); }catch(e){} }; }catch(e){}
  const mark=()=>{ document.querySelectorAll('.hs-tour').forEach(c=>{ c.classList.add('tclosed'); if(!c.querySelector('.tcl')){ const b=document.createElement('span'); b.className='tcl'; c.appendChild(b); } c.querySelector('.tcl').textContent=(L()==='en'?'🔒 Closed':'🔒 Зачинено'); const tg=c.querySelector('.tag'); if(tg){ tg.setAttribute('data-cl',L()==='en'?'Closed':'Зачинено'); tg.classList.remove('hot'); } }); const tp=document.getElementById('tourOv'); if(tp&&!tp.classList.contains('hidden')){ try{ show('tourOv',false); }catch(e){} } };
- setInterval(mark,600); mark();
+ legEvery(mark,600);
  document.addEventListener('click',e=>{ const c=e.target.closest&&e.target.closest('.hs-tour'); if(c){ e.preventDefault(); e.stopImmediatePropagation(); try{ toast(msg()); }catch(_){} } },true);
 })();
 /*SK169J*/// ================= «Козел» — card game mode (deck «Корчма · Класик») =================
@@ -19840,7 +19843,7 @@ const SHELL_PG=['achPg','evPg','shopPg','rankPg','mhPg'];
 const pgVis=id=>{ const e=$(id); if(!e) return false; const r=e.getBoundingClientRect(); return r.width>0&&r.height>0&&getComputedStyle(e).display!=='none'; };
 function shellOn(){ if(typeof gs!=='undefined'&&gs) return false; if(document.querySelector('#kzPg,#drPg,#campPg,#c2Pg,#arnPg,#learnPg,#hsAdvPg')) return false; if(typeof guide!=='undefined'&&guide) return false; if([...document.querySelectorAll('.overlay:not(.hidden)')].some(o=>getComputedStyle(o).display!=='none')) return false; if(document.body.classList.contains('hsOn')) return true; return SHELL_PG.some(pgVis); }
 function gpTick(){ try{ const home=$('hsHome'); const on=!!home && shellOn(); document.body.classList.toggle('gpPage', on && SHELL_PG.some(pgVis)); if(home){ gpPaint(); if(!document.body.classList.contains('gpv-pick') && !document.body.classList.contains('gpv-nardy')) gpSet(GP.view); } document.body.classList.toggle('gpNavOn', on); gpNavMark(); }catch(e){} }
-setInterval(gpTick,300); new MutationObserver(()=>{ clearTimeout(window._gpMo); window._gpMo=setTimeout(gpTick,30); }).observe(document.body,{childList:true});
+
 // Escape / Telegram back from the Nardy console goes to the picker first
 const _top=uiTop; uiTop=function(){ const t=_top.apply(this,arguments); if(t) return t; if(GP.view==='nardy' && document.body.classList.contains('hsOn')) return {fn:()=>gpSet('pick')}; return null; };
 // a game from a link, a finished game or the nardy quick buttons keep their own flow; leaving a nardy game returns to the nardy console
@@ -20097,7 +20100,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  const PSN=51, PSNY=39, PSLV=[1,1,1,1,1,1,2,4,6,8,10,12,7,7,7,7,7,7,7,7,7,7,7,7,3,5,9,11,13,15,2,4,6,8,10,14,20,30,40].concat(Array(12).fill(1));   // 1.13.0: 39–50 are the New Year faces, open to everybody
  const psOrder=()=>{ const a=Array.from({length:PSN},(_,i)=>i); return Date.now()<Date.UTC(2027,0,15)?a.slice(PSNY).concat(a.slice(0,PSNY)):a; };
  const psOf=(key,name)=>{ const k=String(key||'').split('~')[0].split('@')[0]; if(/^ps\d+$/.test(k)) return +k.slice(2)%PSN; let h=7; for(const c of (k||'')+'|'+(name||'')) h=(h*31+c.charCodeAt(0))>>>0; return h%24; };
- const psImg=i=>'<img src="img/ps/'+i+'.svg" alt="" draggable="false" style="width:100%;height:100%;display:block;object-fit:cover">';
+ const psImg=i=>'<img src="img/av/'+i+'.webp" alt="" draggable="false" decoding="async" loading="lazy" style="width:100%;height:100%;display:block;object-fit:cover">';
  try{ const _a=avatarSVG; avatarSVG=function(key,name){ try{ return avX(key)||psImg(psOf(key,name)); }catch(e){ return _a(key,name); } }; }catch(e){}
  window.__yaAv=(key,name)=>avX(key)||psImg(psOf(key,name));
  // ---- level gates ----
@@ -20576,7 +20579,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  async function gfDo(op,x){ const r=await accInv('gift',Object.assign({op},x||{})); if(r&&r.ok){ GF.st=r; GF.at=Date.now(); profile.ach=Object.assign({},profile.ach||{},{coins:r.coins,owned:r.owned}); try{ coinsPaint(); }catch(_){ } } return r; }
  function gfLoad(f){ if(!sb||!gfReg()||(!f&&Date.now()-GF.at<6e4)) return; GF.at=Date.now(); const k=JSON.stringify(GF.st); gfDo('state').then(()=>{ if(k!==JSON.stringify(GF.st)&&(Y.tab==='gifts'||Y.tab==='profile')) render(); }); }
  const gfCount=()=>{ const S=GF.st||{}; const all=2+(S.mailOn||S.mailGot?1:0); return {all,n:(S.pick?1:0)+(S.tgGot?1:0)+(S.mailGot?1:0),ready:(!S.pick?1:0)+(S.games>=3&&!S.reg?1:0)+(S.tg&&!S.tgGot?1:0)+(S.mail&&!S.mailGot?1:0)}; };
- const gfTh=(c,k)=>{ const g=window.__kzDeckSVG, cd=x=>'<span class="cd">'+x+'</span>'; return c==='kzd'?`<div class="mhth th-kzd">${cd(g(k,null,null))+cd(g(k,'K','h'))+cd(g(k,'A','s'))}</div>`:c==='kzt'?`<div class="mhth th-kzt"><span class="felt" data-tb="${k}"></span>${cd(g('type','K','h'))+cd(g('type','A','s'))}</div>`:thumb(c,k); };
+ const gfTh=(c,k)=>{ if(c==='kzd'||c==='kzt') return `<div class="mhth th-${c}" data-lz="${c}:${k}"></div>`; const g=window.__kzDeckSVG, cd=x=>'<span class="cd">'+x+'</span>'; return c==='kzd'?`<div class="mhth th-kzd">${cd(g(k,null,null))+cd(g(k,'K','h'))+cd(g(k,'A','s'))}</div>`:c==='kzt'?`<div class="mhth th-kzt"><span class="felt" data-tb="${k}"></span>${cd(g('type','K','h'))+cd(g('type','A','s'))}</div>`:thumb(c,k); };
  const gfNm=(c,k)=>{ const n=(YN[c]&&YN[c][k])||(NEWN[c]&&NEWN[c][k]); if(n) return L(n[0],n[1]); const O={sea:['Чайка','Seagull'],type:['Шрифт','Typeface'],medieval:['Княжа','Princely'],cosmos:['Нічне небо','Night sky'],gunia:['Гуцульська кахля','Hutsul tile']}[k]; if(c==='kzd'&&O) return L(O[0],O[1]); const m=t(c+'_'+k); return m&&m!==c+'_'+k?m:itName2(c+':'+k); }, gfKind=c=>({board:L('Дошка','Board'),ck:L('Шашки','Checkers'),dice:L('Кубики','Dice'),kzd:L('Колода','Deck'),kzt:L('Стіл','Table')})[c];
  function vGifts(){ gfLoad(false); accLoad(); const reg=gfReg(), S=GF.st||{}, all5=reg&&GIFT5.every(id=>owns(...id.split(':')));
   const cards=GIFT5.map(id=>{ const [c,k]=id.split(':'), own=reg&&owns(c,k), mine=S.pick===id; return itCard(c,k,{name:gfNm(c,k),th:gfTh(c,k),own,on:mine,free:1,left:itMu(gfKind(c)),act:mine?`<span class="ybtn yon">${L('Твій','Yours')}</span>`:own?`<span class="ycd-s mu">${L('Уже є','Owned')}</span>`:S.pick?`<button class="ybtn go" data-ya="go" data-t="shop" data-s="${c}">${L('Магазин','Shop')}</button>`:`<button class="ybtn" data-ya="gfp" data-id="${id}">${L('Обрати','Choose')}</button>`}); }).join('');
@@ -20871,10 +20874,14 @@ try{ addEventListener('pageshow',e=>{ if(e.persisted && mode==='online' && ref){
 // 1.6.2 desktop: long grids and lists (shop, collection, levels, rating, achievements) go into pages that fit the screen — no page scrolling
 (function(){ const S={}; let tmr=0, io=null;
   // 1.14.1: decks and tables are drawn only for the cards on the screen
-  function draw(e){ const id=e.dataset.lz; if(!id) return; e.removeAttribute('data-lz'); const i=id.indexOf(':'), c=id.slice(0,i), k=id.slice(i+1), g=window.__kzDeckSVG; if(!g) return; const cd=x=>'<span class="cd">'+x+'</span>';
-    e.innerHTML=c==='kzd'?cd(g(k,null,null))+cd(g(k,'K','h'))+cd(g(k,'A','s')):c==='kzt'?'<span class="felt" data-tb="'+k+'"></span>'+cd(g('type','K','h'))+cd(g('type','A','s')):''; }
-  function lz(){ const L=[...document.querySelectorAll('#yaApp [data-lz]')]; if(!L.length) return; if(io){ io.disconnect(); io=null; } if(innerWidth>860&&innerHeight>540){ L.forEach(e=>{ if(e.offsetParent) draw(e); }); return; }
-    L.slice(0,6).forEach(draw); if(!window.IntersectionObserver){ L.forEach(draw); return; } io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ io&&io.unobserve(x.target); draw(x.target); } }),{rootMargin:'700px 0px'}); L.slice(6).forEach(e=>io.observe(e)); }
+  const made=new Map(); const make=(c,k)=>{ const g=window.__kzDeckSVG, id=c+':'+k; if(!g) return null; if(!made.has(id)){ const cd=x=>'<span class="cd">'+x+'</span>', t=document.createElement('template'); t.innerHTML=c==='kzd'?cd(g(k,null,null))+cd(g(k,'K','h'))+cd(g(k,'A','s')):c==='kzt'?'<span class="felt" data-tb="'+k+'"></span>'+cd(g('type','K','h'))+cd(g('type','A','s')):''; made.set(id,t); } return made.get(id).content.cloneNode(true); };
+  function draw(e){ const id=e.dataset.lz; if(!id) return; const i=id.indexOf(':'), n=make(id.slice(0,i),id.slice(i+1)); if(!n) return; e.removeAttribute('data-lz'); e.replaceChildren(n); }
+  // 1.26.0: at most a few milliseconds of drawing per frame, so opening a page never freezes the screen
+  let Q=[], qr=0; const pump=()=>{ qr=0; const t0=performance.now(); while(Q.length&&performance.now()-t0<7){ const e=Q.shift(); if(e.isConnected) draw(e); } if(Q.length) qr=requestAnimationFrame(pump); }; const later=L=>{ Q=Q.filter(e=>e.isConnected).concat(L); if(!qr&&Q.length) qr=requestAnimationFrame(pump); };
+  function lz(){ const L=[...document.querySelectorAll('[data-lz]')].filter(e=>!Q.includes(e)); if(!L.length) return; if(io){ io.disconnect(); io=null; } const big=innerWidth>860&&innerHeight>540, A=L.filter(e=>big?(e.offsetParent||e.getClientRects().length):0); if(big||!window.IntersectionObserver){ later(big?A:L); return; }
+    later(L.slice(0,4)); io=new IntersectionObserver(es=>later(es.filter(x=>x.isIntersecting).map(x=>{ io&&io.unobserve(x.target); return x.target; })),{rootMargin:'500px 0px'}); L.slice(4).forEach(e=>io.observe(e)); }
+  window.__lz=lz;
+  new MutationObserver(m=>{ if(m.some(x=>[...x.addedNodes].some(n=>n.querySelector&&n.querySelector('[data-lz]')))) lz(); }).observe(document.body,{childList:true});   // windows over the page
   function fit(){ fit0(); try{ lz(); }catch(e){} }
   window.__ypFit=fit;
   function fit0(){ try{ const app=document.getElementById('yaApp'); if(!app) return; const old=app.querySelector('.ypgr'); if(old) old.remove();

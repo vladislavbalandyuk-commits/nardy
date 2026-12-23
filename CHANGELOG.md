@@ -3,6 +3,11 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.26.0 (23.12.2026)
+- Deck and table previews are painted a few milliseconds per frame (calendar page: 1986 → 560 nodes, 490 → 150 ms on a slow phone).
+- Avatars as webp (img/av), loaded lazily; avatar page 700 → 107 ms.
+- 1 585 unused texts moved to cold.js; six more timers gone or slower; the hidden settings preview is not built.
+
 ## 1.25.2 (23.12.2026)
 - Seamless snow loops everywhere (whole-tile step, sway returns to zero, tiles wrap at the edges), snowflake shapes, snow over the opening film in December and January.
 
