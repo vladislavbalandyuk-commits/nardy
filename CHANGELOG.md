@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.39.1 (24.12.2026)
+- portals: the lesson gift stays closed for new guests; the GameMonetize ad call sits in index.html; no ad before a lesson
+
 ## 1.39.0 (24.12.2026)
 - GameMonetize: portal build (tools/portal_zip.py gm ID), ads between games and one before the first game with bots, views in the admin panel
 

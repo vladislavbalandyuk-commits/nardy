@@ -36,6 +36,7 @@ elif portal == 'gd':
              "<script async src=\"https://html5.api.gamedistribution.com/main.min.js\"></script>")
 elif portal == 'gm':  # GameMonetize: the game id from the dashboard; the loader is the one from their docs
     head += ("<script>window.SDK_OPTIONS={gameId:'" + gd_id + "',onEvent:function(e){try{window.p139Gm&&window.p139Gm(e)}catch(x){}}};"
+             "window.__gmAd=function(){if(typeof sdk!=='undefined'&&typeof sdk.showBanner==='function'){sdk.showBanner();}};"
              "(function(a,b,c){var d=a.getElementsByTagName(b)[0];a.getElementById(c)||(a=a.createElement(b),a.id=c,a.src='https://api.gamemonetize.com/sdk.js',d.parentNode.insertBefore(a,d))})(document,'script','gamemonetize-sdk');</script>")
 n = 0
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
