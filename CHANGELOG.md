@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.35.2 (23.12.2026)
+- Durak «mold»: lead is one card, «take» ends the bout at once (no throwing in after it); bots, hints and rules follow
+
 ## 1.35.1 (23.12.2026)
 - Durak «mold»: addQ/addIdx last for the whole bout (reset in finishBout), so a player who passed or had nothing cannot throw in again
 
