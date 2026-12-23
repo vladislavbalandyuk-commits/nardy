@@ -20,14 +20,20 @@ function splitCss(css){ const ITEM=/\[data-ck=|\[data-dice=|\[data-b=|data-table
     if(head.trim().startsWith('@')) core+=rule; else { const sels=head.split(','); if(sels.every(x=>ITEM.test(x)) && !/body\[data-table\]:not|auto\]/.test(head)) items+=rule; else core+=rule; }
     i=j; }
   return [core,items]; }
+// 1.24.0: rules that can only match what the functions of cold.js draw: every selector names a class or an id that is written in cold.js and
+// nowhere else (or belongs to the packs of the old shop, .cs-…)
+function splitCold(css,HOT,COLD){ let core='', cold='', i=0; const only=t=>!HOT.has(t) && (COLD.has(t) || /^cs-/.test(t));
+  while(i<css.length){ const ob=css.indexOf('{',i); if(ob<0){ core+=css.slice(i); break; } const head=css.slice(i,ob);
+    let d=1, j=ob+1; while(j<css.length && d){ if(css[j]==='{') d++; else if(css[j]==='}') d--; j++; } const rule=css.slice(i,j), body=css.slice(ob+1,j-1);
+    if(/^\s*@(media|supports)/.test(head)){ const [c,p]=splitCold(body,HOT,COLD); if(c.trim()) core+=head+'{'+c+'}'; if(p.trim()) cold+=head+'{'+p+'}'; }
+    else if(head.trim().startsWith('@')) core+=rule;
+    else { let dp=0, cur='', sels=[]; for(const ch of head.replace(/:not\((?:[^()]|\([^()]*\))*\)/g,'')){ if(ch==='('||ch==='[') dp++; if(ch===')'||ch===']') dp--; if(ch===','&&!dp){ sels.push(cur); cur=''; } else cur+=ch; } sels.push(cur);
+      if(sels.every(x=>!/:(?:is|where|has)\(/.test(x) && (x.replace(/\[[^\]]*\]/g,'').match(/[.#][A-Za-z_][\w-]*/g)||[]).some(y=>only(y.slice(1))))) cold+=rule; else core+=rule; }
+    i=j; }
+  return [core,cold]; }
 (async()=>{ const [src,outDir]=process.argv.slice(2); let s=fs.readFileSync(src,'utf8');
   // every release must be in the in-game "What's new" list (NEWS); beta builds are exempt
   { const v=(s.match(/const APP_VERSION='([^']+)'/)||[])[1]; if(v && !v.includes('beta') && s.includes('const NEWS=[') && !s.includes("{v:'"+v+"'") && !s.includes('{v:"'+v+'"')){ console.error('NEWS has no entry for v'+v+' — add it to the "What\'s new" list'); process.exit(1); } }
-  const a=s.indexOf('const AVATARS='), b=s.indexOf('\n',a); const all=JSON.parse(s.slice(a+'const AVATARS='.length,b).trim().replace(/;$/,''));
-  const keys=Object.keys(all), base={}, pt={}; keys.forEach(k=>{ (/^pt\d+$/.test(k)?pt:base)[k]=all[k]; });
-  const av='window.__AV='+JSON.stringify(base)+';window.__avReady&&window.__avReady();', ptjs='window.__PT='+JSON.stringify(pt)+';window.__ptReady&&window.__ptReady();';
-  const h=md5(av), hp=md5(ptjs); fs.writeFileSync(path.join(outDir,'av.js'),av); if(Object.keys(pt).length) fs.writeFileSync(path.join(outDir,'pt.js'),ptjs);
-  s=s.slice(0,a)+'const AVATARS={};'+s.slice(b);
   // the English texts go to en.js (loaded before the app only for English, or when switching), the old «What's new» entries to news.js
   { const i=s.indexOf('\n en:{'), j=s.indexOf('\n uk:{'); if(i>0 && j>i){ const blk=s.slice(i+1,j); const obj=blk.trim().replace(/^en:/,'').replace(/,\s*$/,''); const en='window.__EN='+obj+';';
       const he=md5(en); fs.writeFileSync(path.join(outDir,'en.js'),en); s=s.slice(0,i+1)+' en:(window.__EN||{}),'+s.slice(j);
@@ -36,21 +42,25 @@ function splitCss(css){ const ITEM=/\[data-ck=|\[data-dice=|\[data-b=|data-table
       s=s.replace('<script async id="sbjs"', boot+'<script async id="sbjs"'); } }
   { const i=s.indexOf('let NEWS=[\n'), j=i<0?-1:s.indexOf('\n];',i); if(i>=0 && j>i){ const body=s.slice(i+'let NEWS=['.length, j+2); const news='window.__NEWS=['+body+';'; const hn=md5(news); fs.writeFileSync(path.join(outDir,'news.js'),news);
       const first=s.slice(i+'let NEWS=[\n'.length).split('\n')[0].replace(/,\s*$/,''); s=s.slice(0,i)+'window.__NEWSSRC="news.js?v='+hn+'"; let NEWS=['+first+'];'+s.slice(j+3); } }
-  s=s.replace('const AV_KEYS=Object.keys(AVATARS);','const AV_KEYS='+JSON.stringify(keys)+';');
-  s=s.replace(/\nboot\(\);\n/,`
-function refreshAvatars(){ document.querySelectorAll('.av[data-av]').forEach(el=>{ if(el.dataset.av && !el.closest('.frl')) avatarInto(el, el.dataset.av, el.dataset.nm); }); try{ renderMeAvatar(); }catch(e){} try{ renderHomeV7(); }catch(e){} try{ if(gs) route(); }catch(e){} }
-window.__avReady=function(){ Object.assign(AVATARS, window.__AV||{}); if(typeof SKIN_CACHE!=='undefined') for(const k in SKIN_CACHE) delete SKIN_CACHE[k]; refreshAvatars(); };
-window.__ptReady=function(){ Object.assign(AVATARS, window.__PT||{}); refreshAvatars(); };
-if(window.__AV) window.__avReady();
-// portraits are only needed for some players: fetch them when the page is idle
-${Object.keys(pt).length ? "window.__ptLoad=function(){ if(window.__ptAsked) return; window.__ptAsked=1; const sc=document.createElement('script'); sc.async=true; sc.src='pt.js?v="+hp+"'; document.head.appendChild(sc); }; addEventListener('load',()=>setTimeout(()=>(window.requestIdleCallback||setTimeout)(window.__ptLoad,{timeout:3000}),3500));" : ''}
-boot();
-`);
-  // 0.49: avatars after the page itself — on a slow network the page gets the whole bandwidth first
-  // 1.3: …and only after the app code itself has arrived (the inline loader runs after app.js), so on a slow network app.js is not sharing the line with avatars
-  s=s.replace(/<\/body>(?![\s\S]*<\/body>)/,'<script>(function(){var s=document.createElement("script");s.async=true;s.src="av.js?v='+h+'";document.body.appendChild(s);})();</script></body>');
+  // 1.24.0: code that a normal visit never runs goes to cold.js. tools/cold.json lists top-level functions that were not called in a full
+  // tour of the site (tools/cold.md); each keeps its name and place here as a one-line stub, the body moves out unchanged. cold.js comes
+  // by itself a few seconds after the page; a stub called before that loads it at once (a synchronous request), so nothing can break.
+  let coldJs=''; { const list=new Set(JSON.parse(fs.readFileSync(path.join(__dirname,'cold.json'),'utf8'))), acorn=require('acorn'); let big=null, r, re=/<script>([\s\S]*?)<\/script>/g; while((r=re.exec(s))) if(!big||r[1].length>big[1].length) big=r;
+    const js=big[1], ast=acorn.parse(js,{ecmaVersion:'latest',sourceType:'script'}), cnt={}; ast.body.forEach(n=>{ if(n.type==='FunctionDeclaration') cnt[n.id.name]=(cnt[n.id.name]||0)+1; });
+    const pick=ast.body.filter(n=>n.type==='FunctionDeclaration' && !n.generator && list.has(n.id.name) && cnt[n.id.name]===1); let out=js, body=[];
+    pick.slice().reverse().forEach((n,k)=>{ const id=pick.length-1-k, ps=js.slice(n.start,n.end), at=js.indexOf('(',n.id.end)-n.start; body[id]=(n.async?'async ':'')+'function'+ps.slice(at);
+      out=out.slice(0,n.start)+'function '+n.id.name+'(){return __c('+id+').apply(this,arguments)}'+out.slice(n.end); });
+    const cold=(await minify('window.__CF=['+body.join(',\n')+'];',{compress:{passes:1},mangle:true,format:{comments:false}})).code, hc=md5(cold); fs.writeFileSync(path.join(outDir,'cold.js'),cold);
+    // cold.css: the rules that only those functions need. It is fetched ahead, but added to the page only when one of them really runs
+    const ld='window.__COLD=["cold.js?v='+hc+'","cold.css?v=@@COLDCSS"];function __cg(u){var x=new XMLHttpRequest();x.open("GET",u,false);x.send();return x.responseText}'
+      +'function __c(i){if(!window.__CF)(0,eval)(__cg(window.__COLD[0]));if(!window.__CS){window.__CS=1;try{var e=document.createElement("style");e.textContent=__cg(window.__COLD[1]);document.head.appendChild(e)}catch(_){}}return window.__CF[i]}'
+      +'addEventListener("load",function(){setTimeout(function(){var e;if(!window.__CF){e=document.createElement("script");e.async=true;e.src=window.__COLD[0];document.head.appendChild(e)}if(!window.__CS&&window.fetch)fetch(window.__COLD[1]).catch(function(){})},4000)});\n';
+    coldJs=cold;
+    s=s.slice(0,big.index)+'<script>'+ld+out+'</script>'+s.slice(big.index+big[0].length); console.log('cold.js',cold.length,'functions',pick.length,'of',list.size); }
   let items='', pagesCss='';
-  s=s.replace(/<style>([\s\S]*?)<\/style>/g,(m,c)=>{ const min=new CleanCSS({level:1}).minify(c).styles; const [core0,it]=splitCss(min); items+=it; const [core,pg]=splitPages(core0); pagesCss+=pg; return '<style>'+core+'</style>'; });
+  const words=x=>new Set(x.match(/[A-Za-z0-9_-]+/g)||[]), HOT=words(s.replace(/<style>[\s\S]*?<\/style>/g,'')), COLD=words(coldJs); let coldCss='';
+  s=s.replace(/<style>([\s\S]*?)<\/style>/g,(m,c)=>{ const min0=new CleanCSS({level:1}).minify(c).styles; const [min,cc]=splitCold(min0,HOT,COLD); coldCss+=cc; const [core0,it]=splitCss(min); items+=it; const [core,pg]=splitPages(core0); pagesCss+=pg; return '<style>'+core+'</style>'; });
+  { const hc=md5(coldCss); fs.writeFileSync(path.join(outDir,'cold.css'),coldCss); s=s.replace('@@COLDCSS',hc); console.log('cold.css',coldCss.length); }
   { const hp2=md5(pagesCss); fs.writeFileSync(path.join(outDir,'pages.css'),pagesCss); s=s.replace(/<\/body>(?![\s\S]*<\/body>)/,'<link rel="stylesheet" href="pages.css?v='+hp2+'" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="pages.css?v='+hp2+'"></noscript></body>'); console.log('pages.css',pagesCss.length); }
   const hs=md5(items); fs.writeFileSync(path.join(outDir,'skins.css'),items);
   // the skins stylesheet: preloaded at once, applied without blocking the first paint
@@ -73,4 +83,4 @@ boot();
       for(const bs of blocks.reverse()){ const k=names.indexOf(bs.index), fn=k? 'app'+(k+1)+'.css' : 'app.css', css=bs[1], hc=md5(css);
         fs.writeFileSync(path.join(outDir,fn),css); s=s.slice(0,bs.index)+'<link rel="stylesheet" href="'+fn+'?v='+hc+'">'+s.slice(bs.index+bs[0].length); console.log(fn,css.length); } }
     if(ver) s=s.replace(/<meta charset="?utf-8"?>/i, m=>m+'<meta name="nardy-version" content="'+ver+'">'); }
-  fs.writeFileSync(path.join(outDir,'index.html'),s); console.log('index',s.length,'av',av.length,'pt',ptjs.length,'skins',items.length); })();
+  fs.writeFileSync(path.join(outDir,'index.html'),s); console.log('index',s.length,'skins',items.length); })();

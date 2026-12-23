@@ -3,6 +3,13 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.24.0 (23.12.2026)
+- Speed: old avatar pictures (av.js, pt.js, 660 KB) are not loaded any more; code and styles that a visit never uses moved to cold.js / cold.css; the old home screen is not built and 25 of its timers are gone; pages.css is cached for good.
+- Nardy: the panel beside the board (above and below on phones) in the style of the Kozel table, our own icons.
+- Admin page made anew: overview, players, games, economy, ads, tools. The campaign, lessons, tournaments and packs are out of it.
+- Server: finished Kozel and Durak games are counted by day; the admin statistics know modes, stakes, gifts, levels, items.
+- Settings: campaign sounds, hookah bubbles and Pasha's tour removed.
+
 ## 1.23.0 — 2026-12-22
 - Performance: snow and home flakes move by transform (no canvas, no repaint), lights switch by a timer, no animation inside filters; effects switch off by themselves on slow devices for the day.
 - skins.css is published again: it had been left out of the releases since 1.3.0, so newer boards, checkers and dice had no look on the live site. Always commit skins.css.

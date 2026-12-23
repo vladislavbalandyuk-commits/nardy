@@ -10,34 +10,7 @@
       ]
     },
     {
-      "source": "/beta/(emoji|fx|sfx)/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/beta/av.js",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=604800"
-        }
-      ]
-    },
-    {
-      "source": "/beta/(pt.js|skins.css)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=604800"
-        }
-      ]
-    },
-    {
-      "source": "/(av.js|skins.css|pt.js|en.js|ru.js|news.js|app.js|app.css|app2.css)",
+      "source": "/(skins.css|pages.css|cold.js|cold.css|en.js|ru.js|news.js|app.js|app.css|app2.css)",
       "headers": [
         {
           "key": "Cache-Control",

@@ -442,6 +442,8 @@ function skInfo(A: any) { const S = new Set<string>(); (Array.isArray(A.gd) ? A.
   const sh = (d: string, n: number) => new Date(new Date(d + 'T12:00:00Z').getTime() + n * 864e5).toISOString().slice(0, 10);
   const today = kyivDay(); let d = S.has(today) ? today : sh(today, -1), n = 0; while (S.has(d)) { n++; d = sh(d, -1); } return { n, start: n ? sh(d, 1) : null }; }
 function markDay(A: any, field: string, day = kyivDay()) { const L: string[] = Array.isArray(A[field]) ? A[field] : []; if (!L.includes(day)) L.push(day); A[field] = L.slice(-60); }
+// 1.24.0: finished games by day and mode, for the admin page (nardy is counted by markGame)
+function markMode(A: any, k: 'kz' | 'dr') { const d = kyivDay(), L: any[] = Array.isArray(A.gm) ? A.gm : []; let e = L.find((x) => x.d === d); if (!e) { e = { d }; L.push(e); } e[k] = (e[k] | 0) + 1; A.gm = L.slice(-31); }
 function markGame(A: any, human: boolean, day = kyivDay()) { const L: any[] = Array.isArray(A.gd) ? A.gd : []; let e = L.find((x) => x.d === day); if (!e) { e = { d: day, h: 0, b: 0 }; L.push(e); } if (human) e.h++; else e.b++; A.gd = L.slice(-60); markDay(A, 'days', day); }
 
 // ---- web push (RFC 8030/8291/8292) with WebCrypto only: VAPID keys are made once and kept in a private storage bucket ----
@@ -1034,7 +1036,7 @@ const handle = async (req: Request): Promise<Response> => {
       if (op === 'end') { const T = A.dur; if (!T || T.st !== 'on') return json({ error: 'no_run' }, 400); A.dur = { ...T, st: 'done' }; const res = String(args?.res || '');
         let d = 0, got = 0; if (Date.now() - T.at >= 45e3 && ['win', 'lose', 'draw'].includes(res)) { const n = Math.max(2, Math.min(6, Number(args?.n) | 0)), win = res !== 'lose', mode = String(args?.mode || '');
           const R0 = A.drR || { r: 0, g: 0, w: 0 }; d = res === 'lose' ? -5 : res === 'draw' ? 4 : 8 + 2 * (n - 2); A.drR = { r: Math.max(0, (R0.r | 0) + d), g: (R0.g | 0) + 1, w: (R0.w | 0) + (res === 'win' ? 1 : 0) };
-          try { FAIR.durak(A, win, n, mode, !!args?.fr); } catch (_) { /* never block the game */ }
+          markMode(A, 'dr'); try { FAIR.durak(A, win, n, mode, !!args?.fr); } catch (_) { /* never block the game */ }
           const day = kyivDay(); const td = A.drDay && A.drDay.d === day ? A.drDay : { d: day, n: 0 }; got = res === 'win' ? 30 + 10 * (n - 2) : res === 'draw' ? 10 : 0; if (A.stk && A.stk.g === 'dr' && (A.stk.st === 'on' ? Date.now() - A.stk.at < 3 * 3600e3 : A.stk.st === 'done' && Date.now() - (A.stk.end || 0) < 120e3)) got = 0; got = Math.max(0, Math.min(got, 200 - td.n)); td.n += got; A.drDay = td; A.coins = (A.coins ?? COIN_START) + got; }
         await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, drR: A.drR || null, d, got, coins: A.coins ?? COIN_START }); }
       if (op === 'top') { const { data: rows } = await db.from('profiles').select('id,name,av,drR:ach->drR').not('ach->drR', 'is', null).limit(3000);
@@ -1049,6 +1051,7 @@ const handle = async (req: Request): Promise<Response> => {
       if (op === 'end') { const T = A.kz; if (!T || T.st !== 'on') return json({ error: 'no_run' }, 400); const res = String(args?.res || 'goat'); let n = KZ_PAY[res] | 0; if (Date.now() - T.at < 120e3) n = 0; if (A.stk && A.stk.g === 'kz' && (A.stk.st === 'on' ? Date.now() - A.stk.at < 3 * 3600e3 : A.stk.st === 'done' && Date.now() - (A.stk.end || 0) < 120e3)) n = 0;
         const td = A.kzDay && A.kzDay.d === day ? A.kzDay : { d: day, n: 0 }; n = Math.max(0, Math.min(n, KZ_CAP - td.n)); td.n += n; A.kzDay = td; A.coins = (A.coins ?? COIN_START) + n; A.kz = { ...T, st: 'done' };
         let rk: any = null; if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) { const np = Math.max(2, Math.min(4, Number(args?.n) | 0)); rk = kzRate(A.kzR, res, np, !!args?.clean && res === 'win', !!args?.fr); A.kzR = rk.R; }
+        if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) markMode(A, 'kz');
         if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) try { FAIR.kozel(A, res, args?.ev, !!args?.boss, !!args?.fr); } catch (_) { /* never block the game */ }
         await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, coins: A.coins, got: n, kzR: A.kzR || null, d: rk ? rk.d : 0 }); }
       if (op === 'top') { const { data: rows } = await db.from('profiles').select('id,name,av,kzR:ach->kzR').not('ach->kzR', 'is', null).limit(3000);
@@ -1301,19 +1304,24 @@ const handle = async (req: Request): Promise<Response> => {
         const { data: profs } = await db.from('profiles').select('id,name,av,rating,rgames,played,won,ach').limit(20000);
         const P = new Map((profs || []).map((r: any) => [r.id, r]));
         const today = kyivDay(), days: string[] = []; for (let i = 29; i >= 0; i--) days.push(kyivDay(Date.now() - i * 864e5));
-        const per: any = {}; days.forEach((d) => per[d] = { d, newReg: 0, newGuest: 0, actReg: 0, actGuest: 0, hum: 0, bot: 0, tg: 0, web: 0, app: 0, cg: 0, newTg: 0 });
+        const per: any = {}; days.forEach((d) => per[d] = { d, newReg: 0, newGuest: 0, actReg: 0, actGuest: 0, hum: 0, bot: 0, tg: 0, web: 0, app: 0, cg: 0, newTg: 0, kz: 0, dr: 0 });
         const reg = users.filter((u) => !u.is_anonymous), guests = users.filter((u) => u.is_anonymous);
         const isTgMail = (u: any) => /^tg-\d+@telegram\.invalid$/.test(u.email || '');
         users.forEach((u) => { const d = kyivDay(new Date(u.created_at).getTime()); if (per[d]) { per[d][u.is_anonymous ? 'newGuest' : 'newReg']++; if (isTgMail(u)) per[d].newTg++; } });
         const tgIds = new Set(users.filter(isTgMail).map((u) => u.id)), tgReg = tgIds.size; let tgLinked = 0; const wk = days.slice(-7); const pl7: any = { tg: new Set(), web: new Set(), app: new Set(), cg: new Set() };
         let coins = 0, tut = 0, treg = 0, refBy = 0, calib = 0, played = 0; const rich: any[] = []; let casesN = 0, itemsN = 0; const cb = [0, 0, 0, 0];
-        const anon = new Set(guests.map((u) => u.id)); const adD: any = {}; days.forEach((d) => adD[d] = { d, r: 0, i: 0, n: 0, tg: 0, pg: 0, u: 0 }); let adOld = 0;
+        const anon = new Set(guests.map((u) => u.id)); const adD: any = {}; const modes: any = { nd: { g: 0, p: 0 }, kz: { g: 0, p: 0 }, dr: { g: 0, p: 0 } }, stakes: any = { nd: { n: 0, s: 0, got: 0 }, kz: { n: 0, s: 0, got: 0 }, dr: { n: 0, s: 0, got: 0 }, open: 0 }, gifts: any = { p: 0, r: 0, t: 0, m: 0, mail: 0 }, lvb = [0, 0, 0, 0], own: any = {}, todayP: any[] = []; const born = new Map(users.map((u) => [u.id, kyivDay(new Date(u.created_at).getTime())])); users.forEach((u: any) => { if (u.app_metadata?.mail) gifts.mail++; }); days.forEach((d) => adD[d] = { d, r: 0, i: 0, n: 0, tg: 0, pg: 0, u: 0 }); let adOld = 0;
         (profs || []).forEach((r: any) => { const A = r.ach || {}; const g = anon.has(r.id); adOld += A.adrN | 0; { const seen = new Set(); (Array.isArray(A.adl) ? A.adl : []).forEach((e: any) => { const x = adD[e.d]; if (!x) return; x.r += e.r | 0; x.i += e.i | 0; x.n += e.n | 0; x[e.s === 'pg' ? 'pg' : 'tg'] += (e.r | 0) + (e.i | 0); if (((e.r | 0) + (e.i | 0)) && !seen.has(e.d)) { seen.add(e.d); x.u++; } }); }
           (A.days || []).forEach((d: string) => { if (per[d]) per[d][g ? 'actGuest' : 'actReg']++; });
           (A.gd || []).forEach((e: any) => { if (per[e.d]) { per[e.d].hum += e.h || 0; per[e.d].bot += e.b || 0; } });
+          (A.gm || []).forEach((e: any) => { if (per[e.d]) { per[e.d].kz += e.kz | 0; per[e.d].dr += e.dr | 0; } });
+          { const mg: any = { nd: r.played | 0, kz: A.kzR?.g | 0, dr: A.drR?.g | 0 }; for (const k of ['nd', 'kz', 'dr']) if (mg[k]) { modes[k].g += mg[k]; modes[k].p++; }
+            (A.stkH || []).forEach((x: any) => { const z = stakes[x.g]; if (z && x.st !== 'back') { z.n++; z.s += x.s | 0; z.got += x.got | 0; } }); if (A.stk && A.stk.st === 'on') stakes.open++; }
           for (const k of ['tg', 'web', 'app', 'cg']) (A[k + 'd'] || []).forEach((d: string) => { if (per[d]) per[d][k]++; if (wk.includes(d)) pl7[k].add(r.id); });
           if (A.tg && !g && !tgIds.has(r.id)) tgLinked++;
-          if (!g) { { const cc = A.coins ?? COIN_START; cb[cc < 500 ? 0 : cc < 2000 ? 1 : cc < 5000 ? 2 : 3]++; casesN += A.cases | 0; itemsN += Array.isArray(A.owned) ? A.owned.length : 0; } coins += A.coins ?? COIN_START; if (A.tut) tut++; if (A.treg) treg++; if (A.refBy) refBy++; if ((r.rgames || 0) >= 10) calib++; played += r.played || 0; rich.push({ name: r.name, coins: A.coins ?? COIN_START }); } });
+          if (!g) { { const cc = A.coins ?? COIN_START; cb[cc < 500 ? 0 : cc < 2000 ? 1 : cc < 5000 ? 2 : 3]++; casesN += A.cases | 0; itemsN += Array.isArray(A.owned) ? A.owned.length : 0; } coins += A.coins ?? COIN_START; if (A.tut) tut++; if (A.treg) treg++; if (A.refBy) refBy++; if ((r.rgames || 0) >= 10) calib++; played += r.played || 0; rich.push({ name: r.name, av: r.av, coins: A.coins ?? COIN_START });
+            const lv = lvOf(lvXp(r, A)); lvb[lv < 3 ? 0 : lv < 7 ? 1 : lv < 15 ? 2 : 3]++; for (const k of ['p', 'r', 't', 'm']) if (A.gf?.[k]) gifts[k]++; (Array.isArray(A.owned) ? A.owned : []).forEach((x: string) => { if (/^(board|ck|dice|kzd|kzt):/.test(x)) own[x] = (own[x] | 0) + 1; });
+            if ((A.days || []).includes(today)) { const e = (A.gd || []).find((x: any) => x.d === today) || {}, m = (A.gm || []).find((x: any) => x.d === today) || {}; todayP.push({ id: r.id, name: r.name, av: r.av, lv, coins: A.coins ?? COIN_START, plat: A.plat || '', nw: born.get(r.id) === today ? 1 : 0, g: (e.h | 0) + (e.b | 0) + (m.kz | 0) + (m.dr | 0) }); } } });
         Object.values(per).forEach((x: any) => { x.hum = Math.round(x.hum / 2); });
         // retention of registered players: came back the next day / within 7 days
         let c1 = 0, r1 = 0, c7 = 0, r7 = 0; reg.forEach((u) => { const t0 = new Date(u.created_at).getTime(), d0 = kyivDay(t0), A = (P.get(u.id) as any)?.ach || {}, L: string[] = A.days || [];
@@ -1335,7 +1343,8 @@ const handle = async (req: Request): Promise<Response> => {
         (OL || []).forEach((r: any) => { const t = new Date(r.b).getTime(), d = kyivDay(t); const o = onl[d] || (onl[d] = { d, peak: 0, at: 0 }); if ((r.n | 0) > o.peak) { o.peak = r.n | 0; o.at = t; }
           if (d === today) { const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Kyiv', hour: '2-digit', hourCycle: 'h23' }).format(new Date(t))) % 24; hrs[h] = Math.max(hrs[h], r.n | 0); } });
         const online = { days: days.slice(-7).map((d) => onl[d] || { d, peak: 0, at: 0 }), hours: hrs };
-        return json({ ok: true, today, ads: { days: days.map((d) => adD[d]), rwAll: adOld }, days: days.map((d) => per[d]),
+        const ER: any = (await lgFile(db, 'earn.json')) || { list: [] }, EL: any[] = Array.isArray(ER.list) ? ER.list : [], earn = { all: EL.reduce((a, x) => a + x.n, 0), month: EL.filter((x) => String(x.d).startsWith(today.slice(0, 7))).reduce((a, x) => a + x.n, 0) };
+        return json({ ok: true, today, modes, stakes, gifts, lvb, earn, top: Object.entries(own).map(([id, n]) => ({ id, n })).sort((a: any, b: any) => b.n - a.n).slice(0, 8), todayP: todayP.sort((a, b) => b.g - a.g).slice(0, 40), ads: { days: days.map((d) => adD[d]), rwAll: adOld }, days: days.map((d) => per[d]),
           totals: { reg: reg.length, guests: guests.length, coins, tut, treg, refBy, calib, played },
           last: { d1: { newReg: per[today].newReg, act: per[today].actReg, hum: per[today].hum, bot: per[today].bot },
                   d7: { newReg: sum('newReg', 7), hum: sum('hum', 7), bot: sum('bot', 7) }, d30: { newReg: sum('newReg', 30), hum: sum('hum', 30), bot: sum('bot', 30) } },
@@ -1346,7 +1355,8 @@ const handle = async (req: Request): Promise<Response> => {
       if (op === 'find') {
         const q = String(args?.q || '').trim().slice(0, 24); if (q.length < 2) return json({ rows: [] });
         const { data } = await db.from('profiles').select('id,name,av,rating,rgames,played,won,ach').ilike('name', '%' + q.replace(/[%_]/g, '') + '%').limit(20);
-        return json({ rows: (data || []).map((r: any) => ({ id: r.id, name: r.name, av: r.av, rating: r.rating, rgames: r.rgames, played: r.played, won: r.won, coins: r.ach?.coins ?? COIN_START, last: (r.ach?.days || []).slice(-1)[0] || null, plat: r.ach?.plat || null, tg: !!r.ach?.tg, treg: r.ach?.treg || null, refN: r.ach?.refN || 0, tester: !!r.ach?.tester })) });
+        const MA = new Set<string>(); await Promise.all((data || []).slice(0, 20).map(async (r: any) => { try { const { data: u } = await db.auth.admin.getUserById(r.id); if (u?.user?.app_metadata?.mail) MA.add(r.id); } catch (_) { /* the mark is only for show */ } }));
+        return json({ rows: (data || []).map((r: any) => ({ id: r.id, name: r.name, av: r.av, rating: r.rating, rgames: r.rgames, played: r.played, won: r.won, coins: r.ach?.coins ?? COIN_START, last: (r.ach?.days || []).slice(-1)[0] || null, plat: r.ach?.plat || null, tg: !!r.ach?.tg, treg: r.ach?.treg || null, refN: r.ach?.refN || 0, tester: !!r.ach?.tester, lv: lvOf(lvXp(r, r.ach || {})), items: Array.isArray(r.ach?.owned) ? r.ach.owned.length : 0, kz: [r.ach?.kzR?.g | 0, r.ach?.kzR?.w | 0], dr: [r.ach?.drR?.g | 0, r.ach?.drR?.w | 0], mail: MA.has(r.id) })) });
       }
       if (op === 'pw_admin') { const u = await userByNick(db, String(args?.nick || '').trim()); if (!u) return json({ ok: false, why: 'nouser' });
         const pw = rndTok(10); const { error } = await db.auth.admin.updateUserById(u.id, { password: pw }); if (error) return json({ ok: false, why: 'db' });
