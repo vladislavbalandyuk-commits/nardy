@@ -12021,7 +12021,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.39.4';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.39.5';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -14321,6 +14321,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.39.5',d:'24.12.2026',uk:['Боти чекають, поки йде реклама'],en:['Bots wait while an ad is playing']},
 {v:'1.39.4',d:'24.12.2026',uk:['На сайтах з іграми, де немає звʼязку з сервером, видно лише те, що там працює'],en:['On game sites with no server connection only what works there is shown']},
 {v:'1.39.3',d:'24.12.2026',uk:['Невеликі правки для сайтів з іграми'],en:['Small fixes for game sites']},
 {v:'1.39.2',d:'24.12.2026',uk:['Виправлено показ реклами на сайтах з іграми'],en:['Ads on game sites work again']},
@@ -15866,7 +15867,7 @@ h1RenderNow=function(){ try{ h1NavExtras(); }catch(e){} let pg=$('h1Pg'); if(!pg
 // every portal: a guest plays online straight away; the portal SDK hears «ready», «playing», «stopped»; the portal can mute us;
 // an ad (where the portal has one) only between games, never more often than every 3 minutes
 const P114={pg:null, gd:false, playing:false, last:'', adAt:Date.now(), muted:false, was:null};
-function p114Mute(on){ if(on===P114.muted) return; P114.muted=on;
+function p114Mute(on){ window.__adOn=!!on; if(on===P114.muted) return; P114.muted=on;
   if(on){ P114.was=prefs.sound; prefs.sound=false; try{ radSet(false); }catch(e){} }
   else if(P114.was!=null){ prefs.sound=P114.was; P114.was=null; } }
 async function p114Lang(code){ try{ if(localStorage.getItem('nardy_lang')) return; const c=String(code||'').toLowerCase().slice(0,2);
@@ -19076,7 +19077,7 @@ function loop(){ if(!K||K.phase==='deal') return; /* 1.33.2: somebody leaving du
  if(K.phase==='rend'){ paint(); return; }
  if(K.resolving){ K.busy=true; K._t=setTimeout(()=>{ if(!K) return; K.collect=K.trick.top.p; paint(); try{ tvSnd('gold'); }catch(e){} K._t=setTimeout(()=>{ if(!K) return; const before=new Set(K.pl[0].hand.map(c=>c.id)); resolveTrick(); K.collect=null; K.animId=null; K.newIds=new Set(K.pl[0].hand.filter(c=>!before.has(c.id)).map(c=>c.id)); K.busy=false; K.showWin=true; K.trFlash=!!K.lastTrump||!!K.revealed;
    if(K.phase==='rend'){ paint(); return; } paint(); K._t=setTimeout(()=>{ if(!K) return; K.showWin=false; K.trFlash=false; K.revealed=null; K.lastTrump=null; K.newIds=null; paint(); loop(); },900); },650); },900); return; }
- if(K.turn>0){ const p=K.turn; if(K.pl[p].remote) return; const d=K.pl[p].ghost?(1100+Math.random()*2400+(Math.random()<.15?2200:0)):(650+Math.random()*550); K._t=setTimeout(()=>{ if(!K||K.turn!==p) return; const m=botMove(p); doAct(p,m.kind,m.cards); },d*({bold:.8,sly:1.2,calm:1.05}[botTr(K.pl[p])]||1)); }
+ if(K.turn>0){ const p=K.turn; if(K.pl[p].remote) return; const d=K.pl[p].ghost?(1100+Math.random()*2400+(Math.random()<.15?2200:0)):(650+Math.random()*550); K._t=setTimeout(function go(){ if(!K||K.turn!==p) return; if(window.__adOn){ K._t=setTimeout(go,400); return; } const m=botMove(p); doAct(p,m.kind,m.cards); },d*({bold:.8,sly:1.2,calm:1.05}[botTr(K.pl[p])]||1)); }
 }
 function paintRoundEnd(st){ const R=K.rres; const ov=el('kzmodal'); const bx=el('box');
  if(K.over){ const lost=[]; K.pen.forEach((v,s)=>{ if(v>=12) lost.push(s); }); const meLost=lost.includes(side(0)); const nm=lost.map(s=>K.team?(s===side(0)?T('sideUs'):T('sideThem')):pName(sideOf(s)[0])).join(', ');
@@ -19624,7 +19625,7 @@ function loop(){ if(!D||D.remote||D.phase==='deal') return; clearTimeout(D._t); 
     if(D.phase==='end'){ onEnd(); paint(); return; } paint(); loop(); },600); },650); return; }
  const p=D.turn; if(p<0) return; const P=D.pl[p]; if(p===ME()||P.remote) return;
  const d=P.ghost?(900+Math.random()*1500+(Math.random()<.1?1600:0)):(550+Math.random()*450);
- D._t=setTimeout(()=>{ if(!D||D.turn!==p||D.phase!=='play') return; let m; try{ m=botMove(p); }catch(e){ m=botFallback(p); } if(!doAct(p,m.kind,m.cards,m.t)){ const f=botFallback(p); doAct(p,f.kind,f.cards,f.t); } },d); }
+ D._t=setTimeout(function go(){ if(!D||D.turn!==p||D.phase!=='play') return; if(window.__adOn){ D._t=setTimeout(go,400); return; } let m; try{ m=botMove(p); }catch(e){ m=botFallback(p); } if(!doAct(p,m.kind,m.cards,m.t)){ const f=botFallback(p); doAct(p,f.kind,f.cards,f.t); } },d); }
 function runDeal(){ D.busy=true; D.dealShown=0; const total=D.n*6, D0=D; setTimeout(()=>{ if(D!==D0||D.phase!=='deal'||D.remote) return; clearTimeout(D._t); D.dealShown=total; D.phase='play'; D.busy=false; paint(); loop(); },total*140+6000); const tick=()=>{ if(!D||D.phase!=='deal') return; D.dealShown++; if(D.dealShown%3===0) try{ tvSnd('tick'); }catch(e){} paint();
   if(D.dealShown<total){ D._t=setTimeout(tick,60); return; } try{ tvSnd('start'); }catch(e){} D._t=setTimeout(()=>{ if(!D) return; D.phase='play'; D.busy=false; paint(); loop(); },1700); };
  sortHand(D.pl[ME()].hand); D._t=setTimeout(tick,300); }
