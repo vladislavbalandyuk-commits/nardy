@@ -3,6 +3,11 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.34.0 (23.12.2026)
+- Card tables survive a reload: the host page keeps the state in localStorage, guests keep the room; a bar offers to return (30 minutes)
+- Guests wait for a lost host for 3 minutes, a leave is not trusted while the own connection is down
+- Admin and tester marks are reset when the account changes on the device
+
 ## 1.33.3 (23.12.2026)
 - Phone rooms of Kozel and Durak: one scrolling page, equal 56 px buttons fixed at the bottom, the page keeps its scroll
 

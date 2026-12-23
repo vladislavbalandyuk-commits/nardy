@@ -8479,6 +8479,8 @@ body.nosnow #yaApp .nys,body.nosnow #yaApp .ynyb::before{display:none!important}
  #yaApp #yaCrew.open>.crC{display:flex;flex:1}#yaApp #yaCrew.open.inf>.crC{flex:none;order:-1}#yaApp #yaCrew.open.inf .crMs,#yaApp #yaCrew.open.inf .crF{display:none}#yaApp #yaCrew.open.inf>.crI{display:flex;flex:1;min-height:0;overflow-y:auto;padding:14px;gap:10px!important}#yaApp #yaCrew.open.inf .crI>*{flex:none}
  #yaApp .crBk{display:inline-flex!important}#yaApp .crCh .nm b{font-size:15px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.15}#yaApp .crCh{padding:calc(10px + env(safe-area-inset-top)) 12px 10px}#yaApp .crCh.k{background:var(--b);border:0}#yaApp .crCh.k .nm small{color:#E4EAF4}#yaApp .crMs{padding:12px 14px}#yaApp .crF{padding:4px 14px calc(12px + env(safe-area-inset-bottom))}#yaApp .crI>.crH{display:none}
 }
+/* 1.34.0: back to the table */
+body .rcbar.tbk{background:#F4EAD7!important;color:#121212!important;border:0!important;border-radius:0!important;box-shadow:6px 6px 0 #E2412C!important;padding:12px 8px 12px 16px;font-family:'Rubik',sans-serif}body .rcbar.tbk b{font:700 17px/1.2 'Rubik',sans-serif;color:#121212}body .rcbar.tbk small{font:500 14px/1.3 'Rubik',sans-serif;color:#5B544C!important}body .rcbar.tbk .cta{height:46px;padding:0 20px;border:0;border-radius:0!important;background:#E2412C!important;color:#fff!important;font:700 15.5px/1 'Rubik',sans-serif;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);box-shadow:none!important}body .rcbar.tbk .rcx{display:block!important;width:40px;height:44px;margin:0;color:#121212!important;font-size:26px;line-height:1;transform:none!important;clip-path:none!important;background:none!important}
 /* 1.33.3: the table of friends on phones: one page that scrolls, big equal buttons always at the bottom */
 body.yar #kzPg .kzbtn{clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
 body.yar #kzPg>.kzroom.port{bottom:0;padding-bottom:0}body.yar #kzPg>.kzroom.port>*{flex:none}body.yar #kzPg>.kzroom.port .side{max-height:none!important;overflow:visible!important}body.yar #kzPg>.kzroom.port .side>*{flex:none}body.yar #kzPg>.kzroom.port .frl{max-height:none!important;overflow:visible;height:auto!important;display:flex!important}
@@ -11982,7 +11984,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.33.3';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.34.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -14282,6 +14284,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.34.0',d:'23.12.2026',uk:['Викинуло з гри? У Козлі та Дурні можна повернутися за той самий стіл із тими самими картами','Стіл з друзями чекає на господаря, якщо в нього закрилася гра','Ставка чекає на твоє повернення три хвилини'],en:['Thrown out of a game? In Kozel and Durak you can return to the same table with the same cards','A table with friends waits for the host if their page closed','A stake waits for your return for three minutes']},
 {v:'1.33.3',d:'23.12.2026',uk:['За столом з друзями кнопки однакові, великі й завжди внизу екрана'],en:['At the table with friends the buttons are equal, big and always at the bottom']},
 {v:'1.33.2',d:'23.12.2026',uk:['Роздача карт більше не зупиняється, якщо хтось вийшов з-за столу','За столом Козла від 2 до 4 гравців, у Дурні до 6','На телефоні ніки, колода й підказки за картковим столом більше не накладаються','Вирівняно відступи, написи й кнопки на всіх сторінках'],en:['Dealing no longer stops when somebody leaves the table','Kozel tables are for 2 to 4 players, Durak for up to 6','On phones names, the deck and hints no longer overlap at the card table','Spacing, labels and buttons tidied on every page']},
 {v:'1.33.1',d:'23.12.2026',uk:['Усі ігри відкриті з першого рівня: онлайн, з ботом, з другом і турніри'],en:['All games are open from level 1: online, with a bot, with a friend and tournaments']},
@@ -14885,7 +14888,9 @@ async function rwClaim(op,k){ if(rwBusy||!coinsOnline()) return; rwBusy=true; rw
 // ================= admin panel (only for the admin account; the server checks every call) =================
 let isAdmin=false, isTester=false, admTab='stats', admStats=null, admLog=null;
 const myPlat=()=> PORTAL ? 'cg' : TG ? 'tg' : (window.navigator.standalone || matchMedia('(display-mode: standalone)').matches) ? 'app' : 'web';
-async function seenPing(){ if(!sb || !uid) return; try{ const {data}=await sb.functions.invoke('game',{body:{action:'seen', args:{plat:myPlat()}}}); { const was=isAdmin; isAdmin=!!(data && data.admin); isTester=!!(data && data.tester); if(isAdmin!==was) try{ window.__yaRe&&__yaRe(); }catch(e){} } if(profile.ach) profile.ach.tester=isTester; admBtn(); }catch(e){} }
+/* 1.34.0: the admin and tester marks belong to one account: another account on the same device starts without them */
+let admFor=''; setInterval(()=>{ try{ if((isAdmin||isTester)&&admFor!==uid){ isAdmin=false; isTester=false; const pg=$('admPg'); if(pg){ pg.remove(); document.body.classList.remove('storeopen'); } window.__yaRe&&__yaRe(); if(uid) seenPing(); } }catch(e){} },1000);
+async function seenPing(){ if(!sb || !uid) return; try{ const who=uid; const {data}=await sb.functions.invoke('game',{body:{action:'seen', args:{plat:myPlat()}}}); if(who!==uid) return; admFor=uid; { const was=isAdmin; isAdmin=!!(data && data.admin); isTester=!!(data && data.tester); if(isAdmin!==was) try{ window.__yaRe&&__yaRe(); }catch(e){} } if(profile.ach) profile.ach.tester=isTester; admBtn(); }catch(e){} }
 function admBtn(){ const host=document.querySelector('#setOv .stogs'); if(!host) return; testBtn(host); let r=$('admRow'); if(!isAdmin){ if(r) r.remove(); return; }
   if(!r){ r=document.createElement('div'); r.id='admRow'; r.className='set'; const b=document.createElement('button'); b.type='button'; b.className='admgo'; b.onclick=()=>{ show('setOv',false); openAdmin(); }; r.appendChild(b); host.appendChild(r); }
   r.firstChild.textContent=t('admOpen'); }
@@ -15989,6 +15994,21 @@ function rcBotResume(A, d){ try{ mnCloseAll(); }catch(e){} mode='bot'; gameId=A.
 setTimeout(function rcBotBoot(){ if(!db || !uid || !sb){ if((rcBotBoot.n=(rcBotBoot.n||0)+1)<20) setTimeout(rcBotBoot,1500); return; } setTimeout(rcBotCheck, 1200); }, 2500);
 
 // ================= 1.3.6: the opponent search as a nardy board («Дошка») — points light up as the rating range widens, the dice roll and land 6-5 when someone is found =================
+// ================= 1.34.0: back to a card table after the page was closed, reloaded or lost the connection =================
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) window._tbWake=Date.now(); });
+const TBK=g=>'nardy_tb_'+g, TB_TTL=30*60e3;
+function tbRead(g){ try{ const x=JSON.parse(localStorage.getItem(TBK(g))||'null'); return x&&Date.now()-x.t<TB_TTL?x:null; }catch(e){ return null; } }
+function tbForget(g){ try{ localStorage.removeItem(TBK(g)); }catch(e){} }
+function tbMe(g,room){ const x=tbRead(g); return x&&x.room===room?x.me:''; }
+function tbSave(){ ['kz','dr'].forEach(g=>{ try{ const f=window['__'+g+'Snap'], x=f&&f(); if(x===0) tbForget(g); else if(x){ x.t=Date.now(); x.g=g; localStorage.setItem(TBK(g),JSON.stringify(x)); } }catch(e){} }); }
+setInterval(tbSave,1000); addEventListener('pagehide',tbSave); document.addEventListener('visibilitychange',()=>{ if(document.hidden) tbSave(); });
+function tbBar(){ try{ const old=$('rcBar'), on=$('kzPg')||$('drPg')||gs||document.querySelector('.kzmodal'); if(old&&old.dataset.tb&&on){ old.remove(); return; } if(on||old||$('cin')||location.hash.length>1||document.hidden) return;
+  const x=['kz','dr'].map(tbRead).filter(Boolean).sort((a,b)=>b.t-a.t)[0]; if(!x||(x.room&&!(typeof sb!=='undefined'&&sb))||typeof window['__'+x.g+'Back']!=='function') return; const en=lang==='en';
+  const bar=uxH('div','rcbar tbk'); bar.id='rcBar'; bar.dataset.tb=1; const tx=uxH('div'), nm=x.g==='kz'?(en?'Kozel':'Козел'):(en?'Durak':'Дурень');
+  tx.append(uxH('b',null,x.ph==='room'?(en?'Your table is waiting':'Твій стіл чекає'):(en?'Your game is not over':'Партія триває')), uxH('small',null,nm+(x.rd?(en?', round ':', раунд ')+x.rd:'')+(x.stk?(en?', stake ':', ставка ')+x.stk.s:'')));
+  const go=uxH('button','cta',en?'Return':'Повернутися'); go.type='button'; go.onclick=()=>{ bar.remove(); try{ if(typeof mnCloseAll==='function') mnCloseAll(); }catch(e){} try{ window['__'+x.g+'Back'](tbRead(x.g)||x); }catch(e){ tbForget(x.g); try{ x.g==='kz'?window.closeKozel():window.closeDurak(); }catch(_){} toast(en?'Could not return to the table':'Не вдалося повернутися за стіл'); } };
+  const c=uxH('button','rcx','×'); c.type='button'; c.setAttribute('aria-label',t('close')); c.onclick=()=>{ bar.remove(); tbForget(x.g); }; bar.append(tx,go,c); document.body.appendChild(bar); }catch(e){} }
+setInterval(tbBar,1500);
 const MM={el:null, on:false, found:false, spin:null, i:0, list:[], lit:-1};
 const MMB_T={uk:{mode:'Нарди · онлайн', found:'Шеш-беш! Знайшли', seat:'{n} уже сідає за дошку', range:'Рейтинг {r}. Що довше шукаємо, то більше пунктів на дошці загоряється і ширший діапазон.', bot:'Поки з ботом', you:'Ви'},
   en:{mode:'Nardy · online', found:'Shesh-besh! Found', seat:'{n} is taking a seat', range:'Rating {r}. The longer we look, the more points light up and the wider the range.', bot:'Bot meanwhile', you:'You'},
@@ -19034,7 +19054,7 @@ window.openKozel=function(){ try{ $('shopPg')&&closeShopPg(); }catch(e){} try{ i
  kzNewMatch(Math.max(2,Math.min(4,store.get('kz_n',2)|0))); let pg=$('kzPg'); if(!pg){ pg=sH('div'); pg.id='kzPg'; document.body.appendChild(pg);
   if(!document.getElementById('kzDefs')){ const defs=document.createElementNS('http://www.w3.org/2000/svg','svg'); defs.setAttribute('width','0'); defs.setAttribute('height','0'); defs.style.position='absolute'; defs.innerHTML='<defs><linearGradient id="kzPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ead7"/><stop offset="1" stop-color="#efe1c6"/></linearGradient></defs>'; document.body.appendChild(defs); defs.id='kzDefs'; } }
  paint(); try{ hsSync(); }catch(e){} };
-window.closeKozel=function(){ window.__kzBoss=0; try{ netClose(true); }catch(e){} if(K) clearTimeout(K._t); K=null; const pg=$('kzPg'); if(pg) pg.remove(); try{ hsSync(); }catch(e){} try{ route(); }catch(e){} };
+window.closeKozel=function(){ if(K&&!K.remote&&!K.dead) tbForget('kz'); window.__kzBoss=0; try{ netClose(true); }catch(e){} if(K) clearTimeout(K._t); K=null; const pg=$('kzPg'); if(pg) pg.remove(); try{ hsSync(); }catch(e){} try{ route(); }catch(e){} };
 try{ UI_PAGES.unshift('kzPg'); }catch(e){}
 window.addEventListener('resize',()=>{ if(K&&$('kzPg')){ clearTimeout(window._kzRs); window._kzRs=setTimeout(paint,150); } });
 window.__kzCardEl=(c,cls)=>{ if(!document.getElementById('kzDefs')){ const defs=document.createElementNS('http://www.w3.org/2000/svg','svg'); defs.setAttribute('width','0'); defs.setAttribute('height','0'); defs.style.position='absolute'; defs.innerHTML='<defs><linearGradient id="kzPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ead7"/><stop offset="1" stop-color="#efe1c6"/></linearGradient></defs>'; defs.id='kzDefs'; document.body.appendChild(defs); } return cardEl(c,cls); };
@@ -19066,8 +19086,10 @@ function netOpen(id,onMsg){ if(typeof sb==='undefined'||!sb) return null; const 
  let subs=0;
  ch.subscribe(st=>{ if(st==='SUBSCRIBED'){ subs++; if(!NET||NET.ch&&NET.ch!==ch) return; NET.ready=true; try{ ch.track({id:NET.me,name:myName()}); }catch(e){} if(NET.onReady) NET.onReady();
    if(subs>1&&NET.role==='host'){ try{ hostLobby(); hostSnap(true); }catch(e){} } } }); return ch; }
-function netLeaveSoon(ch,key){ if(!NET||!key) return; NET.lv=NET.lv||{}; clearTimeout(NET.lv[key]);
- NET.lv[key]=setTimeout(()=>{ try{ if(!NET||NET.ch!==ch) return; delete NET.lv[key]; const st=ch.presenceState&&ch.presenceState(); if(st&&st[key]&&st[key].length) return; netLeft(key); }catch(e){} }, NET.role==='guest'?45000:20000); }
+function netLeaveSoon(ch,key){ if(!NET||!key) return; NET.lv=NET.lv||{}; clearTimeout(NET.lv[key]); const t0=Date.now(), G=NET.role==='guest', lim=G?180000:20000;
+ const chk=()=>{ try{ if(!NET||NET.ch!==ch) return; delete NET.lv[key]; const st=ch.presenceState&&ch.presenceState(); if(st&&st[key]&&st[key].length) return;
+  if((ch.state&&ch.state!=='joined')||document.hidden||Date.now()-(window._tbWake||0)<12000||Date.now()-t0<lim){ if(G&&key===NET.host&&K&&K.phase==='play'){ K.msg=NT('Господар столу зник, чекаємо, поки він повернеться','The host is gone, waiting for them to come back'); paint(); } NET.lv[key]=setTimeout(chk,5000); return; } netLeft(key); }catch(e){} };
+ NET.lv[key]=setTimeout(chk,G?10000:20000); }
 function netClose(bye){ if(!NET) return; try{ if(bye) netSend({t:'bye'}); }catch(e){} try{ NET.lv&&Object.values(NET.lv).forEach(clearTimeout); }catch(e){} try{ clearInterval(NET.hello); clearTimeout(NET.sT); NET.timers&&NET.timers.forEach(clearTimeout); }catch(e){} try{ NET.ch&&sb.removeChannel(NET.ch); }catch(e){} NET=null; }
 // ---- state on the wire ----
 const SKIP={ui:1,_t:1,srv171:1,log:1,remote:1};
@@ -19094,7 +19116,7 @@ function netSeats(n){ n=Math.max(2,Math.min(4,n|0)); const old=NET.seats||[]; NE
 function lobbyMsg(){ return {t:'lobby',n:NET.n,seats:NET.seats.map(x=>({kind:x.kind,name:x.name||'',av:x.av||''})),phase:K?K.phase:'room',sLeft:NET.sEnd?Math.max(0,NET.sEnd-Date.now()):0}; }
 function hostLobby(){ if(!NET||!NET.ready) return; Object.keys(NET.byId).forEach(id=>netSend({t:'seat',to:id,seat:NET.byId[id]})); netSend(lobbyMsg()); }
 function hostMsg(p){ if(!NET||NET.role!=='host') return; const id=p.from;
- if(p.t==='hello'){ let si=NET.byId[id]; if(si==null&&K.phase!=='room'&&NET.gone&&NET.gone[id]!=null&&K.pl&&K.pl[NET.gone[id]]){ si=NET.gone[id]; delete NET.gone[id]; const P=K.pl[si]; P.remote=true; P.bot=false; P.netId=id; const nm=String(p.name||P.name||'?').slice(0,24); P.uid=String(p.uid||P.uid||'').slice(0,40); NET.seats[si]={kind:'friend',id,name:nm,av:String(p.av||P.av||''),uid:P.uid}; NET.byId[id]=si; K.msg=NT(nm+' повернувся за стіл',nm+' is back at the table'); clearTimeout(K._t); try{ tvSnd('up'); }catch(e){} paint(); hostLobby(); hostSnap(true); loop(); return; }
+ if(p.t==='hello'){ let si=NET.byId[id]; if(si==null&&p.uid&&NET.gone&&K.pl){ const g=Object.keys(NET.gone).find(x=>{ const P=K.pl[NET.gone[x]]; return P&&P.uid&&P.uid===p.uid; }); if(g&&g!==id){ NET.gone[id]=NET.gone[g]; delete NET.gone[g]; } }  if(si==null&&K.phase!=='room'&&NET.gone&&NET.gone[id]!=null&&K.pl&&K.pl[NET.gone[id]]){ si=NET.gone[id]; delete NET.gone[id]; const P=K.pl[si]; P.remote=true; P.bot=false; P.netId=id; const nm=String(p.name||P.name||'?').slice(0,24); P.uid=String(p.uid||P.uid||'').slice(0,40); NET.seats[si]={kind:'friend',id,name:nm,av:String(p.av||P.av||''),uid:P.uid}; NET.byId[id]=si; K.msg=NT(nm+' повернувся за стіл',nm+' is back at the table'); clearTimeout(K._t); try{ tvSnd('up'); }catch(e){} paint(); hostLobby(); hostSnap(true); loop(); return; }
   if(si==null){ if(K.phase!=='room'){ netSend({t:'busy',to:id}); return; } si=FRIEND_SEATS[NET.n].find(i=>NET.seats[i].kind==='empty'); if(si==null){ netSend({t:'full',to:id}); return; } NET.seats[si]={kind:'friend',id,name:String(p.name||'?').slice(0,24),av:String(p.av||''),uid:String(p.uid||'').slice(0,40)}; NET.byId[id]=si; try{ tvSnd('up'); }catch(e){} paint(); }
   else if(NET.seats[si]){ NET.seats[si].name=String(p.name||NET.seats[si].name).slice(0,24); }
   hostLobby(); if(K.phase!=='room'&&K.phase!=='search') hostSnap(true); return; }
@@ -19116,9 +19138,9 @@ function netLeft(id){ if(!NET) return;
   if(K&&K.pl[si]){ NET.gone=NET.gone||{}; NET.gone[id]=si; K.pl[si].remote=false; K.pl[si].bot=true; K.msg=NT(nm+' вийшов з-за столу — гра триває, поки він не повернеться',nm+' left the table — the game goes on until they come back'); paint(); loop(); }
   return; }
  if(NET.role==='guest'&&id===NET.host){ netGone(); } }
-function netGone(){ try{ localStorage.removeItem('nardy_kzLastRoom'); }catch(_){} const pg=$('kzPg'); if(!pg) return; netClose(false); if(K){ clearTimeout(K._t); K.remote=false; }
+function netGone(bye){ const rm=NET&&NET.room; if(bye) tbForget('kz'); const pg=$('kzPg'); if(!pg) return; netClose(false); if(K){ K.dead=1; clearTimeout(K._t); K.remote=false; }
  const box=sH('div'); box.append(sH('p',null,NT('Господар столу вийшов. Гру завершено.','The host left the table. The game is over.')));
- modal(NT('Стіл закрито','Table closed'),box); const b=pg.querySelector('.kzmodal.top .box button'); if(b) b.onclick=()=>window.closeKozel(); }
+ if(!bye&&rm){ box.firstChild.textContent=NT('Немає зв’язку з господарем столу.','No connection with the host of the table.'); const g=sH('button','kzbtn go',NT('Спробувати ще','Try again')); g.type='button'; g.onclick=()=>{ window.closeKozel(); setTimeout(()=>window.kzJoin(rm),300); }; box.append(g); } modal(bye?NT('Стіл закрито','Table closed'):NT('Господар зник','The host is gone'),box); const b=pg.querySelector('.kzmodal.top .box .acts button'); if(b) b.onclick=()=>window.closeKozel(); }
 let _snapT=null, _snapLast='';
 function hostSnap(force){ if(!NET||NET.role!=='host'||!K||K.phase==='room'||K.phase==='search') return; clearTimeout(_snapT); _snapT=setTimeout(()=>{ if(!NET||!K) return; const s=ser(); if(!force&&s===_snapLast) return; _snapLast=s; netSend({t:'st',s}); },force?0:40); }
 // search: 10–15 s, the empty seats fill one by one with people-looking bots
@@ -19144,16 +19166,17 @@ function netRestart(){ if(!NET) return; netDealMatch(); }
 window.kzJoin=function(room){ if(!/^[a-z0-9]{6,16}$/.test(String(room||''))) return; try{ if(K&&NET&&NET.room===room) return; }catch(e){}
  if(typeof sb==='undefined'||!sb){ setTimeout(()=>window.kzJoin(room),800); return; }
  try{ window.openKozel(); }catch(e){ return; } netClose(false);
- NET={role:'guest',room,me:myNetId(),seat:null,lobby:null,timers:[]}; try{ sessionStorage.setItem('kzLastRoom',JSON.stringify({room,t:Date.now()})); localStorage.setItem('nardy_kzLastRoom',JSON.stringify({room,t:Date.now()})); }catch(_){} K.phase='room'; K.remote=true;
+ NET={role:'guest',room,me:tbMe('kz',room)||myNetId(),seat:null,lobby:null,timers:[]}; K.phase='room'; K.remote=true;
  NET.ch=netOpen(room,guestMsg);
   const jfail=()=>{ if(!NET||NET.role!=='guest'||NET.ready) return; netClose(false); const box=sH('div'); box.append(sH('p',null,NT('Не вдалося підключитися до столу. Перевір інтернет або відкрий посилання у звичайному браузері.','Couldn’t connect to the table. Check your connection or open the link in a regular browser.'))); const again=sH('button','kzbtn go',NT('Спробувати ще','Try again')); again.type='button'; again.onclick=()=>{ try{ window.closeKozel(); }catch(_){ } setTimeout(()=>window.kzJoin(room),300); }; box.append(again); modal(NT('Немає з’єднання','No connection'),box); };
   NET.timers.push(setTimeout(()=>{ if(!NET||NET.role!=='guest'||NET.ready) return; try{ sb.removeChannel(NET.ch); }catch(_){ } NET.ch=netOpen(room,guestMsg); NET.timers.push(setTimeout(jfail,10000)); },8000));
   NET.onReady=()=>{ const hi=()=>netSend({t:'hello',name:myName(),av:myAv(),uid:uid||''}); hi(); NET.hello=setInterval(()=>{ if(!NET||NET.seat!=null&&NET.lobby) { clearInterval(NET&&NET.hello); return; } hi(); },1500); };
- NET.wait=setTimeout(()=>{ if(NET&&NET.role==='guest'&&!NET.lobby){ netGone(); } },20000); paint(); };
+ NET.wait=setTimeout(()=>{ if(NET&&NET.role==='guest'&&!NET.lobby){ netGone(); } },60000); paint(); };
 function guestMsg(p){ if(!NET||NET.role!=='guest') return; if(p.to&&p.to!==NET.me) return;
  if(p.t==='seat'){ const ch=NET.seat!==p.seat; NET.seat=p.seat; NET.host=p.from; clearTimeout(NET.wait); if(ch&&K&&(K.phase==='room'||K.phase==='search')) paint(); return; }
- if(p.t==='full'||p.t==='busy'){ try{ localStorage.removeItem('nardy_kzLastRoom'); }catch(_){} netClose(false); const box=sH('div'); box.append(sH('p',null,p.t==='full'?NT('За цим столом уже немає вільних місць.','This table is full.'):NT('Гра за цим столом уже почалась.','The game at this table has already started.'))); modal(NT('Не вдалося сісти','Couldn’t join'),box); return; }
- if(p.t==='bye'){ netGone(); return; }
+ if(p.t==='full'||p.t==='busy'){ tbForget('kz'); netClose(false); const box=sH('div'); box.append(sH('p',null,p.t==='full'?NT('За цим столом уже немає вільних місць.','This table is full.'):NT('Гра за цим столом уже почалась.','The game at this table has already started.'))); modal(NT('Не вдалося сісти','Couldn’t join'),box); return; }
+ if(p.t==='bye'){ netGone(1); return; }
+ if(p.t==='again'){ NET.host=p.from; netSend({t:'hello',name:myName(),av:myAv(),uid:uid||''}); return; }
  if(p.t==='lobby'){ NET.host=p.from; NET.lobby=p; if(K&&(K.phase==='room'||K.phase==='search'||p.phase==='room'||p.phase==='search')){ if(p.phase==='search'&&!NET.sStart){ NET.sStart=Date.now()-Math.max(0,(15000-(p.sLeft||0))); clearInterval(NET.sTick); NET.sTick=setInterval(()=>{ if(!NET||!K||K.phase!=='search'){ clearInterval(NET&&NET.sTick); return; } const t=$('kzPg')&&$('kzPg').querySelector('.kzsrch .tm'); if(t) t.textContent=srchTime(); },500); } if(p.phase==='room'||p.phase==='search'){ K.phase=p.phase; paint(); } } return; }
  if(p.t==='emo'){ if(NET.seat==null) return; if(p.id!=null){ guestEmo([{id:p.id,seat:p.seat,e:String(p.e||'').slice(0,8)}]); return; } const n=K.n||NET.lobby&&NET.lobby.n||2; const loc=(p.seat-NET.seat+n)%n; if(loc!==0) _kzEmote(loc,p.e); return; }
  if(p.t==='st'){ if(NET.seat==null) return; const prev=K; const S=rot(deser(p.s),NET.seat); try{ const em=S.emo||[]; if(NET.emoSeen==null) NET.emoSeen=em.reduce((m,x)=>Math.max(m,x.id|0),0); else setTimeout(()=>guestEmo(em),0); }catch(_){} S.ui={sel:new Set()}; S.remote=true; if(prev&&prev.srv171) S.srv171=prev.srv171;
@@ -19254,6 +19277,18 @@ async function netFriends(box,link){ try{ if(!frReg()){ box.appendChild(sH('p','
 // an invite to a Kozel table while on the site
 try{ const _fi=frIncoming; frIncoming=function(p){ if(p&&p.kind==='kz'&&p.room){ try{ if(p.to!==uid) return; }catch(e){ return; } const box=sH('div'); box.append(sH('p',null,NT((p.name||'Друг')+' кличе тебе за свій стіл у Козла.',(p.name||'A friend')+' invites you to a Kozel table.'))); let ov=$('kzInv'); if(ov) ov.remove(); ov=sH('div','overlay'); ov.id='kzInv'; const m=sH('div','modal frinv'); const h=sH('h2',null,NT('Запрошення в Козла','Kozel invite')); const r=sH('div','r'); const ok=sH('button','cta',NT('Сісти за стіл','Join the table')); const no=sH('button','ghost',NT('Пізніше','Later')); ok.onclick=()=>{ ov.remove(); window.kzJoin(p.room); }; no.onclick=()=>ov.remove(); r.append(no,ok); m.append(h,box,r); ov.appendChild(m); document.body.appendChild(ov); return; } return _fi(p); }; }catch(e){}
 // open a room from the link (#kz-<id>, also the Telegram start parameter)
+
+// 1.34.0: the table survives a closed or reloaded page: the host's page keeps the whole game, a guest's page keeps the room
+window.__kzSnap=function(){ if(!K||K.dead||!$('kzPg')) return null; if(NET&&NET.role==='guest'){ return K.phase==='mend'||K.phase==='end'||K.over?0:NET.lobby?{role:'guest',room:NET.room,me:NET.me,n:K.n}:null; }
+ const ph=K.phase; if(ph==='room') return NET&&NET.room?{role:'host',room:NET.room,me:NET.me,n:NET.n,mode:K.mode||'',ph}:null; if(ph==='search'||ph==='setup') return null; if(ph==='mend'||ph==='end'||K.over) return 0;
+ return {role:'host',ph,n:K.n,rd:K.round||0,room:NET?NET.room:'',me:NET?NET.me:'',solo:NET?!!NET.solo:true,seats:NET?NET.seats:null,gone:NET&&NET.gone||null,boss:window.__kzBoss|0,stk:window.__stk&&window.__stk.g==='kz'&&window.__stk.st==='on'?window.__stk:null,s:ser()}; };
+window.__kzBack=function(x){ if(x.role==='guest'){ window.kzJoin(x.room); return; }
+ window.openKozel(); netClose(false); if(x.stk) window.__stk=x.stk; window.__kzBoss=x.boss|0;
+ const host=()=>{ NET={role:'host',room:x.room,me:x.me,n:x.n,seats:[],byId:{},timers:[],gone:{},solo:!!x.solo}; };
+ if(x.ph==='room'){ K.n=x.n; K.phase='room'; host(); netSeats(x.n); NET.ch=netOpen(x.room,hostMsg); NET.onReady=()=>netSend({t:'again'}); paint(); return; }
+ K=deser(x.s); K.ui={sel:new Set()}; K.remote=false; K.busy=false; K.collect=null; K.msg=null; K.srv171=1; if(K.phase==='deal'){ K.dealShown=K.n*5; K.phase='play'; }
+ let wait=600; if(x.room){ host(); NET.seats=x.seats||[]; NET.gone=x.gone||{}; NET.seats.forEach((q,i)=>{ if(q&&q.kind==='friend'&&K.pl[i]){ NET.gone[q.id]=i; K.pl[i].remote=false; K.pl[i].bot=true; wait=6000; } }); NET.ch=netOpen(x.room,hostMsg); NET.onReady=()=>netSend({t:'again'}); }
+ paint(); const T=K; setTimeout(()=>{ if(K===T&&(K.phase==='play'||K.resolving)) loop(); },wait); };
 window.__kzRoom=()=>{ try{ return NET&&NET.role==='host'?NET.room:''; }catch(e){ return ''; } };
 function netHash(){ const m=/^#kz-([a-z0-9]{6,16})$/.exec(location.hash||''); if(!m) return; try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} window.kzJoin(m[1]); }
 addEventListener('hashchange',netHash); setTimeout(netHash,1400);
@@ -19568,8 +19603,10 @@ function netOpen(id,onMsg){ if(typeof sb==='undefined'||!sb) return null; const 
  ch.subscribe(st=>{ if(st==='SUBSCRIBED'){ subs++; if(!NET||NET.ch&&NET.ch!==ch) return; NET.ready=true; try{ ch.track({id:NET.me,name:myName()}); }catch(e){} if(NET.onReady) NET.onReady();
    if(subs>1&&NET.role==='host'){ try{ hostLobby(); hostSnap(true); }catch(e){} } } }); return ch; }
 // a presence «leave» also comes on a short network drop; the player is let go only if still gone after a grace period
-function netLeaveSoon(ch,key){ if(!NET||!key) return; NET.lv=NET.lv||{}; clearTimeout(NET.lv[key]);
- NET.lv[key]=setTimeout(()=>{ try{ if(!NET||NET.ch!==ch) return; delete NET.lv[key]; const st=ch.presenceState&&ch.presenceState(); if(st&&st[key]&&st[key].length) return; netLeft(key); }catch(e){} }, NET.role==='guest'?45000:20000); }
+function netLeaveSoon(ch,key){ if(!NET||!key) return; NET.lv=NET.lv||{}; clearTimeout(NET.lv[key]); const t0=Date.now(), G=NET.role==='guest', lim=G?180000:20000;
+ const chk=()=>{ try{ if(!NET||NET.ch!==ch) return; delete NET.lv[key]; const st=ch.presenceState&&ch.presenceState(); if(st&&st[key]&&st[key].length) return;
+  if((ch.state&&ch.state!=='joined')||document.hidden||Date.now()-(window._tbWake||0)<12000||Date.now()-t0<lim){ if(G&&key===NET.host&&D&&D.phase==='play'){ D.msg=NT('Господар столу зник, чекаємо, поки він повернеться','The host is gone, waiting for them to come back'); paint(); } NET.lv[key]=setTimeout(chk,5000); return; } netLeft(key); }catch(e){} };
+ NET.lv[key]=setTimeout(chk,G?10000:20000); }
 function netClose(bye){ if(!NET) return; try{ if(bye) netSend({t:'bye'}); }catch(e){} try{ NET.lv&&Object.values(NET.lv).forEach(clearTimeout); }catch(e){} try{ clearInterval(NET.hello); clearInterval(NET.sTick); clearTimeout(NET.wait); NET.timers&&NET.timers.forEach(clearTimeout); }catch(e){} try{ NET.ch&&sb.removeChannel(NET.ch); }catch(e){} NET=null; }
 const SKIP={ui:1,_t:1,remote:1,busy:1,newIds:1,msg:1,me:1};
 function ser(){ const o={}; for(const k in D){ if(!SKIP[k]) o[k]=D[k]; } return JSON.stringify(o,(k,v)=>v instanceof Set?{__s:[...v]}:v); }
@@ -19584,7 +19621,7 @@ function netSeats(n){ const old=NET.seats||[]; NET.n=n; if(D){ D.n=n; } NET.seat
 function lobbyMsg(){ return {t:'lobby',n:NET.n,mode:D?D.mode:'throw',seats:NET.seats.map(x=>({kind:x.kind,name:x.name||'',av:x.av||''})),phase:D?D.phase:'room',sLeft:NET.sEnd?Math.max(0,NET.sEnd-Date.now()):0}; }
 function hostLobby(){ if(!NET||!NET.ready) return; Object.keys(NET.byId).forEach(id=>netSend({t:'seat',to:id,seat:NET.byId[id]})); netSend(lobbyMsg()); }
 function hostMsg(p){ if(!NET||NET.role!=='host'||!D) return; const id=p.from;
- if(p.t==='hello'){ let si=NET.byId[id];
+ if(p.t==='hello'){ let si=NET.byId[id]; if(si==null&&p.uid&&NET.gone&&D.pl){ const g=Object.keys(NET.gone).find(x=>{ const P=D.pl[NET.gone[x]]; return P&&P.uid&&P.uid===p.uid; }); if(g&&g!==id){ NET.gone[id]=NET.gone[g]; delete NET.gone[g]; } } 
   if(si==null&&D.phase!=='room'&&NET.gone&&NET.gone[id]!=null&&D.pl[NET.gone[id]]){ si=NET.gone[id]; delete NET.gone[id]; const P=D.pl[si]; P.remote=true; P.bot=false; P.netId=id; const nm=String(p.name||P.name||'?').slice(0,24); P.uid=String(p.uid||P.uid||'').slice(0,40); NET.seats[si]={kind:'friend',id,name:nm,av:String(p.av||P.av||''),uid:P.uid}; NET.byId[id]=si; D.msg=NT(nm+' повернувся за стіл',nm+' is back at the table'); clearTimeout(D._t); try{ tvSnd('up'); }catch(e){} paint(); hostLobby(); hostSnap(true); loop(); return; }
   if(si==null){ if(D.phase!=='room'){ netSend({t:'busy',to:id}); return; } si=FRIEND_SEATS[NET.n].find(i=>NET.seats[i].kind==='empty'); if(si==null){ netSend({t:'full',to:id}); return; } NET.seats[si]={kind:'friend',id,name:String(p.name||'?').slice(0,24),av:String(p.av||''),uid:String(p.uid||'').slice(0,40)}; NET.byId[id]=si; try{ tvSnd('up'); }catch(e){} paint(); }
   else if(NET.seats[si]){ NET.seats[si].name=String(p.name||NET.seats[si].name).slice(0,24); }
@@ -19600,9 +19637,9 @@ function netLeft(id){ if(!NET) return;
   if(D&&D.pl[si]){ NET.gone=NET.gone||{}; NET.gone[id]=si; D.pl[si].remote=false; D.pl[si].bot=true; D.msg=NT(nm+' вийшов з-за столу — за нього грає бот, поки не повернеться',nm+' left the table — a bot plays for them until they’re back'); paint(); loop(); }
   return; }
  if(NET.role==='guest'&&id===NET.host) netGone(); }
-function netGone(){ const pg=$('drPg'); if(!pg) return; netClose(false); if(D){ clearTimeout(D._t); D.remote=false; }
+function netGone(bye){ const rm=NET&&NET.room; if(bye) tbForget('dr'); const pg=$('drPg'); if(!pg) return; netClose(false); if(D){ D.dead=1; clearTimeout(D._t); D.remote=false; }
  const box=sH('div'); box.append(sH('p',null,NT('Господар столу вийшов. Гру завершено.','The host left the table. The game is over.')));
- modal(NT('Стіл закрито','Table closed'),box); const b=pg.querySelector('.kzmodal.top .box button'); if(b) b.onclick=()=>closeDurak(); }
+ if(!bye&&rm){ box.firstChild.textContent=NT('Немає зв’язку з господарем столу.','No connection with the host of the table.'); const g=sH('button','kzbtn go',NT('Спробувати ще','Try again')); g.type='button'; g.onclick=()=>{ closeDurak(); setTimeout(()=>window.drJoin(rm),300); }; box.append(g); } modal(bye?NT('Стіл закрито','Table closed'):NT('Господар зник','The host is gone'),box); const b=pg.querySelector('.kzmodal.top .box .acts button'); if(b) b.onclick=()=>closeDurak(); }
 let _snapT=null, _snapLast='';
 function hostSnap(force){ if(!NET||NET.role!=='host'||!D||D.phase==='room'||D.phase==='search') return; clearTimeout(_snapT); _snapT=setTimeout(()=>{ if(!NET||!D) return; const s=ser(); if(!force&&s===_snapLast) return; _snapLast=s; netSend({t:'st',s}); },force?0:40); }
 function ghostAvs(n){ const pick=a=>a[Math.floor(Math.random()*a.length)]; let pt=[], cs=[];
@@ -19627,16 +19664,17 @@ window.drJoin=function(room){ if(!/^[a-z0-9]{6,16}$/.test(String(room||''))) ret
  if(typeof sb==='undefined'||!sb){ setTimeout(()=>window.drJoin(room),800); return; }
  try{ openDurak(); }catch(e){ return; } netClose(false);
  buildPlayers(2,'throw'); D.phase='room'; D.remote=true;
- NET={role:'guest',room,me:myNetId(),seat:null,lobby:null,timers:[]};
+ NET={role:'guest',room,me:tbMe('dr',room)||myNetId(),seat:null,lobby:null,timers:[]};
  NET.ch=netOpen(room,guestMsg);
  const jfail=()=>{ if(!NET||NET.role!=='guest'||NET.ready) return; netClose(false); const box=sH('div'); box.append(sH('p',null,NT('Не вдалося підключитися до столу. Перевір інтернет або відкрий посилання у звичайному браузері.','Couldn’t connect to the table. Check your connection or open the link in a regular browser.'))); const again=sH('button','kzbtn go',NT('Спробувати ще','Try again')); again.type='button'; again.onclick=()=>{ try{ closeDurak(); }catch(_){ } setTimeout(()=>window.drJoin(room),300); }; box.append(again); modal(NT('Немає з’єднання','No connection'),box); };
  NET.timers.push(setTimeout(()=>{ if(!NET||NET.role!=='guest'||NET.ready) return; try{ sb.removeChannel(NET.ch); }catch(_){ } NET.ch=netOpen(room,guestMsg); NET.timers.push(setTimeout(jfail,10000)); },8000));
  NET.onReady=()=>{ const hi=()=>netSend({t:'hello',name:myName(),av:myAv(),uid:uid||''}); hi(); clearInterval(NET.hello); NET.hello=setInterval(()=>{ if(!NET||NET.seat!=null&&NET.lobby){ clearInterval(NET&&NET.hello); return; } hi(); },1500); };
- NET.wait=setTimeout(()=>{ if(NET&&NET.role==='guest'&&!NET.lobby) netGone(); },20000); paint(); };
+ NET.wait=setTimeout(()=>{ if(NET&&NET.role==='guest'&&!NET.lobby) netGone(); },60000); paint(); };
 function guestMsg(p){ if(!NET||NET.role!=='guest'||!D) return; if(p.to&&p.to!==NET.me) return;
  if(p.t==='seat'){ const ch=NET.seat!==p.seat; NET.seat=p.seat; NET.host=p.from; clearTimeout(NET.wait); if(ch&&(D.phase==='room'||D.phase==='search')) paint(); return; }
- if(p.t==='full'||p.t==='busy'){ netClose(false); const box=sH('div'); box.append(sH('p',null,p.t==='full'?NT('За цим столом уже немає вільних місць.','This table is full.'):NT('Гра за цим столом уже почалась.','The game at this table has already started.'))); modal(NT('Не вдалося сісти','Couldn’t join'),box); const b=$('drPg')&&$('drPg').querySelector('.kzmodal.top .box button'); if(b) b.onclick=()=>closeDurak(); return; }
- if(p.t==='bye'){ netGone(); return; }
+ if(p.t==='full'||p.t==='busy'){ tbForget('dr'); netClose(false); const box=sH('div'); box.append(sH('p',null,p.t==='full'?NT('За цим столом уже немає вільних місць.','This table is full.'):NT('Гра за цим столом уже почалась.','The game at this table has already started.'))); modal(NT('Не вдалося сісти','Couldn’t join'),box); const b=$('drPg')&&$('drPg').querySelector('.kzmodal.top .box button'); if(b) b.onclick=()=>closeDurak(); return; }
+ if(p.t==='bye'){ netGone(1); return; }
+ if(p.t==='again'){ NET.host=p.from; netSend({t:'hello',name:myName(),av:myAv(),uid:uid||''}); return; }
  if(p.t==='lobby'){ NET.host=p.from; NET.lobby=p; clearTimeout(NET.wait); if(D.phase==='room'||D.phase==='search'||p.phase==='room'||p.phase==='search'){ if(MODES[p.mode]) D.mode=p.mode;
    if(p.phase==='search'&&!NET.sStart){ NET.sStart=Date.now()-Math.max(0,(15000-(p.sLeft||0))); clearInterval(NET.sTick); NET.sTick=setInterval(()=>{ if(!NET||!D||D.phase!=='search'){ clearInterval(NET&&NET.sTick); return; } const t=$('drPg')&&$('drPg').querySelector('.kzsrch .tm'); if(t) t.textContent=srchTime(); },500); }
    if(p.phase==='room'||p.phase==='search'){ D.phase=p.phase; paint(); } } return; }
@@ -19760,7 +19798,7 @@ function openDurak(){ try{ $('shopPg')&&closeShopPg(); }catch(e){} try{ if($('kz
  drCss(); window.__kzNoPts=1; let pg=$('drPg'); if(!pg){ pg=sH('div'); pg.id='drPg'; document.body.appendChild(pg); }
  try{ window.__kzCardEl(null); }catch(e){}
  try{ hsSync(); }catch(e){} }
-function closeDurak(){ try{ netClose(true); }catch(e){} if(D) clearTimeout(D._t); D=null; window.__kzNoPts=0; const pg=$('drPg'); if(pg) pg.remove(); try{ hsSync(); }catch(e){} try{ route(); }catch(e){} }
+function closeDurak(){ if(D&&!D.remote&&!D.dead) tbForget('dr'); try{ netClose(true); }catch(e){} if(D) clearTimeout(D._t); D=null; window.__kzNoPts=0; const pg=$('drPg'); if(pg) pg.remove(); try{ hsSync(); }catch(e){} try{ route(); }catch(e){} }
 window.openDurak=openDurak; window.closeDurak=closeDurak;
 try{ UI_PAGES.unshift('drPg'); }catch(e){}
 window.addEventListener('resize',()=>{ if(D&&$('drPg')){ clearTimeout(window._drRs); window._drRs=setTimeout(paint,150); } });
@@ -19768,6 +19806,18 @@ window.addEventListener('resize',()=>{ if(D&&$('drPg')){ clearTimeout(window._dr
 window.drLaunch=function(mode,n,how){ window._kzSc=0; n=[2,3,4,5,6].includes(n|0)?n|0:2; mode=MODES[mode]?mode:'throw'; try{ store.set('dr_n',n); store.set('dr_mode',mode); }catch(e){}
  openDurak(); if(how==='find') netHost(true,n,mode); else if(how==='friend') netHost(false,n,mode); else newMatch(n,mode); };
 // test hooks
+
+// 1.34.0: the table survives a closed or reloaded page: the host's page keeps the whole game, a guest's page keeps the room
+window.__drSnap=function(){ if(!D||D.dead||!$('drPg')) return null; if(NET&&NET.role==='guest'){ return D.phase==='mend'||D.phase==='end'||D.over?0:NET.lobby?{role:'guest',room:NET.room,me:NET.me,n:D.n}:null; }
+ const ph=D.phase; if(ph==='room') return NET&&NET.room?{role:'host',room:NET.room,me:NET.me,n:NET.n,mode:D.mode||'',ph}:null; if(ph==='search'||ph==='setup') return null; if(ph==='mend'||ph==='end'||D.over) return 0;
+ return {role:'host',ph,n:D.n,rd:D.round||0,room:NET?NET.room:'',me:NET?NET.me:'',solo:NET?!!NET.solo:true,seats:NET?NET.seats:null,gone:NET&&NET.gone||null,boss:window.__kzBoss|0,stk:window.__stk&&window.__stk.g==='dr'&&window.__stk.st==='on'?window.__stk:null,s:ser()}; };
+window.__drBack=function(x){ if(x.role==='guest'){ window.drJoin(x.room); return; }
+ openDurak(); netClose(false); if(x.stk) window.__stk=x.stk; 
+ const host=()=>{ NET={role:'host',room:x.room,me:x.me,n:x.n,seats:[],byId:{},timers:[],gone:{},solo:!!x.solo}; };
+ if(x.ph==='room'){ buildPlayers(x.n,MODES[x.mode]?x.mode:'throw'); D.phase='room'; host(); netSeats(x.n); NET.ch=netOpen(x.room,hostMsg); NET.onReady=()=>netSend({t:'again'}); paint(); return; }
+ D=deser(x.s); D.ui={sel:new Set()}; D.remote=false; D.busy=false; D.collect=null; D.msg=null; D.srv140=1; if(D.phase==='deal'){ D.dealShown=D.n*6; D.phase='play'; }
+ let wait=600; if(x.room){ host(); NET.seats=x.seats||[]; NET.gone=x.gone||{}; NET.seats.forEach((q,i)=>{ if(q&&q.kind==='friend'&&D.pl[i]){ NET.gone[q.id]=i; D.pl[i].remote=false; D.pl[i].bot=true; wait=6000; } }); NET.ch=netOpen(x.room,hostMsg); NET.onReady=()=>netSend({t:'again'}); }
+ paint(); const T=D; setTimeout(()=>{ if(D===T&&(D.phase==='play'||D.resolving)) loop(); },wait); };
 window.__dr=()=>D; window.__drNet=()=>NET; const drBase=botMove;
 // a fair look ahead: the bot uses only what a careful person at the table could know (its own hand, the beaten cards, the cards somebody
 // picked up, the open trump), deals the rest at random many times and plays every option out
@@ -20434,7 +20484,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  setInterval(()=>{ const els=document.querySelectorAll('#yaApp .yonl'); if(!els.length) return; const R=onlMode(); els.forEach(e=>{ const b=e.querySelector('b'); const v=String(R[e.dataset.onl]); if(b&&b.textContent!==v) b.textContent=v; }); },4000);
 
  // ---- 1.0.17: friends page + back to the Kozel table ----
- function kzBack(){ try{ const x=JSON.parse(localStorage.getItem('nardy_kzLastRoom')||'null'); if(x&&x.room&&Date.now()-x.t<3*3600e3) return x.room; }catch(e){} return ''; }
+ function kzBack(){ return ''; }
  async function frFind(q){ try{ const {data}=await sb.functions.invoke('game',{body:{action:'friends',args:{op:'find',name:q}}}); return (data&&data.rows)||[]; }catch(e){ return []; } }
  function frOn(id){ try{ return !!frOnline(id); }catch(e){ return false; } }
  function vFriends0(){ const reg=(()=>{ try{ return frReg(); }catch(e){ return false; } })();
@@ -21380,7 +21430,7 @@ try{ addEventListener('pageshow',e=>{ if(e.persisted && mode==='online' && ref){
   window.__stkQ=()=>{ const S=window.__stk; return S&&S.st==='on'&&S.go?L('Вийти? Ставку '+S.s+' монет буде програно.','Leave? Your stake of '+S.s+' coins will be lost.'):''; };
   addEventListener('beforeunload',e=>{ if(window.__stkQ()&&window.__stk.g!=='nd'){ e.preventDefault(); e.returnValue=''; } });
   // the page was reloaded in the middle of a stake game: that table is gone, so the stake is settled and the player is told
-  { let k=0; const iv=setInterval(()=>{ if(++k>30) return clearInterval(iv); try{ if(!coinsOnline()||!window.srvCall) return; clearInterval(iv); const H=JSON.parse(localStorage.getItem('nardy_stkHb')||'null'); if(!H) return; const w=Math.max(0,16000-(Date.now()-H.t)); setTimeout(()=>{ const H2=JSON.parse(localStorage.getItem('nardy_stkHb')||'null'); if(!H2||H2.id!==H.id||Date.now()-H2.t<15000||(window.__stk&&window.__stk.id===H.id)) return; localStorage.removeItem('nardy_stkHb'); window.srvCall('stake',{op:'close',id:H.id,res:'lose',l:1,left:1}).then(z=>{ if(z&&z.ok){ window.__stkSet(z); toast(L('Партію зі ставкою перервано, ставку програно','The stake game was cut off, the stake is lost')); } }); },w); }catch(e){} },1000); }
+  { let k=0; const iv=setInterval(()=>{ if(++k>30) return clearInterval(iv); try{ if(!coinsOnline()||!window.srvCall) return; clearInterval(iv); const H=JSON.parse(localStorage.getItem('nardy_stkHb')||'null'); if(!H) return; const w=Math.max(0,180000-(Date.now()-H.t)); setTimeout(()=>{ const H2=JSON.parse(localStorage.getItem('nardy_stkHb')||'null'); if(!H2||H2.id!==H.id||Date.now()-H2.t<175000||(window.__stk&&window.__stk.id===H.id)) return; localStorage.removeItem('nardy_stkHb'); window.srvCall('stake',{op:'close',id:H.id,res:'lose',l:1,left:1}).then(z=>{ if(z&&z.ok){ window.__stkSet(z); toast(L('Партію зі ставкою перервано, ставку програно','The stake game was cut off, the stake is lost')); } }); },w); }catch(e){} },1000); }
   // «again» at a stake table takes a new seat with the same stake
   document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#kzPg .kzmodal .acts .kzbtn.go,#drPg .kzmodal .acts .kzbtn.go'); const S=window.__stk; if(!b||!b.dataset.stk||!S) return; e.preventDefault(); e.stopImmediatePropagation(); const {g,s,n}=S, dm=g==='dr'&&window.__dr&&__dr()?__dr().mode:'throw'; b.disabled=true; window.__stkAgain(g,s,n,dm).then(ok=>{ if(!ok) b.disabled=false; }); },true);
   const inGame=S=>{ if(S.g==='nd') return !!(typeof gs!=='undefined'&&gs)||(typeof searching!=='undefined'&&searching); return !!document.getElementById(S.g==='kz'?'kzPg':'drPg'); };
