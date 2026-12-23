@@ -1,4 +1,5 @@
 window.__NEWS=[
+{v:'1.40.0',d:'24.12.2026',uk:['На повільному інтернеті гра відкривається швидше: заставка більше не змагається з нею за мережу'],en:['The game opens faster on a slow connection: the opening film no longer competes with it']},
 {v:'1.39.5',d:'24.12.2026',uk:['Боти чекають, поки йде реклама'],en:['Bots wait while an ad is playing']},
 {v:'1.39.4',d:'24.12.2026',uk:['На сайтах з іграми, де немає звʼязку з сервером, видно лише те, що там працює'],en:['On game sites with no server connection only what works there is shown']},
 {v:'1.39.3',d:'24.12.2026',uk:['Невеликі правки для сайтів з іграми'],en:['Small fixes for game sites']},

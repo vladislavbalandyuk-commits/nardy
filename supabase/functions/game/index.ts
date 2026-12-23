@@ -624,6 +624,7 @@ async function tgSetup(hookUrl: string) {
   out.webhook = (await tgApi('setWebhook', { url: hookUrl, secret_token: await tgHookSecret(), allowed_updates: ['message'], drop_pending_updates: true })).ok;
   for (const [lc, L] of [['', TG_TXT.en], ['uk', TG_TXT.uk], ['ru', TG_TXT.uk]] as any) {
     const lcA = lc ? { language_code: lc } : {};
+    out['name' + lc] = (await tgApi('setMyName', { name: 'Кубик і Козир', ...lcA })).ok;  // every language: an old translated name must not stay
     out['desc' + lc] = (await tgApi('setMyDescription', { description: L.desc, ...lcA })).ok;
     out['short' + lc] = (await tgApi('setMyShortDescription', { short_description: L.short, ...lcA })).ok;
     out['cmd' + lc] = (await tgApi('setMyCommands', { commands: [{ command: 'start', description: L.play.replace(/^\S+\s/, '') }], ...lcA })).ok;
@@ -1286,7 +1287,7 @@ const handle = async (req: Request): Promise<Response> => {
       if (op === 'me') return json({ ok: true });
       // 1.15.0: the admin's own list of what the ad networks have earned (typed in by hand from their accounts)
       if (op === 'earn') { const E: any = (await lgFile(db, 'earn.json')) || { list: [] }; const L: any[] = Array.isArray(E.list) ? E.list : [];
-        if (args?.add) { const n = Math.round(Number(args.add.n) * 100) / 100, s = ['adsgram', 'playgama', 'gamemonetize', 'other'].includes(args.add.s) ? args.add.s : 'other', d = /^\d{4}-\d\d-\d\d$/.test(args.add.d || '') ? args.add.d : kyivDay(); if (!(n > 0 && n < 1e6)) return json({ error: 'bad_args' }, 400); L.push({ id: rndTok(8), d, s, n }); }
+        if (args?.add) { const n = Math.round(Number(args.add.n) * 100) / 100, s = ['adsgram', 'playgama', 'gamemonetize', 'gamedistribution', 'other'].includes(args.add.s) ? args.add.s : 'other', d = /^\d{4}-\d\d-\d\d$/.test(args.add.d || '') ? args.add.d : kyivDay(); if (!(n > 0 && n < 1e6)) return json({ error: 'bad_args' }, 400); L.push({ id: rndTok(8), d, s, n }); }
         if (args?.del) { const i = L.findIndex((x) => x.id === args.del); if (i >= 0) L.splice(i, 1); }
         if (args?.add || args?.del) await lgSave(db, 'earn.json', { list: L.slice(-1000) });
         return json({ ok: true, list: L.slice().sort((a, b) => a.d < b.d ? 1 : -1) }); }
@@ -1350,7 +1351,7 @@ const handle = async (req: Request): Promise<Response> => {
         (OL || []).forEach((r: any) => { const t = new Date(r.b).getTime(), d = kyivDay(t); const o = onl[d] || (onl[d] = { d, peak: 0, at: 0 }); if ((r.n | 0) > o.peak) { o.peak = r.n | 0; o.at = t; }
           if (d === today) { const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Kyiv', hour: '2-digit', hourCycle: 'h23' }).format(new Date(t))) % 24; hrs[h] = Math.max(hrs[h], r.n | 0); } });
         const online = { days: days.slice(-7).map((d) => onl[d] || { d, peak: 0, at: 0 }), hours: hrs };
-        const ER: any = (await lgFile(db, 'earn.json')) || { list: [] }, EL: any[] = Array.isArray(ER.list) ? ER.list : [], earn = { all: EL.reduce((a, x) => a + x.n, 0), month: EL.filter((x) => String(x.d).startsWith(today.slice(0, 7))).reduce((a, x) => a + x.n, 0) };
+        const ER: any = (await lgFile(db, 'earn.json')) || { list: [] }, EL: any[] = Array.isArray(ER.list) ? ER.list : [], earn = { rows: EL.map((x) => ({ d: x.d, s: x.s, n: x.n })), all: EL.reduce((a, x) => a + x.n, 0), month: EL.filter((x) => String(x.d).startsWith(today.slice(0, 7))).reduce((a, x) => a + x.n, 0) };
         return json({ ok: true, today, modes, stakes, gifts, lvb, earn, top: Object.entries(own).map(([id, n]) => ({ id, n })).sort((a: any, b: any) => b.n - a.n).slice(0, 8), todayP: todayP.sort((a, b) => b.g - a.g).slice(0, 40), ads: { days: days.map((d) => adD[d]), rwAll: adOld }, days: days.map((d) => per[d]),
           totals: { reg: reg.length, guests: guests.length, coins, tut, treg, refBy, calib, played },
           last: { d1: { newReg: per[today].newReg, act: per[today].actReg, hum: per[today].hum, bot: per[today].bot },
