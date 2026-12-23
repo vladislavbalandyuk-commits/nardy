@@ -1,4 +1,5 @@
 window.__NEWS=[
+{v:'1.39.4',d:'24.12.2026',uk:['На сайтах з іграми, де немає звʼязку з сервером, видно лише те, що там працює'],en:['On game sites with no server connection only what works there is shown']},
 {v:'1.39.3',d:'24.12.2026',uk:['Невеликі правки для сайтів з іграми'],en:['Small fixes for game sites']},
 {v:'1.39.2',d:'24.12.2026',uk:['Виправлено показ реклами на сайтах з іграми'],en:['Ads on game sites work again']},
 {v:'1.39.1',d:'24.12.2026',uk:['Подарунок за навчання більше не відкривається сам, доки навчання не пройдено'],en:['The lesson gift no longer opens by itself before the lesson is done']},

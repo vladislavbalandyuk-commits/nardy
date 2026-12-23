@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.39.4 (24.12.2026)
+- Portals without our server (Playgama qualification): bots and one screen only, no online counters, friends, shop, rating or events
+
 ## 1.39.3 (24.12.2026)
 - Playgama build: one ad before the first game with bots
 
