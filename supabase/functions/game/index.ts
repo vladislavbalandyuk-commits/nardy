@@ -5,6 +5,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import * as TR from './tour.ts';
 import { makeFair, FP_R, SH_DUP } from './fair.ts';
 import { makeAcc, mailReady, mailHash } from './acc.ts';
+import { makeCrew } from './crew.ts';
 // ---- rules (same as the client) ----
 // Authoritative long-nardy rules for the server. Pure functions, no I/O.
 // The same rules as the client (index.html): every action is validated here.
@@ -793,6 +794,7 @@ function lgBots(wk: number, g: string, n: number, t: number) {
     out.push({ id: 'lb' + i, bot: 1, name: nm, av: 'pt' + (1 + Math.floor(r() * 36)), pts: Math.floor(hrs * rate * lazy * (0.85 + r() * 0.3)) }); }
   return out; }
 async function lgFile(db: any, path: string) { const dl = await db.storage.from('srv').download(path); if (!dl.data) return null; try { return JSON.parse(await dl.data.text()); } catch (_) { return null; } }
+const CREW = makeCrew({ json, start: COIN_START, pushTo, tgTell, lgFile, lgSave });
 async function lgSave(db: any, path: string, obj: any) { await db.storage.from('srv').upload(path, new Blob([JSON.stringify(obj)], { type: 'application/json' }), { upsert: true }); }
 function lgTable(wk: number, g: string, F: any, t: number) {
   const reals = Object.entries((F && F.m) || {}).map(([id, v]: any) => ({ id, name: v.n, av: v.av, pts: v.p || 0 }));
@@ -1039,7 +1041,7 @@ const handle = async (req: Request): Promise<Response> => {
       if (op === 'end') { const T = A.dur; if (!T || T.st !== 'on') return json({ error: 'no_run' }, 400); A.dur = { ...T, st: 'done' }; const res = String(args?.res || '');
         let d = 0, got = 0; if (Date.now() - T.at >= 45e3 && ['win', 'lose', 'draw'].includes(res)) { const n = Math.max(2, Math.min(6, Number(args?.n) | 0)), win = res !== 'lose', mode = String(args?.mode || '');
           const R0 = A.drR || { r: 0, g: 0, w: 0 }; d = res === 'lose' ? -5 : res === 'draw' ? 4 : 8 + 2 * (n - 2); A.drR = { r: Math.max(0, (R0.r | 0) + d), g: (R0.g | 0) + 1, w: (R0.w | 0) + (res === 'win' ? 1 : 0) };
-          markMode(A, 'dr'); try { FAIR.durak(A, win, n, mode, !!args?.fr); } catch (_) { /* never block the game */ }
+          markMode(A, 'dr'); if (res === 'win') await CREW.win(db, user.id); try { FAIR.durak(A, win, n, mode, !!args?.fr); } catch (_) { /* never block the game */ }
           const day = kyivDay(); const td = A.drDay && A.drDay.d === day ? A.drDay : { d: day, n: 0 }; got = res === 'win' ? 30 + 10 * (n - 2) : res === 'draw' ? 10 : 0; if (A.stk && A.stk.g === 'dr' && (A.stk.st === 'on' ? Date.now() - A.stk.at < 3 * 3600e3 : A.stk.st === 'done' && Date.now() - (A.stk.end || 0) < 120e3)) got = 0; got = Math.max(0, Math.min(got, 200 - td.n)); td.n += got; A.drDay = td; A.coins = (A.coins ?? COIN_START) + got; }
         await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, drR: A.drR || null, d, got, coins: A.coins ?? COIN_START }); }
       if (op === 'top') { const { data: rows } = await db.from('profiles').select('id,name,av,drR:ach->drR').not('ach->drR', 'is', null).limit(3000);
@@ -1054,7 +1056,7 @@ const handle = async (req: Request): Promise<Response> => {
       if (op === 'end') { const T = A.kz; if (!T || T.st !== 'on') return json({ error: 'no_run' }, 400); const res = String(args?.res || 'goat'); let n = KZ_PAY[res] | 0; if (Date.now() - T.at < 120e3) n = 0; if (A.stk && A.stk.g === 'kz' && (A.stk.st === 'on' ? Date.now() - A.stk.at < 3 * 3600e3 : A.stk.st === 'done' && Date.now() - (A.stk.end || 0) < 120e3)) n = 0;
         const td = A.kzDay && A.kzDay.d === day ? A.kzDay : { d: day, n: 0 }; n = Math.max(0, Math.min(n, KZ_CAP - td.n)); td.n += n; A.kzDay = td; A.coins = (A.coins ?? COIN_START) + n; A.kz = { ...T, st: 'done' };
         let rk: any = null; if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) { const np = Math.max(2, Math.min(4, Number(args?.n) | 0)); rk = kzRate(A.kzR, res, np, !!args?.clean && res === 'win', !!args?.fr); A.kzR = rk.R; }
-        if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) markMode(A, 'kz');
+        if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) { markMode(A, 'kz'); if (res === 'win') await CREW.win(db, user.id); }
         if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) try { FAIR.kozel(A, res, args?.ev, !!args?.boss, !!args?.fr); } catch (_) { /* never block the game */ }
         await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, coins: A.coins, got: n, kzR: A.kzR || null, d: rk ? rk.d : 0 }); }
       if (op === 'top') { const { data: rows } = await db.from('profiles').select('id,name,av,kzR:ach->kzR').not('ach->kzR', 'is', null).limit(3000);
@@ -1536,6 +1538,7 @@ const handle = async (req: Request): Promise<Response> => {
       if (A.push) sent += await pushTo(db, [o], { title: en ? 'Your turn' : 'Ваш хід', body: en ? (nm || 'Your opponent') + ' is waiting for your move.' : (nm || 'Суперник') + ' чекає на ваш хід.', tag: 'turn-' + gid, url: '/' + (A.beta ? 'beta/' : '') + '#g-' + gid });
       return json({ ok: true, sent });
     }
+    if (action === 'crew') return await CREW.handle(db, user, args);
     if (action === 'friends') {
       const { data: me } = await db.from('profiles').select('id,name,ach').eq('id', user.id).maybeSingle(); if (!me) return json({ error: 'no_profile' }, 400);
       const A = { ...(me.ach || {}) }; let F: string[] = Array.isArray(A.friends) ? A.friends.slice(0, 100) : []; const op = String(args?.op || 'list');
@@ -1673,6 +1676,7 @@ const handle = async (req: Request): Promise<Response> => {
         if (ach.A.refBy && !ach.A.ref5 && ((p?.played ?? 0) + 1) >= 5) { const dec = new Date(Date.now() + 2 * 3600e3).getUTCMonth() === 11, bonus = dec ? 600 : 300;
           ach.A.ref5 = Date.now(); ach.A.coins = (ach.A.coins ?? COIN_START) + bonus; refPay.push([ach.A.refBy, bonus]); }
         if (fullGame && LG_ON) await lgAdd(db, id, ach.A, p?.name || '', p?.av || '', won ? (st.result.mars ? 4 : 3) : 1);
+        if (fullGame && won) await CREW.win(db, id);
         if (fullGame && !tourG && ach.A.club) await clAdd(db, ach.A, id, won ? (st.result.mars ? 4 : 3) : 1);
         if (st.arn && s === 'p1') try { st.arnRes = arnApply(ach.A, won, st); if (st.arnRes?.flaw) { const H = (await lgFile(db, 'arena/hall.json')) || []; H.push({ n: String(p?.name || '').slice(0, 20), av: String(p?.av || '').slice(0, 24), at: Date.now() }); await lgSave(db, 'arena/hall.json', H.slice(-200)); } } catch (_) { /* never block the rating */ }
         if (fullGame && !tourG) try { ssUpd(ach.A, won, !!st.result.mars, myR, Math.max(100, myR + d[s]), !calSkip && rg + 1 >= CALIB); } catch (_) { /* never block the rating */ }
@@ -1681,6 +1685,7 @@ const handle = async (req: Request): Promise<Response> => {
       if (gh) { const gw = st.result.winner === 'p2'; await db.from('ghosts').update({ rating: Math.max(100, gh.rating + dGhost), played: gh.played + 1, won: gh.won + (gw ? 1 : 0), updated_at: new Date().toISOString() }).eq('id', gh.id); }
       for (const [rid, bonus] of refPay) { try { const { data: inv } = await db.from('profiles').select('ach').eq('id', rid).maybeSingle(); if (!inv) continue; const B = { ...(inv.ach || {}) };
         B.refAct = (B.refAct | 0) + 1; if (B.refAct <= 50) { B.coins = (B.coins ?? COIN_START) + bonus; B.refGot = [...(Array.isArray(B.refGot) ? B.refGot : []), { t: Date.now(), n: bonus }].slice(-10); } await db.from('profiles').update({ ach: B }).eq('id', rid); } catch (_) { /* never block the rating */ } }
+      if (!vsBot && !gh && st.p1 && st.p2 && st.result?.winner) await CREW.result(db, st.p1, st.p2, st[st.result.winner], !!st.result.mars);
       st.ratingDelta = d; st.achNew = fresh; st.coins = coinsPaid;
     };
     // save with an optimistic lock; if this save finishes the game, apply the rating once and store the result
