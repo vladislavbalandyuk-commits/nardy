@@ -1,0 +1,2 @@
+-- read only: are the 1.33 tables closed to browsers, does the state function answer, is anybody using it
+select (select count(*) from crews) crews, (select count(*) from msgs) msgs, (select msg_state(id) from profiles limit 1) st, has_table_privilege('anon','msgs','select') anon_msgs, has_table_privilege('authenticated','msgs','select') auth_msgs, has_function_privilege('authenticated','msg_state(uuid)','execute') auth_fn, has_function_privilege('service_role','crew_win(uuid,int)','execute') srv_fn, has_table_privilege('service_role','msgs','insert') srv_ins;
