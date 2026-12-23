@@ -3,6 +3,11 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.33.2 (23.12.2026)
+- Kozel and Durak: loop() no longer cancels the deal; a watchdog finishes it
+- Kozel rooms 2-4 players, Durak rooms 2-6 (friend seats for 5 and 6 were missing and crashed)
+- Phone layout of both card games, level grid, tile names, headings, slanted chips
+
 ## 1.33.1 (23.12.2026)
 - Level gates removed from play with a friend, private tables and tournaments
 

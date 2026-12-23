@@ -11,7 +11,7 @@ export const dmRoom = (a: string, b: string) => 'd:' + (a < b ? a + '_' + b : b 
 const peerOf = (room: string, me: string) => room.slice(2).split('_').find((x) => x !== me) || '';
 
 // ---- text: no control characters, no links, rude words are hidden
-const BAD = /х[уy][йїиеєяюj]|п[іиi1]зд|(^|[^а-яіїєa-z])[єеёe]б(ан|ал|ну|ло|ля|уч|ись)|[оа][єе]б($|[^а-яіїє])|йоб|(^|[^а-яіїє])бля($|[^а-яіїєш]|д|ть|ха)|(^|[^а-яіїє])сук[аиуо]+($|[^а-яіїє])|сучк|муд[аи]к|мудил|залуп|гандон|курв|(^|[^а-яіїє])жоп[аиуое]|(^|[^а-яіїє])срак|дроч|п[іи]д[оа]р|п[іи]др($|[^а-яіїє])|шлюх|fuck|shit|bitch|cunt|whore|nigg|faggot|asshole|pussy|blyat|бляд|pizd|p1zd|(^|[^a-z])huy|(^|[^a-z])ebat/i;
+const BAD = /х[уy][йїиеєяюj]|п[іиi1]зд|(^|[^а-яіїєa-z])[єеёe]б(ан|ал|ну|ло|ля|уч|ись)|[оа][єе]б($|[^а-яіїє])|йоб|(^|[^а-яіїє])бля($|[^а-яіїєш]|д|ть|ха)|(^|[^а-яіїє])сук[аиуо]+($|[^а-яіїє])|сучк|муд[аи]к|мандавош|манд[ауоиі]($|[^а-яіїє])|мудил|залуп|гандон|курв|(^|[^а-яіїє])жоп[аиуое]|(^|[^а-яіїє])срак|дроч|п[іи]д[оа]р|п[іи]др($|[^а-яіїє])|шлюх|fuck|shit|bitch|cunt|whore|nigg|faggot|asshole|pussy|blyat|бляд|pizd|p1zd|(^|[^a-z])huy|(^|[^a-z])ebat/i;
 const LAT: any = { a: 'а', e: 'е', o: 'о', p: 'р', c: 'с', x: 'х', y: 'у', k: 'к', i: 'і', '3': 'з', '0': 'о', '@': 'а', '1': 'і' };
 export const rude = (w: string) => { const a = w.toLowerCase(); if (BAD.test(a)) return true; const n = a.replace(/[_.\-*|!$]+/g, ''); if (BAD.test(n)) return true; return /[а-яіїє]/.test(n) && BAD.test(n.replace(/[a-z0-9@]/g, (c) => LAT[c] || c)); };
 export function cleanText(v: unknown, max = 300) {
