@@ -549,7 +549,8 @@ const TG_BONUS = 500, TG_FRAME = 'frame:tg';
 function adNote(A: any, k: string, src: string) { const d = kyivDay(); const L = Array.isArray(A.adl) ? A.adl.slice(-29) : []; let x = L.find((e: any) => e.d === d && e.s === src); if (!x) { x = { d, s: src }; L.push(x); } x[k] = Math.min(999, (x[k] | 0) + 1); A.adl = L; }
 // 1.18.0: three ads a day pay 500–1000 coins each, the fourth is a chance: 25% for a thing from the «Cinema» set (not sold anywhere), otherwise 1000 coins.
 // Five misses in a row make the sixth certain; no repeats; with the whole set the fourth pays 1500
-const KINO = ['board:kino', 'ck:kino', 'dice:kino', 'kzd:kino', 'kzt:kino'], KINO_P = 25, KINO_SURE = 5, ADR_MAX = 4;
+// 1.28.0: six ads a day, the third and the sixth are the chances; three sets («Cinema», «Vinyl», «Arcade») — fifteen things
+const KINO = ['kino', 'vinyl', 'arkada'].flatMap((k) => ['board', 'ck', 'dice', 'kzd', 'kzt'].map((c) => c + ':' + k)), KINO_P = 25, KINO_SURE = 5, ADR_MAX = 6, ADR_SK = [3, 6];
 
 // ---- CrazyGames accounts: the SDK gives a signed token (RS256); we check it with CrazyGames' public key and sign the player in ----
 let cgKey: any = null, cgKeyAt = 0;
@@ -930,13 +931,13 @@ const handle = async (req: Request): Promise<Response> => {
       const A = { ...(p.ach || {}) }; adNote(A, k, args?.src === 'pg' ? 'pg' : 'tg'); await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true }); }
     if (action === 'adrw') { const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
       const A = { ...(p.ach || {}) }; const day = kyivDay(); const R = A.adr && A.adr.d === day ? { ...A.adr } : { d: day, n: 0, t: 0 };
-      const out = (x: any = {}) => json({ ok: true, n: R.n, max: ADR_MAX, coin: R.n < 3 ? 500 : 1000, lo: 500, hi: 1000, p: KINO_P, miss: Math.min(KINO_SURE, A.adm | 0), sure: KINO_SURE, left: KINO.filter((x) => !(A.owned || []).includes(x)).length, coins: A.coins ?? COIN_START, ...x });
+      const out = (x: any = {}) => json({ ok: true, n: R.n, max: ADR_MAX, sk: ADR_SK, coin: ADR_SK.includes(R.n + 1) ? 1000 : 500, lo: 500, hi: 1000, p: KINO_P, miss: Math.min(KINO_SURE, A.adm | 0), sure: KINO_SURE, left: KINO.filter((x) => !(A.owned || []).includes(x)).length, coins: A.coins ?? COIN_START, ...x });
       if (String(args?.op || 'state') !== 'claim') return out();
       if (R.n >= ADR_MAX) return json({ error: 'limit', n: R.n, max: ADR_MAX }, 400);
       if (Date.now() - (R.t || 0) < 20e3) return json({ error: 'too_often', n: R.n, max: ADR_MAX }, 429);
       const src = String(args?.src || '').replace(/[^a-z]/g, '').slice(0, 4);
       adNote(A, 'r', src === 'pg' ? 'pg' : 'tg'); let pay = 500 + 50 * Math.floor(Math.random() * 11), item = ''; A.owned = Array.isArray(A.owned) ? A.owned : [];
-      if (R.n === 3) { const L = KINO.filter((x) => !A.owned.includes(x)); if (!L.length) pay = 1500; else if ((A.adm | 0) >= KINO_SURE || Math.random() * 100 < KINO_P) { item = L[Math.floor(Math.random() * L.length)]; A.owned = [...A.owned, item]; A.adm = 0; pay = 0; } else { A.adm = (A.adm | 0) + 1; pay = 1000; } }
+      if (ADR_SK.includes(R.n + 1)) { const L = KINO.filter((x) => !A.owned.includes(x)); if (!L.length) pay = 1500; else if ((A.adm | 0) >= KINO_SURE || Math.random() * 100 < KINO_P) { item = L[Math.floor(Math.random() * L.length)]; A.owned = [...A.owned, item]; A.adm = 0; pay = 0; } else { A.adm = (A.adm | 0) + 1; pay = 1000; } }
       R.n += 1; R.t = Date.now(); A.adr = R; A.adrN = (A.adrN | 0) + 1; if (src) A.adrS = { ...(A.adrS || {}), [src]: ((A.adrS || {})[src] | 0) + 1 };
       A.coins = (A.coins ?? COIN_START) + pay;
       await db.from('profiles').update({ ach: A }).eq('id', user.id); return out({ got: pay, item, owned: A.owned }); }

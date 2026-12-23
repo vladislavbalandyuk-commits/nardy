@@ -3,6 +3,11 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.28.0 (23.12.2026)
+- The ads tab is the same try-on page (it no longer jumps on desktop): a strip of the day's ads, all fifteen rewards on the table.
+- New ad-only sets «Vinyl» and «Arcade»: board, checkers, dice, deck and table each. Server: ADR_MAX 6, chances on the 3rd and 6th ad (`sk`).
+- No snow over the opening film.
+
 ## 1.27.0 (23.12.2026)
 - «Примірка»: the shop and the collection are a big live table (the chosen board, checkers, dice, deck or table in play) with a name plate and one action, and small tiles beside it; on a phone the table stays on top while the tiles scroll.
 - The preview window (`itView`) is gone. A card selects itself; the plate buttons press the card's own button, so buying works as before.
