@@ -3,6 +3,11 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.31.0 (23.12.2026)
+- Avatars 51–74 (img/ps, img/av): 12 on Personas parts, 12 of our own.
+- achWin: one window for claimed achievements; the old badge pop-ups are gone.
+- psSex/PSX: a face without a chosen avatar fits the first name.
+
 ## 1.30.0 (23.12.2026)
 - Own nardy room: the lobby rules (`LB_*`) live in the game settings sheet; new rule «a double skips the turn» (server: `dbl: skip`).
 - Account settings: all switches (`setList`), reset; `body.nosnow`.
