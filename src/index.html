@@ -9000,7 +9000,9 @@ let db=null, user=null, uid=null, ref=null, unsub=null;
 let mode=null, gs=null, gameId=null, selected=null;
 let noFlight=false, pendingAnim=null, pendingOpen=null, passTimer=null, rollAnimUntil=0;
 const prefs={ sound:store.get('sound',true), flip:false, autoForced:false, odds:store.get('odds',true) };
-const $=id=>document.getElementById(id);
+// 1.39.2: the GameMonetize SDK calls jQuery as a bare $, and this helper hides it: inside their build anything that is not a plain id goes to jQuery
+const $=id=>(window.__PORTAL==='gm' && window.jQuery && !(typeof id==='string' && /^[\w-]*$/.test(id))) ? window.jQuery(id) : document.getElementById(id);
+if(window.__PORTAL==='gm'){ let n=0; const T=setInterval(()=>{ const J=window.jQuery; if(J){ clearInterval(T); for(const k of Object.keys(J)) if(!(k in $)) try{ $[k]=J[k]; }catch(e){} $.fn=J.fn; } else if(++n>600) clearInterval(T); },50); }
 const show=(id,on)=>$(id).classList.toggle('hidden',!on);
 function toast(msg){ try{ if(msg===t('srvErr')||msg===t('srvRetry')) ui('error',.5); }catch(e){} const el=$('toast'), m=/^\+\s?([\d\s\u00a0]+)\s*(монет[аи]?|coins?)(?:\s*·\s*(.*))?$/.exec(String(msg)); el.classList.remove('tcoin','tin'); if(m){ el.textContent=''; const c=document.createElement('i'); c.className='tci'; const b=document.createElement('b'); b.textContent='+'+m[1].trim(); const w=document.createElement('span'); w.textContent=m[2]; el.append(c,b,w); if(m[3]){ const x=document.createElement('small'); x.textContent=m[3]; el.append(x); } el.classList.add('tcoin'); } else el.textContent=msg; show('toast',true); void el.offsetWidth; el.classList.add('tin'); clearTimeout(toast._t); toast._t=setTimeout(()=>show('toast',false),m?3200:2800); }
 
@@ -12019,7 +12021,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.39.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.39.2';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -14319,6 +14321,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.39.2',d:'24.12.2026',uk:['Виправлено показ реклами на сайтах з іграми'],en:['Ads on game sites work again']},
 {v:'1.39.1',d:'24.12.2026',uk:['Подарунок за навчання більше не відкривається сам, доки навчання не пройдено'],en:['The lesson gift no longer opens by itself before the lesson is done']},
 {v:'1.39.0',d:'24.12.2026',uk:['Гра готується вийти на сайти з іграми: підключено GameMonetize'],en:['The game is getting ready for game sites: GameMonetize is connected']},
 {v:'1.38.0',d:'24.12.2026',uk:['Нова адреса гри: kubyk-kozyr.com. Старі посилання самі переводять сюди разом із твоїм прогресом'],en:['The game has a new address: kubyk-kozyr.com. Old links bring you here together with your progress']},
