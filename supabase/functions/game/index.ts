@@ -215,6 +215,8 @@ const SHOP_R: any = { kzd: { gunia: 'r', type: 'c', cosmos: 'e', sea: 'r', medie
   dice: { xfrost: 'r', xribbon: 'c', xpine: 'e', burg: 'r', cloud: 'r', choco: 'r', onyx: 'c', wood: 'c', ruby: 'r', marble: 'r', glass: 'r', gold: 'e', neon: 'e', sapphire: 'r', jade: 'r', pearl: 'e' },
   table: { xm1: 'e', xm2: 'e', xm3: 'c', fleather: 'c', fbeach: 'e', fcity: 'e', fhookah: 'e', fwindow: 'r', ffelt: 'c', fwood: 'c', ftrain: 'r', fmarble: 'e', fxmas: 'r', fcabin: 'e', fcarpet: 'r', nykyiv: 'e', nymoon: 'e', nypodil: 'e', nysnow: 'c', nygreen: 'c', burg: 'e', linen: 'e', kilim: 'c', zellige: 'c', velvet: 'c', teahouse: 'e', bokeh: 'e', rooftop: 'e', wood: 'c', felt: 'c', carpet: 'c', marble: 'c', cafe: 'c', stone: 'c', leather: 'c', ct1: 'e', ct2: 'e', ct3: 'e', ct4: 'e', ct5: 'e', ct6: 'e', ct7: 'e', ct8: 'e', ct9: 'e' } };
 // 1.29.0: the orchard, the autumn wood, the aquarium (the site has the same table)
+SHOP_R.kzd.blaz = 'c'; SHOP_R.kzt.blaz = 'c';
+const LEARN: any = { nd: ['board:oak', 'ck:wood', 'dice:wood'], kz: ['kzd:koza', 'kzt:koza'], dr: ['kzd:blaz', 'kzt:blaz'] };
 Object.assign(SHOP_R.board, { sakura: 'e', osin: 'r', akva: 'l' }); Object.assign(SHOP_R.ck, { sakura: 'r', osin: 'c', akva: 'e' }); Object.assign(SHOP_R.dice, { sakura: 'r', osin: 'c', akva: 'e' }); Object.assign(SHOP_R.kzd, { sakura: 'r', osin: 'c', akva: 'l' }); Object.assign(SHOP_R.kzt, { sakura: 'r', osin: 'c', akva: 'e' });
 // 0.35.0: cases — open for coins, get one thing from the case. The rarity is rolled (c 55 / r 30 / e 12 / l 3 %, missing tiers move down),
 // then a thing of that rarity you do not own yet; if you own them all — a fixed refund. Every 10th case without an epic or better gives one.
@@ -1453,8 +1455,14 @@ const handle = async (req: Request): Promise<Response> => {
     if (action === 'tut_reward') {
       const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
       const A = { ...(p.ach || {}) }; if (A.tut) return json({ coins: A.coins ?? COIN_START, already: true });
-      A.tut = 1; A.coins = (A.coins ?? COIN_START) + 200; await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ coins: A.coins });
+      A.tut = 1; await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ coins: A.coins ?? COIN_START });   // 1.37.0: the coins and the set come from «learn»
     }
+    // 1.37.0: a finished lesson gives 500 coins and a set of the game, once; a thing the player already has becomes 200 coins
+    if (action === 'learn') { const g = String(args?.g || ''), IT = LEARN[g]; if (!IT) return json({ error: 'bad_game' }, 400);
+      const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
+      const A = { ...(p.ach || {}) }; A.lrn = { ...(A.lrn || {}) }; A.owned = Array.isArray(A.owned) ? A.owned : []; if (g === 'nd' && !A.tut) return json({ error: 'not_done' }, 400);
+      let got = 0; if (!A.lrn[g]) { got = 500; for (const i of IT) { if (A.owned.includes(i)) got += 200; else A.owned = [...A.owned, i]; } A.lrn[g] = 1; A.coins = (A.coins ?? COIN_START) + got; await db.from('profiles').update({ ach: A }).eq('id', user.id); }
+      return json({ ok: true, got, coins: A.coins ?? COIN_START, owned: A.owned, lrn: A.lrn }); }
     // invite a friend: a new registered player who came by a friend's link gets 300 coins and the Druzi checkers;
     // the friend gets 200 coins (for up to 50 friends) and counts towards the Friends board (1 / 3 / 5 / 10)
     // weekend tournament (played against grandmaster bots in the browser): coins for the place and tournament points,

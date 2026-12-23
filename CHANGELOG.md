@@ -3,6 +3,11 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.37.0 (23.12.2026)
+- Lessons: LS.kz (9 steps), LS.dr (10 steps), window.__lsOpen; nardy keeps its story lesson; server action «learn» gives 500 coins + LEARN[g] once (an owned thing becomes 200 coins); tut_reward no longer pays by itself
+- New deck and table «blaz» (common, 300 / 200 coins); checkers and dice «wood» are in the lists
+- Dice are visible again in the «new skin» window
+
 ## 1.36.0 (23.12.2026)
 - Player codes: table pcodes (v13_codes.sql), crew ops code / who / call with limits (25 looks per 10 min, 20 calls an hour); push and Telegram notice when the player is not on the site
 - Friends tab and profile show the code; rooms of Kozel, Durak and nardy have «Покликати за кодом»; free seats open it
