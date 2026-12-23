@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.39.0 (24.12.2026)
+- GameMonetize: portal build (tools/portal_zip.py gm ID), ads between games and one before the first game with bots, views in the admin panel
+
 ## 1.38.0 (24.12.2026)
 - New home: kubyk-kozyr.com on Cloudflare Pages (project kubyk-kozyr, tools/cf_build.sh → _site); the vercel.app addresses and www hand the progress over (#kkmig) and move to it, except inside Telegram and portals
 - Site links, SEO pages, sitemap, letters and the bot's buttons use the new address

@@ -12018,7 +12018,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.38.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.39.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -14318,6 +14318,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.39.0',d:'24.12.2026',uk:['Гра готується вийти на сайти з іграми: підключено GameMonetize'],en:['The game is getting ready for game sites: GameMonetize is connected']},
 {v:'1.38.0',d:'24.12.2026',uk:['Нова адреса гри: kubyk-kozyr.com. Старі посилання самі переводять сюди разом із твоїм прогресом'],en:['The game has a new address: kubyk-kozyr.com. Old links bring you here together with your progress']},
 {v:'1.37.0',d:'23.12.2026',uk:['Навчання в кожній грі: нарди, Козел і Дурень. Усі ходи робиш сам, це близько двох хвилин','Подарунок за перше проходження: 500 монет і набір гри. У картах це стіл і колода, у нардах дошка, шашки й кубики','Нова колода «Блазень» і стіл «Двір блазня»'],en:['A lesson in every game: nardy, Kozel and Durak. You make every move yourself, about two minutes','A gift for the first time: 500 coins and a set of the game. A table and a deck for cards, a board, checkers and dice for nardy','A new deck «Jester» and the table «Jester’s court»']},
 {v:'1.36.0',d:'23.12.2026',uk:['Свій код гравця з 6 цифр: він у вкладці «Друзі» й у профілі. Скажи його кому завгодно','За кодом можна додати друга або одразу покликати за стіл, навіть якщо ви ще не друзі'],en:['Your own 6-digit player code: on the Friends tab and in the profile. Tell it to anybody','By code you can add a friend or call a player to a table at once, even if you are not friends yet']},
@@ -15017,10 +15018,10 @@ function admEcon(w){ const S=admStats, E=S.econ, G=S.gifts||{}, R=Math.max(1,S.t
 
 function admAds(w){ const S=admStats, D=S.ads.days, s=(n,k)=>admSum(D,k,n), sh=n=>s(n,'r')+s(n,'i'), T=D[D.length-1]||{}, Y=D[D.length-2]||{}, v=x=>(x.r||0)+(x.i||0), all=sh(30)+s(30,'n'), E=S.earn||{};
   w.append(admGrid('k4', admKpi(admL('Зароблено всього','Earned in total'),'$'+(E.all||0).toFixed(2),admL('цього місяця '+admMoney(S),admMoney(S)+' this month'),{hero:1}), admKpi(admL('Показів сьогодні','Views today'),fmt(v(T)),admL('за 30 днів '+fmt(sh(30)),fmt(sh(30))+' in 30 days'),{now:v(T),was:v(Y)}), admKpi(admL('Дивилися сьогодні','Viewers today'),fmt(T.u||0),admL('гравців','players')), admKpi(admL('Реклама знайшлася','Fill'),all?Math.round(sh(30)/all*100)+'%':'—',admL('частка запитів, на які мережа дала ролик','requests the networks filled'))));
-  w.append(admGrid('g2', admBars(admL('Покази за типом','Views by type'),D,[{k:'r',n:admL('за монети','for coins'),c:'#2FA58F'},{k:'i',n:admL('між партіями','between games'),c:'#E8503B'}]), admBars(admL('Покази за площадкою','Views by place'),D,[{k:'tg',n:'Telegram',c:'#4F7BE0'},{k:'pg',n:'Playgama',c:'#E8503B'}])));
+  w.append(admGrid('g2', admBars(admL('Покази за типом','Views by type'),D,[{k:'r',n:admL('за монети','for coins'),c:'#2FA58F'},{k:'i',n:admL('між партіями','between games'),c:'#E8503B'}]), admBars(admL('Покази за площадкою','Views by place'),D,[{k:'tg',n:'Telegram',c:'#4F7BE0'},{k:'pg',n:'Playgama',c:'#E8503B'},{k:'gm',n:'GameMonetize',c:'#2FA58F'}])));
   const bx=admBox(admL('Записи про заробіток','Earnings log'),admL('цифри з кабінетів мереж','numbers from the networks')); w.appendChild(bx); admEarnFill(bx);
-  const k=admBox(admL('Кабінети','Accounts')); [['Adsgram','https://partner.adsgram.ai/monitoring',admL('Telegram. Виплата від 100 USDT','Telegram. Payout from 100 USDT')],['Playgama','https://developer.playgama.com/payouts',admL('Портали. Виплата від $100','Portals. Payout from $100')]].forEach(([n,u,d])=>{ const r=aH('div','adxr'), m=aH('div'), a=aH('a','adxbtn dk',admL('Відкрити','Open')); a.href=u; a.target='_blank'; a.rel='noopener'; m.append(aH('b',null,n),aH('small',null,d)); r.append(m,a); k.appendChild(r); }); w.appendChild(k); }
-function admEarnFill(bx){ const SN={adsgram:'Adsgram',playgama:'Playgama',other:admL('Інше','Other')}; const hold=aH('div'); bx.appendChild(hold); const paint=()=>{ hold.innerHTML=''; if(!admEarn){ hold.appendChild(aH('p','adxnote',admL('Завантажую…','Loading…'))); return; }
+  const k=admBox(admL('Кабінети','Accounts')); [['Adsgram','https://partner.adsgram.ai/monitoring',admL('Telegram. Виплата від 100 USDT','Telegram. Payout from 100 USDT')],['Playgama','https://developer.playgama.com/payouts',admL('Портали. Виплата від $100','Portals. Payout from $100')],['GameMonetize','https://gamemonetize.com/account/reports.php',admL('Сайти з іграми. Виплата від $30','Game sites. Payout from $30')]].forEach(([n,u,d])=>{ const r=aH('div','adxr'), m=aH('div'), a=aH('a','adxbtn dk',admL('Відкрити','Open')); a.href=u; a.target='_blank'; a.rel='noopener'; m.append(aH('b',null,n),aH('small',null,d)); r.append(m,a); k.appendChild(r); }); w.appendChild(k); }
+function admEarnFill(bx){ const SN={adsgram:'Adsgram',playgama:'Playgama',gamemonetize:'GameMonetize',other:admL('Інше','Other')}; const hold=aH('div'); bx.appendChild(hold); const paint=()=>{ hold.innerHTML=''; if(!admEarn){ hold.appendChild(aH('p','adxnote',admL('Завантажую…','Loading…'))); return; }
     const f=aH('form','adxgive'), d=aH('input'), sl=aH('select'), n=aH('input'), b=aH('button','adxbtn',admL('Записати','Add')); d.type='date'; d.value=admStats.today; Object.keys(SN).forEach(x=>{ const o=aH('option',null,SN[x]); o.value=x; sl.appendChild(o); }); n.type='number'; n.step='0.01'; n.min='0.01'; n.placeholder='$ 0.00'; n.required=true; [d,sl,n].forEach((x,i)=>x.setAttribute('aria-label',[admL('Дата','Date'),admL('Мережа','Network'),admL('Сума','Amount')][i])); f.append(d,sl,n,b);
     const set=L=>{ admEarn=L; const mo=admStats.today.slice(0,7); admStats.earn={all:L.reduce((a,x)=>a+x.n,0),month:L.filter(x=>x.d.startsWith(mo)).reduce((a,x)=>a+x.n,0)}; }; f.onsubmit=async e=>{ e.preventDefault(); b.disabled=true; try{ set((await admCall('earn',{add:{d:d.value,s:sl.value,n:+n.value}})).list); admRender(); }catch(_){ b.disabled=false; toast(t('admErr')); } }; hold.appendChild(f);
     if(!admEarn.length) hold.appendChild(aH('p','adxnote',admL('Записів ще немає. Коли в кабінеті з’являться гроші, впиши суму сюди.','No entries yet. When money appears in an account, write the amount here.'))); admEarn.slice(0,20).forEach(x=>{ const r=aH('div','adxr'), m=aH('div'), del=aH('button','adxbtn dk',admL('Видалити','Delete')); m.append(aH('b',null,'$'+x.n.toFixed(2)),aH('small',null,x.d.split('-').reverse().join('.')+' · '+(SN[x.s]||x.s))); del.type='button'; del.onclick=async()=>{ if(!confirm(admL('Видалити запис?','Delete this entry?'))) return; del.disabled=true; try{ set((await admCall('earn',{del:x.id})).list); admRender(); }catch(_){ del.disabled=false; } }; r.append(m,del); hold.appendChild(r); }); };
@@ -15878,11 +15879,18 @@ async function p114Init(){
       try{ B.platform.sendMessage('game_ready'); }catch(e){}
     }catch(e){ console.warn('playgama', e); } }
   if(PORTAL==='gd') P114.gd=true;
+  if(PORTAL==='gm') P114.gm=true;   // 1.39.0: GameMonetize
   await p114Guest(); }
 // GameDistribution events come through GD_OPTIONS.onEvent (set in the portal build)
 window.p114Gd=function(ev){ const n=ev && ev.name; if(n==='SDK_GAME_PAUSE') p114Mute(true); else if(n==='SDK_GAME_START') p114Mute(false); };
 window.adNote=function(k,src,w){ try{ if(sb&&uid) sb.functions.invoke('game',{body:{action:'adev',args:{k,src,w}}}).catch(()=>{}); }catch(e){} };
-function p114Ad(){ if(Date.now()-P114.adAt<(P114.pg?90000:180000)) return; P114.adAt=Date.now(); P114.ask=1;
+// 1.39.0: GameMonetize events (SDK_OPTIONS.onEvent in the portal build): the ad pauses the sound, its end gives it back; a missing end never leaves the game mute
+window.p139Gm=function(ev){ const n=ev && ev.name; clearTimeout(P114.gmT);
+  if(n==='SDK_GAME_PAUSE'){ P114.gmOn=true; P114.adAt=Date.now(); p114Mute(true); P114.gmT=setTimeout(()=>{ P114.gmOn=false; p114Mute(false); },120000); if(P114.ask){ P114.ask=0; adNote('i','gm'); } }
+  else if(n==='SDK_GAME_START'){ P114.gmOn=false; p114Mute(false); } };
+function p139First(){ if(!P114.gm||P114.one) return; P114.one=1; P114.adAt=0; p114Ad(); }   // one ad as the first game against bots opens
+function p114Ad(){ if(Date.now()-P114.adAt<(P114.pg||P114.gm?90000:180000)) return; P114.adAt=Date.now(); P114.ask=1;
+  try{ if(P114.gm && window.sdk && typeof sdk.showBanner==='function') sdk.showBanner(); }catch(e){}
   try{ if(P114.pg && P114.pg.advertisement && P114.pg.advertisement.isInterstitialSupported!==false) P114.pg.advertisement.showInterstitial(); }catch(e){}
   try{ if(P114.gd && window.gdsdk && typeof gdsdk.showAd==='function') gdsdk.showAd('interstitial'); }catch(e){} }
 setInterval(()=>{ if(!PORTAL || PORTAL==='crazygames') return; const ph=(typeof gs!=='undefined' && gs) ? gs.phase : ''; const on=ph==='play' || ph==='opening';
@@ -21467,7 +21475,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  // 1.14.0: portals — a break is also leaving an unfinished game after a minute of play and the pause between two rounds of Kozel.
  // Never on the first screen, never during a move, at most one ad in 90 s (Telegram: 3 minutes)
  { let since=0, was=false; const on=()=>{ try{ return !!((typeof gs!=='undefined'&&gs&&(gs.phase==='play'||gs.phase==='opening'))||document.querySelector('#kzPg,#drPg')); }catch(e){ return false; } };
-   setInterval(()=>{ if(!TG&&!PORTAL) return; const n=on(); if(n&&!was) since=Date.now(); if(!n&&was&&since&&Date.now()-since>60000){ let over=false; try{ over=!!(gs&&gs.phase==='over'); }catch(e){} if(!over) setTimeout(()=>{ if(!on()) adBetween(); },600); } was=n; },700);
+   setInterval(()=>{ if(!TG&&!PORTAL) return; const n=on(); if(n&&!was){ since=Date.now(); if(PORTAL==='gm') setTimeout(()=>{ try{ const G=(window.__kz&&__kz())||(window.__dr&&__dr()), live=G?!!(G.pl||[]).some(x=>x.remote):(typeof mode!=='undefined'&&mode==='online'); if(on()&&!live) p139First(); }catch(e){} },500); } if(!n&&was&&since&&Date.now()-since>60000){ let over=false; try{ over=!!(gs&&gs.phase==='over'); }catch(e){} if(!over) setTimeout(()=>{ if(!on()) adBetween(); },600); } was=n; },700);
    document.addEventListener('click',e=>{ if(!PORTAL) return; const b=e.target.closest&&e.target.closest('#kzPg button'); if(b&&/Наступний раунд|Next round/.test(b.textContent||'')&&!(window.__kz&&__kz()&&__kz().pl.some(x=>x.remote))) setTimeout(adBetween,200); },true); }
  // the reward video is offered on the result screens too: the second button, open for ten seconds, its fill runs out from right to left. It never starts an ad by itself
  { let t0=0, gone=false; const T10=10000; setInterval(()=>{ try{ if(!adKind()||!coinsOnline()) return; adLoad(false); const host=document.querySelector('#winOv:not(.hidden) .modal')||document.querySelector('#kzPg .kzmodal .box .acts, #drPg .kzmodal .box .acts'); const old=document.querySelector('.adres');

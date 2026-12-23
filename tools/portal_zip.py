@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # A zip of the built site for a game portal.
-#   python3 tools/portal_zip.py crazygames|playgama|gd|itch [GD_GAME_ID]
+#   python3 tools/portal_zip.py crazygames|playgama|gd|gm|itch [GAME_ID]
 # Everything the game loads is inside (pictures, fonts, sounds); only the radio streams from the CDN.
 # playgama: the Playgama Bridge SDK (LGPL-3.0, unmodified) and its config sit next to index.html.
 # gd: the GameDistribution SDK with the game id from the GameDistribution dashboard.
@@ -34,6 +34,9 @@ if portal == 'playgama':
 elif portal == 'gd':
     head += ("<script>window.GD_OPTIONS={gameId:'" + gd_id + "',onEvent:function(e){try{window.p114Gd&&window.p114Gd(e)}catch(x){}}};</script>"
              "<script async src=\"https://html5.api.gamedistribution.com/main.min.js\"></script>")
+elif portal == 'gm':  # GameMonetize: the game id from the dashboard; the loader is the one from their docs
+    head += ("<script>window.SDK_OPTIONS={gameId:'" + gd_id + "',onEvent:function(e){try{window.p139Gm&&window.p139Gm(e)}catch(x){}}};"
+             "(function(a,b,c){var d=a.getElementsByTagName(b)[0];a.getElementById(c)||(a=a.createElement(b),a.id=c,a.src='https://api.gamemonetize.com/sdk.js',d.parentNode.insertBefore(a,d))})(document,'script','gamemonetize-sdk');</script>")
 n = 0
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
     for f in files:
