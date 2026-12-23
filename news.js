@@ -1,4 +1,5 @@
 window.__NEWS=[
+{v:'1.39.3',d:'24.12.2026',uk:['Невеликі правки для сайтів з іграми'],en:['Small fixes for game sites']},
 {v:'1.39.2',d:'24.12.2026',uk:['Виправлено показ реклами на сайтах з іграми'],en:['Ads on game sites work again']},
 {v:'1.39.1',d:'24.12.2026',uk:['Подарунок за навчання більше не відкривається сам, доки навчання не пройдено'],en:['The lesson gift no longer opens by itself before the lesson is done']},
 {v:'1.39.0',d:'24.12.2026',uk:['Гра готується вийти на сайти з іграми: підключено GameMonetize'],en:['The game is getting ready for game sites: GameMonetize is connected']},

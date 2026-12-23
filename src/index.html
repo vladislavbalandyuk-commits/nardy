@@ -12021,7 +12021,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.39.2';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.39.3';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -14321,6 +14321,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.39.3',d:'24.12.2026',uk:['Невеликі правки для сайтів з іграми'],en:['Small fixes for game sites']},
 {v:'1.39.2',d:'24.12.2026',uk:['Виправлено показ реклами на сайтах з іграми'],en:['Ads on game sites work again']},
 {v:'1.39.1',d:'24.12.2026',uk:['Подарунок за навчання більше не відкривається сам, доки навчання не пройдено'],en:['The lesson gift no longer opens by itself before the lesson is done']},
 {v:'1.39.0',d:'24.12.2026',uk:['Гра готується вийти на сайти з іграми: підключено GameMonetize'],en:['The game is getting ready for game sites: GameMonetize is connected']},
@@ -15893,7 +15894,7 @@ window.adNote=function(k,src,w){ try{ if(sb&&uid) sb.functions.invoke('game',{bo
 window.p139Gm=function(ev){ const n=ev && ev.name; clearTimeout(P114.gmT);
   if(n==='SDK_GAME_PAUSE'){ P114.gmOn=true; P114.adAt=Date.now(); p114Mute(true); P114.gmT=setTimeout(()=>{ P114.gmOn=false; p114Mute(false); },120000); if(P114.ask){ P114.ask=0; adNote('i','gm'); } }
   else if(n==='SDK_GAME_START'){ P114.gmOn=false; p114Mute(false); } };
-function p139First(){ if(!P114.gm||P114.one) return; P114.one=1; P114.adAt=0; p114Ad(); }   // one ad as the first game against bots opens
+function p139First(){ if(!(P114.gm||P114.pg)||P114.one) return; P114.one=1; P114.adAt=0; p114Ad(); }   // one ad as the first game against bots opens
 function p114Ad(){ if(Date.now()-P114.adAt<(P114.pg||P114.gm?90000:180000)) return; P114.adAt=Date.now(); P114.ask=1;
   try{ if(P114.gm && window.__gmAd) __gmAd(); }catch(e){}
   try{ if(P114.pg && P114.pg.advertisement && P114.pg.advertisement.isInterstitialSupported!==false) P114.pg.advertisement.showInterstitial(); }catch(e){}
@@ -21480,7 +21481,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  // 1.14.0: portals — a break is also leaving an unfinished game after a minute of play and the pause between two rounds of Kozel.
  // Never on the first screen, never during a move, at most one ad in 90 s (Telegram: 3 minutes)
  { let since=0, was=false; const on=()=>{ try{ return !!((typeof gs!=='undefined'&&gs&&(gs.phase==='play'||gs.phase==='opening'))||document.querySelector('#kzPg,#drPg')); }catch(e){ return false; } };
-   setInterval(()=>{ if(!TG&&!PORTAL) return; const n=on(); if(n&&!was){ since=Date.now(); if(PORTAL==='gm') setTimeout(()=>{ try{ const G=(window.__kz&&__kz())||(window.__dr&&__dr()), live=G?!!(G.pl||[]).some(x=>x.remote):(typeof mode!=='undefined'&&(mode==='online'||mode==='tutor')); if(on()&&!live) p139First(); }catch(e){} },500); } if(!n&&was&&since&&Date.now()-since>60000){ let over=false; try{ over=!!(gs&&gs.phase==='over'); }catch(e){} if(!over) setTimeout(()=>{ if(!on()) adBetween(); },600); } was=n; },700);
+   setInterval(()=>{ if(!TG&&!PORTAL) return; const n=on(); if(n&&!was){ since=Date.now(); if(PORTAL==='gm'||PORTAL==='playgama') setTimeout(()=>{ try{ const G=(window.__kz&&__kz())||(window.__dr&&__dr()), live=G?!!(G.pl||[]).some(x=>x.remote):(typeof mode!=='undefined'&&(mode==='online'||mode==='tutor')); if(on()&&!live) p139First(); }catch(e){} },500); } if(!n&&was&&since&&Date.now()-since>60000){ let over=false; try{ over=!!(gs&&gs.phase==='over'); }catch(e){} if(!over) setTimeout(()=>{ if(!on()) adBetween(); },600); } was=n; },700);
    document.addEventListener('click',e=>{ if(!PORTAL) return; const b=e.target.closest&&e.target.closest('#kzPg button'); if(b&&/Наступний раунд|Next round/.test(b.textContent||'')&&!(window.__kz&&__kz()&&__kz().pl.some(x=>x.remote))) setTimeout(adBetween,200); },true); }
  // the reward video is offered on the result screens too: the second button, open for ten seconds, its fill runs out from right to left. It never starts an ad by itself
  { let t0=0, gone=false; const T10=10000; setInterval(()=>{ try{ if(!adKind()||!coinsOnline()) return; adLoad(false); const host=document.querySelector('#winOv:not(.hidden) .modal')||document.querySelector('#kzPg .kzmodal .box .acts, #drPg .kzmodal .box .acts'); const old=document.querySelector('.adres');
