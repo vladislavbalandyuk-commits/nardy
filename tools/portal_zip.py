@@ -22,7 +22,7 @@ def cdnify(txt): return ASSET.sub(lambda m: m.group(1) + CDN + m.group(2), txt) 
 files = ['index.html', 'app.js', 'app.css', 'app2.css', 'cold.js', 'cold.css', 'en.js', 'ru.js', 'news.js', 'skins.css', 'pages.css', 'qr.js',
          'favicon.svg', 'icon-192.png', 'icon-512.png', 'og.png']
 dirs = ['fx', 'sfx', 'snd', 'img', 'tb', 'arena', 'fonts', 'lib']
-skip = [os.path.join('snd', 'radio')]  # the radio streams from the CDN (and is off inside portals)
+skip = [os.path.join('snd', 'radio'), os.path.join('img', 'cin')]  # the radio streams from the CDN (and is off inside portals)
 head = f"<script>window.__PORTAL='{portal}'</script>"
 extra = {}
 if portal == 'playgama':

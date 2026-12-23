@@ -24,6 +24,7 @@ self.addEventListener('fetch', (e) => {
     else if (u.hostname === 'fonts.googleapis.com') e.respondWith(staleWhileRevalidate(r));
     return;
   }
+  if (/\.mp4$/.test(u.pathname)) return;   // the opening film: the browser asks for it in parts
   if (r.mode === 'navigate') { e.respondWith(networkFirst(r)); return; }
   if (/\/snd\/radio\//.test(u.pathname)) return;   // 0.54: radio tracks stream straight from the network (range requests)
   if (/[?&]v=/.test(u.search) || /\/(sfx|fx|snd|emoji)\//.test(u.pathname)) { e.respondWith(cacheFirst(r)); return; }

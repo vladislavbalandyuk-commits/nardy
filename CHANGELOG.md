@@ -3,6 +3,12 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.25.0 (23.12.2026)
+- Opening film (img/cin/l1.mp4, p1.mp4), made in Blender with tools/film/film.py; once a day, never delays the game, not on portals or direct links; a switch in the settings.
+- One setup page for all three games (setupPage): who with, settings window, play.
+- Looks are chosen only in the collection: decks, tables and the New Year table added there, taken out of the game menus and the settings.
+- Two rows of cards per page in the shop and the collection on computers.
+
 ## 1.24.0 (23.12.2026)
 - Speed: old avatar pictures (av.js, pt.js, 660 KB) are not loaded any more; code and styles that a visit never uses moved to cold.js / cold.css; the old home screen is not built and 25 of its timers are gone; pages.css is cached for good.
 - Nardy: the panel beside the board (above and below on phones) in the style of the Kozel table, our own icons.
