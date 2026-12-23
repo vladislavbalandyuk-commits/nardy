@@ -3,6 +3,11 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.36.0 (23.12.2026)
+- Player codes: table pcodes (v13_codes.sql), crew ops code / who / call with limits (25 looks per 10 min, 20 calls an hour); push and Telegram notice when the player is not on the site
+- Friends tab and profile show the code; rooms of Kozel, Durak and nardy have «Покликати за кодом»; free seats open it
+- Durak room on low screens (720 px) fits again
+
 ## 1.35.2 (23.12.2026)
 - Durak «mold»: lead is one card, «take» ends the bout at once (no throwing in after it); bots, hints and rules follow
 

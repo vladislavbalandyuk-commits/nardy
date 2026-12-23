@@ -42,6 +42,13 @@ export function makeCrew(H: { json: any; start: number; pushTo: any; tgTell: any
         if (tgToo && p.ach?.tg && !p.ach?.noRem) await H.tgTell(p.ach.tg, '<b>' + T[0].replace(/[<>&]/g, '') + '</b>\n' + T[1].replace(/[<>&]/g, ''), p.ach?.lang === 'en' ? 'Open' : 'Відкрити', start); } } catch (_) { /* a notice never blocks a message */ } }
   const pub = (r: any) => ({ id: r.id, n: r.name || '', av: r.av || '', r: r.rating || 1000 });
 
+  // 1.36.0: a personal number of a player, 6 digits, given once and for ever
+  async function codeOf(db: any, u: string): Promise<number> { const get = async () => ((await db.from('pcodes').select('code').eq('u', u).maybeSingle()).data?.code | 0); let c = await get();
+    for (let i = 0; !c && i < 6; i++) { const n = 100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000; await db.from('pcodes').insert({ u, code: n }); c = await get(); } return c; }
+  // looks and calls by number are limited, so nobody can go through all the numbers or pester a player
+  async function limit(db: any, u: string, k: 'l' | 'c', to = '') { await codeOf(db, u); const { data } = await db.from('pcodes').select('lk').eq('u', u).maybeSingle(); const J: any = data?.lk || {}, now = Date.now(), H1 = k === 'l' ? 6e5 : 36e5, max = k === 'l' ? 25 : 20;
+    const L: any[] = (J[k] || []).filter((x: any) => now - x[0] < H1); if (L.length >= max) return 'many'; if (to && L.some((x) => x[1] === to && now - x[0] < 45e3)) return 'often'; J[k] = [...L, [now, to]]; await db.from('pcodes').update({ lk: J }).eq('u', u); return ''; }
+
   async function handle(db: any, user: any, args: any) {
     const me = user.id as string, op = String(args?.op || 'state'); if (user.is_anonymous) return json({ error: 'not_registered' }, 403);
     const { data: p } = await db.from('profiles').select('id,name,av,rating,ach').eq('id', me).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
@@ -56,7 +63,20 @@ export function makeCrew(H: { json: any; start: number; pushTo: any; tgTell: any
       const out: any[] = [];
       for (const x of R) { if (x.r[0] === 'c') { const c = (C || []).find((y: any) => y.id === x.r.slice(2)); if (c) out.push({ ...x, c: { id: c.id, n: c.name, em: c.em, own: c.owner === me ? 1 : 0, m: (M || []).filter((y: any) => y.crew === c.id).map((y: any) => y.u) } }); }
         else { const o = (P || []).find((y: any) => y.id === peerOf(x.r, me)); if (o && x.lm) out.push({ ...x, p: pub(o) }); } }
-      return json({ ok: true, rooms: out, max: CREW_MAX, my: CREW_MY }); }
+      return json({ ok: true, rooms: out, max: CREW_MAX, my: CREW_MY, code: await codeOf(db, me).catch(() => 0) }); }
+
+    if (op === 'code') return json({ ok: true, code: await codeOf(db, me) });
+    // who: the player behind a number; call: calls them to a table (the caller does not have to be a friend, but has to know the number)
+    if (op === 'who' || op === 'call') { const n = Number(String(args?.code || '').replace(/\D/g, '')); if (!(n >= 100000 && n <= 999999)) return json({ ok: false, why: 'nocode' });
+      const g = String(args?.g || ''), id = String(args?.id || ''); if (op === 'call' && (!['nd', 'kz', 'dr'].includes(g) || !/^[a-z0-9]{4,24}$/.test(id))) return json({ error: 'bad_game' }, 400);
+      const w = await limit(db, me, op === 'who' ? 'l' : 'c', op === 'call' ? n + id : ''); if (w) return json({ ok: false, why: w });
+      const { data: c1 } = await db.from('pcodes').select('u').eq('code', n).maybeSingle(); const { data: o } = c1 ? await db.from('profiles').select('id,name,av,rating,ach').eq('id', c1.u).maybeSingle() : { data: null }; if (!o) return json({ ok: false, why: 'nocode' });
+      if (o.id === me) return json({ ok: false, why: 'self' }); const P = { ...pub(o), fr: F.includes(o.id) ? 1 : 0 }; if (op === 'who') return json({ ok: true, p: P });
+      if (BL.includes(o.id)) return json({ ok: false, why: 'blocked' }); if ((o.ach?.blk || []).includes(me)) return json({ ok: false, why: 'closed' });
+      const en = o.ach?.lang === 'en', G: any = { nd: ['нарди', 'nardy', 'g-'], kz: ['Козла', 'Kozel', 'kz-'], dr: ['Дурня', 'Durak', 'dr-'] }; let sent = 0;
+      if (!on.includes(o.id)) { const T = en ? [name + ' calls you to a table', 'Game: ' + G[g][1]] : [name + ' кличе тебе за стіл', 'Гра: ' + G[g][0]], st = G[g][2] + id;
+        try { sent += Number(await H.pushTo(db, [o], { title: T[0], body: T[1], tag: 'call-' + id, url: '/#' + st })) || 0; if (o.ach?.tg) sent += Number(await H.tgTell(o.ach.tg, '<b>' + T[0].replace(/[<>&]/g, '') + '</b>\n' + T[1], en ? 'Play' : 'Грати', st)) || 0; } catch (_) { /* the table link still works */ } }
+      return json({ ok: true, p: P, sent }); }
 
     if (op === 'create') { const n = cleanText(args?.name, 22); if (n.length < 2 || n.includes('•••') || n.includes('…')) return json({ ok: false, why: 'name' });
       const { count } = await db.from('crew_m').select('u', { count: 'exact', head: true }).eq('u', me); if ((count || 0) >= CREW_MY) return json({ ok: false, why: 'many' });
