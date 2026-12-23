@@ -2,7 +2,7 @@ import bpy,sys,math,os
 from mathutils import Vector,Euler,Matrix,Quaternion
 A=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
 MODE=A[0]; FR=A[1]; OUT=A[2]; SPP=int(A[3]) if len(A)>3 else 24; SC=float(A[4]) if len(A)>4 else 1
-P=MODE=='p'; FPS=24; N=112
+P=MODE=="p"; FPS=24; N=112
 bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene
 def col(h):
     h=h.lstrip('#'); c=[int(h[i:i+2],16)/255 for i in (0,2,4)]; return tuple((x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4) for x in c)+(1,)
@@ -127,7 +127,7 @@ for fr in range(1,N+2):
         else: zt=j*.262
         pose(o,(x+.03*math.sin(i*5),y+.03*math.cos(i*7),fall(t,s,6.5,zt,[s+.38,s+.52,s+.6]) if t>s else 30),(0,0,i*1.1),fr)
     # the name comes up in front
-    s=2.45; gap=.1
+    s=2.45; gap=.16
     if not P:
         tot=w1+ws+w2+2*gap; xs=[-tot/2+w1/2,-tot/2+w1+gap+ws/2,tot/2-w2/2]; L=[(T1,xs[0],0,-4.0,0),(TS,xs[1],0,-4.0,.1),(T2,xs[2],0,-4.0,.2)]
     else: gw=ws+.32+w2; L=[(T1,0,0,-4.35,0),(TS,-gw/2+ws/2,0,-6.0,.12),(T2,gw/2-w2/2,0,-6.0,.22)]

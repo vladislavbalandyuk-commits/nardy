@@ -3,6 +3,10 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.32.1 (23.12.2026)
+- The opening film has a loading line instead of the Skip button (a tap still skips it)
+- New logo on the loading screen and on the red welcome panel
+
 ## 1.32.0 (23.12.2026)
 - Logo (LOGO), favicon, app icons, og.png; tab icons (TBI) in a fixed box, only colours change.
 - No rank cards on the account page.
