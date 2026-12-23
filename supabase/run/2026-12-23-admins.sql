@@ -1,0 +1,2 @@
+-- read only: who carries the admin or tester mark, and which accounts are named like the admin
+select p.name, p.ach->>'role' role, p.ach->>'tester' tester, (u.email ilike '%@nardy.invalid') nick_login, u.is_anonymous anon, (p.ach->>'tg') is not null tg, p.played, u.last_sign_in_at::date seen from profiles p left join auth.users u on u.id=p.id where p.ach->>'role' is not null or p.ach->>'tester' is not null or lower(p.name) in ('ka1p3r','kа1p3r','ka1pзr') order by 2 nulls last;
