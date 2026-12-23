@@ -8355,7 +8355,7 @@ html body.yar.gm2.ingame .pl.nds .pav .chip.mini.w,html body.yar.gm2.ingame .pl.
 #yaApp .trB>.board,#yaApp .trB>.tray{border-radius:0!important;rotate:none;translate:none}#yaApp .trA .trB{rotate:-3deg;filter:drop-shadow(10px 10px 0 rgba(0,0,0,.35))}
 #yaApp .trB .board,#yaApp .trB .tray{box-shadow:none!important}
 #yaApp .trB.z{--cs:min(11.5cqw,13cqh);position:absolute;left:5cqw;top:5cqh}
-#yaApp .trD{--cs:min(22cqw,26cqh);position:absolute;left:calc(var(--csz,0px) + 34cqw);top:36cqh;display:flex;gap:4cqw;filter:drop-shadow(6px 8px 0 rgba(0,0,0,.3))}#yaApp .trD .die:first-child{rotate:-9deg}#yaApp .trD .die:last-child{rotate:11deg;translate:0 4cqh}
+#yaApp .trD{z-index:20;--cs:min(22cqw,26cqh);position:absolute;left:calc(var(--csz,0px) + 34cqw);top:36cqh;display:flex;gap:4cqw;filter:drop-shadow(6px 8px 0 rgba(0,0,0,.3))}#yaApp .trD .die:first-child{rotate:-9deg}#yaApp .trD .die:last-child{rotate:11deg;translate:0 4cqh}
 #yaApp .trC{position:absolute;inset:0;--cw:min(17cqw,19cqh);overflow:hidden}
 #yaApp .trC .felt[data-tb]:not(#_y1):not(#_y2):not(#_y3):not(#_y4):not(#_y5):not(#_y6):not(#_y7):not(#_y8){position:absolute;inset:0!important;background:var(--tb) center/cover no-repeat!important;border:0!important;border-radius:0!important;clip-path:none!important;box-shadow:none!important}
 #yaApp .trC .cd{position:absolute;width:var(--cw);display:block;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.28))}#yaApp .trC .cd svg{width:100%;height:auto;display:block}
@@ -11866,7 +11866,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.29.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.29.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -14166,6 +14166,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.29.1',d:'23.12.2026',uk:['У каталозі шашки більше не налазять на кубики'],en:['In the catalogue the checkers no longer cover the dice']},
 {v:'1.29.0',d:'23.12.2026',uk:['П’ятнадцять нових речей: «Вишневий сад», «Осінь» і «Акваріум». У кожному стилі дошка, шашки, кубики, колода й стіл','У нових речей є ефект за столом: пелюстки, листя або бульбашки. У наборів за рекламу це ноти, пікселі й попкорн','Кожен ефект можна вимкнути перемикачем на картинці речі в магазині чи колекції'],en:['Fifteen new things: Cherry orchard, Autumn and Aquarium. Each style has a board, checkers, dice, a deck and a table','The new things have an effect at the table: petals, leaves or bubbles. The sets from ads have notes, pixels and popcorn','Every effect can be switched off right on the picture of the thing in the shop or the collection']},
 {v:'1.28.0',d:'23.12.2026',uk:['Вкладка «Реклама» тепер така сама, як увесь каталог: дивись кожну нагороду на столі, перш ніж її отримати','Два нові набори лише за рекламу: «Вініл» і «Аркада». Разом із «Кіно» це 15 речей','Шість роликів на день замість чотирьох, і два з них із шансом на скін','Із заставки прибрано сніг'],en:['The Ads tab now looks like the rest of the catalogue: see every reward on the table before you get it','Two new sets only from ads: Vinyl and Arcade. With Cinema that makes 15 things','Six ads a day instead of four, and two of them have a skin chance','No more snow over the opening film']},
 {v:'1.27.0',d:'23.12.2026',uk:['Новий каталог із приміркою: торкнися дошки, шашок, кубиків, колоди чи столу й одразу побачиш їх у грі','Магазин і колекція тепер виглядають однаково: великий стіл і всі речі поруч'],en:['A new catalogue with a try-on: tap a board, checkers, dice, a deck or a table and see it in play at once','The shop and the collection now look the same: a big table and all the things beside it']},
@@ -20483,7 +20484,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  function trScene(c,k){ const dk=()=>store.get('kzDeck','korchma')||'korchma', tb=()=>{ try{ return kzTableNow(); }catch(e){ return 'green'; } };
   if(c==='kzd') return trCards(k,tb()); if(c==='kzt') return trCards(dk(),k); if(c==='board') return trBoard(k,prefs.ck);
   if(c==='ck') return trBoard(prefs.board,k,1);
-  const w=trBoard(prefs.board,prefs.ck,1), d=document.createElement('div'); d.className='trD'; d.dataset.dice=k; [6,5].forEach(v=>{ try{ d.appendChild(window._dieEl(v)); }catch(e){} }); w.appendChild(d); return w; }
+  const w=trBoard(prefs.board,prefs.ck,1), d=document.createElement('div'); d.className='trD'; d.dataset.dice=k; [6,5].forEach(v=>{ try{ d.appendChild(window._dieEl(v)); }catch(e){} }); w.querySelectorAll('.prow.top .pt').forEach((pt,i)=>{ if(i===4){ const q=pt.querySelector('.stack'); if(q) q.innerHTML=''; } }); w.appendChild(d); return w; }
  function trPaint(anim){ const st=$y('trys'); if(!st) return; let c=trCat();
   if(c==='avatar'){ const i=psOf(profile.av,myName()); st.style.setProperty('--tg','#1A7567'); st.innerHTML=`<div class="trA"><div class="trAv">${psImg(i)}</div></div><div class="trp"><div class="trpN"><span class="trpK">${L('Твій аватар','Your avatar')}</span><h2 class="${myName().length>9?'m':''}">${esc(myName()||L('Гість','Guest'))}</h2></div><div class="trpA"><span class="ymu">${L('Його бачать суперники за столом','Opponents see it at the table')}</span></div></div>`; trH2(st); return; }
   const cards=[...app.querySelectorAll('.tryr .ycd')]; if(!cards.length) return; Y.sel=Y.sel||{}; const key=trKey();

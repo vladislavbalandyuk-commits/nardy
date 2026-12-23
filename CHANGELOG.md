@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.29.1 (23.12.2026)
+- Try-on of dice: no stack behind the dice, the dice lie on top.
+
 ## 1.29.0 (23.12.2026)
 - Three new sets for coins (`sakura`, `osin`, `akva`): board, checkers, dice, deck, table; prices on the server too.
 - Effects of the sets (`FXS`, `#tbFx`, img/fx): two pictures moved by the graphics card, only during a game, a switch for each (`fxOff`); off with the New Year table, calm mode and reduced motion.
