@@ -3,6 +3,11 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.30.0 (23.12.2026)
+- Own nardy room: the lobby rules (`LB_*`) live in the game settings sheet; new rule «a double skips the turn» (server: `dbl: skip`).
+- Account settings: all switches (`setList`), reset; `body.nosnow`.
+- No daily puzzle; the daily task `n_pz` is now two games of nardy. Set effects off (`FX_LIVE`).
+
 ## 1.29.2 (23.12.2026)
 - The «no ad» card was wiped by render() right after it opened; now it opens after it. A separate text for a blocked ad script.
 - The reason Adsgram gives is saved (`ach.adw`, last five).

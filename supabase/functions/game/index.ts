@@ -1722,7 +1722,7 @@ const handle = async (req: Request): Promise<Response> => {
         if (B.blk || B.wind) st.blk = { c: '', p: (B.blk || []).slice(), base: (B.blk || []).slice() };
         if (B.first) { st.white = st.p2; st.black = st.p1; st.phase = 'play'; st.turn = 'w'; st.turnAt = Date.now(); if (st.blk) st.blk.c = 'b'; } }
       if (!bot && args?.rules && typeof args.rules === 'object') { const q = args.rules, pick = (v: any, L: any[], d: any) => L.includes(v) ? v : d;
-        st.rules = { to: pick(Number(q.to), [1, 3, 5, 7], 1), t: pick(Number(q.t), [0, 10, 20, 30, 60], 60), dbl: pick(q.dbl, ['norm', 'none', 'pen'], 'norm'), head: pick(q.head, ['one', 'free'], 'one'), noMars: !!q.noMars, noOdds: !!q.noOdds, open: !!q.open, first: pick(q.first, ['roll', 'host', 'alt'], 'roll') };
+        st.rules = { to: pick(Number(q.to), [1, 3, 5, 7], 1), t: pick(Number(q.t), [0, 10, 20, 30, 60], 60), dbl: pick(q.dbl, ['norm', 'none', 'skip', 'pen'], 'norm'), head: pick(q.head, ['one', 'free'], 'one'), noMars: !!q.noMars, noOdds: !!q.noOdds, open: !!q.open, first: pick(q.first, ['roll', 'host', 'alt'], 'roll') };
         // the host's table, board, checkers and dice, shown to both players (names only; the site checks they exist)
         if (q.sty && typeof q.sty === 'object') { const S: any = {}; for (const k of ['board', 'ck', 'dice', 'table']) { const v = String(q.sty[k] || ''); if (/^[a-z0-9_-]{1,24}$/i.test(v)) S[k] = v; } if (Object.keys(S).length) st.rules.sty = S; }
         st.lobbyAt = Date.now(); }

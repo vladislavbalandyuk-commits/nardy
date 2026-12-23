@@ -13,7 +13,7 @@ const rnd = () => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
 // ---- tasks of the day: one for each game; s = seals ----
 export const FT: any = {
   n: [{ k: 'n_game3', ev: 'n_game', n: 3, r: 80, s: 1 }, { k: 'n_win2', ev: 'n_win', n: 2, r: 100, s: 1 }, { k: 'n_human2', ev: 'n_human', n: 2, r: 100, s: 1 },
-    { k: 'n_mars', ev: 'n_mars', n: 1, r: 120, s: 2 }, { k: 'n_whuman', ev: 'n_whuman', n: 1, r: 120, s: 2 }, { k: 'n_pz', ev: 'n_pz', n: 1, r: 80, s: 1 }, { k: 'n_bot3', ev: 'n_strong', n: 1, r: 120, s: 2 }],
+    { k: 'n_mars', ev: 'n_mars', n: 1, r: 120, s: 2 }, { k: 'n_whuman', ev: 'n_whuman', n: 1, r: 120, s: 2 }, { k: 'n_pz', ev: 'n_game', n: 2, r: 80, s: 1 }, { k: 'n_bot3', ev: 'n_strong', n: 1, r: 120, s: 2 }],
   k: [{ k: 'k_game2', ev: 'k_game', n: 2, r: 80, s: 1 }, { k: 'k_win', ev: 'k_win', n: 1, r: 100, s: 1 }, { k: 'k_t30', ev: 'k_t30', n: 1, r: 100, s: 1 },
     { k: 'k_trump3', ev: 'k_trump', n: 3, r: 120, s: 2 }, { k: 'k_stop', ev: 'k_stop', n: 1, r: 150, s: 2 }, { k: 'k_clean', ev: 'k_clean', n: 1, r: 100, s: 1 }],
   d: [{ k: 'd_game2', ev: 'd_game', n: 2, r: 80, s: 1 }, { k: 'd_win', ev: 'd_win', n: 1, r: 100, s: 1 }, { k: 'd_win2', ev: 'd_win', n: 2, r: 150, s: 2 },
