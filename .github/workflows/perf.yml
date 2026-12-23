@@ -15,7 +15,7 @@ jobs:
       - run: |
           cd tools/perf && npm i playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
           (cd ../.. && for f in *.html *.js *.css lib/*.js fonts/*.woff2; do gzip -k -9 -f "$f"; node -e "const z=require('zlib'),fs=require('fs');fs.writeFileSync(process.argv[1]+'.br',z.brotliCompressSync(fs.readFileSync(process.argv[1]),{params:{[z.constants.BROTLI_PARAM_QUALITY]:11}}))" "$f"; done && npx -y http-server -p 8080 -s -c-1 -b -g >/dev/null 2>&1 &) ; sleep 6
-          node perf.js prod https://kubyk-kozyr.vercel.app/ 3 | tee prod.txt
+          node perf.js prod https://kubyk-kozyr.com/ 3 | tee prod.txt
           node perf.js branch http://127.0.0.1:8080/ 3 | tee branch.txt
       - name: save the results on the branch (tools/perf/out)
         run: |
