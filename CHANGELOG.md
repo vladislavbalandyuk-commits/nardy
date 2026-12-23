@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.25.2 (23.12.2026)
+- Seamless snow loops everywhere (whole-tile step, sway returns to zero, tiles wrap at the edges), snowflake shapes, snow over the opening film in December and January.
+
 ## 1.25.1 (23.12.2026)
 - The opening film plays at every visit, except when an unfinished game is waiting.
 
