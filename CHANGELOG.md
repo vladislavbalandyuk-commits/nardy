@@ -3,6 +3,12 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.27.0 (23.12.2026)
+- «Примірка»: the shop and the collection are a big live table (the chosen board, checkers, dice, deck or table in play) with a name plate and one action, and small tiles beside it; on a phone the table stays on top while the tiles scroll.
+- The preview window (`itView`) is gone. A card selects itself; the plate buttons press the card's own button, so buying works as before.
+- The basic deck is drawn everywhere the way it looks at the table (its paper was missing outside Kozel).
+- 360 px phones: the header fits again.
+
 ## 1.26.0 (23.12.2026)
 - Deck and table previews are painted a few milliseconds per frame (calendar page: 1986 → 560 nodes, 490 → 150 ms on a slow phone).
 - Avatars as webp (img/av), loaded lazily; avatar page 700 → 107 ms.
