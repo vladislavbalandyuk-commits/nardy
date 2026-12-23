@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.35.1 (23.12.2026)
+- Durak «mold»: addQ/addIdx last for the whole bout (reset in finishBout), so a player who passed or had nothing cannot throw in again
+
 ## 1.35.0 (23.12.2026)
 - Durak «mold»: D.hid — open trump second from the bottom, hidden last card changes D.trump when drawn (not with 6 players); banner D.nt/D.ntOn is part of the state, so guests and a restored game see it; bots’ look-ahead handles it
 
