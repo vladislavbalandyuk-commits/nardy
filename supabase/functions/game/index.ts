@@ -484,8 +484,15 @@ async function encrypt(sub: any, payload: Uint8Array) {
 async function pushOne(db: any, sub: any, msg: any) { const V = await vapid(db); const body = await encrypt(sub, te.encode(JSON.stringify(msg)));
   const r = await fetch(sub.endpoint, { method: 'POST', headers: { Authorization: 'vapid t=' + (await vapidJwt(V, sub.endpoint)) + ', k=' + V.pub, 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '3600', Urgency: 'high' }, body });
   return r.status; }
+// 1.46.0: the Telegram number, push subscriptions and the admin log live in profile_priv, which browsers cannot read. A database trigger moves
+// them there on every save and leaves a mark (1) in ach; priv() puts the real values back into rows the server has just read
+async function priv(db: any, rows: any[]) { const L = (rows || []).filter((r: any) => r && r.id && r.ach && (r.ach.tg === 1 || r.ach.push === 1 || r.ach.alog === 1));
+  for (let i = 0; i < L.length; i += 200) { const part = L.slice(i, i + 200); const { data } = await db.from('profile_priv').select('id,tg,push,alog').in('id', part.map((r: any) => r.id)); const M = new Map((data || []).map((x: any) => [x.id, x]));
+    for (const r of part) { const x: any = M.get(r.id) || {}; r.ach = { ...r.ach }; for (const k of ['tg', 'push', 'alog']) if (r.ach[k] === 1) { if (x[k]) r.ach[k] = x[k]; else delete r.ach[k]; } } }
+  return rows; }
+const tgOwners = async (db: any, tg: any) => { const { data, error } = await db.from('profile_priv').select('id').eq('tg', String(tg)).limit(3); if (error) { const o = await db.from('profiles').select('id').eq('ach->>tg', String(tg)).limit(3); return (o.data || []) as any[]; } return (data || []) as any[]; };
 // send to a list of profiles; subscriptions that are gone (404/410) are dropped
-async function pushTo(db: any, rows: any[], msg: any) { let sent = 0;
+async function pushTo(db: any, rows: any[], msg: any) { let sent = 0; await priv(db, rows);
   for (const r of rows) { const A = { ...(r.ach || {}) }; const L = Array.isArray(A.push) ? A.push : []; if (!L.length) continue; const keep: any[] = [];
     for (const sub of L) { try { const st = await pushOne(db, sub, msg); if (st === 404 || st === 410) continue; if (st < 300) sent++; } catch (_) {} keep.push(sub); }
     if (keep.length !== L.length) { A.push = keep; await db.from('profiles').update({ ach: A }).eq('id', r.id); } }
@@ -549,7 +556,7 @@ async function tgWidgetVerify(d: any): Promise<any | null> {
 }
 // one account per Telegram user: a nickname account the player linked (ach.tg), otherwise tg-<id>@telegram.invalid
 async function tgSession(db: any, tu: any) {
-  const { data: linked } = await db.from('profiles').select('id').eq('ach->>tg', String(tu.id)).limit(1);
+  const linked = await tgOwners(db, tu.id);
   let email = 'tg-' + tu.id + '@telegram.invalid', isNew = false;
   if (linked && linked.length) { const { data: u } = await db.auth.admin.getUserById(linked[0].id); if (u?.user?.email) email = u.user.email; }
   else { const cr = await db.auth.admin.createUser({ email, email_confirm: true, user_metadata: { tg: tu.id } }); isNew = !cr.error; }
@@ -625,7 +632,7 @@ async function tgOnUpdate(u: any, db: any = null, tok = tgTok()) {
   const kb = { inline_keyboard: [[{ text: L.play, web_app: { url: SITE } }],
     [{ text: L.invite, url: 'https://t.me/share/url?url=' + encodeURIComponent('https://t.me/' + tgName() + '?startapp=go') + '&text=' + encodeURIComponent(L.inviteText) }]] };
   // 0.61: /stop and /remind switch the evening reminders off and on
-  if (db && (text.startsWith('/stop') || text.startsWith('/remind'))) { const off = text.startsWith('/stop'); const { data: rows } = await db.from('profiles').select('id,ach').eq('ach->>tg', String(m.from?.id || m.chat.id)).limit(1);
+  if (db && (text.startsWith('/stop') || text.startsWith('/remind'))) { const off = text.startsWith('/stop'); const own = await tgOwners(db, m.from?.id || m.chat.id); const { data: rows } = await db.from('profiles').select('id,ach').in('id', own.slice(0, 1).map((x) => x.id));
     if (rows && rows[0]) { const A = { ...(rows[0].ach || {}) }; if (off) A.noRem = 1; else delete A.noRem; await db.from('profiles').update({ ach: A }).eq('id', rows[0].id); }
     await say('sendMessage', { chat_id: m.chat.id, text: off ? (tgLang(m.from?.language_code) === 'uk' ? 'Добре, вечірніх нагадувань більше не буде. Повернути: /remind' : 'OK, no more evening reminders. To turn them back on: /remind') : (tgLang(m.from?.language_code) === 'uk' ? 'Нагадування ввімкнено 🔔' : 'Reminders are on 🔔') }); return; }
   // the old bot after the move: it answers with the way to the new one
@@ -711,7 +718,7 @@ async function tourTick(db: any, E: any) {
     if (await tourPut(db, 'tour/' + E.id + '/paid', '{}')) {
       try { await botPtsAdd(db, E.id, draw, C, res); } catch (_) {}
       for (let i = 0; i < 16; i++) { const P = draw.players[i]; if (P.bot) continue; const pl = C.places[i], prize = draw.fmt === 'cs' ? TR.PRIZE_CS(pl) : TR.PRIZE(pl), pts = (draw.fmt === 'cs' ? TR.TPTS_CS : TR.TPTS)(pl, C.wins ? C.wins[i] : TR.winsOf(all, res, i));
-        const { data: p } = await db.from('profiles').select('ach').eq('id', P.id).maybeSingle(); if (!p) continue;
+        const { data: p } = await db.from('profiles').select('id,ach').eq('id', P.id).maybeSingle(); if (!p) continue; await priv(db, [p]);
         const A = { ...(p.ach || {}) }; A.tourAt = Date.now(); A.coins = (A.coins ?? COIN_START) + prize; A.tp = [...(A.tp || []), { at: A.tourAt, pl, pts, ev: E.id, pz: prize }].slice(-30);
         await db.from('profiles').update({ ach: A }).eq('id', P.id);
         if (A.tg) { const en = A.lang === 'en'; await tgTell(A.tg, en ? `🏆 The weekend tournament is over: you are <b>#${pl}</b> of 16` + (prize ? ` and get <b>${prize}</b> coins.` : '.') + `\nThe next one is next weekend — sign up early.`
@@ -839,7 +846,7 @@ async function lgAdd(db: any, id: string, A: any, name: string, av: string, pts:
     A.lg.p = (A.lg.p || 0) + pts; const path = 'league/' + wk + '/' + A.lg.g + '.json'; const F = (await lgFile(db, path)) || { m: {} };
     F.m[id] = { n: String(name || '').slice(0, 20), av: av || '', p: A.lg.p }; await lgSave(db, path, F);
   } catch (_) {} }
-const ACC = makeAcc({ createClient, lgFile, lgSave, rndTok, tgApi, tgTok, userByNick, lvOf, lvXp });
+const ACC = makeAcc({ priv, createClient, lgFile, lgSave, rndTok, tgApi, tgTok, userByNick, lvOf, lvXp });
 const handle = async (req: Request): Promise<Response> => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   try {
@@ -888,7 +895,7 @@ const handle = async (req: Request): Promise<Response> => {
         const dl0 = await db.storage.from('srv').download('rem_sent.json'); let RJ: any = {}; if (dl0.data) { try { RJ = JSON.parse(await dl0.data.text()); } catch (_) {} }
         if (!RJ[day]) { RJ = { [day]: Date.now() }; await db.storage.from('srv').upload('rem_sent.json', new Blob([JSON.stringify(RJ)], { type: 'application/json' }), { upsert: true });
           const { data: R1 } = await db.from('profiles').select('id,ach').not('ach->tg', 'is', null).limit(5000); const { data: R2 } = await db.from('profiles').select('id,ach').not('ach->push', 'is', null).limit(5000);
-          const seen0 = new Set(); const RR = [...(R1 || []), ...(R2 || [])].filter((r: any) => !seen0.has(r.id) && seen0.add(r.id));
+          const seen0 = new Set(); const RR = [...(R1 || []), ...(R2 || [])].filter((r: any) => !seen0.has(r.id) && seen0.add(r.id)); await priv(db, RR);
           for (const r of RR) { const A = r.ach || {}; const D = A.daily || {}; if (A.noRem || D.d === day || D.d !== prevDay(day) || (D.s | 0) < 2) continue;
             const s2 = (D.s % 7) + 1, n = DAILY[s2 - 1], uk = A.lang !== 'en', ru = A.lang === 'ru';
             const gw = s2 === 6 ? ['колода карт на вибір', 'a deck of your choice'] : s2 === 7 ? ['стіл на вибір', 'a table of your choice'] : ['+' + n + ' монет', '+' + n + ' coins'];
@@ -901,7 +908,7 @@ const handle = async (req: Request): Promise<Response> => {
       const EPOCH = Date.UTC(2026, 10, 7, 16, 0), season = Math.max(0, Math.floor((Date.now() - EPOCH + 3 * 864e5) / (4 * 7 * 864e5)));
       const { data: rowsP } = await db.from('profiles').select('id,ach').not('ach->push', 'is', null).limit(5000);
       const { data: rowsT } = await db.from('profiles').select('id,ach').not('ach->tg', 'is', null).limit(5000);
-      const seen = new Set(); const rows = [...(rowsP || []), ...(rowsT || [])].filter((r: any) => !seen.has(r.id) && seen.add(r.id));
+      const seen = new Set(); const rows = [...(rowsP || []), ...(rowsT || [])].filter((r: any) => !seen.has(r.id) && seen.add(r.id)); await priv(db, rows);
       let sent = 0; for (const e of ev) { if (doneJ[e.id]) continue; doneJ[e.id] = Date.now();
         await db.storage.from('srv').upload('push_sent.json', new Blob([JSON.stringify(doneJ)], { type: 'application/json' }), { upsert: true });
         const to = (rows || []).filter((r: any) => e.who === 'all' || (r.ach?.treg && r.ach.treg.s === season));
@@ -933,7 +940,7 @@ const handle = async (req: Request): Promise<Response> => {
     // link Telegram to the signed-in (nickname) account, and the one-time Telegram bonus: 500 coins + the Telegram frame
     if (action === 'tg_link') {
       const tu = args?.initData ? await tgVerify(String(args.initData)) : await tgWidgetVerify(args?.data); if (!tu || !tu.id) return json({ error: 'tg_bad' }, 401);
-      const { data: other } = await db.from('profiles').select('id').eq('ach->>tg', String(tu.id)).neq('id', user.id).limit(1); if (other && other.length) return json({ error: 'tg_taken' }, 400);
+      const other = (await tgOwners(db, tu.id)).filter((x) => x.id !== user.id); if (other && other.length) return json({ error: 'tg_taken' }, 400);
       const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
       const A = { ...(p.ach || {}) }; A.tg = String(tu.id); await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, tg: A.tg });
     }
@@ -1342,7 +1349,7 @@ const handle = async (req: Request): Promise<Response> => {
         if (args?.add || args?.del) await lgSave(db, 'earn.json', { list: L.slice(-1000) });
         return json({ ok: true, list: L.slice().sort((a, b) => a.d < b.d ? 1 : -1) }); }
       // 1.21.0: one Telegram message about the New Year mode: first to the admin himself, then once to everybody who linked Telegram and did not press /stop
-      if (op === 'blast') { const { data: R0 } = await db.from('profiles').select('id,ach').not('ach->tg', 'is', null).limit(5000); const L0 = (R0 || []).filter((r: any) => r.ach?.tg && !r.ach.noRem), B: any = (await lgFile(db, 'blast.json')) || {}; const key = 'ny2027';
+      if (op === 'blast') { const { data: R0 } = await db.from('profiles').select('id,ach').not('ach->tg', 'is', null).limit(5000); await priv(db, R0 || []); const L0 = (R0 || []).filter((r: any) => r.ach?.tg && !r.ach.noRem), B: any = (await lgFile(db, 'blast.json')) || {}; const key = 'ny2027';
         const one = (r: any) => { const uk = r.ach?.lang !== 'en'; return tgApi('sendPhoto', { chat_id: Number(r.ach.tg), photo: 'https://kubyk-kozyr.com/img/ny2/promo.jpg', parse_mode: 'HTML', caption: uk ? '<b>У «Кубик і Козир» випав сніг</b>\n\nГірлянда горить, какао гаряче, за столом бракує тільки тебе.\n\n❄️ <b>Новорічний стіл</b> у нардах, Козлі й Дурні\n🎁 <b>Подарунок щодня:</b> п’ять днів монети, далі колода і стіл на вибір\n🎬 <b>Колекція «Кіно»</b> — п’ять скінів, яких не купиш\n🎵 <b>Різдвяне радіо</b> просто в грі\n\nОдна партія до вечері?\n\n<i>Не хочеш таких повідомлень? /stop</i>' : '<b>It is snowing in Kubyk i Kozyr</b>\n\nThe lights are on, the cocoa is hot, only you are missing at the table.\n\n❄️ <b>The New Year table</b> in nardy, Kozel and Durak\n🎁 <b>A gift every day:</b> five days of coins, then a deck and a table of your choice\n🎬 <b>The Cinema set</b> — five skins you cannot buy\n🎵 <b>Christmas radio</b> right in the game\n\nOne game before dinner?\n\n<i>No more messages like this: /stop</i>', reply_markup: { inline_keyboard: [[{ text: uk ? '🎄 Сісти за новорічний стіл' : '🎄 Sit down at the New Year table', url: 'https://t.me/' + tgName() + '?startapp=ny' }], [{ text: uk ? '👥 Покликати друга' : '👥 Invite a friend', url: 'https://t.me/share/url?url=' + encodeURIComponent('https://t.me/' + tgName() + '?startapp=ny') + '&text=' + encodeURIComponent(uk ? 'Зіграймо за новорічним столом!' : 'Let’s play at the New Year table!') }]] } }).then((x: any) => x?.ok ? 1 : 0).catch(() => 0); };
         if (args?.go === 'me') { const me = (R0 || []).find((r: any) => r.id === user.id); return json({ ok: !!me && !!(await one(me)), why: me ? '' : 'tg', n: L0.length, done: B[key] || null }); }
         if (args?.go === 'all') { if (B[key]) return json({ ok: false, why: 'done', n: L0.length, done: B[key] }); B[key] = { at: Date.now(), n: L0.length, ok: 0 }; await lgSave(db, 'blast.json', B); let ok = 0; for (const r of L0) { ok += await one(r); await new Promise((z) => setTimeout(z, 45)); } B[key].ok = ok; await lgSave(db, 'blast.json', B); return json({ ok: true, n: L0.length, done: B[key] }); }
@@ -1351,7 +1358,7 @@ const handle = async (req: Request): Promise<Response> => {
       // 0.33.2: the tester role — set by the admin; testers get the test mode (all skins on their device, campaign progress) and a badge
       if (op === 'tester') { const id = String(args?.id || ''); if (!/^[0-9a-f-]{36}$/.test(id)) return json({ error: 'bad_args' }, 400); const { data: p } = await db.from('profiles').select('ach,name').eq('id', id).maybeSingle(); if (!p) return json({ ok: false });
         const A = { ...(p.ach || {}) }; if (args?.on) { A.tester = true; if (A.role !== 'a') A.role = 't'; } else { delete A.tester; if (A.role === 't') delete A.role; } await db.from('profiles').update({ ach: A }).eq('id', id);
-        if (id !== user.id) { const { data: me } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); const M = { ...(me?.ach || {}) }; M.alog = [...(M.alog || []), { at: Date.now(), to: id, name: p.name, n: 0, note: args?.on ? 'tester +' : 'tester −' }].slice(-200); await db.from('profiles').update({ ach: M }).eq('id', user.id); }
+        if (id !== user.id) { const { data: me } = await db.from('profiles').select('id,ach').eq('id', user.id).maybeSingle(); if (me) await priv(db, [me]); const M = { ...(me?.ach || {}) }; M.alog = [...(M.alog || []), { at: Date.now(), to: id, name: p.name, n: 0, note: args?.on ? 'tester +' : 'tester −' }].slice(-200); await db.from('profiles').update({ ach: M }).eq('id', user.id); }
         return json({ ok: true, tester: !!A.tester }); }
       // 0.33.1: the admin sets their own campaign progress (to test the chapters and the story)
       if (op === 'camp_set') { const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); const A = { ...(p?.ach || {}) };
@@ -1428,13 +1435,13 @@ const handle = async (req: Request): Promise<Response> => {
       if (op === 'coins') {
         const id = String(args?.id || ''), n = Math.round(Number(args?.n) || 0), note = String(args?.note || '').slice(0, 80);
         if (!/^[0-9a-f-]{36}$/.test(id) || !n || Math.abs(n) > 100000) return json({ error: 'bad_args' }, 400);
-        const [{ data: p }, { data: me }] = await Promise.all([db.from('profiles').select('name,ach').eq('id', id).maybeSingle(), db.from('profiles').select('ach').eq('id', user.id).maybeSingle()]);
+        const [{ data: p }, { data: me }] = await Promise.all([db.from('profiles').select('name,ach').eq('id', id).maybeSingle(), db.from('profiles').select('id,ach').eq('id', user.id).maybeSingle()]); if (me) await priv(db, [me]);
         if (!p) return json({ error: 'no_profile' }, 400);
         const A = { ...(p.ach || {}) }; A.coins = Math.max(0, (A.coins ?? COIN_START) + n); await db.from('profiles').update({ ach: A }).eq('id', id);
         const M = { ...(me?.ach || {}) }; M.alog = [...(M.alog || []), { at: Date.now(), to: id, name: p.name, n, note }].slice(-200); await db.from('profiles').update({ ach: M }).eq('id', user.id);
         return json({ ok: true, coins: A.coins });
       }
-      if (op === 'log') { const { data: me } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); return json({ rows: (me?.ach?.alog || []).slice().reverse() }); }
+      if (op === 'log') { const { data: me } = await db.from('profiles').select('id,ach').eq('id', user.id).maybeSingle(); if (me) await priv(db, [me]); return json({ rows: (me?.ach?.alog || []).slice().reverse() }); }
       return json({ error: 'bad_op' }, 400);
     }
     // «Вечори в кальянній» (the story course) and Pasha's tour: rewards once, chapters in order (chapter 1 = the first lesson, ach.tut)
@@ -1563,7 +1570,7 @@ const handle = async (req: Request): Promise<Response> => {
     }
     // sign up for the weekend tournaments of this season: first name, nickname, last name — fixed until the season ends
     if (action === 'push_sub') {
-      const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
+      const { data: p } = await db.from('profiles').select('id,ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400); await priv(db, [p]);
       const A = { ...(p.ach || {}) }; let L = Array.isArray(A.push) ? A.push : []; const sub = args?.sub;
       if (sub && sub.endpoint) L = L.filter((x: any) => x.endpoint !== sub.endpoint);
       if (args?.on && sub && sub.endpoint && sub.keys?.p256dh && sub.keys?.auth) L = [...L, { endpoint: String(sub.endpoint).slice(0, 600), keys: { p256dh: String(sub.keys.p256dh).slice(0, 200), auth: String(sub.keys.auth).slice(0, 60) } }].slice(-4);
@@ -1595,7 +1602,7 @@ const handle = async (req: Request): Promise<Response> => {
       const oppTurn = st[st.turn === 'w' ? (st.white === st.p1 ? 'p1' : 'p2') : (st.white === st.p1 ? 'p2' : 'p1')] === other;
       if (!other || String(other).startsWith('bot') || !oppTurn) return json({ ok: true, sent: 0 });
       const { data: o } = await db.from('profiles').select('id,ach').eq('id', other).maybeSingle(); if (!o) return json({ ok: true, sent: 0 });
-      const A = { ...(o.ach || {}) }; const N = { ...(A.nudge || {}) }; if (Date.now() - (N[gid] || 0) < 10 * 60e3) return json({ ok: true, sent: 0 });
+      await priv(db, [o]); const A = { ...(o.ach || {}) }; const N = { ...(A.nudge || {}) }; if (Date.now() - (N[gid] || 0) < 10 * 60e3) return json({ ok: true, sent: 0 });
       N[gid] = Date.now(); for (const k of Object.keys(N)) if (Date.now() - N[k] > 864e5) delete N[k]; A.nudge = N; await db.from('profiles').update({ ach: A }).eq('id', other);
       const { data: me } = await db.from('profiles').select('name').eq('id', user.id).maybeSingle(); const nm = String(me?.name || '').slice(0, 20); const en = A.lang === 'en';
       let sent = 0; if (A.tg) sent += await tgTell(A.tg, en ? `🎲 Your turn! <b>${nm || 'Your opponent'}</b> is waiting for your move.` : `🎲 Ваш хід! <b>${nm || 'Суперник'}</b> чекає на ваш хід.`, en ? 'Play' : 'Грати', 'g-' + gid);

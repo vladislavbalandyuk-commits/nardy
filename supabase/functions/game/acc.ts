@@ -50,7 +50,7 @@ export function makeAcc(D: any) { // D: { createClient, lgFile, lgSave, rndTok, 
       if (m && !mailReady()) return { ok: false, why: 'nomail' };
       let u: any = null; if (m) { u = await byMail(db, m); if (!u) return { ok: true, via: ['mail'] }; }   // the same answer whether the address is known or not
       else { if (v.length < 2) return { ok: false, why: 'nick' }; u = await D.userByNick(db, v.slice(0, 20)); if (!u) return { ok: false, why: 'nouser' }; }
-      const { data: pf } = await db.from('profiles').select('ach,name').eq('id', u.id).maybeSingle(); const en = pf?.ach?.lang === 'en', nm = pf?.name || v; const chat = !m && D.tgTok() ? pf?.ach?.tg : null, mail = mailReady() ? u.app_metadata?.mail : '';
+      const { data: pf } = await db.from('profiles').select('id,ach,name').eq('id', u.id).maybeSingle(); if (pf) await D.priv(db, [pf]); const en = pf?.ach?.lang === 'en', nm = pf?.name || v; const chat = !m && D.tgTok() ? pf?.ach?.tg : null, mail = mailReady() ? u.app_metadata?.mail : '';
       if (!chat && !mail) return { ok: false, why: 'noway' };
       const cdP = 'pwreset/u_' + u.id + '.json', cd = await D.lgFile(db, cdP); if (cd && Date.now() - cd.at < 90e3) return m ? { ok: true, via: ['mail'] } : { ok: false, why: 'wait' };
       const tok = D.rndTok(24); await D.lgSave(db, 'pwreset/' + tok + '.json', { uid: u.id, exp: Date.now() + 20 * 60e3 }); await D.lgSave(db, cdP, { at: Date.now() }); const link = SITE + '#pw-' + tok; const via: string[] = [];
