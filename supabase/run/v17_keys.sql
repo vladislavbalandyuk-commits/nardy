@@ -1,0 +1,2 @@
+-- read only: the names of the fields kept in profiles.ach (no values) and the columns of profiles
+select (select string_agg(k,' ' order by k) from (select distinct jsonb_object_keys(ach) k from profiles where jsonb_typeof(ach)='object') z) as keys, (select string_agg(column_name,' ') from information_schema.columns where table_schema='public' and table_name='profiles') as cols, (select string_agg(distinct jsonb_typeof(ach->'tg')||':'||jsonb_typeof(ach->'gf')||':'||jsonb_typeof(ach->'cg'),' ') from profiles) as t;
