@@ -42,7 +42,7 @@ s=(s||'direct').replace(/[^a-z0-9_.-]/g,'').slice(0,32)||'direct';
 if(localStorage.getItem('nardy_src')===null)localStorage.setItem('nardy_src',JSON.stringify({s:s,at:Date.now()}));
 var drop=['src','utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'],ch=false;drop.forEach(function(k){if(q.has(k)){q.delete(k);ch=true;}});
 if(ch){var qs=q.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);}}catch(e){}})();</script>
-<meta name="description" content="Довгі нарди онлайн: грай з другом за посиланням або знайди суперника. Рейтинг, ранги, голосовий чат.">
+<meta name="description" content="Довгі нарди, Козел і Дурень онлайн безкоштовно: з другом за посиланням, із суперником або з ботом. Без реєстрації й завантаження.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Кубик і Козир">
@@ -7146,7 +7146,7 @@ html body.yar.ingame #coinPill .coin{width:20px!important;height:20px!important;
 #yaApp .ylogo2{font-size:24px!important}
 #yaApp .yhuge{font-size:clamp(48px,6.5vw,76px)!important;max-width:none!important}
 #yaApp .yfirst .r{flex:1;padding:64px 72px;display:flex;flex-direction:column;gap:22px;box-sizing:border-box}
-#yaApp .yfn{display:flex;gap:12px;align-items:center;max-width:640px}#yaApp .yfn .ytx{flex:1;min-width:0}#yaApp .yfn .ybtn{flex:none}#yaApp .yfa{gap:12px;flex-wrap:wrap}#yaApp .yfgo{margin-top:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}#yaApp .yfgo .ylinkb{padding:12px 6px;margin:0;align-self:center;text-align:center}@media (min-width:861px){#yaApp .yfirst .r{justify-content:center}#yaApp .yfirst .ympick{height:128px;font-size:30px!important}#yaApp .yfgo .ybtn{height:64px;font-size:19px}#yaApp .yfgo .ybtn:first-child{min-width:220px;font-size:22px}}#yaApp .ysteps{display:flex;gap:8px}#yaApp .ysteps span{height:32px;display:inline-flex;align-items:center;padding:0 12px;border:2px solid #121212;font:700 15px/1 'Rubik',sans-serif}
+#yaApp .yfn{display:flex;gap:12px;align-items:center;max-width:640px}#yaApp .yfn .ytx{flex:1;min-width:0}#yaApp .yfn .ybtn{flex:none}#yaApp .yfa{gap:12px;flex-wrap:wrap}#yaApp .yfgo{margin-top:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}#yaApp .yfln{display:flex;gap:20px;margin:0;font-size:14px;justify-content:flex-start}#yaApp .yfln a{color:#9A9188;padding:6px 0}#yaApp .yfgo .ylinkb{padding:12px 6px;margin:0;align-self:center;text-align:center}@media (min-width:861px){#yaApp .yfirst .r{justify-content:center}#yaApp .yfirst .ympick{height:128px;font-size:30px!important}#yaApp .yfgo .ybtn{height:64px;font-size:19px}#yaApp .yfgo .ybtn:first-child{min-width:220px;font-size:22px}}#yaApp .ysteps{display:flex;gap:8px}#yaApp .ysteps span{height:32px;display:inline-flex;align-items:center;padding:0 12px;border:2px solid #121212;font:700 15px/1 'Rubik',sans-serif}
 #yaApp .ysteps span.on{background:#121212;color:#F4EAD7}
 #yaApp .ytx{height:60px;width:100%;max-width:520px;border:0;border-bottom:4px solid #F4EAD7;background:transparent;color:#F4EAD7;font:400 28px/1 'Rubik',sans-serif;padding:0 4px;outline:none;box-sizing:border-box}
 #yaApp .yfm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:760px}
@@ -12026,7 +12026,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.43.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.43.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -14326,6 +14326,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.43.1',d:'24.12.2026',uk:['Сторінки з правилами нардів, Козла й Дурня: приклади, таблиці очок і поради новачкам'],en:['Rules pages for nardy, Kozel and Durak: examples, point tables and tips for beginners']},
 {v:'1.43.0',d:'24.12.2026',uk:['Новий перший екран: обираєш гру і одразу сідаєш за стіл. Нік уже підставлено, його можна змінити','На телефоні знову видно всі повідомлення гри'],en:['A new first screen: pick a game and you are at the table at once. A nickname is already filled in, change it if you like','On phones all the messages of the game are visible again']},
 {v:'1.42.1',d:'24.12.2026',uk:['Ролик перед нардами: кубик більше не чорніє','Заставка: назва гри не перекриває смужку завантаження й підпис під нею'],en:['The nardy film: the die no longer turns black','Opening film: the game title no longer overlaps the loading bar and the line under it']},
 {v:'1.42.0',d:'24.12.2026',uk:['Перед навчанням у нардах, Козлі й Дурні тепер короткий ролик. Його можна пропустити дотиком','У правилах молдавського дурня записано: перший відбій гри завжди до 5 карт'],en:['A short film now opens the lessons in nardy, Kozel and Durak. A tap skips it','The Moldovan Durak rules now say it: the first bout of the game is always up to 5 cards']},
@@ -21017,7 +21018,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
    <div class="ystats">${[[L('партій','games'),P.played||0],[L('перемог','wins'),P.won||0],[L('відсоток','win rate'),P.played?Math.round((P.won||0)/P.played*100)+'%':'—'],[L('монет','coins'),kn(coins())]].map(([k,v])=>`<div class="ycard yp"><span class="yh2 big${String(v).length>4?' yfit':''}">${v}</span><span class="ymu">${k}</span></div>`).join('')}</div><button class="ybtn dk" data-ya="go" data-t="friends" style="margin-top:6px">${L('Друзі','Friends')} →</button></section>
    <section class="yc"><h1>${L('НАЛАШТУВАННЯ','SETTINGS')}</h1>${setGrid()}
    <div class="yset"><b style="flex:1">${L('Мова','Language')}</b><div class="ytabs">${[['uk','Українська'],['en','English']].map(([k,n])=>`<button class="${(typeof lang!=='undefined'?lang:'uk')===k?'on':''}" data-ya="lang" data-k="${k}">${n}</button>`).join('')}</div></div>
-   <div class="stL"><button data-ya="go" data-t="levels">${L('Рівні й нагороди','Levels and rewards')} →</button><button data-ya="setrs">${L('Скинути налаштування','Reset settings')}</button><a href="licenses/">${L('Ліцензії','Licenses')} →</a></div></section></div>`; }
+   <div class="stL"><button data-ya="go" data-t="levels">${L('Рівні й нагороди','Levels and rewards')} →</button><button data-ya="setrs">${L('Скинути налаштування','Reset settings')}</button><a href="/${lang==='uk'?'uk':'en'}/">${L('Правила ігор','Rules of the games')} →</a><a href="/privacy/">${L('Конфіденційність','Privacy')} →</a><a href="licenses/">${L('Ліцензії','Licenses')} →</a></div></section></div>`; }
 
  // ---- 1.15.0 accounts: a recovery e-mail, forgotten passwords, everybody's own link ----
  const ACC={mail:0,at:0,st:null,busy:0};
@@ -21093,7 +21094,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
    <span class="yh2">${L('У ЩО ЗІГРАЄМО?','WHAT DO WE PLAY?')}</span><div class="yfm">${G.map(([k,n])=>`<button class="ympick${F.g===k?' on':''}" data-ya="fg" data-g="${k}" aria-pressed="${F.g===k}">${n}</button>`).join('')}</div>
    <label for="yaNick" class="yh2">${L('ТВІЙ НІК','YOUR NICKNAME')}</label><div class="yfn"><input id="yaNick" class="ytx" maxlength="16" value="${esc(F.n)}" placeholder="${L('Твій нік','Your nickname')}" autocomplete="nickname"><button class="ybtn dk sm" data-ya="fnew">${L('Інший','Another')}</button></div>
    <div class="yrow yfa">${[0,1,2,3,4,5].map(i=>`<button class="yav sm ${F.av===i?'on':''}" data-ya="fav" data-i="${i}" aria-label="${L('Обличчя','Face')} ${i+1}">${psImg(i)}</button>`).join('')}</div>
-   <div class="yfgo"><button class="ybtn" data-ya="fgo" data-m="bot">${L('Грати','Play')} →</button><button class="ybtn dk" data-ya="fgo" data-m="lrn">${L('Навчитися грати','Learn to play')}</button><button class="ylinkb" data-ya="fgo" data-m="home">${L('Спершу роздивлюся','Look around first')}</button></div></section></div>`; }
+   <div class="yfgo"><button class="ybtn" data-ya="fgo" data-m="bot">${L('Грати','Play')} →</button><button class="ybtn dk" data-ya="fgo" data-m="lrn">${L('Навчитися грати','Learn to play')}</button><button class="ylinkb" data-ya="fgo" data-m="home">${L('Спершу роздивлюся','Look around first')}</button></div><p class="yfln"><a href="/${lang==='uk'?'uk':'en'}/">${L('Правила ігор','Rules of the games')}</a><a href="/privacy/">${L('Конфіденційність','Privacy')}</a></p></section></div>`; }
  // ---- render ----
  // 1.3.4: a returning player on a new address (the Telegram Mini App now opens kubyk-kozyr, whose storage starts empty) skips the first-launch screen,
  // so «Далі» never overwrites their nickname and avatar
