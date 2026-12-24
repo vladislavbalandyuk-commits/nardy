@@ -1,4 +1,5 @@
 window.__NEWS=[
+{v:'1.42.1',d:'24.12.2026',uk:['Ролик перед нардами: кубик більше не чорніє','Заставка: назва гри не перекриває смужку завантаження й підпис під нею'],en:['The nardy film: the die no longer turns black','Opening film: the game title no longer overlaps the loading bar and the line under it']},
 {v:'1.42.0',d:'24.12.2026',uk:['Перед навчанням у нардах, Козлі й Дурні тепер короткий ролик. Його можна пропустити дотиком','У правилах молдавського дурня записано: перший відбій гри завжди до 5 карт'],en:['A short film now opens the lessons in nardy, Kozel and Durak. A tap skips it','The Moldovan Durak rules now say it: the first bout of the game is always up to 5 cards']},
 {v:'1.41.1',d:'24.12.2026',uk:['Вхід через Telegram на сайті працює через нового бота'],en:['Telegram sign-in on the site works through the new bot']},
 {v:'1.41.0',d:'24.12.2026',uk:['Новий бот у Telegram: @kubyk_kozyr_bot. Акаунт, монети й скіни вже там'],en:['A new Telegram bot: @kubyk_kozyr_bot. Your account, coins and skins are already there']},

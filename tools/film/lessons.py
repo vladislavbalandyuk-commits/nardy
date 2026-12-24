@@ -207,7 +207,8 @@ else:
         m=1.42 if P else 1; loc=flow(t,[(0,(-2.2,-8.6*m,3.0)),(1.3,(.9,-10.6*m,3.6)),(2.4,(1.5,-9.8*m,2.4)),(3.2,(.7,-11.2*(m if not P else 1.2),3.1)),(4.6,(0,-11.9*(m if not P else 1.12),3.5))]); tg=flow(t,[(0,(0,0,2.3)),(1.3,(0,-.5,1.8)),(2.4,(0,0,2.5)),(3.2,(0,0,3.3)),(4.6,(0,0,3.3))])
         look(f,loc,tg,lerp(34,40,eio(t/4)),Vector((0,0,2.6)),lerp(2.4,3.4,eio(t/3)),.13*math.exp(-9*hit) if hit>0 else 0)
 R=S.render; R.engine='CYCLES'; c=S.cycles; c.samples=SPP; c.use_adaptive_sampling=True; c.adaptive_threshold=.12; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.max_bounces=3; c.diffuse_bounces=2; c.glossy_bounces=2; c.transmission_bounces=0; c.caustics_reflective=False; c.caustics_refractive=False; c.sample_clamp_indirect=4
-R.use_motion_blur=True; R.motion_blur_shutter=.4; R.fps=FPS; R.use_persistent_data=True; R.resolution_x,R.resolution_y=(720,1280) if P else (1280,720); R.resolution_percentage=int(100*SC)
+# no persistent data: with it an object that has just stopped moving turns black for a frame
+R.use_motion_blur=True; R.motion_blur_shutter=.4; R.fps=FPS; R.use_persistent_data=False; R.resolution_x,R.resolution_y=(720,1280) if P else (1280,720); R.resolution_percentage=int(100*SC)
 S.view_settings.view_transform='AgX'
 try: S.view_settings.look='AgX - Punchy'
 except Exception as e: print(e)
