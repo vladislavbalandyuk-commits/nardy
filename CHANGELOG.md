@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.46.3 (24.12.2026)
+- guests are let in under their nickname when they open a nardy table or start a search; the button no longer leads to the sign-in page
+
 ## 1.46.2 (24.12.2026)
 - fixed: opening an online nardy table was taken for the browser Back button and closed the table (since 1.46.0)
 
