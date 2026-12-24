@@ -3,6 +3,13 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.46.0 (24.12.2026)
+- browser Back: windows, tables, tabs (history guard)
+- profile_priv: Telegram number, push subscriptions and the admin log are no longer readable by other players
+- own confirmation dialogs instead of the browser ones; no question after a finished Kozel match
+- old layer under the new interface is inert, icon buttons named, html lang uk
+- security headers, new 404, README
+
 ## 1.45.0 (24.12.2026)
 - friend program: monthly levels by activity of invited friends (partner_log, partner_pay, action partner), payout after the month ends, admin box
 - new gold-level checkers ck:kolo
