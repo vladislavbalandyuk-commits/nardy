@@ -10,11 +10,10 @@ revoke all on function public.partner_add(text,uuid,uuid,int,int) from public, a
 grant execute on function public.partner_add(text,uuid,uuid,int,int) to service_role;
 grant select,insert,update,delete on public.partner_log, public.partner_pay to service_role;
 notify pgrst, 'reload schema';
-select count(*) as partner_rows from public.partner_log;
--- a dry run with two real rows, rolled back
-begin;
-select public.partner_add('2000-01', (select id from profiles order by id limit 1), (select id from profiles order by id desc limit 1), 1, 700);
-select public.partner_add('2000-01', (select id from profiles order by id limit 1), (select id from profiles order by id desc limit 1), 1, 0);
-select m,g,sp from public.partner_log where m='2000-01';
-rollback;
-select count(*) as left_after_test from public.partner_log;
+-- a check with two real rows, removed right after
+do $$ declare a uuid; b uuid; n int; begin
+ select id into a from profiles order by id limit 1; select id into b from profiles order by id desc limit 1;
+ perform public.partner_add('2000-01',a,b,1,700); perform public.partner_add('2000-01',a,b,1,0);
+ select g*1000+sp into n from public.partner_log where m='2000-01' and friend=b; if n is distinct from 2700 then raise exception 'partner_add gave %', n; end if;
+ delete from public.partner_log where m='2000-01'; end $$;
+select (select count(*) from public.partner_log) as rows_now, has_function_privilege('anon','public.partner_add(text,uuid,uuid,int,int)','execute') as anon_can, (select relrowsecurity from pg_class where relname='partner_log') as rls;
