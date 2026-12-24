@@ -513,16 +513,24 @@ function pushEvents(now: number) {
 // The Mini App gets a signed initData string from Telegram. Telegram signs it with its own Ed25519 key, so we can
 // check it with just the bot's id (no bot token on the server). If TG_BOT_TOKEN is set, the HMAC hash is accepted too.
 const TG_BOT_ID = 9048788159;
+// 1.41.0: the move to a new bot. Both work side by side: the old token is TG_BOT_TOKEN, the new one TG_BOT_TOKEN_NEW (Supabase secrets).
+// A sign-in signed for either is good (Telegram ids are the same in both). TG_MOVED=true makes the new bot the main one.
+const TG_MOVED = false;
+const TG_OLD_NAME = 'dovgi_nardy_bot', TG_NEW_NAME = 'kubyk_kozyr_bot';
+const tgEnv = (k: string) => String((globalThis as any).Deno?.env.get(k) || '').trim();
+const tgOldTok = () => tgEnv('TG_BOT_TOKEN'), tgNewTok = () => tgEnv('TG_BOT_TOKEN_NEW');
+const tgLive = () => TG_MOVED && !!tgNewTok();
+const tgToks = () => (tgLive() ? [tgNewTok(), tgOldTok()] : [tgOldTok(), tgNewTok()]).filter(Boolean);
+const tgName = () => tgLive() ? TG_NEW_NAME : TG_OLD_NAME;
 const TG_PUB = 'e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d';
 const hex2u8 = (h: string) => new Uint8Array(h.match(/../g)!.map((x) => parseInt(x, 16)));
-async function tgVerify(initData: string, pubHex = TG_PUB, botId = TG_BOT_ID): Promise<any | null> {
+async function tgVerify(initData: string, pubHex = TG_PUB, botIds: any[] = [TG_BOT_ID, ...tgToks().map((x) => x.split(':')[0])]): Promise<any | null> {
   const P = new URLSearchParams(initData); const hash = P.get('hash') || '', sig = P.get('signature') || '';
   const pairs: string[] = []; P.forEach((v, k) => { if (k !== 'hash' && k !== 'signature') pairs.push(k + '=' + v); }); pairs.sort();
   const enc = new TextEncoder(); let ok = false;
   if (sig) { try { const key = await crypto.subtle.importKey('raw', hex2u8(pubHex), { name: 'Ed25519' }, false, ['verify']);
-    ok = await crypto.subtle.verify('Ed25519', key, ub64(sig), enc.encode(botId + ':WebAppData\n' + pairs.join('\n'))); } catch (_) { ok = false; } }
-  const tok = (globalThis as any).Deno?.env.get('TG_BOT_TOKEN');
-  if (!ok && tok && hash) { const sk = await hmac(enc.encode('WebAppData'), enc.encode(tok));
+    for (const id of new Set(botIds.map(String))) { ok = await crypto.subtle.verify('Ed25519', key, ub64(sig), enc.encode(id + ':WebAppData\n' + pairs.join('\n'))); if (ok) break; } } catch (_) { ok = false; } }
+  for (const tok of tgToks()) if (!ok && hash) { const sk = await hmac(enc.encode('WebAppData'), enc.encode(tok));
     const h = Array.from(await hmac(sk, enc.encode([...pairs].join('\n')))).map((b) => b.toString(16).padStart(2, '0')).join(''); ok = h === hash; }
   if (!ok) return null;
   const at = +(P.get('auth_date') || 0); if (!at || Date.now() / 1000 - at > 86400) return null;
@@ -531,11 +539,12 @@ async function tgVerify(initData: string, pubHex = TG_PUB, botId = TG_BOT_ID): P
 
 // "Log in with Telegram" button on the website: Telegram signs these fields with SHA256(bot token), so it needs TG_BOT_TOKEN.
 async function tgWidgetVerify(d: any): Promise<any | null> {
-  const tok = (globalThis as any).Deno?.env.get('TG_BOT_TOKEN'); if (!tok || !d || !d.hash || !d.id) return null;
+  if (!d || !d.hash || !d.id) return null; let good = false;
   const pairs = Object.keys(d).filter((k) => k !== 'hash' && d[k] != null && d[k] !== '').sort().map((k) => k + '=' + d[k]);
-  const sk = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(tok)));
+  for (const tok of tgToks()) { const sk = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(tok)));
   const h = Array.from(await hmac(sk, new TextEncoder().encode(pairs.join('\n')))).map((b) => b.toString(16).padStart(2, '0')).join('');
-  if (h !== String(d.hash)) return null; if (Date.now() / 1000 - (+d.auth_date || 0) > 86400) return null;
+  if (h === String(d.hash)) { good = true; break; } }
+  if (!good) return null; if (Date.now() / 1000 - (+d.auth_date || 0) > 86400) return null;
   return { id: d.id, first_name: d.first_name, last_name: d.last_name, username: d.username, language_code: '' };
 }
 // one account per Telegram user: a nickname account the player linked (ach.tg), otherwise tg-<id>@telegram.invalid
@@ -578,12 +587,14 @@ async function cgSession(db: any, cu: any) {
 
 // ---- the Telegram bot itself (needs TG_BOT_TOKEN): answers /start with a "Play" button; set up from Admin → Tools ----
 const SITE = 'https://kubyk-kozyr.com/';
-const tgTok = () => (globalThis as any).Deno?.env.get('TG_BOT_TOKEN') || '';
-async function tgApi(method: string, body: any) {
-  const r = await fetch('https://api.telegram.org/bot' + tgTok() + '/' + method, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-  return await r.json().catch(() => ({ ok: false }));
+const tgTok = () => tgToks()[0] || '';
+async function tgApi(method: string, body: any, tok = '') {
+  const go = async (k: string) => { const r = await fetch('https://api.telegram.org/bot' + k + '/' + method, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); return await r.json().catch(() => ({ ok: false })); };
+  const r = await go(tok || tgTok()); if (tok || !tgLive() || r?.ok || !method.startsWith('send')) return r;
+  // a player who has not opened the new bot yet: the new one may not write first, so the old one does (not when the player blocked the new one)
+  return tgOldTok() && !/blocked/.test(String(r?.description || '')) ? await go(tgOldTok()) : r;
 }
-async function tgHookSecret() { const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('nardy-hook:' + tgTok()))); return Array.from(h.slice(0, 24)).map((b) => b.toString(16).padStart(2, '0')).join(''); }
+async function tgHookSecret(tok = tgTok()) { const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('nardy-hook:' + tok))); return Array.from(h.slice(0, 24)).map((b) => b.toString(16).padStart(2, '0')).join(''); }
 const TG_TXT: any = {
   uk: { hi: (n: string) => `Привіт${n ? ', ' + n : ''}! 🎲\n\n<b>Кубик і Козир</b> — довгі нарди та карткові «Козел» і «Дурень». Грай з друзями за посиланням, із суперниками за рейтингом або з ботом.\n\n🎁 За вхід через Telegram — <b>+500 монет</b>.`,
         play: '🎲 Грати', invite: '👥 Запросити друга', inviteText: 'Зіграймо в «Кубик і Козир»!',
@@ -598,39 +609,44 @@ const TG_TXT: any = {
 };
 // a message from the bot with one button that opens the Mini App (startapp = where to go: g-<game>, tour, …)
 async function tgTell(chat: any, text: string, btn: string, start = '') {
-  if (!chat || !tgTok()) return 0; const url = 'https://t.me/dovgi_nardy_bot' + (start ? '?startapp=' + start : '');
+  if (!chat || !tgTok()) return 0; const url = 'https://t.me/' + tgName() + (start ? '?startapp=' + start : '');
   const r = await tgApi('sendMessage', { chat_id: Number(chat), text, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: btn, url }]] } }).catch(() => null); return r?.ok ? 1 : 0; }
 const tgLang = (c: string) => /^(uk|ru|be)/.test(c || '') ? 'uk' : 'en';
 const nyNow = () => { const d = new Date(Date.now() + 2 * 3600e3), m = d.getUTCMonth() + 1; return m === 12 || (m === 1 && d.getUTCDate() <= 14); };
-async function tgOnUpdate(u: any, db: any = null) {
+async function tgOnUpdate(u: any, db: any = null, tok = tgTok()) {
   const m = u?.message; if (!m || !m.chat || m.chat.type !== 'private') return;
+  const say = (me: string, bd: any) => tgApi(me, bd, tok);
   const L = TG_TXT[tgLang(m.from?.language_code)], text = String(m.text || '');
   const kb = { inline_keyboard: [[{ text: L.play, web_app: { url: SITE } }],
-    [{ text: L.invite, url: 'https://t.me/share/url?url=' + encodeURIComponent('https://t.me/dovgi_nardy_bot?startapp=go') + '&text=' + encodeURIComponent(L.inviteText) }]] };
+    [{ text: L.invite, url: 'https://t.me/share/url?url=' + encodeURIComponent('https://t.me/' + tgName() + '?startapp=go') + '&text=' + encodeURIComponent(L.inviteText) }]] };
   // 0.61: /stop and /remind switch the evening reminders off and on
   if (db && (text.startsWith('/stop') || text.startsWith('/remind'))) { const off = text.startsWith('/stop'); const { data: rows } = await db.from('profiles').select('id,ach').eq('ach->>tg', String(m.from?.id || m.chat.id)).limit(1);
     if (rows && rows[0]) { const A = { ...(rows[0].ach || {}) }; if (off) A.noRem = 1; else delete A.noRem; await db.from('profiles').update({ ach: A }).eq('id', rows[0].id); }
-    await tgApi('sendMessage', { chat_id: m.chat.id, text: off ? (tgLang(m.from?.language_code) === 'uk' ? 'Добре, вечірніх нагадувань більше не буде. Повернути: /remind' : 'OK, no more evening reminders. To turn them back on: /remind') : (tgLang(m.from?.language_code) === 'uk' ? 'Нагадування ввімкнено 🔔' : 'Reminders are on 🔔') }); return; }
+    await say('sendMessage', { chat_id: m.chat.id, text: off ? (tgLang(m.from?.language_code) === 'uk' ? 'Добре, вечірніх нагадувань більше не буде. Повернути: /remind' : 'OK, no more evening reminders. To turn them back on: /remind') : (tgLang(m.from?.language_code) === 'uk' ? 'Нагадування ввімкнено 🔔' : 'Reminders are on 🔔') }); return; }
+  // the old bot after the move: it answers with the way to the new one
+  if (tgLive() && tok === tgOldTok()) { const uk = L === TG_TXT.uk, sp = (text.match(/^\/start (\S+)/) || [])[1] || 'go';
+    await say('sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', text: uk ? '<b>Ми переїхали</b>\n\nТепер «Кубик і Козир» живе тут: @' + TG_NEW_NAME + '\nАкаунт, монети й скіни вже там, нічого переносити не треба.' : '<b>We have moved</b>\n\nKubyk i Kozyr now lives here: @' + TG_NEW_NAME + '\nYour account, coins and skins are already there.', reply_markup: { inline_keyboard: [[{ text: uk ? 'Відкрити нового бота' : 'Open the new bot', url: 'https://t.me/' + TG_NEW_NAME + '?startapp=' + encodeURIComponent(sp) }]] } }); return; }
   // 1.23.0: in winter the bot greets with a picture and leads to the New Year table
-  if ((text.startsWith('/start') || text.startsWith('/play')) && nyNow()) { const uk = L === TG_TXT.uk, n = String(m.from?.first_name || '').replace(/[&<>]/g, ''); const r = await tgApi('sendPhoto', { chat_id: m.chat.id, photo: SITE + 'img/ny2/promo.jpg', parse_mode: 'HTML', caption: uk
+  if ((text.startsWith('/start') || text.startsWith('/play')) && nyNow()) { const uk = L === TG_TXT.uk, n = String(m.from?.first_name || '').replace(/[&<>]/g, ''); const r = await say('sendPhoto', { chat_id: m.chat.id, photo: SITE + 'img/ny2/promo.jpg', parse_mode: 'HTML', caption: uk
       ? `<b>${n ? n + ', з' : 'З'}аходь, стіл уже накрито</b>\n\nУ «Кубик і Козир» зима: сніг за столом, гірлянда по краях і різдвяне радіо.\n\n🎲 <b>Довгі нарди</b> — з другом, ботом або за рейтингом\n🐐 <b>Козел</b> — удвох, утрьох або пара на пару\n🃏 <b>Дурень</b> — підкидний, перекидний і молдавський\n\n🎁 За вхід через Telegram — <b>500 монет</b> і колода «Паперовий літачок», якої немає в магазині.`
       : `<b>${n ? n + ', c' : 'C'}ome in, the table is laid</b>\n\nIt is winter in Kubyk i Kozyr: snow over the table, lights around it and Christmas radio.\n\n🎲 <b>Long nardy</b> — with a friend, a bot or rated\n🐐 <b>Kozel</b> — two, three or in pairs\n🃏 <b>Durak</b> — throw-in, transfer and Moldovan\n\n🎁 Signing in with Telegram gives <b>500 coins</b> and the Origami deck, which the shop does not have.`,
       reply_markup: { inline_keyboard: [[{ text: uk ? '🎄 Новорічна партія' : '🎄 New Year game', web_app: { url: SITE + '?ny=1' } }], ...kb.inline_keyboard] } }); if (r?.ok) return; }
-  if (text.startsWith('/start') || text.startsWith('/play')) await tgApi('sendMessage', { chat_id: m.chat.id, text: L.hi(m.from?.first_name || ''), parse_mode: 'HTML', reply_markup: kb });
-  else await tgApi('sendMessage', { chat_id: m.chat.id, text: L.help, reply_markup: kb });
+  if (text.startsWith('/start') || text.startsWith('/play')) await say('sendMessage', { chat_id: m.chat.id, text: L.hi(m.from?.first_name || ''), parse_mode: 'HTML', reply_markup: kb });
+  else await say('sendMessage', { chat_id: m.chat.id, text: L.help, reply_markup: kb });
 }
-async function tgSetup(hookUrl: string) {
+async function tgSetup(hookUrl: string, tok = tgTok()) {
+  const old = tgLive() && tok === tgOldTok(), api = (me: string, bd: any) => tgApi(me, bd, tok);
   const out: any = {};
-  out.webhook = (await tgApi('setWebhook', { url: hookUrl, secret_token: await tgHookSecret(), allowed_updates: ['message'], drop_pending_updates: true })).ok;
+  out.webhook = (await api('setWebhook', { url: hookUrl, secret_token: await tgHookSecret(tok), allowed_updates: ['message'], drop_pending_updates: true })).ok;
   for (const [lc, L] of [['', TG_TXT.en], ['uk', TG_TXT.uk], ['ru', TG_TXT.uk]] as any) {
     const lcA = lc ? { language_code: lc } : {};
-    out['name' + lc] = (await tgApi('setMyName', { name: 'Кубик і Козир', ...lcA })).ok;  // every language: an old translated name must not stay
-    out['desc' + lc] = (await tgApi('setMyDescription', { description: L.desc, ...lcA })).ok;
-    out['short' + lc] = (await tgApi('setMyShortDescription', { short_description: L.short, ...lcA })).ok;
-    out['cmd' + lc] = (await tgApi('setMyCommands', { commands: [{ command: 'start', description: L.play.replace(/^\S+\s/, '') }], ...lcA })).ok;
+    out['name' + lc] = (await api('setMyName', { name: 'Кубик і Козир', ...lcA })).ok;  // every language: an old translated name must not stay
+    out['desc' + lc] = (await api('setMyDescription', { description: old ? (L === TG_TXT.uk ? 'Ми переїхали: @' : 'We have moved: @') + TG_NEW_NAME : L.desc, ...lcA })).ok;
+    out['short' + lc] = (await api('setMyShortDescription', { short_description: old ? (L === TG_TXT.uk ? 'Ми переїхали: @' : 'We have moved: @') + TG_NEW_NAME : L.short, ...lcA })).ok;
+    out['cmd' + lc] = (await api('setMyCommands', { commands: [{ command: 'start', description: L.play.replace(/^\S+\s/, '') }], ...lcA })).ok;
   }
-  out.menu = (await tgApi('setChatMenuButton', { menu_button: { type: 'web_app', text: TG_TXT.uk.menu, web_app: { url: SITE } } })).ok;
-  const me = await tgApi('getMe', {}); out.bot = me?.result?.username || null;
+  out.menu = (await api('setChatMenuButton', { menu_button: { type: 'web_app', text: TG_TXT.uk.menu, web_app: { url: SITE } } })).ok;
+  const me = await api('getMe', {}); out.bot = me?.result?.username || null;
   return out;
 }
 
@@ -828,8 +844,9 @@ const handle = async (req: Request): Promise<Response> => {
     const body0 = await req.json().catch(() => ({}));
     // Telegram webhook: an update from the bot (checked by the secret header)
     if (body0 && body0.update_id != null) {
-      if (!tgTok() || req.headers.get('X-Telegram-Bot-Api-Secret-Token') !== await tgHookSecret()) return json({ ok: false }, 401);
-      try { await tgOnUpdate(body0, db); } catch (_) {} return json({ ok: true });
+      const hs = req.headers.get('X-Telegram-Bot-Api-Secret-Token') || ''; let from = ''; for (const k of tgToks()) if (hs && hs === await tgHookSecret(k)) from = k;
+      if (!from) return json({ ok: false }, 401);
+      try { await tgOnUpdate(body0, db, from); } catch (_) {} return json({ ok: true });
     }
     // public: the VAPID public key, and the reminder tick (called every few minutes by a scheduled GitHub Action)
     if (body0.action === 'tour_state') {
@@ -892,7 +909,7 @@ const handle = async (req: Request): Promise<Response> => {
     if (body0.action === 'cg_mark') { /* handled below, after auth */ }
     if (body0.action === 'tg_login' || body0.action === 'tg_widget') {
       const tu = body0.action === 'tg_login' ? await tgVerify(String(body0.args?.initData || '')) : await tgWidgetVerify(body0.args?.data);
-      if (!tu || !tu.id) return json({ error: body0.action === 'tg_widget' && !(globalThis as any).Deno?.env.get('TG_BOT_TOKEN') ? 'tg_off' : 'tg_bad' }, 401);
+      if (!tu || !tu.id) return json({ error: body0.action === 'tg_widget' && !tgTok() ? 'tg_off' : 'tg_bad' }, 401);
       const r = await tgSession(db, tu); return r ? json(r) : json({ error: 'tg_link' }, 500);
     }
     // the season table and the sign-up list are public: visitors who are not signed in see them too
@@ -1293,7 +1310,7 @@ const handle = async (req: Request): Promise<Response> => {
         return json({ ok: true, list: L.slice().sort((a, b) => a.d < b.d ? 1 : -1) }); }
       // 1.21.0: one Telegram message about the New Year mode: first to the admin himself, then once to everybody who linked Telegram and did not press /stop
       if (op === 'blast') { const { data: R0 } = await db.from('profiles').select('id,ach').not('ach->tg', 'is', null).limit(5000); const L0 = (R0 || []).filter((r: any) => r.ach?.tg && !r.ach.noRem), B: any = (await lgFile(db, 'blast.json')) || {}; const key = 'ny2027';
-        const one = (r: any) => { const uk = r.ach?.lang !== 'en'; return tgApi('sendPhoto', { chat_id: Number(r.ach.tg), photo: 'https://kubyk-kozyr.com/img/ny2/promo.jpg', parse_mode: 'HTML', caption: uk ? '<b>У «Кубик і Козир» випав сніг</b>\n\nГірлянда горить, какао гаряче, за столом бракує тільки тебе.\n\n❄️ <b>Новорічний стіл</b> у нардах, Козлі й Дурні\n🎁 <b>Подарунок щодня:</b> п’ять днів монети, далі колода і стіл на вибір\n🎬 <b>Колекція «Кіно»</b> — п’ять скінів, яких не купиш\n🎵 <b>Різдвяне радіо</b> просто в грі\n\nОдна партія до вечері?\n\n<i>Не хочеш таких повідомлень? /stop</i>' : '<b>It is snowing in Kubyk i Kozyr</b>\n\nThe lights are on, the cocoa is hot, only you are missing at the table.\n\n❄️ <b>The New Year table</b> in nardy, Kozel and Durak\n🎁 <b>A gift every day:</b> five days of coins, then a deck and a table of your choice\n🎬 <b>The Cinema set</b> — five skins you cannot buy\n🎵 <b>Christmas radio</b> right in the game\n\nOne game before dinner?\n\n<i>No more messages like this: /stop</i>', reply_markup: { inline_keyboard: [[{ text: uk ? '🎄 Сісти за новорічний стіл' : '🎄 Sit down at the New Year table', url: 'https://t.me/dovgi_nardy_bot?startapp=ny' }], [{ text: uk ? '👥 Покликати друга' : '👥 Invite a friend', url: 'https://t.me/share/url?url=' + encodeURIComponent('https://t.me/dovgi_nardy_bot?startapp=ny') + '&text=' + encodeURIComponent(uk ? 'Зіграймо за новорічним столом!' : 'Let’s play at the New Year table!') }]] } }).then((x: any) => x?.ok ? 1 : 0).catch(() => 0); };
+        const one = (r: any) => { const uk = r.ach?.lang !== 'en'; return tgApi('sendPhoto', { chat_id: Number(r.ach.tg), photo: 'https://kubyk-kozyr.com/img/ny2/promo.jpg', parse_mode: 'HTML', caption: uk ? '<b>У «Кубик і Козир» випав сніг</b>\n\nГірлянда горить, какао гаряче, за столом бракує тільки тебе.\n\n❄️ <b>Новорічний стіл</b> у нардах, Козлі й Дурні\n🎁 <b>Подарунок щодня:</b> п’ять днів монети, далі колода і стіл на вибір\n🎬 <b>Колекція «Кіно»</b> — п’ять скінів, яких не купиш\n🎵 <b>Різдвяне радіо</b> просто в грі\n\nОдна партія до вечері?\n\n<i>Не хочеш таких повідомлень? /stop</i>' : '<b>It is snowing in Kubyk i Kozyr</b>\n\nThe lights are on, the cocoa is hot, only you are missing at the table.\n\n❄️ <b>The New Year table</b> in nardy, Kozel and Durak\n🎁 <b>A gift every day:</b> five days of coins, then a deck and a table of your choice\n🎬 <b>The Cinema set</b> — five skins you cannot buy\n🎵 <b>Christmas radio</b> right in the game\n\nOne game before dinner?\n\n<i>No more messages like this: /stop</i>', reply_markup: { inline_keyboard: [[{ text: uk ? '🎄 Сісти за новорічний стіл' : '🎄 Sit down at the New Year table', url: 'https://t.me/' + tgName() + '?startapp=ny' }], [{ text: uk ? '👥 Покликати друга' : '👥 Invite a friend', url: 'https://t.me/share/url?url=' + encodeURIComponent('https://t.me/' + tgName() + '?startapp=ny') + '&text=' + encodeURIComponent(uk ? 'Зіграймо за новорічним столом!' : 'Let’s play at the New Year table!') }]] } }).then((x: any) => x?.ok ? 1 : 0).catch(() => 0); };
         if (args?.go === 'me') { const me = (R0 || []).find((r: any) => r.id === user.id); return json({ ok: !!me && !!(await one(me)), why: me ? '' : 'tg', n: L0.length, done: B[key] || null }); }
         if (args?.go === 'all') { if (B[key]) return json({ ok: false, why: 'done', n: L0.length, done: B[key] }); B[key] = { at: Date.now(), n: L0.length, ok: 0 }; await lgSave(db, 'blast.json', B); let ok = 0; for (const r of L0) { ok += await one(r); await new Promise((z) => setTimeout(z, 45)); } B[key].ok = ok; await lgSave(db, 'blast.json', B); return json({ ok: true, n: L0.length, done: B[key] }); }
         return json({ ok: true, n: L0.length, done: B[key] || null }); }
@@ -1369,7 +1386,7 @@ const handle = async (req: Request): Promise<Response> => {
       if (op === 'pw_admin') { const u = await userByNick(db, String(args?.nick || '').trim()); if (!u) return json({ ok: false, why: 'nouser' });
         const pw = rndTok(10); const { error } = await db.auth.admin.updateUserById(u.id, { password: pw }); if (error) return json({ ok: false, why: 'db' });
         const { data: pf } = await db.from('profiles').select('name').eq('id', u.id).maybeSingle(); return json({ ok: true, pw, name: pf?.name || '' }); }
-      if (op === 'tg_setup') { if (!tgTok()) return json({ error: 'no_token' }); return json({ ok: true, ...(await tgSetup(url + '/functions/v1/game')) }); }
+      if (op === 'tg_setup') { if (!tgTok()) return json({ error: 'no_token' }); return json({ ok: true, ...(await tgSetup(url + '/functions/v1/game')), other: tgToks()[1] ? await tgSetup(url + '/functions/v1/game', tgToks()[1]) : null }); }
       if (op === 'coins') {
         const id = String(args?.id || ''), n = Math.round(Number(args?.n) || 0), note = String(args?.note || '').slice(0, 80);
         if (!/^[0-9a-f-]{36}$/.test(id) || !n || Math.abs(n) > 100000) return json({ error: 'bad_args' }, 400);
@@ -1578,7 +1595,7 @@ const handle = async (req: Request): Promise<Response> => {
         const en = o.ach?.lang === 'en', nm = String(me.name || '').slice(0, 20) || (en ? 'A friend' : 'Друг');
         const url = '/' + (o.ach?.beta ? 'beta/' : '') + '#g-' + gid;
         const pushed = await pushTo(db, [o], { title: en ? nm + ' invites you to a game' : nm + ' кличе вас на партію', body: en ? 'Tap to join — the board is ready.' : 'Натисніть, щоб приєднатись — дошка вже готова.', tag: 'inv-' + gid, url });
-        let tg = 0; if (o.ach?.tg && tgTok()) { const r = await tgApi('sendMessage', { chat_id: Number(o.ach.tg), text: (en ? '🎲 ' + nm + ' invites you to a game of long nardy!' : '🎲 ' + nm + ' кличе вас зіграти в довгі нарди!'), reply_markup: { inline_keyboard: [[{ text: en ? 'Play' : 'Грати', url: 'https://t.me/dovgi_nardy_bot?startapp=g-' + gid }]] } }); tg = r?.ok ? 1 : 0; }
+        let tg = 0; if (o.ach?.tg && tgTok()) { const r = await tgApi('sendMessage', { chat_id: Number(o.ach.tg), text: (en ? '🎲 ' + nm + ' invites you to a game of long nardy!' : '🎲 ' + nm + ' кличе вас зіграти в довгі нарди!'), reply_markup: { inline_keyboard: [[{ text: en ? 'Play' : 'Грати', url: 'https://t.me/' + tgName() + '?startapp=g-' + gid }]] } }); tg = r?.ok ? 1 : 0; }
         return json({ ok: true, pushed, tg });
       }
       // list: your friends + players connected by an invite link (who invited you, whom you invited)
