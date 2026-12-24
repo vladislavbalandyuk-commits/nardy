@@ -556,6 +556,11 @@ async function tgSession(db: any, tu: any) {
   const { data: L, error } = await db.auth.admin.generateLink({ type: 'magiclink', email }); if (error || !L?.properties?.hashed_token) return null;
   return { ok: true, token_hash: L.properties.hashed_token, isNew, tg: { id: tu.id, first: tu.first_name || '', last: tu.last_name || '', username: tu.username || '', lang: tu.language_code || '' } };
 }
+// 1.45.0: the friend program. A month's level depends on what the invited friends DO, not on how many there are:
+// a = active friends (5+ finished games this month), g = games of all friends; p = percent of the coins they spent in the shop
+const PRT = [{ a: 1, g: 0, p: 5 }, { a: 5, g: 100, p: 10 }, { a: 15, g: 500, p: 15 }], PRT_ACT = 5, PRT_CAP = 10000, PRT_GOLD = 'ck:kolo';
+const prtLv = (a: number, g: number) => { let l = 0; PRT.forEach((x, i) => { if (a >= x.a && g >= x.g) l = i + 1; }); return l; };
+const prtSum = (rows: any[]) => { const a = rows.filter((x) => (x.g | 0) >= PRT_ACT).length, g = rows.reduce((n, x) => n + (x.g | 0), 0), sp = rows.reduce((n, x) => n + (x.sp | 0), 0), lv = prtLv(a, g); return { a, g, sp, lv, pay: lv ? Math.min(PRT_CAP, Math.floor(sp * PRT[lv - 1].p / 100)) : 0 }; };
 const GIFT5 = ['board:rosewood', 'ck:retro', 'dice:ruby', 'kzd:karpaty', 'kzt:cobalt'];   // 1.16.0: one of these for an account (the site shows the same five)
 const TG_BONUS = 500, TG_FRAME = 'frame:tg';
 // 1.3.6: coins for a watched ad (Playgama rewarded ad in the Playgama build, Adsgram in the Telegram Mini App): a few a day
@@ -1057,6 +1062,26 @@ const handle = async (req: Request): Promise<Response> => {
         A.coins = coins() + got; A.stk = { ...S, st: 'done', got, end: now }; A.stkH = [...(A.stkH || []), A.stk].slice(-20); await save(); return json({ ok: true, got, part: Z.part, coins: A.coins, bank: S.s * S.n }); }
       if (op === 'last') { const X = A.stk || null; return json({ ok: true, stk: X ? { id: X.id, g: X.g, s: X.s, n: X.n, st: X.st, got: X.got | 0 } : null, coins: coins() }); }
       return json({ error: 'bad_op' }, 400); }
+    // 1.45.0: a finished game or coins spent in the shop count for the one who invited this player
+    const prNote = async (id: string, A: any, g: number, sp: number) => { if (!A?.refBy || !(g || sp)) return; try { await db.rpc('partner_add', { _m: kyivDay().slice(0, 7), _ref: A.refBy, _fr: id, _g: g, _sp: Math.max(0, sp | 0) }); } catch (_) { /* never block the game */ } };
+    if (action === 'partner') { if ((user as any).is_anonymous) return json({ error: 'not_registered' }, 400); const m = kyivDay().slice(0, 7), op = String(args?.op || 'me');
+      const [{ data: rows }, { data: paid }] = await Promise.all([db.from('partner_log').select('m,friend,g,sp').eq('ref', user.id).order('m', { ascending: false }).limit(1000), db.from('partner_pay').select('m,lv,a,g,sp,pay,item').eq('ref', user.id).order('m', { ascending: false }).limit(12)]);
+      const R = rows || [], done = new Set((paid || []).map((x: any) => x.m)); let prev: any = null;
+      for (const pm of [...new Set(R.map((x: any) => x.m))].filter((x: any) => x < m && !done.has(x)).slice(0, 3)) { const z = prtSum(R.filter((x: any) => x.m === pm)); if (z.lv) { prev = { m: pm, ...z }; break; } }
+      if (op === 'claim') { if (!prev) return json({ ok: false, why: 'none' }); const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
+        const A = { ...(p.ach || {}) }; A.owned = Array.isArray(A.owned) ? A.owned : []; let item = '', pay = prev.pay;
+        if (prev.lv === 3 && !A.owned.includes(PRT_GOLD)) item = PRT_GOLD;
+        else if (prev.lv >= 2) { const pool = (rs: string[]) => ['board', 'ck', 'dice', 'kzd', 'kzt'].flatMap((c) => Object.keys(SHOP_R[c]).filter((k) => rs.includes(SHOP_R[c][k])).map((k) => c + ':' + k)).filter((id) => shopPrice(id) > 0 && !A.owned.includes(id));
+          const L = prev.lv === 3 && pool(['l']).length ? pool(['l']) : pool(['e']).length ? pool(['e']) : pool(['r']); if (L.length) item = L[crypto.getRandomValues(new Uint32Array(1))[0] % L.length]; else pay += 1000; }
+        // the payout row goes first: its key (month, player) lets a second click through only once
+        const { error } = await db.from('partner_pay').insert({ m: prev.m, ref: user.id, lv: prev.lv, a: prev.a, g: prev.g, sp: prev.sp, pay, item }); if (error) return json({ ok: false, why: 'done' });
+        A.coins = (A.coins ?? COIN_START) + pay; if (item) A.owned = [...A.owned, item]; const { error: e2 } = await db.from('profiles').update({ ach: A }).eq('id', user.id);
+        if (e2) { await db.from('partner_pay').delete().eq('m', prev.m).eq('ref', user.id); return json({ ok: false, why: 'save' }); }
+        return json({ ok: true, got: pay, item, lv: prev.lv, coins: A.coins, owned: A.owned }); }
+      const cur = R.filter((x: any) => x.m === m), { data: fr } = await db.from('profiles').select('id,name,av').eq('ach->>refBy', user.id).limit(200);
+      const G: any = {}; cur.forEach((x: any) => { G[x.friend] = x.g | 0; });
+      const friends = (fr || []).map((x: any) => ({ id: x.id, name: x.name || '', av: x.av || '', g: G[x.id] | 0 })).sort((a: any, b: any) => b.g - a.g).slice(0, 60);
+      return json({ ok: true, m, ...prtSum(cur), n: (fr || []).length, friends, prev, last: paid || [], T: PRT, act: PRT_ACT }); }
     // 1.44.0: a friend who came by an invite and finished 5 games of any kind — both get the bonus (x2 in December); the caller saves A, then runs the returned function to pay the inviter
     const ref5 = (A: any, played: any) => { if (!A.refBy || A.ref5 || (played | 0) + (A.kzR?.g | 0) + (A.drR?.g | 0) < 5) return async () => {};
       const bonus = new Date(Date.now() + 2 * 3600e3).getUTCMonth() === 11 ? 600 : 300; A.ref5 = Date.now(); A.coins = (A.coins ?? COIN_START) + bonus;
@@ -1071,7 +1096,7 @@ const handle = async (req: Request): Promise<Response> => {
           const R0 = A.drR || { r: 0, g: 0, w: 0 }; d = res === 'lose' ? -5 : res === 'draw' ? 4 : 8 + 2 * (n - 2); A.drR = { r: Math.max(0, (R0.r | 0) + d), g: (R0.g | 0) + 1, w: (R0.w | 0) + (res === 'win' ? 1 : 0) };
           markMode(A, 'dr'); if (res === 'win') await CREW.win(db, user.id); try { FAIR.durak(A, win, n, mode, !!args?.fr); } catch (_) { /* never block the game */ }
           const day = kyivDay(); const td = A.drDay && A.drDay.d === day ? A.drDay : { d: day, n: 0 }; got = res === 'win' ? 30 + 10 * (n - 2) : res === 'draw' ? 10 : 0; if (A.stk && A.stk.g === 'dr' && (A.stk.st === 'on' ? Date.now() - A.stk.at < 3 * 3600e3 : A.stk.st === 'done' && Date.now() - (A.stk.end || 0) < 120e3)) got = 0; got = Math.max(0, Math.min(got, 200 - td.n)); td.n += got; A.drDay = td; A.coins = (A.coins ?? COIN_START) + got; }
-        const rp5 = ref5(A, p.played); await db.from('profiles').update({ ach: A }).eq('id', user.id); await rp5(); return json({ ok: true, drR: A.drR || null, d, got, coins: A.coins ?? COIN_START }); }
+        const rp5 = ref5(A, p.played); await db.from('profiles').update({ ach: A }).eq('id', user.id); await rp5(); if (Date.now() - T.at >= 45e3 && ['win', 'lose', 'draw'].includes(res)) await prNote(user.id, A, 1, 0); return json({ ok: true, drR: A.drR || null, d, got, coins: A.coins ?? COIN_START }); }
       if (op === 'top') { const { data: rows } = await db.from('profiles').select('id,name,av,drR:ach->drR').not('ach->drR', 'is', null).limit(3000);
         const L = (rows || []).filter((x: any) => x.drR && (x.drR.g | 0) > 0).map((x: any) => ({ id: x.id, n: x.name || '', av: x.av || '', r: x.drR.r | 0, w: x.drR.w | 0, g: x.drR.g | 0 })).sort((a: any, b: any) => b.r - a.r || b.w - a.w || a.g - b.g);
         const i = L.findIndex((x: any) => x.id === user.id); return json({ ok: true, top: L.slice(0, 100), me: i >= 0 ? { place: i + 1, ...L[i] } : null, total: L.length, drR: A.drR || null }); }
@@ -1086,7 +1111,7 @@ const handle = async (req: Request): Promise<Response> => {
         let rk: any = null; if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) { const np = Math.max(2, Math.min(4, Number(args?.n) | 0)); rk = kzRate(A.kzR, res, np, !!args?.clean && res === 'win', !!args?.fr); A.kzR = rk.R; }
         if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) { markMode(A, 'kz'); if (res === 'win') await CREW.win(db, user.id); }
         if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) try { FAIR.kozel(A, res, args?.ev, !!args?.boss, !!args?.fr); } catch (_) { /* never block the game */ }
-        const rp5 = ref5(A, p.played); await db.from('profiles').update({ ach: A }).eq('id', user.id); await rp5(); return json({ ok: true, coins: A.coins, got: n, kzR: A.kzR || null, d: rk ? rk.d : 0 }); }
+        const rp5 = ref5(A, p.played); await db.from('profiles').update({ ach: A }).eq('id', user.id); await rp5(); if (Date.now() - T.at >= 120e3) await prNote(user.id, A, 1, 0); return json({ ok: true, coins: A.coins, got: n, kzR: A.kzR || null, d: rk ? rk.d : 0 }); }
       if (op === 'top') { const { data: rows } = await db.from('profiles').select('id,name,av,kzR:ach->kzR').not('ach->kzR', 'is', null).limit(3000);
         const L = (rows || []).filter((x: any) => x.kzR && (x.kzR.g | 0) > 0).map((x: any) => ({ id: x.id, n: x.name || '', av: x.av || '', r: x.kzR.r | 0, w: x.kzR.w | 0, g: x.kzR.g | 0, goat: x.kzR.goat | 0, h: String(x.kzR.h || '') })).sort((a: any, b: any) => b.r - a.r || b.w - a.w || a.g - b.g);
         const i = L.findIndex((x: any) => x.id === user.id); return json({ ok: true, top: L.slice(0, 100), me: i >= 0 ? { place: i + 1, ...L[i] } : null, total: L.length, kzR: A.kzR || null }); }
@@ -1247,7 +1272,7 @@ const handle = async (req: Request): Promise<Response> => {
         if (A.owned.includes(id)) return json({ ok: true, coins: A.coins ?? COIN_START, owned: A.owned });
         const coins = A.coins ?? COIN_START; if (coins < price) return json({ error: 'no_coins', coins }, 400);
         A.coins = coins - price; A.owned = [...A.owned, id]; await db.from('profiles').update({ ach: A }).eq('id', user.id);
-        return json({ ok: true, coins: A.coins, owned: A.owned, price });
+        await prNote(user.id, A, 0, price); return json({ ok: true, coins: A.coins, owned: A.owned, price });
       }
       if (op === 'case') {
         const ck = String(args?.id || ''), C = CASES[ck]; if (!C) return json({ error: 'not_for_sale' }, 400);
@@ -1261,28 +1286,28 @@ const handle = async (req: Request): Promise<Response> => {
         A.coins = coins - C.price; if (!dup) A.owned = [...A.owned, got]; else FAIR.give(A, got);   // 1.3: a duplicate turns into shards
         P[ck] = rar === 'e' || rar === 'l' ? 0 : pity; A.cpity = P; A.cases = (A.cases | 0) + 1;
         await db.from('profiles').update({ ach: A }).eq('id', user.id);
-        return json({ ok: true, got, rar, dup, refund: 0, sh: dup ? (SH_DUP[rar] | 0) : 0, shards: A.sh | 0, coins: A.coins, owned: A.owned, pity: P[ck] });
+        await prNote(user.id, A, 0, C.price); return json({ ok: true, got, rar, dup, refund: 0, sh: dup ? (SH_DUP[rar] | 0) : 0, shards: A.sh | 0, coins: A.coins, owned: A.owned, pity: P[ck] });
       }
       if (op === 'bundle') {
         const b = String(args?.id || ''); if (!BUNDLES[b]) return json({ error: 'not_for_sale' }, 400);
         const { miss, price } = bundleCost(b, A.owned); if (!miss.length) return json({ ok: true, coins: A.coins ?? COIN_START, owned: A.owned });
         const coins = A.coins ?? COIN_START; if (coins < price) return json({ error: 'no_coins', coins }, 400);
         A.coins = coins - price; A.owned = [...A.owned, ...miss]; await db.from('profiles').update({ ach: A }).eq('id', user.id);
-        return json({ ok: true, coins: A.coins, owned: A.owned, price, got: miss });
+        await prNote(user.id, A, 0, price); return json({ ok: true, coins: A.coins, owned: A.owned, price, got: miss });
       }
       if (op === 'phpack') {
         const b = String(args?.id || ''); if (!PH_PACKS[b]) return json({ error: 'not_for_sale' }, 400);
         const { miss, price } = phPackCost(b, A.owned); if (!miss.length) return json({ ok: true, coins: A.coins ?? COIN_START, owned: A.owned });
         const coins = A.coins ?? COIN_START; if (coins < price) return json({ error: 'no_coins', coins }, 400);
         A.coins = coins - price; A.owned = [...A.owned, ...miss]; await db.from('profiles').update({ ach: A }).eq('id', user.id);
-        return json({ ok: true, coins: A.coins, owned: A.owned, price, got: miss });
+        await prNote(user.id, A, 0, price); return json({ ok: true, coins: A.coins, owned: A.owned, price, got: miss });
       }
       if (op === 'pack') {
         const b = String(args?.id || ''); if (!PT_PACKS[b]) return json({ error: 'not_for_sale' }, 400);
         const { miss, price } = packCost(b, A.owned); if (!miss.length) return json({ ok: true, coins: A.coins ?? COIN_START, owned: A.owned });
         const coins = A.coins ?? COIN_START; if (coins < price) return json({ error: 'no_coins', coins }, 400);
         A.coins = coins - price; A.owned = [...A.owned, ...miss]; await db.from('profiles').update({ ach: A }).eq('id', user.id);
-        return json({ ok: true, coins: A.coins, owned: A.owned, price, got: miss });
+        await prNote(user.id, A, 0, price); return json({ ok: true, coins: A.coins, owned: A.owned, price, got: miss });
       }
       return json({ error: 'bad_op' }, 400);
     }
@@ -1376,9 +1401,13 @@ const handle = async (req: Request): Promise<Response> => {
         (OL || []).forEach((r: any) => { const t = new Date(r.b).getTime(), d = kyivDay(t); const o = onl[d] || (onl[d] = { d, peak: 0, at: 0 }); if ((r.n | 0) > o.peak) { o.peak = r.n | 0; o.at = t; }
           if (d === today) { const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Kyiv', hour: '2-digit', hourCycle: 'h23' }).format(new Date(t))) % 24; hrs[h] = Math.max(hrs[h], r.n | 0); } });
         const online = { days: days.slice(-7).map((d) => onl[d] || { d, peak: 0, at: 0 }), hours: hrs };
+        const { data: PL } = await db.from('partner_log').select('m,ref,friend,g,sp').gte('m', kyivDay(Date.now() - 32 * 864e5).slice(0, 7)).order('m', { ascending: false }).limit(5000);
+        const PG: any = {}; (PL || []).forEach((x: any) => { (PG[x.m + '|' + x.ref] ||= []).push(x); }); 
+        const { data: PP } = await db.from('partner_pay').select('m,ref,pay,item').order('m', { ascending: false }).limit(300); const PD: any = {}; (PP || []).forEach((x: any) => { PD[x.m + '|' + x.ref] = x; });
+        const prt = Object.entries(PG).map(([k, v]: any) => { const [m, ref] = k.split('|'); return { m, id: ref, name: (P.get(ref) as any)?.name || '', n: v.length, ...prtSum(v), got: PD[k] ? 1 : 0 }; }).sort((a: any, b: any) => b.m < a.m ? -1 : b.m > a.m ? 1 : b.lv - a.lv || b.g - a.g).slice(0, 60);
         const { data: fun } = await db.from('fun_log').select('d,k,p,n').gte('d', days[0]).limit(5000);
         const ER: any = (await lgFile(db, 'earn.json')) || { list: [] }, EL: any[] = Array.isArray(ER.list) ? ER.list : [], earn = { rows: EL.map((x) => ({ d: x.d, s: x.s, n: x.n })), all: EL.reduce((a, x) => a + x.n, 0), month: EL.filter((x) => String(x.d).startsWith(today.slice(0, 7))).reduce((a, x) => a + x.n, 0) };
-        return json({ ok: true, today, modes, stakes, gifts, lvb, earn, fun: fun || [], top: Object.entries(own).map(([id, n]) => ({ id, n })).sort((a: any, b: any) => b.n - a.n).slice(0, 8), todayP: todayP.sort((a, b) => b.g - a.g).slice(0, 40), ads: { days: days.map((d) => adD[d]), rwAll: adOld }, days: days.map((d) => per[d]),
+        return json({ ok: true, today, modes, stakes, gifts, lvb, earn, fun: fun || [], prt, top: Object.entries(own).map(([id, n]) => ({ id, n })).sort((a: any, b: any) => b.n - a.n).slice(0, 8), todayP: todayP.sort((a, b) => b.g - a.g).slice(0, 40), ads: { days: days.map((d) => adD[d]), rwAll: adOld }, days: days.map((d) => per[d]),
           totals: { reg: reg.length, guests: guests.length, coins, tut, treg, refBy, calib, played },
           last: { d1: { newReg: per[today].newReg, act: per[today].actReg, hum: per[today].hum, bot: per[today].bot },
                   d7: { newReg: sum('newReg', 7), hum: sum('hum', 7), bot: sum('bot', 7) }, d30: { newReg: sum('newReg', 30), hum: sum('hum', 30), bot: sum('bot', 30) } },
@@ -1707,6 +1736,7 @@ const handle = async (req: Request): Promise<Response> => {
           for (const h of (st.hist || [])) { if (h.c !== myC || !Array.isArray(h.d) || h.d.length < 2) continue; const a1 = h.d[0] | 0, b1 = h.d[1] | 0; if (a1 < 1 || a1 > 6 || b1 < 1 || b1 > 6) continue;
             D.n++; D.f[a1 - 1]++; D.f[b1 - 1]++; if (a1 === b1) { D.dd++; D.pip += a1 * 4; } else D.pip += a1 + b1; }
           ach.A.dst = D; } catch (_) { /* never block the rating */ }
+        await prNote(id, ach.A, 1, 0);
         // 0.60: a friend who came by an invite and played 5 games — both get a bonus (×2 in December)
         if (ach.A.refBy && !ach.A.ref5 && ((p?.played ?? 0) + 1 + (ach.A.kzR?.g | 0) + (ach.A.drR?.g | 0)) >= 5) { const dec = new Date(Date.now() + 2 * 3600e3).getUTCMonth() === 11, bonus = dec ? 600 : 300;
           ach.A.ref5 = Date.now(); ach.A.coins = (ach.A.coins ?? COIN_START) + bonus; refPay.push([ach.A.refBy, bonus]); }
