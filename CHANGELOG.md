@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.46.2 (24.12.2026)
+- fixed: opening an online nardy table was taken for the browser Back button and closed the table (since 1.46.0)
+
 ## 1.46.1 (24.12.2026)
 - New Year snow moved under the board and card tables, one layer instead of two, slower
 

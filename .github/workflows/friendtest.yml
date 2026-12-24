@@ -1,0 +1,24 @@
+name: friendtest
+# Two real browsers on the live site: one opens a nardy table for a friend, the other joins by the link, the first dice are thrown.
+on: workflow_dispatch
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          npm i playwright@1 >/dev/null 2>&1; npx playwright install --with-deps chromium >/dev/null 2>&1
+          cat > t.js <<'JS'
+          const pw=require('playwright');(async()=>{ const b=await pw.chromium.launch(); const mk=async(n,url,vp)=>{ const p=await (await b.newContext({viewport:vp})).newPage(); p.on('pageerror',e=>console.log(n,'ERR',e.message)); p.on('response',async r=>{ if(r.status()>=400&&!r.url().includes('google')) console.log(n,r.status(),r.url().slice(-40),(r.request().postData()||'').slice(0,80)); });
+            await p.addInitScript(()=>{ localStorage.setItem('nardy_cin','false'); localStorage.setItem('nardy_lang','"uk"'); localStorage.setItem('nardy_yaOn','1'); localStorage.setItem('nardy_guideSeen','1'); }); await p.goto(url); await p.waitForTimeout(7000); return p; };
+          const st=p=>p.evaluate(()=>({v:(document.querySelector('.foot .ver,#ver')||{}).textContent,cls:document.body.className.split(' ').filter(x=>/yaon|ingame|yaover/.test(x)).join(' '),hash:location.hash,inert:document.querySelector('.app').inert,modal:[...document.querySelectorAll('.yamd,.overlay:not(.hidden)')].filter(e=>e.checkVisibility()).map(e=>(e.id||e.className)+':'+e.innerText.slice(0,120).replace(/\n/g,' ')),wait:(e=>e&&e.checkVisibility()?e.innerText.slice(0,160).replace(/\n/g,' '):'')(document.getElementById('vWait')),btn:[...document.querySelectorAll('button')].filter(e=>e.checkVisibility()&&e.offsetWidth).map(e=>e.innerText.trim().replace(/\n/g,' ')).filter(Boolean).slice(0,14)}));
+          const A=await mk('A','https://kubyk-kozyr.com/',{width:1440,height:900}); const tap=(p,re)=>p.evaluate(s=>{ const r=new RegExp(s), x=[...document.querySelectorAll('button')].find(e=>e.checkVisibility()&&e.offsetWidth&&r.test(e.innerText)); if(x) x.click(); return x?x.innerText.replace(/\n/g,' ').slice(0,40):'NOT FOUND '+s; },re);
+          console.log(await tap(A,'роздивлюся')); await A.waitForTimeout(800); await A.evaluate(()=>__yaOpen('nardy')); await A.waitForTimeout(1200); console.log(await tap(A,'^З ДРУГОМ')); await A.waitForTimeout(1200); console.log('A picked',JSON.stringify((await st(A)).btn)); console.log(await tap(A,'^(СТВОРИТИ|Створити|ЗАПРОСИТИ|ГРАТИ)')); await A.waitForTimeout(5000); const a=await st(A); console.log('A table',JSON.stringify(a)); await A.screenshot({path:'a1.png'});
+          if(!/^#g-/.test(a.hash)) throw 'no table';
+          const B=await mk('B','https://kubyk-kozyr.com/'+a.hash,{width:390,height:844}); await B.waitForTimeout(3000); console.log('B',JSON.stringify(await st(B))); console.log('A after',JSON.stringify(await st(A)));
+          for(const [n,p] of [['A',A],['B',B]]) console.log(n,'throws',await tap(p,'Кинути')); await A.waitForTimeout(5000); console.log('A',JSON.stringify((await st(A)).btn)); console.log('B',JSON.stringify((await st(B)).btn)); await A.screenshot({path:'a2.png'}); await B.screenshot({path:'b2.png'});
+          await b.close(); })().catch(e=>{ console.log('FAIL',e); process.exit(1); });
+          JS
+          node t.js
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: shots, path: '*.png' }

@@ -9173,7 +9173,8 @@ async function resync(){ if(!ref) return; try{ const d=await ref.get(); if(d){ g
 // ================= flow =================
 let nameCache={};
 function rid(){ const a='abcdefghjkmnpqrstuvwxyz23456789'; let s=''; for(let i=0;i<7;i++) s+=a[Math.floor(Math.random()*a.length)]; return s; }
-function setHash(h){ try{ if(h) location.hash=h; else history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
+// 1.46.2: replaced in place: assigning location.hash fires popstate, which the Back button code takes for a press of Back
+function setHash(h){ try{ if(h) history.replaceState(history.state,'',location.pathname+location.search+'#'+h); else history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
 const TG=window.TGWA||null, TG_BOT='kubyk_kozyr_bot';   // 1.41.0: the new bot; the old @dovgi_nardy_bot still signs players in and leads here
 const tgLink=p=>'https://t.me/'+TG_BOT+(/^\/beta/.test(location.pathname)?'/beta':'')+'?startapp='+p;
 const linkFor = id => { try{ if(CG72.sdk) return CG72.sdk.game.inviteLink({roomId:id}); }catch(e){} return TG ? tgLink('g-'+id) : location.origin + location.pathname + '#g-' + id; };
@@ -12041,7 +12042,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.46.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.46.2';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -14341,6 +14342,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.46.2',d:'24.12.2026',uk:['Виправлено: гра в нарди з другом і онлайн знову запускається'],en:['Fixed: nardy with a friend and online starts again']},
 {v:'1.46.1',d:'24.12.2026',uk:['Новорічний сніг тепер падає навколо столу: дошка, шашки й карти чисті, а снігу менше'],en:['The New Year snow now falls around the table: the board, checkers and cards are clear, and there is less of it']},
 {v:'1.46.0',d:'24.12.2026',uk:['Кнопка «Назад» у браузері більше не викидає з гри: закриває вікно, питає перед виходом з-за столу й повертає на попередню вкладку','Приватні дані профілю тепер закриті окремо','Нові вікна підтвердження й сторінка 404 у стилі гри','Клавіатура й читачі з екрана: кнопки мають назви, фокус іде правильно'],en:['The browser Back button no longer throws you out: it closes a window, asks before leaving a table and returns to the previous tab','Private profile data is now locked away separately','New confirmation windows and a 404 page in the style of the game','Keyboard and screen readers: buttons have names and focus goes the right way']},
 {v:'1.45.0',d:'24.12.2026',uk:['«Клич друзів»: бронза, срібло й золото. Рівень залежить від того, скільки друзі грають','До 15% монетами від покупок друзів, скіни щомісяця й ексклюзивні шашки «Коло друзів»','Статистика друзів за місяць на вкладці «Друзі»'],en:['Call friends: bronze, silver and gold. The level depends on how much your friends play','Up to 15% in coins of what friends spend, monthly skins and the exclusive Circle of friends checkers','Monthly stats of your friends in the Friends tab']},
@@ -21560,14 +21562,14 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
    if(old&&document.contains(old)){ const q=old.querySelector('em'); if(q) q.textContent=Math.ceil((T10-past)/1000); return; }
    const b=document.createElement('button'); b.type='button'; b.className='adres'; b.dataset.ya='adrw'; b.innerHTML=`<i style="animation-delay:-${past}ms"></i><span>${L('Дивитися рекламу','Watch an ad')} · ${adWhat()}</span><em>${Math.ceil((T10-past)/1000)}</em>`; if(host.classList.contains('acts')) host.after(b); else host.appendChild(b); }catch(e){} },250); }
  // 1.46.0: the browser's Back closes a window, asks before leaving a table, then goes back through the tabs, and only from the home page leaves the site
- { const web=()=>!(typeof TG!=='undefined'&&TG)&&!PORTAL, trail=[]; let cur='', going=0;
+ { const web=()=>!(typeof TG!=='undefined'&&TG)&&!PORTAL, trail=[]; let cur='', going=0, hs=location.hash;
    const top=()=>{ const m=[...document.querySelectorAll('.yamd')].pop(); if(m) return ()=>m.close?m.close():m.remove(); const o=[...document.querySelectorAll('.overlay:not(.hidden)')].filter(e=>e.id!=='winOv'&&e.checkVisibility()).pop(); if(o) return ()=>{ if(o.id) show(o.id,false); else o.remove(); }; return null; };
    const table=()=>$y('kzPg')||$y('drPg')||(document.body.classList.contains('ingame')?document.body:null);
    const deep=()=>!!(top()||(table()&&!document.body.classList.contains('yaover'))||(Y.tab&&Y.tab!=='home'));
    setInterval(()=>{ try{ if(!web()||!store.get('yaOn',0)) return; const T=Y.tab||'home'; if(T!==cur){ if(going) going=0; else if(cur&&cur!==T){ trail.push(cur); if(trail.length>12) trail.shift(); } if(T==='home') trail.length=0; cur=T; }
-     if(deep()&&!(history.state&&(history.state.ky||history.state.rp||history.state.shop||history.state.ev||history.state.pf))) history.pushState({ky:1},'');
+     hs=location.hash; if(deep()&&!(history.state&&(history.state.ky||history.state.rp||history.state.shop||history.state.ev||history.state.pf))) history.pushState({ky:1},'');
      const old=document.querySelector('body>.app'), off=document.body.classList.contains('yaon'); if(old&&old.inert!==off) old.inert=off; }catch(e){} },300);
-   addEventListener('popstate',e=>{ try{ if(!web()||(e.state&&e.state.ky)) return; const f=top(); if(f) return f(); const t=table(); if(t&&!document.body.classList.contains('yaover')){ if(t===document.body){ const w=$y('winOv'); if(w&&!w.classList.contains('hidden')){ $y('btnCloseWin').click(); return; } askLeave(); } else { const b=t.querySelector('.kztop .kzib'); if(b) b.click(); } return; }
+   addEventListener('popstate',e=>{ try{ if(!web()||(e.state&&e.state.ky)) return; if(location.hash&&location.hash!==hs){ hs=location.hash; return; } /* an invite link opened in this tab, not Back */ const f=top(); if(f) return f(); const t=table(); if(t&&!document.body.classList.contains('yaover')){ if(t===document.body){ const w=$y('winOv'); if(w&&!w.classList.contains('hidden')){ $y('btnCloseWin').click(); return; } if(mode==='online'&&gameId) setHash('g-'+gameId); askLeave(); } else { const b=t.querySelector('.kztop .kzib'); if(b) b.click(); } return; }
      if(Y.tab&&Y.tab!=='home'){ let p=trail.pop()||'home'; if(p===Y.tab) p='home'; going=1; yaOpen(p); } else history.back(); }catch(_){ } }); }
  // 1.45.0: the friend program: the level of a month depends on how much the invited friends play; coins and skins are paid after the month ends
  const PR={d:null,at:0,busy:0}, PRL=[{a:1,g:0,p:5},{a:5,g:100,p:10},{a:15,g:500,p:15}], PRN=()=>[L('Новачок','Newcomer'),L('Бронза','Bronze'),L('Срібло','Silver'),L('Золото','Gold')];
