@@ -512,10 +512,10 @@ function pushEvents(now: number) {
 // ---- Telegram Mini App login ----
 // The Mini App gets a signed initData string from Telegram. Telegram signs it with its own Ed25519 key, so we can
 // check it with just the bot's id (no bot token on the server). If TG_BOT_TOKEN is set, the HMAC hash is accepted too.
-const TG_BOT_ID = 9048788159;
+const TG_BOT_ID = 9048788159, TG_BOT_ID2 = 9066656046;
 // 1.41.0: the move to a new bot. Both work side by side: the old token is TG_BOT_TOKEN, the new one TG_BOT_TOKEN_NEW (Supabase secrets).
 // A sign-in signed for either is good (Telegram ids are the same in both). TG_MOVED=true makes the new bot the main one.
-const TG_MOVED = false;
+const TG_MOVED = true;
 const TG_OLD_NAME = 'dovgi_nardy_bot', TG_NEW_NAME = 'kubyk_kozyr_bot';
 const tgEnv = (k: string) => String((globalThis as any).Deno?.env.get(k) || '').trim();
 const tgOldTok = () => tgEnv('TG_BOT_TOKEN'), tgNewTok = () => tgEnv('TG_BOT_TOKEN_NEW');
@@ -524,7 +524,7 @@ const tgToks = () => (tgLive() ? [tgNewTok(), tgOldTok()] : [tgOldTok(), tgNewTo
 const tgName = () => tgLive() ? TG_NEW_NAME : TG_OLD_NAME;
 const TG_PUB = 'e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d';
 const hex2u8 = (h: string) => new Uint8Array(h.match(/../g)!.map((x) => parseInt(x, 16)));
-async function tgVerify(initData: string, pubHex = TG_PUB, botIds: any[] = [TG_BOT_ID, ...tgToks().map((x) => x.split(':')[0])]): Promise<any | null> {
+async function tgVerify(initData: string, pubHex = TG_PUB, botIds: any[] = [TG_BOT_ID, TG_BOT_ID2, ...tgToks().map((x) => x.split(':')[0])]): Promise<any | null> {
   const P = new URLSearchParams(initData); const hash = P.get('hash') || '', sig = P.get('signature') || '';
   const pairs: string[] = []; P.forEach((v, k) => { if (k !== 'hash' && k !== 'signature') pairs.push(k + '=' + v); }); pairs.sort();
   const enc = new TextEncoder(); let ok = false;
