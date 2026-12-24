@@ -97,6 +97,17 @@ def look(f,loc,tg,lens,foc,ap,shake=0):
     C.location=loc; C.rotation_mode='QUATERNION'; C.rotation_quaternion=(tg-loc).to_track_quat('-Z','Y'); C.keyframe_insert('location',frame=f); C.keyframe_insert('rotation_quaternion',frame=f); cam.lens=lens; cam.keyframe_insert('lens',frame=f); cam.dof.focus_distance=(foc-loc).length; cam.dof.keyframe_insert('focus_distance',frame=f); cam.dof.aperture_fstop=ap; cam.dof.keyframe_insert('aperture_fstop',frame=f)
 RED='#D9342B'; TEAL='#1F8A7A'; NAVY='#1C2340'; CREAM='#F4EAD7'
 
+def melt(par,m,vox=.05):
+    """the parts of this colour under one parent become one skin without seams"""
+    bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); V=[]; F=[]; inv=par.matrix_world.inverted()
+    for o in [o for o in S.objects if o.parent==par and o.type in ('MESH','CURVE') and o.data.materials and o.data.materials[0]==m]:
+        e=o.evaluated_get(dg); me=e.to_mesh(); M=inv@o.matrix_world; n=len(V); V+=[M@v.co for v in me.vertices]; F+=[[n+i for i in q.vertices] for q in me.polygons]; e.to_mesh_clear(); bpy.data.objects.remove(o)
+    o=mesh([tuple(v) for v in V],F,m,1); o.parent=par; k=o.modifiers.new('r','REMESH'); k.mode='VOXEL'; k.voxel_size=vox; k.use_smooth_shade=True; k=o.modifiers.new('s','SMOOTH'); k.factor=.6; k.iterations=9; return o
+def wall(y=34,w=108,z=9,k=1.0):
+    """the far wall: lamps out of focus (lesson_back.py)"""
+    h=w*10/18; o=mesh([(-w/2,y,z-h/2),(w/2,y,z-h/2),(w/2,y,z+h/2),(-w/2,y,z+h/2)],[(0,1,2,3)],M:=bpy.data.materials.new('w')); uv=o.data.uv_layers.new()
+    for i,c in enumerate(((0,0),(1,0),(1,1),(0,1))): uv.data[i].uv=c
+    M.use_nodes=True; nt=M.node_tree; b=nt.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(0,0,0,1); b.inputs['Roughness'].default_value=1; b.inputs['Specular IOR Level'].default_value=0; t=nt.nodes.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(f'/tmp/lf/bk_{WHAT}.png'); nt.links.new(t.outputs[0],b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value=k; M.cycles.emission_sampling='NONE'; o.visible_diffuse=False; o.visible_shadow=False
 if WHAT=='nd':
     # an oak board, wooden checkers, two dice: a throw of a double and the first move
     OAK=wood('#D9A66B','#B57B42',(.25,3,3),r=.6,coat=0); FRM=wood('#6B3E20','#3A1E0E',(1,5,5)); DK=mat('#3A2114',.45,coat=.2); RD=mat('#8E2A1E',.45,coat=.2); LW=wood('#E6C392','#C99C62',(2,6,6)); DW=wood('#5E3620','#311A0D',(2,6,6))
@@ -123,6 +134,7 @@ if WHAT=='nd':
         return d
     D1,D2=die(),die()
     area((-4,-8,13),(4,1,0),5,1900,'#FFE3C2'); area((14,9,6),(5,3,0),4,1500,'#FF6A45'); area((-14,8,6),(0,0,0),5,900,'#4FD0BD'); area((6,-14,5),(5,0,0),6,500,'#FFF0DE')
+    wall()
     h0=hero.location.copy(); hops=[(1.95,Vector(h0)),(2.45,Vector((px(9),6.6,.01))),(2.95,Vector((px(7),3.6,.01))),(3.5,Vector((px(5),8.3,.01)))]
     for f in range(1,N+1):
         t=(f-1)/FPS
@@ -134,8 +146,8 @@ if WHAT=='nd':
             elif t>b: p=y
         pose(hero,p,rq(0,0,(t*60) if t<3.5 else 210),f)
         m=1.38 if P else 1
-        loc=flow(t,[(0,(7.6,-10.6,1.5)),(1.2,(6.4,-8.0*(1.15 if P else 1),2.3)),(2.2,(6.6,-8.6*m,4.4)),(3.3,(2.4,-13*m,8.6*m)),(4.6,(0,-15.4*m,13.2*m))])
-        tg=flow(t,[(0,(7.4,0,.9)),(1.2,(6.2,-.6,.7)),(2.2,(5.6,2.6,.6)),(3.3,(1.2,2.4,0)),(4.6,(0,-.6 if P else -.3,0))])
+        loc=flow(t,[(0,(7.6,-10.6,1.5)),(1.2,(6.4,-8.0*(1.15 if P else 1),2.3)),(2.2,(6.6,-8.6*m,4.4)),(3.3,(3.4 if P else 2.4,-13*m,8.6*m)),(4.6,(3 if P else 0,-15.4*m,13.2*m))])
+        tg=flow(t,[(0,(7.4,0,.9)),(1.2,(6.2,-.6,.7)),(2.2,(5.6,2.6,.6)),(3.3,(2.6 if P else 1.2,2.4,0)),(4.6,(3 if P else 0,-.6 if P else -.3,0))])
         dz=Vector(D1.location); fc=dz.lerp(Vector(p),eio((t-1.6)/.6)) if t<3.4 else Vector(p).lerp(Vector((0,0,0)),eio((t-3.4)/.8)); look(f,loc,tg,lerp(30,38,eio(t/4)),fc,lerp(2.0,7,eio((t-1.4)/2.2)))
 elif WHAT=='kz':
     # the cards are beaten one after another, and the goat jumps on the table
@@ -152,6 +164,7 @@ elif WHAT=='kz':
     for s in (1,-1):
         tube([(.02,s*.17,.42,.17),(-.02,s*.24,.95,.155),(-.35,s*.38,1.42,.125),(-.85,s*.56,1.45,.09),(-1.12,s*.68,1.08,.03)],HR,H); ball((.13,.34,.07),WL,(-.12,s*.56,.18),(s*.5,.2,0),H); ball(.085,EY,(.4,s*.3,.2),(0,0,0),H); ball(.024,mat('#ffffff',.2),(.47,s*.35,.245),(0,0,0),H)
     tube([(.62,0,-.34,.13),(.6,0,-.62,.1),(.5,0,-.95,.02)],mat('#D8C6A8',.9),H)
+    melt(G,WL); melt(H,WL,.035); wall()
     area((-4,-7,11),(0,0,1),4,1500,'#FFE3C6'); area((9,6,6),(1,1,2),4,1500,'#FF4A30'); area((-9,6,5),(0,1,2),4,900,'#46CDB8'); area((3,-11,4),(0,0,2),6,420,'#FFF0E0')
     def deal(o,t,t0,t1,x,y,z,rz,f,sp):
         if t<t0: pose(o,(-5.6,.9,-3),rq(180),f); return
@@ -164,8 +177,8 @@ elif WHAT=='kz':
         k=cl((t-J0)/(J1-J0)); z=4*2.6*k*(1-k)+3.2*(1-k)*(1-k) if t<J1 else 0; sq=1-.2*math.exp(-9*(t-J1))*math.cos(20*(t-J1)) if t>J1 else 1+.08*math.sin(math.pi*k)
         pose(G,(lerp(-9.5,-.7,k),lerp(6.5,1.25,k),z+.02 if t>J0-.05 else -20),Quaternion((0,0,1),math.radians(lerp(-46,-34,k)))@Quaternion((0,1,0),math.radians(lerp(-24,14,k) if t<J1 else 14*math.exp(-9*(t-J1)))),f,(1/sq**.5,1/sq**.5,sq))
         u=eio((t-3.35)/.42); v=eio((t-3.95)/.35); pose(H,(1.75,0,3.85),Quaternion((0,0,1),math.radians(-38*u))@Quaternion((0,1,0),math.radians(lerp(12,4,u)))@Quaternion((1,0,0),math.radians(17*v)),f)
-        m=1.3 if P else 1; loc=flow(t,[(0,(-3.4,-6.2,1.3)),(1.0,(-.8,-6.9,2.2)),(2.1,(1.9,-7.2,2.6)),(3.0,(1.6,-9.6*m,3.5)),(4.75,(.55,-(9.4 if P else 8.8)*m,3.7))])
-        tg=flow(t,[(0,(-2.2,-.8,1.0)),(1.0,(0,-2,.5)),(2.1,(.5,-1.9,.6)),(3.0,(-.4,.6,2.3)),(4.75,(.15,.5,(2.7 if P else 3.0)))]); sh=sum(.075*math.exp(-11*(t-h)) for h in (1.42,2.05) if t>h)+(.16*math.exp(-8*(t-J1)) if t>J1 else 0)
+        m=1.3 if P else 1; loc=flow(t,[(0,(-3.4,-6.2,1.3)),(1.0,(-.8,-6.9,2.2)),(2.1,(1.9,-7.2,2.6)),(3.0,(1.6,-10.6*m,3.5)),(4.75,(.55,-(9.9 if P else 11.6)*m,3.7))])
+        tg=flow(t,[(0,(-2.2,-.8,1.0)),(1.0,(0,-2,.5)),(2.1,(.5,-1.9,.6)),(3.0,(-.4,.6,2.3)),(4.75,(.15,.5,(2.75 if P else 2.95)))]); sh=sum(.075*math.exp(-11*(t-h)) for h in (1.42,2.05) if t>h)+(.16*math.exp(-8*(t-J1)) if t>J1 else 0)
         fc=path(t,[(0,(-5.6,.9,.2)),(.6,(-.4,-2.2,0)),(2.2,(.4,-2.3,0)),(2.9,(.6,.4,3.2)),(4,(.6,.2,3.6))]); look(f,loc,tg,lerp(32,40,eio((t-2.4)/1.8)),fc,lerp(2.2,4.0,eio((t-2.3)/1)),sh)
 else:
     # the hand empties card by card; the last card gets the jester's cap
@@ -175,6 +188,7 @@ else:
     tube([(0,.05,.1,.7),(0,.08,.9,.62),(.05,.1,1.7,.36),(.2,.05,2.35,.07)],fel(NAVY),Hh); ball(.2,BE,(.22,.05,2.5),(0,0,0),Hh)
     tube([(-.2,0,.12,.6),(-.75,0,1.05,.56),(-1.6,-.05,1.5,.36),(-2.25,-.1,.95,.17),(-2.35,-.1,.45,.05)],fel(RED),Hh); ball(.2,BE,(-2.36,-.1,.3),(0,0,0),Hh)
     tube([(.2,0,.12,.6),(.75,0,1.05,.56),(1.6,-.05,1.5,.36),(2.25,-.1,.95,.17),(2.35,-.1,.45,.05)],fel(TEAL),Hh); ball(.2,BE,(2.36,-.1,.3),(0,0,0),Hh)
+    wall()
     area((-4,-8,10),(0,0,2),4,1500,'#FFE6CC'); area((9,5,6),(0,0,2),4,1300,'#FF5038'); area((-9,5,6),(0,0,2),4,1200,'#4AD2BE'); area((2,-12,4),(0,0,2),6,420,'#FFF1E2')
     LD=[(-4.6,-2.3,24),(4.4,-2.5,-32),(-2.7,-3.7,-14),(3.2,-3.9,40),(-5.6,.4,-50)]; HT=2.95
     for f in range(1,N+1):
@@ -190,7 +204,7 @@ else:
         lz=2.15+br*(t<HT)+dn; pose(LAST,(0,0,lz-(1-back(t/.55))*5),rq(84+w*7)@rq(0,0,nerv+w*6),f)
         top=lz+1.42; z=lerp(9.5,top,cl((t-2.35)/(HT-2.35))**2) if hit<0 else top+.32*math.exp(-6*hit)*abs(math.sin(11*hit)); sq=1-.24*math.exp(-8*hit)*math.cos(19*hit) if hit>0 else 1.06
         tl=8*eio(hit/.7) if hit>0 else 0; pose(Hh,(0,-.02,z),Quaternion((0,1,0),math.radians(tl+w*12+(1-cl((t-2.35)/.6))*50))@rq(0,0,lerp(70,0,eio((t-2.35)/.75))),f,(1/sq**.5*.92,1/sq**.5*.92,sq*.92))
-        m=1.42 if P else 1; loc=flow(t,[(0,(-2.2,-8.6*m,3.0)),(1.3,(.9,-10.6*m,3.6)),(2.4,(1.5,-9.8*m,2.4)),(3.2,(.7,-9.0*m,2.9)),(4.6,(0,-8.4*m,3.3))]); tg=flow(t,[(0,(0,0,2.3)),(1.3,(0,-.5,1.8)),(2.4,(0,0,2.5)),(3.2,(0,0,3.1)),(4.6,(0,0,3.05))])
+        m=1.42 if P else 1; loc=flow(t,[(0,(-2.2,-8.6*m,3.0)),(1.3,(.9,-10.6*m,3.6)),(2.4,(1.5,-9.8*m,2.4)),(3.2,(.7,-11.2*(m if not P else 1.2),3.1)),(4.6,(0,-11.9*(m if not P else 1.12),3.5))]); tg=flow(t,[(0,(0,0,2.3)),(1.3,(0,-.5,1.8)),(2.4,(0,0,2.5)),(3.2,(0,0,3.3)),(4.6,(0,0,3.3))])
         look(f,loc,tg,lerp(34,40,eio(t/4)),Vector((0,0,2.6)),lerp(2.4,3.4,eio(t/3)),.13*math.exp(-9*hit) if hit>0 else 0)
 R=S.render; R.engine='CYCLES'; c=S.cycles; c.samples=SPP; c.use_adaptive_sampling=True; c.adaptive_threshold=.12; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.max_bounces=3; c.diffuse_bounces=2; c.glossy_bounces=2; c.transmission_bounces=0; c.caustics_reflective=False; c.caustics_refractive=False; c.sample_clamp_indirect=4
 R.use_motion_blur=True; R.motion_blur_shutter=.4; R.fps=FPS; R.use_persistent_data=True; R.resolution_x,R.resolution_y=(720,1280) if P else (1280,720); R.resolution_percentage=int(100*SC)
