@@ -1,4 +1,5 @@
 window.__NEWS=[
+{v:'1.41.1',d:'24.12.2026',uk:['Вхід через Telegram на сайті працює через нового бота'],en:['Telegram sign-in on the site works through the new bot']},
 {v:'1.41.0',d:'24.12.2026',uk:['Новий бот у Telegram: @kubyk_kozyr_bot. Акаунт, монети й скіни вже там'],en:['A new Telegram bot: @kubyk_kozyr_bot. Your account, coins and skins are already there']},
 {v:'1.40.0',d:'24.12.2026',uk:['На повільному інтернеті гра відкривається швидше: заставка більше не змагається з нею за мережу'],en:['The game opens faster on a slow connection: the opening film no longer competes with it']},
 {v:'1.39.5',d:'24.12.2026',uk:['Боти чекають, поки йде реклама'],en:['Bots wait while an ad is playing']},

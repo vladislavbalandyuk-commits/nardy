@@ -12021,7 +12021,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.41.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.41.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -14060,7 +14060,7 @@ function tgButton(mode, msgEl){ const w=document.createElement('div'); w.classNa
 // Telegram's own login popup (Telegram.Login.auth from telegram-widget.js). The script is loaded when the button is shown,
 // so the click opens the popup straight away (browsers block popups opened later).
 function tgLoadWidget(){ if(_tgWidget || TG) return; _tgWidget=document.createElement('script'); _tgWidget.async=true; _tgWidget.src='https://telegram.org/js/telegram-widget.js?22'; document.head.appendChild(_tgWidget); }
-function tgOpenWidget(){ try{ if(window.Telegram && Telegram.Login && Telegram.Login.auth){ Telegram.Login.auth({bot_id:'9048788159', request_access:'write', lang:lang==='en'?'en':lang}, u=>{ if(u) tgWidgetAuth(u); }); return; } }catch(e){}
+function tgOpenWidget(){ try{ if(window.Telegram && Telegram.Login && Telegram.Login.auth){ Telegram.Login.auth({bot_id:'9066656046', request_access:'write', lang:lang==='en'?'en':lang}, u=>{ if(u) tgWidgetAuth(u); }); return; } }catch(e){}
   tgLoadWidget(); toast(t('tgErr')); }
 async function tgWidgetAuth(u){ const say=m=>{ if(_tgMsg) _tgMsg.textContent=m; toast(m); };
   if(!sb) return say(t('noOnline'));
@@ -14321,6 +14321,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.41.1',d:'24.12.2026',uk:['Вхід через Telegram на сайті працює через нового бота'],en:['Telegram sign-in on the site works through the new bot']},
 {v:'1.41.0',d:'24.12.2026',uk:['Новий бот у Telegram: @kubyk_kozyr_bot. Акаунт, монети й скіни вже там'],en:['A new Telegram bot: @kubyk_kozyr_bot. Your account, coins and skins are already there']},
 {v:'1.40.0',d:'24.12.2026',uk:['На повільному інтернеті гра відкривається швидше: заставка більше не змагається з нею за мережу'],en:['The game opens faster on a slow connection: the opening film no longer competes with it']},
 {v:'1.39.5',d:'24.12.2026',uk:['Боти чекають, поки йде реклама'],en:['Bots wait while an ad is playing']},

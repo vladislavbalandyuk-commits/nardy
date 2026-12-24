@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.41.1 (24.12.2026)
+- Кнопка «Увійти через Telegram» на сайті відкриває вхід нового бота (id 9066656046); старий бот відповідає «Ми переїхали»
+
 ## 1.41.0 (24.12.2026)
 - Telegram: новий бот @kubyk_kozyr_bot (id 9066656046), усі посилання гри ведуть до нього; вхід приймається від обох ботів; коли в Supabase є TG_BOT_TOKEN_NEW, повідомлення шле новий, а старий відповідає «Ми переїхали»
 - Adsgram: платформа 62789 нового бота, блоки 67505 і int-67506, на модерації
