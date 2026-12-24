@@ -1720,6 +1720,8 @@ body.v7 #vHome .tourban + .sec{grid-column:1/-1;padding:6px 4px 4px}
 
 .tshbtn{width:100%;margin:8px 0 2px}
 #profOv{z-index:14!important} #refOv{z-index:16!important} #tregOv{z-index:17!important} #toast{z-index:30}
+/* 1.43.0: it used to live inside #stage, which is hidden on phones outside a nardy game, so nobody on a phone saw a single message */
+body #toast.toastbar{z-index:2147482000!important;width:max-content}@media (max-width:380px){#yaApp .yfirst .yfa{display:none}#yaApp .yfirst .yh2{font-size:18px}}@media (max-width:860px){body #toast.toastbar.up{bottom:auto!important;top:calc(70px + env(safe-area-inset-top))!important}}
 .tinfo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 4px}
 .tinfo .ti1{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surf);display:grid;gap:2px;align-content:start}
 .tinfo .ti1 i.coin{width:26px;height:26px}
@@ -7143,7 +7145,7 @@ html body.yar.ingame #coinPill .coin{width:20px!important;height:20px!important;
 #yaApp .ylogo2{font-size:24px!important}
 #yaApp .yhuge{font-size:clamp(48px,6.5vw,76px)!important;max-width:none!important}
 #yaApp .yfirst .r{flex:1;padding:64px 72px;display:flex;flex-direction:column;gap:22px;box-sizing:border-box}
-#yaApp .ysteps{display:flex;gap:8px}#yaApp .ysteps span{height:32px;display:inline-flex;align-items:center;padding:0 12px;border:2px solid #121212;font:700 15px/1 'Rubik',sans-serif}
+#yaApp .yfn{display:flex;gap:12px;align-items:center;max-width:640px}#yaApp .yfn .ytx{flex:1;min-width:0}#yaApp .yfn .ybtn{flex:none}#yaApp .yfa{gap:12px;flex-wrap:wrap}#yaApp .yfgo{margin-top:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}#yaApp .yfgo .ylinkb{padding:12px 6px;margin:0;align-self:center;text-align:center}@media (min-width:861px){#yaApp .yfirst .r{justify-content:center}#yaApp .yfirst .ympick{height:128px;font-size:30px!important}#yaApp .yfgo .ybtn{height:64px;font-size:19px}#yaApp .yfgo .ybtn:first-child{min-width:220px;font-size:22px}}#yaApp .ysteps{display:flex;gap:8px}#yaApp .ysteps span{height:32px;display:inline-flex;align-items:center;padding:0 12px;border:2px solid #121212;font:700 15px/1 'Rubik',sans-serif}
 #yaApp .ysteps span.on{background:#121212;color:#F4EAD7}
 #yaApp .ytx{height:60px;width:100%;max-width:520px;border:0;border-bottom:4px solid #F4EAD7;background:transparent;color:#F4EAD7;font:400 28px/1 'Rubik',sans-serif;padding:0 4px;outline:none;box-sizing:border-box}
 #yaApp .yfm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:760px}
@@ -7165,7 +7167,8 @@ html body.yar.ingame #coinPill .coin{width:20px!important;height:20px!important;
  #yaApp .yev,#yaApp .yprof{grid-template-columns:1fr}
  #yaApp .ystats{grid-template-columns:repeat(2,minmax(0,1fr))}
  #yaApp .yfirst{flex-direction:column}#yaApp .yfirst .l{width:100%;max-width:none;padding:28px 20px;clip-path:none}#yaApp .yfirst .r{padding:24px 20px}
- #yaApp .yfm{grid-template-columns:1fr 1fr 1fr}#yaApp .ympick{height:80px;font-size:17px!important}
+ #yaApp .yfm{grid-template-columns:1fr 1fr 1fr;gap:8px}#yaApp .ympick{height:76px;font-size:16px!important}
+ #yaApp .yfirst .l{padding:18px 20px;gap:14px}#yaApp .yfirst .l>i{display:none}#yaApp .yfirst .l .yc{gap:8px}#yaApp .yfirst .l .yc span{font-size:16px}#yaApp .yfirst .yhuge{font-size:clamp(34px,11vw,48px)!important}#yaApp .yfirst .r{gap:14px;padding:18px 20px calc(18px + env(safe-area-inset-bottom))}#yaApp .yfirst .ytx{height:52px;font-size:22px}#yaApp .yfa{gap:8px;flex-wrap:nowrap}#yaApp .yfa .yav{flex:1;min-width:0;width:auto;height:auto;aspect-ratio:1}#yaApp .yfgo{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}#yaApp .yfgo .ybtn{padding:0 6px;width:100%;font-size:15px}#yaApp .yfgo .ybtn:first-child{grid-column:1/-1;height:60px;font-size:20px}#yaApp .yfgo .ylinkb{justify-self:center}
 }
 #yaApp .shth{display:flex!important;align-items:center;justify-content:center;gap:6px;background:none!important;height:auto!important;width:auto!important}
 #yaApp .shck,#yaApp .shdc{display:flex;gap:6px;align-items:center}
@@ -8588,7 +8591,7 @@ setTimeout(function(){if(!st)end()},1500);setTimeout(end,8000)}catch(e){}})();
     </div>
   </header>
 
-  <div id="stage"><div class="toastbar hidden" id="toast"></div></div>
+  <div id="stage"></div><div class="toastbar hidden" id="toast" role="status"></div>
 
   <aside class="hud">
     <div id="vHome" class="hud-v">
@@ -9005,7 +9008,7 @@ const prefs={ sound:store.get('sound',true), flip:false, autoForced:false, odds:
 const $=id=>(window.__PORTAL==='gm' && window.jQuery && !(typeof id==='string' && /^[\w-]*$/.test(id))) ? window.jQuery(id) : document.getElementById(id);
 if(window.__PORTAL==='gm'){ let n=0; const T=setInterval(()=>{ const J=window.jQuery; if(J){ clearInterval(T); for(const k of Object.keys(J)) if(!(k in $)) try{ $[k]=J[k]; }catch(e){} $.fn=J.fn; } else if(++n>600) clearInterval(T); },50); }
 const show=(id,on)=>$(id).classList.toggle('hidden',!on);
-function toast(msg){ try{ if(msg===t('srvErr')||msg===t('srvRetry')) ui('error',.5); }catch(e){} const el=$('toast'), m=/^\+\s?([\d\s\u00a0]+)\s*(монет[аи]?|coins?)(?:\s*·\s*(.*))?$/.exec(String(msg)); el.classList.remove('tcoin','tin'); if(m){ el.textContent=''; const c=document.createElement('i'); c.className='tci'; const b=document.createElement('b'); b.textContent='+'+m[1].trim(); const w=document.createElement('span'); w.textContent=m[2]; el.append(c,b,w); if(m[3]){ const x=document.createElement('small'); x.textContent=m[3]; el.append(x); } el.classList.add('tcoin'); } else el.textContent=msg; show('toast',true); void el.offsetWidth; el.classList.add('tin'); clearTimeout(toast._t); toast._t=setTimeout(()=>show('toast',false),m?3200:2800); }
+function toast(msg){ try{ if(msg===t('srvErr')||msg===t('srvRetry')) ui('error',.5); }catch(e){} const el=$('toast'), m=/^\+\s?([\d\s\u00a0]+)\s*(монет[аи]?|coins?)(?:\s*·\s*(.*))?$/.exec(String(msg)); el.classList.remove('tcoin','tin'); if(m){ el.textContent=''; const c=document.createElement('i'); c.className='tci'; const b=document.createElement('b'); b.textContent='+'+m[1].trim(); const w=document.createElement('span'); w.textContent=m[2]; el.append(c,b,w); if(m[3]){ const x=document.createElement('small'); x.textContent=m[3]; el.append(x); } el.classList.add('tcoin'); } else el.textContent=msg; el.classList.toggle('up',!!document.querySelector('#kzPg,#drPg,#lsPg')||mode==='tutor'); show('toast',true); void el.offsetWidth; el.classList.add('tin'); clearTimeout(toast._t); toast._t=setTimeout(()=>show('toast',false),m?3200:2800); }
 
 function newGame(p1,p2,score){
   return { v:2, p1, p2, white:'', black:'', phase:'opening', open:{p1:0,p2:0}, openRound:0, openLast:null,
@@ -12022,7 +12025,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.42.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.43.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -14322,6 +14325,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.43.0',d:'24.12.2026',uk:['Новий перший екран: обираєш гру і одразу сідаєш за стіл. Нік уже підставлено, його можна змінити','На телефоні знову видно всі повідомлення гри'],en:['A new first screen: pick a game and you are at the table at once. A nickname is already filled in, change it if you like','On phones all the messages of the game are visible again']},
 {v:'1.42.1',d:'24.12.2026',uk:['Ролик перед нардами: кубик більше не чорніє','Заставка: назва гри не перекриває смужку завантаження й підпис під нею'],en:['The nardy film: the die no longer turns black','Opening film: the game title no longer overlaps the loading bar and the line under it']},
 {v:'1.42.0',d:'24.12.2026',uk:['Перед навчанням у нардах, Козлі й Дурні тепер короткий ролик. Його можна пропустити дотиком','У правилах молдавського дурня записано: перший відбій гри завжди до 5 карт'],en:['A short film now opens the lessons in nardy, Kozel and Durak. A tap skips it','The Moldovan Durak rules now say it: the first bout of the game is always up to 5 cards']},
 {v:'1.41.1',d:'24.12.2026',uk:['Вхід через Telegram на сайті працює через нового бота'],en:['Telegram sign-in on the site works through the new bot']},
@@ -15000,7 +15004,11 @@ function admOver(w){ const S=admStats, D=S.days, T=D[D.length-1]||{}, Y=D[D.leng
   const O=S.online||{days:[],hours:[]}, pk=(O.days||[]).reduce((a,x)=>x.peak>a.peak?x:a,{peak:0,d:''}); const hrs=(O.hours||[]).map((n,h)=>({d:String(h),n}));
   const ret=admBox(admL('Чи повертаються','Do they come back'),admL('гравці з акаунтом','players with an account')); ret.appendChild(admMeter([{n:admL('Наступного дня','The next day'),v:S.ret.d1||0,t:S.ret.d1==null?'—':S.ret.d1+'%'},{n:admL('Протягом тижня','Within a week'),v:S.ret.d7||0,t:S.ret.d7==null?'—':S.ret.d7+'%'}].map(x=>({...x,c:'#2FA58F'})))); ret.querySelectorAll('.adxm u').forEach((u,i)=>u.style.setProperty('--w',((i?S.ret.d7:S.ret.d1)||0)+'%')); ret.appendChild(aH('p','adxnote',admL('Пораховано за '+fmt(S.ret.d1n)+' і '+fmt(S.ret.d7n)+' гравцями.','Counted over '+fmt(S.ret.d1n)+' and '+fmt(S.ret.d7n)+' players.')));
   const P=S.plat, pl=admBox(admL('Звідки грають','Where they play'),admL('7 днів','7 days')); pl.appendChild(admMeter([['web',admL('Браузер','Browser')],['tg','Telegram'],['app',admL('Встановлений застосунок','Installed app')],['cg','CrazyGames']].map(([k,n])=>({n,v:P.d7[k]||0,c:'#4F7BE0'})))); pl.appendChild(aH('p','adxnote',admL('Акаунтів із Telegram: '+fmt(P.tgReg+P.tgLinked)+', за тиждень +'+fmt(P.newTg7)+'.','Accounts with Telegram: '+fmt(P.tgReg+P.tgLinked)+', +'+fmt(P.newTg7)+' this week.')));
-  w.append(admGrid('g3', admBars(admL('Онлайн сьогодні по годинах','Online today by hour'),hrs.length?hrs:[{d:'0',n:0}],[{k:'n',n:admL('людей','people'),c:'#2FA58F'}],{sub:pk.peak?admL('рекорд тижня '+pk.peak,'week record '+pk.peak):'',nm:x=>x.d+':00'}), ret, pl)); admSrcBox(w); }
+  w.append(admGrid('g3', admBars(admL('Онлайн сьогодні по годинах','Online today by hour'),hrs.length?hrs:[{d:'0',n:0}],[{k:'n',n:admL('людей','people'),c:'#2FA58F'}],{sub:pk.peak?admL('рекорд тижня '+pk.peak,'week record '+pk.peak):'',nm:x=>x.d+':00'}), ret, pl)); admFnBox(w); admSrcBox(w); }
+function admFnBox(w){ const F=admStats.fun||[], b=admBox(admL('Шлях новачка','The path of a newcomer'),admL('30 днів, усі площадки','30 days, every platform')), T=k=>F.reduce((a,x)=>a+(x.k===k?x.n:0),0), N=T('open'); const R=[['open',admL('Відкрили гру','Opened the game')],['name',admL('Пройшли перший екран','Past the first screen')],['play',admL('Сіли грати або вчитися','Started a game or a lesson')],['end',admL('Дограли партію','Finished a game')],['back',admL('Повернулися іншого дня','Came back another day')]];
+  if(!N){ b.appendChild(aH('p','adxnote',admL('Рахуємо з версії 1.43. Перші цифри з’являться, щойно зайде новий гравець.','Counted since version 1.43. The first figures appear as soon as a new player comes.'))); w.appendChild(b); return; }
+  b.appendChild(admMeter(R.map(([k,n])=>{ const v=k==='play'?Math.max(T('start'),T('learn'),T('play')):T(k); return {n,v,t:fmt(v)+' · '+Math.round(v/N*100)+'%',c:'#2FA58F'}; })));
+  const P=[...new Set(F.map(x=>x.p))], pn={m:admL('Телефон','Phone'),d:admL('Комп’ютер','Computer'),tg:'Telegram',playgama:'Playgama',gm:'GameMonetize',gd:'GameDistribution',itch:'itch.io'}; const x=aH('div','adxsc'), Q=(p,k)=>F.reduce((a,y)=>a+(y.p===p&&y.k===k?y.n:0),0); x.appendChild(admTable([admL('Звідки','From'),admL('Відкрили','Opened'),admL('Перший екран','First screen'),admL('Грали','Played'),admL('Дограли','Finished'),admL('Повернулися','Came back')],P.map(p=>[pn[p]||p,Q(p,'open'),['m','d','tg'].includes(p)?Q(p,'name'):'—',Q(p,'start'),Q(p,'end'),Q(p,'back')].map((v,i)=>i&&v!=='—'?fmt(v):v)))); b.appendChild(x); w.appendChild(b); }
 function admSrcBox(w){ const S=admStats, L=S.src||[], b=admBox(admL('Звідки прийшли нові гравці','Where new players came from'),admL('30 днів','30 days')); const pc=(a,n)=>n?Math.round(a/n*100)+'%':'—', nm=s=>s==='?'?admL('Невідомо','Unknown'):s==='direct'?admL('Напряму','Direct'):s==='friend'?admL('Посилання друга','Friend’s link'):s==='telegram'?'Telegram':s;
   if(L.length){ const x=aH('div','adxsc'); x.appendChild(admTable([admL('Джерело','Source'),admL('Прийшло','Came'),admL('Акаунтів','Accounts'),admL('Зіграли','Played'),admL('Повернулися завтра','Back next day'),admL('За тиждень','Within a week')],L.slice(0,12).map(x=>[nm(x.s),fmt(x.n),fmt(x.reg),pc(x.play,x.n),pc(x.r1,x.c1),pc(x.r7,x.c7)]))); b.appendChild(x); } else b.appendChild(aH('p','adxnote',admL('Поки нікого.','Nobody yet.'))); w.appendChild(b); }
 
@@ -15882,7 +15890,15 @@ function p114Mute(on){ window.__adOn=!!on; if(on===P114.muted) return; P114.mute
 async function p114Lang(code){ try{ if(localStorage.getItem('nardy_lang')) return; const c=String(code||'').toLowerCase().slice(0,2);
   const nl=c==='uk'?'uk':['ru','be','kk','ky'].includes(c)?'ru':'en'; if(nl===lang) return;
   if(nl==='ru') await ensureRu(); if(nl==='en') await ensureEn(); lang=nl; store.set('lang',nl); applyLang(); try{ mobNavText(); renderMe(); }catch(e){} }catch(e){} }
-async function p114Guest(){ const t0=Date.now(); while(!sb && Date.now()-t0<10000) await new Promise(r=>setTimeout(r,200));
+// 1.43.0: how far a new player gets: the site opened → past the first screen → a game or a lesson started → a game finished → came back another day.
+// Only counters per day (no ids), each step once per device; never for old players, robots and the admin
+(function(){ try{ if(navigator.webdriver) return; const day=()=>new Date().toLocaleDateString('sv'); let S=store.get('fn',null);
+  if(!S){ if(store.get('yaOn',0)||store.get('name','')||(typeof gfGames==='function'&&gfGames()>0)){ store.set('fn',{x:1}); return; } S={d:day(),k:[],q:[]}; store.set('fn',S); } if(S.x) return;
+  let busy=0, wait=0, bad=0; const flush=async()=>{ if(busy||!S.q.length||!sb||Date.now()<wait||bad>5) return; busy=1; const k=S.q[0]; try{ const {error}=await sb.functions.invoke('game',{body:{action:'fn',args:{k,p:typeof PORTAL!=='undefined'&&PORTAL?PORTAL:window.TGWA?'tg':innerWidth<861?'m':'d'}}}); if(error) throw error; S.q.shift(); store.set('fn',S); bad=0; }catch(e){ bad++; wait=Date.now()+bad*20000; } busy=0; };
+  window.__fn=k=>{ if(isAdmin||S.k.includes(k)) return; S.k.push(k); S.q.push(k); store.set('fn',S); flush(); };
+  setTimeout(()=>{ try{ __fn('open'); }catch(e){} },1500); let g0=-1; setInterval(()=>{ try{ flush(); if(S.d!==day()) __fn('back'); const G=(profile.played|0)+(store.get('kzSt',{g:0}).g|0)+(store.get('drSt',{g:0}).g|0)+(store.get('botN',0)|0); if(g0<0) g0=G; if($('lsPg')||(mode==='tutor'&&gs)) __fn('learn'); else if($('kzPg')||$('drPg')||(gs&&mode)) __fn('start'); if(G>g0||(gs&&gs.winner)) __fn('end'); }catch(e){} },2500);
+ }catch(e){} })();
+async function p114Guest(){ if(navigator.webdriver) return; const t0=Date.now(); while(!sb && Date.now()-t0<10000) await new Promise(r=>setTimeout(r,200));
   await new Promise(r=>setTimeout(r,1500)); if(authUser || !sb) return;
   try{ const {data,error}=await sb.auth.signInAnonymously(); if(!error && data && data.user) await onSignedIn(data.user, await nameFree('Player'+(1000+Math.floor(Math.random()*9000)))); }catch(e){} }
 async function p114Init(){
@@ -21068,15 +21084,15 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
    <div class="ystats">${[[L('рейтинг','rating'),sp(P.rating||1000)],[L('партій','games'),P.played||0],[L('перемог','wins'),P.won||0],[L('рівень','level'),lv().L]].map(([k,v])=>`<div class="ycard yp"><span class="yh2 big${String(v).length>4?' yfit':''}">${v}</span><span class="ymu">${k}</span></div>`).join('')}</div></section>
    <section class="yc">${accMailCard()}${P.guest?`<div class="ycard yp"><b>${L('Збережи прогрес','Keep your progress')}</b><span class="ymu">${L('Прив’яжи Telegram, щоб не втратити монети й рейтинг','Link Telegram so you never lose coins and rating')}</span><div id="yaTg"></div></div>`:''}<button class="ybtn dk" data-ya="out">${L('Вийти з акаунта','Sign out')}</button></section></div>`; }
  // ---- first launch ----
- const F={step:1,av:0};
- function vFirst(){ const st=[L("Ім'я",'Name'),L('Гра','Game')].map((n,i)=>`<span class="${F.step===i+1?'on':''}">${i+1} ${n}</span>`).join('');
-  let r='';
-  if(F.step===1) r=`<label for="yaNick" class="yh2">${L('ЯК ТЕБЕ ЗВАТИ?','WHAT IS YOUR NAME?')}</label><input id="yaNick" class="ytx" maxlength="16" value="${esc(myName())}" placeholder="${L("Твоє ім'я","Your name")}" autocomplete="nickname"><span class="ymu">${L("Ім'я бачать інші гравці","Other players see your name")}</span>
-   <span class="yh2">${L('ОБЕРИ ОБЛИЧЧЯ','PICK A FACE')}</span><div class="yrow" style="gap:12px;flex-wrap:wrap">${[0,1,2,3,4,5].map(i=>`<button class="yav sm ${F.av===i?'on':''}" data-ya="fav" data-i="${i}">${psImg(i)}</button>`).join('')}</div>
-   <div class="yrow" style="margin-top:auto"><button class="ybtn" data-ya="fnext">${L('Далі','Next')} →</button></div>`;
-  else r=`<span class="yh2">${L('З ЧОГО ПОЧНЕМО?','WHERE DO WE START?')}</span><div class="yfm"><button class="ympick" data-ya="fdone" data-t="nardy">${L('НАРДИ','NARDY')}</button><button class="ympick on" data-ya="fdone" data-t="kozel">${L('КОЗЕЛ','KOZEL')}</button><button class="ympick" data-ya="fdone" data-t="durak">${L('ДУРЕНЬ','DURAK')}</button></div>
-   <span class="ymu">${L('Турніри й рейтинг відкриваються поступово.','Tournaments and rating open step by step.')}</span><div class="yrow" style="margin-top:auto;gap:10px"><button class="ybtn dk" data-ya="fback">${L('Назад','Back')}</button><button class="ybtn dk" data-ya="fdone" data-t="home">${L('Пропустити','Skip')}</button></div>`;
-  return `<div class="yfirst"><section class="l"><span class="ylogo2">${LOGO}</span><div class="yc"><span class="yhuge">${L('СІДАЙ<br>ЗА СТІЛ','TAKE<br>A SEAT')}</span><span>${L('Нарди, Козел і Дурень. Грай з друзями або з людьми з усієї України.','Nardy, Kozel and Durak. Play with friends or people from all over Ukraine.')}</span></div><div class="ysteps">${st}</div></section><section class="r">${r}</section></div>`; }
+ // 1.43.0: one screen instead of two. The nickname is already there (a random one, easy to change), the game starts at once: against a bot or as a lesson
+ const F={av:Math.floor(Math.random()*6),g:'kozel',n:''};
+ function fNick(){ const p=a=>a[Math.floor(Math.random()*a.length)]; let n=''; do{ n=lang==='uk'?p(['Щасливий','Спритний','Хитрий','Сонний','Бравий','Тихий','Мудрий','Веселий'])+' '+p(['Козир','Кубик','Козак','Лис','Їжак','Бобер','Борсук','Кіт','Туз','Валет']):p(['Lucky','Sly','Sleepy','Brave','Quiet','Wise','Merry','Swift'])+' '+p(['Ace','Dice','Fox','Badger','Beaver','Cat','Jack','Trump','Owl']); }while(n===F.n); return n; }
+ function vFirst(){ if(!F.n) F.n=myName()||fNick(); const G=[['nardy',L('НАРДИ','NARDY')],['kozel',L('КОЗЕЛ','KOZEL')],['durak',L('ДУРЕНЬ','DURAK')]];
+  return `<div class="yfirst"><section class="l"><span class="ylogo2">${LOGO}</span><div class="yc"><span class="yhuge">${L('СІДАЙ<br>ЗА СТІЛ','TAKE<br>A SEAT')}</span><span>${L('Нарди, Козел і Дурень. Без реєстрації.','Nardy, Kozel and Durak. No sign-up.')}</span></div><i></i></section><section class="r">
+   <span class="yh2">${L('У ЩО ЗІГРАЄМО?','WHAT DO WE PLAY?')}</span><div class="yfm">${G.map(([k,n])=>`<button class="ympick${F.g===k?' on':''}" data-ya="fg" data-g="${k}" aria-pressed="${F.g===k}">${n}</button>`).join('')}</div>
+   <label for="yaNick" class="yh2">${L('ТВІЙ НІК','YOUR NICKNAME')}</label><div class="yfn"><input id="yaNick" class="ytx" maxlength="16" value="${esc(F.n)}" placeholder="${L('Твій нік','Your nickname')}" autocomplete="nickname"><button class="ybtn dk sm" data-ya="fnew">${L('Інший','Another')}</button></div>
+   <div class="yrow yfa">${[0,1,2,3,4,5].map(i=>`<button class="yav sm ${F.av===i?'on':''}" data-ya="fav" data-i="${i}" aria-label="${L('Обличчя','Face')} ${i+1}">${psImg(i)}</button>`).join('')}</div>
+   <div class="yfgo"><button class="ybtn" data-ya="fgo" data-m="bot">${L('Грати','Play')} →</button><button class="ybtn dk" data-ya="fgo" data-m="lrn">${L('Навчитися грати','Learn to play')}</button><button class="ylinkb" data-ya="fgo" data-m="home">${L('Спершу роздивлюся','Look around first')}</button></div></section></div>`; }
  // ---- render ----
  // 1.3.4: a returning player on a new address (the Telegram Mini App now opens kubyk-kozyr, whose storage starts empty) skips the first-launch screen,
  // so «Далі» never overwrites their nickname and avatar
@@ -21337,10 +21353,11 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
   if(a==='pw'){ try{ pwForgot(nv()); }catch(_){ } return; }
   if(a==='nick'){ const v=nv(); if(!v){ msg(t('needNick')); return; } if(v!==profile.name){ const ck=await nameOk(v); if(!ck.ok){ msg(ck.suggest?t('nickTakenS',{s:ck.suggest}):t('nickTaken')); return; } } profile.name=v; await saveProfile(); msg(L('Збережено','Saved')); render(); return; }
   if(a==='out'){ try{ await sb.auth.signOut(); leave(); authUser=null; uid=null; db=null; user=null; profile={name:'',guest:true,played:0,won:0,av:'',rating:1000,rgames:0}; bootState='nologin'; bootNote(); }catch(_){ } Y.tab='home'; render(); return; }
-  if(a==='fav'){ const v=$y('yaNick'); if(v) profile.name=v.value.trim(); F.av=+d.i; render(); return; }
-  if(a==='fnext'){ const v=$y('yaNick'); const n=v?v.value.trim():''; if(!n){ toast(L("Напиши ім'я","Type a name")); return; } profile.name=n; profile.av='ps'+F.av; try{ store.set('av',profile.av); store.set('name',n); await saveProfile(); }catch(_){ } F.step=2; render(); return; }
-  if(a==='fback'){ F.step=1; render(); return; }
-  if(a==='fdone'){ store.set('yaOn',1); try{ store.set('tutDone',1); }catch(_){ } Y.tab=d.t||'home'; render(); return; }
+  if(a==='fav'){ const v=$y('yaNick'); if(v) F.n=v.value.trim()||F.n; F.av=+d.i; render(); return; }
+  if(a==='fg'||a==='fnew'){ const v=$y('yaNick'); if(v) F.n=v.value.trim()||F.n; if(a==='fg') F.g=d.g; else F.n=fNick(); render(); return; }
+  if(a==='fgo'){ const v=$y('yaNick'), g={nardy:'nd',kozel:'kz',durak:'dr'}[F.g]; profile.name=(v&&v.value.trim())||F.n||fNick(); profile.av='ps'+F.av; try{ store.set('av',profile.av); store.set('name',profile.name); Promise.resolve(saveProfile()).catch(()=>{}); }catch(_){ }
+   store.set('yaOn',1); store.set('tutDone',1); if(window.__fn) __fn('name'); if(d.m==='home'){ Y.tab='home'; render(); return; } Y.tab=F.g; render();
+   const T=Date.now(), go=()=>{ if(d.m==='lrn'){ lrGo(g); return; } if((g==='kz'&&!window.kzLaunch)||(g==='dr'&&!window.drLaunch)){ if(Date.now()-T<8000) setTimeout(go,120); return; } try{ if(g==='nd') startBot({k:'marta',pr:1}); else if(g==='kz') window.kzLaunch('bots',2); else window.drLaunch('throw',2,'bots'); }catch(_){ } setTimeout(tick,50); }; go(); return; }
  }
  // old pages open only when a button of ours asks for them (sign-in for online play, account)
   try{ const _op=openProfile; openProfile=function(){ try{ if((PORTAL||!sb)&&(!PORTAL||PORTAL==='tg'||Date.now()-(window.__yaAsk||0)<2500)) return _op.apply(this,arguments); if(PORTAL&&PORTAL!=='tg') return; }catch(_){ } if(Date.now()-(window.__yaAsk||0)>2500 && !document.body.classList.contains('ingame')) return; yaOpen('acc'); }; }catch(e){}

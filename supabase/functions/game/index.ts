@@ -912,6 +912,9 @@ const handle = async (req: Request): Promise<Response> => {
       if (!tu || !tu.id) return json({ error: body0.action === 'tg_widget' && !tgTok() ? 'tg_off' : 'tg_bad' }, 401);
       const r = await tgSession(db, tu); return r ? json(r) : json({ error: 'tg_link' }, 500);
     }
+    // 1.43.0: the path of a newcomer: only a counter per day, step and platform (nobody's id), so it works before any sign-in
+    if (body0.action === 'fn') { const k = String(body0.args?.k || ''), p = String(body0.args?.p || ''); if (!['open', 'name', 'start', 'learn', 'end', 'back'].includes(k)) return json({ ok: false });
+      const { error } = await db.rpc('fun_add', { _k: k, _p: ['m', 'd', 'tg', 'playgama', 'gm', 'gd', 'itch', 'crazygames'].includes(p) ? p : 'x' }); return json({ ok: !error }); }
     // the season table and the sign-up list are public: visitors who are not signed in see them too
     const PUBLIC = ['tour_table', 'tour_regs', 'lobbies'].includes(body0.action);
     const { data: { user: user0 }, error: authErr } = PUBLIC && !token.includes('.') ? { data: { user: null }, error: null } : await db.auth.getUser(token);
@@ -1368,8 +1371,9 @@ const handle = async (req: Request): Promise<Response> => {
         (OL || []).forEach((r: any) => { const t = new Date(r.b).getTime(), d = kyivDay(t); const o = onl[d] || (onl[d] = { d, peak: 0, at: 0 }); if ((r.n | 0) > o.peak) { o.peak = r.n | 0; o.at = t; }
           if (d === today) { const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Kyiv', hour: '2-digit', hourCycle: 'h23' }).format(new Date(t))) % 24; hrs[h] = Math.max(hrs[h], r.n | 0); } });
         const online = { days: days.slice(-7).map((d) => onl[d] || { d, peak: 0, at: 0 }), hours: hrs };
+        const { data: fun } = await db.from('fun_log').select('d,k,p,n').gte('d', days[0]).limit(5000);
         const ER: any = (await lgFile(db, 'earn.json')) || { list: [] }, EL: any[] = Array.isArray(ER.list) ? ER.list : [], earn = { rows: EL.map((x) => ({ d: x.d, s: x.s, n: x.n })), all: EL.reduce((a, x) => a + x.n, 0), month: EL.filter((x) => String(x.d).startsWith(today.slice(0, 7))).reduce((a, x) => a + x.n, 0) };
-        return json({ ok: true, today, modes, stakes, gifts, lvb, earn, top: Object.entries(own).map(([id, n]) => ({ id, n })).sort((a: any, b: any) => b.n - a.n).slice(0, 8), todayP: todayP.sort((a, b) => b.g - a.g).slice(0, 40), ads: { days: days.map((d) => adD[d]), rwAll: adOld }, days: days.map((d) => per[d]),
+        return json({ ok: true, today, modes, stakes, gifts, lvb, earn, fun: fun || [], top: Object.entries(own).map(([id, n]) => ({ id, n })).sort((a: any, b: any) => b.n - a.n).slice(0, 8), todayP: todayP.sort((a, b) => b.g - a.g).slice(0, 40), ads: { days: days.map((d) => adD[d]), rwAll: adOld }, days: days.map((d) => per[d]),
           totals: { reg: reg.length, guests: guests.length, coins, tut, treg, refBy, calib, played },
           last: { d1: { newReg: per[today].newReg, act: per[today].actReg, hum: per[today].hum, bot: per[today].bot },
                   d7: { newReg: sum('newReg', 7), hum: sum('hum', 7), bot: sum('bot', 7) }, d30: { newReg: sum('newReg', 30), hum: sum('hum', 30), bot: sum('bot', 30) } },
