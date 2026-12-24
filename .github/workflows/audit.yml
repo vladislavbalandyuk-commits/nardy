@@ -1,0 +1,22 @@
+name: audit
+# What a curious player can and cannot do with the public key: run by hand, prints codes and counts only.
+on: { workflow_dispatch: {} }
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          K=sb_publishable_RN7RCyueFTrdIUyOllJKWA_wxMp2Bpz; U=https://zndzvicklrkxkrpmkybg.supabase.co
+          curl -sSI https://kubyk-kozyr.com/ | grep -iE "^(HTTP|x-content|referrer|strict|permissions|content-security)" | cut -c1-160
+          echo "404 page: $(curl -sS -o p.html -w '%{http_code}' https://kubyk-kozyr.com/no-such-page) $(grep -c 'Тут порожньо' p.html)"
+          R=$(curl -sS -X POST "$U/auth/v1/signup" -H "apikey: $K" -H 'Content-Type: application/json' -d "{\"email\":\"uprobe$RANDOM@nardy.invalid\",\"password\":\"pr0be-$RANDOM-x\"}")
+          T=$(echo "$R" | jq -r '.access_token // empty'); ID=$(echo "$R" | jq -r '.user.id // empty'); echo "signed up: ${#T}"
+          q(){ curl -sS -o o.json -w '%{http_code}' -H "apikey: $K" -H "Authorization: Bearer $T" -H 'Content-Type: application/json' "$@"; }
+          echo "nick: $(q -X POST "$U/rest/v1/profiles" -d "{\"id\":\"$ID\",\"name\":\"Probe$RANDOM\",\"av\":\"ps1\"}")"
+          echo "read private table: $(q "$U/rest/v1/profile_priv?select=*") $(head -c 90 o.json)"
+          echo "open Telegram numbers: $(q "$U/rest/v1/profiles?select=tg:ach-%3Etg&ach-%3Etg=not.is.null&limit=1000") rows $(jq length o.json), not hidden $(jq '[.[]|select(.tg!=1)]|length' o.json)"
+          echo "set own coins: $(q -X PATCH "$U/rest/v1/profiles?id=eq.$ID" -d '{"ach":{"coins":999999}}') $(head -c 90 o.json)"
+          echo "set own rating: $(q -X PATCH "$U/rest/v1/profiles?id=eq.$ID" -d '{"rating":3000}')"
+          echo "markup in nick: $(q -X PATCH "$U/rest/v1/profiles?id=eq.$ID" -d '{"name":"<img src=x>"}') $(head -c 90 o.json)"
+          echo "write a game: $(q -X POST "$U/rest/v1/games" -d "{\"id\":\"zzzz\",\"p1\":\"$ID\",\"state\":{}}")"
+          for a in '{"action":"partner","args":{"op":"me"}}' '{"action":"partner","args":{"op":"claim"}}' '{"action":"admin","args":{"op":"stats"}}'; do echo "$a: $(q -X POST "$U/functions/v1/game" -d "$a") $(head -c 170 o.json)"; done
