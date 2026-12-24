@@ -1057,7 +1057,12 @@ const handle = async (req: Request): Promise<Response> => {
         A.coins = coins() + got; A.stk = { ...S, st: 'done', got, end: now }; A.stkH = [...(A.stkH || []), A.stk].slice(-20); await save(); return json({ ok: true, got, part: Z.part, coins: A.coins, bank: S.s * S.n }); }
       if (op === 'last') { const X = A.stk || null; return json({ ok: true, stk: X ? { id: X.id, g: X.g, s: X.s, n: X.n, st: X.st, got: X.got | 0 } : null, coins: coins() }); }
       return json({ error: 'bad_op' }, 400); }
-    if (action === 'dur') { const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
+    // 1.44.0: a friend who came by an invite and finished 5 games of any kind — both get the bonus (x2 in December); the caller saves A, then runs the returned function to pay the inviter
+    const ref5 = (A: any, played: any) => { if (!A.refBy || A.ref5 || (played | 0) + (A.kzR?.g | 0) + (A.drR?.g | 0) < 5) return async () => {};
+      const bonus = new Date(Date.now() + 2 * 3600e3).getUTCMonth() === 11 ? 600 : 300; A.ref5 = Date.now(); A.coins = (A.coins ?? COIN_START) + bonus;
+      return async () => { try { const { data: inv } = await db.from('profiles').select('ach').eq('id', A.refBy).maybeSingle(); if (!inv) return; const B = { ...(inv.ach || {}) }; B.refAct = (B.refAct | 0) + 1;
+        if (B.refAct <= 50) { B.coins = (B.coins ?? COIN_START) + bonus; B.refGot = [...(Array.isArray(B.refGot) ? B.refGot : []), { t: Date.now(), n: bonus }].slice(-10); } await db.from('profiles').update({ ach: B }).eq('id', A.refBy); } catch (_) { /* never block the game */ } }; };
+    if (action === 'dur') { const { data: p } = await db.from('profiles').select('ach,played').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
       // Durak (bots, friends or players found online): counts for the tasks of the day, the contract, achievements and its own rating; 1.6.0: coins for a finished game (≥45 s), capped per day
       const A = { ...(p.ach || {}) }; const op = String(args?.op || '');
       if (op === 'start') { A.dur = { at: Date.now(), st: 'on' }; await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true }); }
@@ -1066,12 +1071,12 @@ const handle = async (req: Request): Promise<Response> => {
           const R0 = A.drR || { r: 0, g: 0, w: 0 }; d = res === 'lose' ? -5 : res === 'draw' ? 4 : 8 + 2 * (n - 2); A.drR = { r: Math.max(0, (R0.r | 0) + d), g: (R0.g | 0) + 1, w: (R0.w | 0) + (res === 'win' ? 1 : 0) };
           markMode(A, 'dr'); if (res === 'win') await CREW.win(db, user.id); try { FAIR.durak(A, win, n, mode, !!args?.fr); } catch (_) { /* never block the game */ }
           const day = kyivDay(); const td = A.drDay && A.drDay.d === day ? A.drDay : { d: day, n: 0 }; got = res === 'win' ? 30 + 10 * (n - 2) : res === 'draw' ? 10 : 0; if (A.stk && A.stk.g === 'dr' && (A.stk.st === 'on' ? Date.now() - A.stk.at < 3 * 3600e3 : A.stk.st === 'done' && Date.now() - (A.stk.end || 0) < 120e3)) got = 0; got = Math.max(0, Math.min(got, 200 - td.n)); td.n += got; A.drDay = td; A.coins = (A.coins ?? COIN_START) + got; }
-        await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, drR: A.drR || null, d, got, coins: A.coins ?? COIN_START }); }
+        const rp5 = ref5(A, p.played); await db.from('profiles').update({ ach: A }).eq('id', user.id); await rp5(); return json({ ok: true, drR: A.drR || null, d, got, coins: A.coins ?? COIN_START }); }
       if (op === 'top') { const { data: rows } = await db.from('profiles').select('id,name,av,drR:ach->drR').not('ach->drR', 'is', null).limit(3000);
         const L = (rows || []).filter((x: any) => x.drR && (x.drR.g | 0) > 0).map((x: any) => ({ id: x.id, n: x.name || '', av: x.av || '', r: x.drR.r | 0, w: x.drR.w | 0, g: x.drR.g | 0 })).sort((a: any, b: any) => b.r - a.r || b.w - a.w || a.g - b.g);
         const i = L.findIndex((x: any) => x.id === user.id); return json({ ok: true, top: L.slice(0, 100), me: i >= 0 ? { place: i + 1, ...L[i] } : null, total: L.length, drR: A.drR || null }); }
       return json({ error: 'op' }, 400); }
-    if (action === 'kz') { const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
+    if (action === 'kz') { const { data: p } = await db.from('profiles').select('ach,played').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
       // Kozel (vs bots): coins for a finished game, capped per day; daily quests and one-time achievements
       const A = { ...(p.ach || {}) }; const op = String(args?.op || ''); const day = new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
       const KZ_PAY: any = { win: 40, mid: 20, goat: 0 }, KZ_CAP = 300;
@@ -1081,7 +1086,7 @@ const handle = async (req: Request): Promise<Response> => {
         let rk: any = null; if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) { const np = Math.max(2, Math.min(4, Number(args?.n) | 0)); rk = kzRate(A.kzR, res, np, !!args?.clean && res === 'win', !!args?.fr); A.kzR = rk.R; }
         if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) { markMode(A, 'kz'); if (res === 'win') await CREW.win(db, user.id); }
         if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) try { FAIR.kozel(A, res, args?.ev, !!args?.boss, !!args?.fr); } catch (_) { /* never block the game */ }
-        await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, coins: A.coins, got: n, kzR: A.kzR || null, d: rk ? rk.d : 0 }); }
+        const rp5 = ref5(A, p.played); await db.from('profiles').update({ ach: A }).eq('id', user.id); await rp5(); return json({ ok: true, coins: A.coins, got: n, kzR: A.kzR || null, d: rk ? rk.d : 0 }); }
       if (op === 'top') { const { data: rows } = await db.from('profiles').select('id,name,av,kzR:ach->kzR').not('ach->kzR', 'is', null).limit(3000);
         const L = (rows || []).filter((x: any) => x.kzR && (x.kzR.g | 0) > 0).map((x: any) => ({ id: x.id, n: x.name || '', av: x.av || '', r: x.kzR.r | 0, w: x.kzR.w | 0, g: x.kzR.g | 0, goat: x.kzR.goat | 0, h: String(x.kzR.h || '') })).sort((a: any, b: any) => b.r - a.r || b.w - a.w || a.g - b.g);
         const i = L.findIndex((x: any) => x.id === user.id); return json({ ok: true, top: L.slice(0, 100), me: i >= 0 ? { place: i + 1, ...L[i] } : null, total: L.length, kzR: A.kzR || null }); }
@@ -1703,7 +1708,7 @@ const handle = async (req: Request): Promise<Response> => {
             D.n++; D.f[a1 - 1]++; D.f[b1 - 1]++; if (a1 === b1) { D.dd++; D.pip += a1 * 4; } else D.pip += a1 + b1; }
           ach.A.dst = D; } catch (_) { /* never block the rating */ }
         // 0.60: a friend who came by an invite and played 5 games — both get a bonus (×2 in December)
-        if (ach.A.refBy && !ach.A.ref5 && ((p?.played ?? 0) + 1) >= 5) { const dec = new Date(Date.now() + 2 * 3600e3).getUTCMonth() === 11, bonus = dec ? 600 : 300;
+        if (ach.A.refBy && !ach.A.ref5 && ((p?.played ?? 0) + 1 + (ach.A.kzR?.g | 0) + (ach.A.drR?.g | 0)) >= 5) { const dec = new Date(Date.now() + 2 * 3600e3).getUTCMonth() === 11, bonus = dec ? 600 : 300;
           ach.A.ref5 = Date.now(); ach.A.coins = (ach.A.coins ?? COIN_START) + bonus; refPay.push([ach.A.refBy, bonus]); }
         if (fullGame && LG_ON) await lgAdd(db, id, ach.A, p?.name || '', p?.av || '', won ? (st.result.mars ? 4 : 3) : 1);
         if (fullGame && won) await CREW.win(db, id);

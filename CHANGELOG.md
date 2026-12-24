@@ -3,6 +3,12 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.44.0 (24.12.2026)
+- «Call a friend» strip under a finished game (share sheet, Telegram share or copied link with the inviter id)
+- server: the five-games friend bonus counts Kozel and Durak too (ref5)
+- fixed: the ad button and the stake rematch label never showed after a Kozel match (wrong phase check)
+- phones: bigger end window at card tables; long loss title no longer pushes names off the edge
+
 ## 1.43.1 (24.12.2026)
 - Сторінки /uk/ і /en/ у дизайні сайту: головна, нарди, Козел, Дурень (tools/seo.py); ru, ka, hy без згадок турнірів; старі «Задачі дня» переспрямовано на правила
 - Політика конфіденційності: реклама, пошта, лічильники; ads.txt і тег AdSense

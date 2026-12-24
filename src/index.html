@@ -8020,6 +8020,12 @@ body.yar:not(.nykz) #kzPg .kzfelt:not(#_y1):not(#_y2):not(#_y3):not(#_y4):not(#_
 [data-ck=malachit]{--ckwBg:radial-gradient(circle at 32% 26%,rgba(255,255,255,.7),transparent 34%),url("img/tb2/mal-w.svg") center/cover;--ckwEdge:#A98A78;--ckwRing:inset 0 0 0 2px #D9977A,inset 0 -4px 7px rgba(90,50,30,.25);--ckwIn:transparent;--ckwTx:#5A2E1E;--ckbBg:radial-gradient(circle at 32% 26%,rgba(255,255,255,.4),transparent 32%),url("img/tb2/mal-d.svg") center/cover;--ckbEdge:#020B08;--ckbRing:inset 0 0 0 2.5px #D9977A,inset 0 -4px 7px rgba(0,0,0,.4);--ckbIn:transparent;--ckbTx:#F3E9DC;--ckIn:12%}
 [data-dice=malachit]{--dieBg:radial-gradient(circle at 30% 22%,rgba(255,255,255,.35),transparent 45%),url("img/tb2/mal-g.svg") center/cover;--dieEdge:#04211A;--dieHi:rgba(255,255,255,.4);--pip:#F8EFE4;--pip1:#F2A07F;--pipLip:rgba(0,0,0,.3)}
 #winOv .ndstk small{display:block;font-size:12px;opacity:.75}
+.yinv{display:flex;align-items:center;gap:14px;width:100%;margin:12px 0 0;min-height:60px;padding:8px 22px;border:0!important;box-sizing:border-box;background:#F4EAD7!important;color:#121212!important;font:500 13px/1.25 'Rubik',sans-serif;text-align:left;cursor:pointer;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}.yinv svg{width:28px;height:28px;flex:none;color:#E4432D}.yinv span{display:grid;gap:2px;min-width:0}.yinv b{font:800 16px/1.2 'Rubik',sans-serif}.yinv small{font-size:13px;color:#4a4540}.yinv:hover{background:#fff!important}
+#winOv .ws42 .yinv{order:4;flex:none}
+body.yar #winOv .ws42 .yinv small{color:#4a4540!important}body.yar #winOv .ws42.lost #btnShareWin{display:none!important}
+@media (max-width:600px){body.yar #winOv .ws42.lost #w42Hero #winTitle{font-size:21px!important;line-height:1.1!important}}
+.kzmodal .box .yinv{background:#1b1b1b!important;color:#F4EAD7!important}.kzmodal .box .yinv small{color:#cfc6b6}.kzmodal .box .yinv:hover{background:#2c2c2c!important}
+html body :is(#kzPg,#drPg).port .kzmodal:not(.top) .box:has(.tbl){zoom:1.8;padding:18px 16px;width:min(400px,92vw)}
 .adres{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:12px 0 0;min-height:48px;padding:0 48px 0 18px;border:0!important;background:#1C5F55!important;color:#fff!important;font:700 15px/1.2 'Rubik',sans-serif;cursor:pointer;overflow:hidden;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}.adres:disabled{opacity:.6}.adres i{position:absolute;inset:0;background:#1F8A7A;transform-origin:left;animation:adres10 10s linear forwards}.adres span{position:relative}.adres em{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-style:normal;font-variant-numeric:tabular-nums}@keyframes adres10{to{transform:scaleX(0)}}
 #yaApp .ycd-c{position:absolute;right:0;bottom:0;z-index:3;height:28px;padding:0 10px 0 14px;background:#121212;color:#F4EAD7;font:700 12px/1 'Rubik',sans-serif;clip-path:polygon(8px 0,100% 0,100% 100%,0 100%)}#yaApp .ycd-c:hover{background:#36B5A0;color:#121212}
 /* 1.15.0 roles, accounts */
@@ -12026,7 +12032,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.43.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.44.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -14326,6 +14332,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.44.0',d:'24.12.2026',uk:['Кнопка «Поклич друга» після партії: другові 300 монет на старт, а тобі до 800 монет у грудні','Бонус за друга тепер рахує всі ігри: нарди, Козла й Дурня','Вікно кінця партії в Козлі й Дурні на телефоні стало більшим'],en:['A «Call a friend» button after a game: 300 coins for your friend to start, up to 800 for you in December','The friend bonus now counts every game: nardy, Kozel and Durak','The end-of-game window in Kozel and Durak is bigger on phones']},
 {v:'1.43.1',d:'24.12.2026',uk:['Сторінки з правилами нардів, Козла й Дурня: приклади, таблиці очок і поради новачкам'],en:['Rules pages for nardy, Kozel and Durak: examples, point tables and tips for beginners']},
 {v:'1.43.0',d:'24.12.2026',uk:['Новий перший екран: обираєш гру і одразу сідаєш за стіл. Нік уже підставлено, його можна змінити','На телефоні знову видно всі повідомлення гри'],en:['A new first screen: pick a game and you are at the table at once. A nickname is already filled in, change it if you like','On phones all the messages of the game are visible again']},
 {v:'1.42.1',d:'24.12.2026',uk:['Ролик перед нардами: кубик більше не чорніє','Заставка: назва гри не перекриває смужку завантаження й підпис під нею'],en:['The nardy film: the die no longer turns black','Opening film: the game title no longer overlaps the loading bar and the line under it']},
@@ -21532,10 +21539,22 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
    document.addEventListener('click',e=>{ if(!PORTAL) return; const b=e.target.closest&&e.target.closest('#kzPg button'); if(b&&/Наступний раунд|Next round/.test(b.textContent||'')&&!(window.__kz&&__kz()&&__kz().pl.some(x=>x.remote))) setTimeout(adBetween,200); },true); }
  // the reward video is offered on the result screens too: the second button, open for ten seconds, its fill runs out from right to left. It never starts an ad by itself
  { let t0=0, gone=false; const T10=10000; setInterval(()=>{ try{ if(!adKind()||!coinsOnline()) return; adLoad(false); const host=document.querySelector('#winOv:not(.hidden) .modal')||document.querySelector('#kzPg .kzmodal .box .acts, #drPg .kzmodal .box .acts'); const old=document.querySelector('.adres');
-   const fin=!!host&&!!(host.closest('#winOv')||(window.__kz&&__kz()&&__kz().phase==='mend')||(window.__dr&&__dr()&&__dr().phase==='end')); if(!fin){ t0=0; gone=false; if(old) old.remove(); return; }
+   const fin=!!host&&!!(host.closest('#winOv')||(window.__kz&&__kz()&&__kz().phase==='rend'&&__kz().over)||(window.__dr&&__dr()&&__dr().phase==='end')); if(!fin){ t0=0; gone=false; if(old) old.remove(); return; }
    if(gone||ADS.n>=ADS.max||ADS.busy){ if(old) old.remove(); if(ADS.busy) gone=true; return; } if(!t0) t0=Date.now(); const past=Date.now()-t0; if(past>=T10){ gone=true; if(old) old.remove(); return; }
    if(old&&document.contains(old)){ const q=old.querySelector('em'); if(q) q.textContent=Math.ceil((T10-past)/1000); return; }
    const b=document.createElement('button'); b.type='button'; b.className='adres'; b.dataset.ya='adrw'; b.innerHTML=`<i style="animation-delay:-${past}ms"></i><span>${L('Дивитися рекламу','Watch an ad')} · ${adWhat()}</span><em>${Math.ceil((T10-past)/1000)}</em>`; if(host.classList.contains('acts')) host.after(b); else host.appendChild(b); }catch(e){} },250); }
+ // 1.44.0: «call a friend» under a finished game: the link carries my id; the friend's coins and mine are paid by the server (ref_claim and five finished games)
+ const invSum=()=>200+(new Date().getMonth()===11?600:300);
+ async function invGo(b){ const url=uid?refLink():location.origin, text=L('Зіграймо в «Кубик і Козир»: нарди, козел і дурень, без завантаження','Play Kubyk & Kozyr with me: nardy, kozel and durak, no download');
+  try{ if(TG){ TG.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text)); return; } }catch(e){}
+  try{ if(navigator.share&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){ await navigator.share({title:'Кубик і Козир',text,url}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  try{ await navigator.clipboard.writeText(url); const x=b.querySelector('b'); if(x) x.textContent=L('Посилання скопійовано','Link copied'); const q=b.querySelector('small'); if(q) q.textContent=L('Надішли його другові','Send it to a friend'); }
+  catch(e){ yaM(`<h2>${L('Твоє посилання','Your link')}</h2><input class="yfld" readonly value="${esc(url)}">`).querySelector('input').select(); } }
+ setInterval(()=>{ try{ if(PORTAL&&PORTAL!=='tg') return; const w=document.querySelector('#winOv:not(.hidden) .modal.ws42 .r'), c=w?null:document.querySelector('#kzPg .kzmodal:not(.top) .box .acts, #drPg .kzmodal:not(.top) .box .acts');
+   const fin=w?!(gs&&(gs.tour||gs.camp)):!!c&&!!((c.closest('#kzPg')&&window.__kz&&__kz()&&__kz().phase==='rend'&&__kz().over)||(c.closest('#drPg')&&window.__dr&&__dr()&&__dr().phase==='end')); const old=document.querySelector('.yinv'); if(!fin){ if(old&&w) old.remove(); return; }
+   const box=(w||c).parentNode; if(old){ if(box.contains(old)) return; old.remove(); }
+   const reg=typeof isReg==='function'&&isReg(); const b=document.createElement('button'); b.type='button'; b.className='yinv'; b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9v-2c0-3 3.6-5 8-5s8 2 8 5v2H1Zm18-9V8h-2V6h2V3h2v3h3v2h-3v3h-2Z"/></svg><span><b>${L('Поклич друга','Call a friend')}</b><small>${reg?L('До '+invSum()+' монет за кожного','Up to '+invSum()+' coins for each'):L('Другові 300 монет на старт','300 coins for your friend to start')}</small></span>`;
+   b.onclick=()=>invGo(b); (w||c).after(b); }catch(e){} },400);
  setInterval(()=>{ try{ if(typeof sb==='undefined' || !sb || !sb.functions) return; const F=Object.getPrototypeOf(sb.functions); if(!F || F.__adw || typeof F.invoke!=='function') return; const inv0=F.invoke; F.__adw=1; const inv=function(n,o){ return inv0.call(this,n,o); };
    F.invoke=async function(name,opt){ const r=await inv.call(this,name,opt); try{ const b=opt&&opt.body; if(b && (b.action==='kz'||b.action==='dur'||b.action==='tav') && b.args && b.args.op==='end' && r && r.data && !r.data.error) setTimeout(adBetween,2500); }catch(e){} return r; }; }catch(e){} },1000);
  { let lastPh=''; setInterval(()=>{ if(!TG && !PORTAL) return; let ph=''; try{ ph=(typeof gs!=='undefined' && gs) ? gs.phase : ''; }catch(e){} if(ph==='over' && lastPh!=='over') setTimeout(adBetween,2500); lastPh=ph; },1000); }
@@ -21632,7 +21651,7 @@ try{ addEventListener('pageshow',e=>{ if(e.persisted && mode==='online' && ref){
     if(show){ const bank=Number(S.bank||S.s*S.n).toLocaleString('uk-UA'); const tx=L('банк ','bank ')+bank;
       const v=JSON.stringify(tx); if(document.body.style.getPropertyValue('--stkbank')!==v) document.body.style.setProperty('--stkbank',v); }
     document.body.classList.toggle('stkon',show);
-    if(S&&S.st==='done'&&S.g!=='nd'){ const b=document.querySelector(S.g==='kz'?'#kzPg .kzmodal .acts .kzbtn.go':'#drPg .kzmodal .acts .kzbtn.go'), over=S.g==='kz'?(window.__kz&&__kz()&&__kz().phase==='mend'):(window.__dr&&__dr()&&__dr().phase==='end'); if(b&&over&&!b.dataset.stk){ b.dataset.stk=1; b.textContent=L('Ще партію · ставка '+S.s,'Again · stake '+S.s); } }
+    if(S&&S.st==='done'&&S.g!=='nd'){ const b=document.querySelector(S.g==='kz'?'#kzPg .kzmodal .acts .kzbtn.go':'#drPg .kzmodal .acts .kzbtn.go'), over=S.g==='kz'?(window.__kz&&__kz()&&__kz().phase==='rend'&&__kz().over):(window.__dr&&__dr()&&__dr().phase==='end'); if(b&&over&&!b.dataset.stk){ b.dataset.stk=1; b.textContent=L('Ще партію · ставка '+S.s,'Again · stake '+S.s); } }
     // the search was left before a game began → the stake comes back (the server allows it in the first minute, before the game starts)
     if(S&&S.st==='on'&&!S.go&&!S.cx&&Date.now()-S.at>1500&&!inGame(S)){ S.cx=1; window.srvCall('stake',{op:'cancel',id:S.id}).then(z=>{ if(z&&z.ok){ S.st='back'; window.__stkSet(z); toast(L('Ставку повернуто','Stake returned')); } else S.st='lost'; }); }
     if(S&&S.g==='nd'&&S.st==='on'&&typeof gs!=='undefined'&&gs&&!S.go){ S.go=1; S.gid=typeof gameId!=='undefined'?gameId:''; window.srvCall('stake',{op:'go',id:S.id,gid:S.gid}); }
