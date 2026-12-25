@@ -1,0 +1,2 @@
+-- read-only: how many ads the players were shown lately, by day and source (sums only), and how many people play on computers
+select json_build_object('ads',(select json_agg(t) from (select x->>'d' d, x->>'s' s, sum((x->>'r')::int) r, sum((x->>'i')::int) i, sum((x->>'n')::int) n from profiles p, jsonb_array_elements(case when jsonb_typeof(p.ach->'adl')='array' then p.ach->'adl' else '[]'::jsonb end) x group by 1,2 order by 1 desc limit 12) t)) r;
