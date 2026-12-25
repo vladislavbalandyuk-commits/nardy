@@ -3,6 +3,11 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.47.0 (24.12.2026)
+- referral coins: ref_wallet, ref_day, ref_vouchers, ref_orders; daily caps; atomic exchange with refund
+- five ranks by coins earned, exchange tab, voucher orders with codes, admin box for vouchers
+- monthly percent program ends with December 2026 (its last reward stays claimable)
+
 ## 1.46.3 (24.12.2026)
 - guests are let in under their nickname when they open a nardy table or start a search; the button no longer leads to the sign-in page
 
