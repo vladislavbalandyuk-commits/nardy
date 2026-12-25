@@ -554,6 +554,12 @@ async function tgWidgetVerify(d: any): Promise<any | null> {
   if (!good) return null; if (Date.now() / 1000 - (+d.auth_date || 0) > 86400) return null;
   return { id: d.id, first_name: d.first_name, last_name: d.last_name, username: d.username, language_code: '' };
 }
+// 1.50.0: ties a Telegram user to an account. The account Telegram itself made (tg-<id>) gives the link up to the nickname account of the same person; a link to another nickname account stays
+async function tgAttach(db: any, uid: string, tid: any): Promise<any> {
+  const own: any[] = []; for (const x of await tgOwners(db, tid)) { if (x.id === uid) continue; const { data: u } = await db.auth.admin.getUserById(x.id); if (u?.user?.email === 'tg-' + tid + '@telegram.invalid') own.push(x); else return { error: 'tg_taken' }; }
+  const { data: p } = await db.from('profiles').select('ach').eq('id', uid).maybeSingle(); if (!p) return { error: 'no_profile' };
+  for (const x of own) { const { data: o } = await db.from('profiles').select('ach').eq('id', x.id).maybeSingle(); if (o) { const B = { ...(o.ach || {}), tgb: 1 }; delete B.tg; await db.from('profiles').update({ ach: B }).eq('id', x.id); } }
+  const { error } = await db.from('profiles').update({ ach: { ...(p.ach || {}), tg: String(tid) } }).eq('id', uid); return error ? { error: 'db' } : { ok: true, tg: String(tid), moved: own.length }; }
 // one account per Telegram user: a nickname account the player linked (ach.tg), otherwise tg-<id>@telegram.invalid
 async function tgSession(db: any, tu: any) {
   const linked = await tgOwners(db, tu.id);
@@ -638,6 +644,15 @@ async function tgOnUpdate(u: any, db: any = null, tok = tgTok()) {
   if (db && (text.startsWith('/stop') || text.startsWith('/remind'))) { const off = text.startsWith('/stop'); const own = await tgOwners(db, m.from?.id || m.chat.id); const { data: rows } = await db.from('profiles').select('id,ach').in('id', own.slice(0, 1).map((x) => x.id));
     if (rows && rows[0]) { const A = { ...(rows[0].ach || {}) }; if (off) A.noRem = 1; else delete A.noRem; await db.from('profiles').update({ ach: A }).eq('id', rows[0].id); }
     await say('sendMessage', { chat_id: m.chat.id, text: off ? (tgLang(m.from?.language_code) === 'uk' ? 'Добре, вечірніх нагадувань більше не буде. Повернути: /remind' : 'OK, no more evening reminders. To turn them back on: /remind') : (tgLang(m.from?.language_code) === 'uk' ? 'Нагадування ввімкнено 🔔' : 'Reminders are on 🔔') }); return; }
+  // 1.51.0: linking through the bot: the site gives a one-time code, the bot shows the nickname and asks; nothing is linked without the answer
+  if (db && m.from?.id) { const uk = L === TG_TXT.uk, cf = 'tglink/c_' + m.from.id + '.json', code = (text.match(/^\/start link_([a-z0-9]{20})$/) || [])[1], send = (t: string, extra: any = {}) => say('sendMessage', { chat_id: m.chat.id, text: t, ...extra });
+    if (code) { const C = await lgFile(db, 'tglink/' + code + '.json'); if (!C?.uid || Date.now() > C.exp) { await send(uk ? 'Це посилання вже не діє. Натисни «Прив’язати Telegram» на сайті ще раз.' : 'This link has expired. Press «Link Telegram» on the site again.'); return; }
+      const { data: p } = await db.from('profiles').select('name').eq('id', C.uid).maybeSingle(); await lgSave(db, cf, { uid: C.uid, code, exp: Date.now() + 10 * 60e3 });
+      await send(uk ? 'Прив’язати цей Telegram до акаунта ' + (p?.name || '—') + '?\n\nПогоджуйся, лише якщо це твій акаунт і ти щойно натиснув кнопку на сайті.' : 'Link this Telegram to the account ' + (p?.name || '—') + '?\n\nAgree only if this is your account and you have just pressed the button on the site.', { reply_markup: { keyboard: [[{ text: uk ? 'Так, це мій акаунт' : 'Yes, it is my account' }], [{ text: uk ? 'Ні' : 'No' }]], resize_keyboard: true, one_time_keyboard: true } }); return; }
+    const yes = text === 'Так, це мій акаунт' || text === 'Yes, it is my account', no = text === 'Ні' || text === 'No';
+    if (yes || no) { const C = await lgFile(db, cf), rm = { reply_markup: { remove_keyboard: true } }; if (C?.uid) { await lgSave(db, cf, {}); if (no || Date.now() > C.exp) { await send(no ? (uk ? 'Добре, нічого не змінено.' : 'OK, nothing has changed.') : (uk ? 'Час вийшов. Натисни кнопку на сайті ще раз.' : 'Time is up. Press the button on the site again.'), rm); return; }
+        const r = await tgAttach(db, C.uid, m.from.id); await lgSave(db, 'tglink/' + C.code + '.json', { uid: C.uid, exp: 0, res: r.ok ? 'ok' : r.error });
+        await send(r.ok ? (uk ? 'Готово! Telegram прив’язано. Повертайся на сайт.' : 'Done! Telegram is linked. Go back to the site.') : r.error === 'tg_taken' ? (uk ? 'Цей Telegram уже прив’язано до іншого акаунта з ніком.' : 'This Telegram is already linked to another nickname account.') : (uk ? 'Не вийшло. Спробуй ще раз.' : 'It did not work. Try again.'), rm); return; } } }
   // the old bot after the move: it answers with the way to the new one
   if (tgLive() && tok === tgOldTok()) { const uk = L === TG_TXT.uk, sp = (text.match(/^\/start (\S+)/) || [])[1] || 'go';
     await say('sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', text: uk ? '<b>Ми переїхали</b>\n\nТепер «Кубик і Козир» живе тут: @' + TG_NEW_NAME + '\nАкаунт, монети й скіни вже там, нічого переносити не треба.' : '<b>We have moved</b>\n\nKubyk i Kozyr now lives here: @' + TG_NEW_NAME + '\nYour account, coins and skins are already there.', reply_markup: { inline_keyboard: [[{ text: uk ? 'Відкрити нового бота' : 'Open the new bot', url: 'https://t.me/' + TG_NEW_NAME + '?startapp=' + encodeURIComponent(sp) }]] } }); return; }
@@ -940,25 +955,21 @@ const handle = async (req: Request): Promise<Response> => {
     const { action, gameId, args } = body0;
     if (action === 'cg_mark') { const cu = await cgVerify(String(args?.token || '')); if (!cu) return json({ error: 'cg_bad' }, 401); const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle();
       const A = { ...((p && p.ach) || {}) }; if (A.cg !== String(cu.userId)) { A.cg = String(cu.userId); await db.from('profiles').update({ ach: A }).eq('id', user.id); } return json({ ok: true }); }
-    // link Telegram to the signed-in (nickname) account, and the one-time Telegram bonus: 500 coins + the Telegram frame
+    // link Telegram to the signed-in (nickname) account, and the one-time Telegram bonus: 500 coins + the Origami deck
     if (action === 'tg_link') {
       const tu = args?.initData ? await tgVerify(String(args.initData)) : await tgWidgetVerify(args?.data); if (!tu || !tu.id) return json({ error: 'tg_bad' }, 401);
-      if (user.is_anonymous) return json({ error: 'guest' }, 400);
-      // 1.50.0: the account Telegram itself made (tg-<id>) gives the link up to the nickname account of the same person; a link to another nickname account stays
-      const other = (await tgOwners(db, tu.id)).filter((x) => x.id !== user.id); const own: any[] = [];
-      for (const x of other) { const { data: u } = await db.auth.admin.getUserById(x.id); if (u?.user?.email === 'tg-' + tu.id + '@telegram.invalid') own.push(x); else return json({ error: 'tg_taken' }, 400); }
-      const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
-      const A = { ...(p.ach || {}) }; A.tg = String(tu.id);
-      for (const x of own) { const { data: o } = await db.from('profiles').select('ach').eq('id', x.id).maybeSingle(); if (o) { const B = { ...(o.ach || {}), tgb: 1 }; delete B.tg; await db.from('profiles').update({ ach: B }).eq('id', x.id); } }
-      await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, tg: A.tg, moved: own.length });
+      if (user.is_anonymous) return json({ error: 'guest' }, 400); const r = await tgAttach(db, user.id, tu.id); return r.error ? json(r, 400) : json(r);
     }
+    if (action === 'tg_code') { if (user.is_anonymous) return json({ ok: false, why: 'guest' });
+      if (args?.code) { const C = await lgFile(db, 'tglink/' + String(args.code).replace(/[^a-z0-9]/g, '').slice(0, 20) + '.json'); return json({ ok: true, res: C && C.uid === user.id ? C.res || '' : 'gone' }); }
+      if (!tgLive()) return json({ ok: false, why: 'off' }); const code = rndTok(20); await lgSave(db, 'tglink/' + code + '.json', { uid: user.id, exp: Date.now() + 10 * 60e3 }); return json({ ok: true, code, url: 'https://t.me/' + tgName() + '?start=link_' + code }); }
     if (action === 'tg_bonus') {
       const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
       const A = { ...(p.ach || {}) }; const isTg = /^tg-\d+@telegram\.invalid$/.test(user.email || '') || !!A.tg;
       if (!isTg) return json({ error: 'not_tg' }, 400); if (A.tgb) return json({ ok: true, already: true, coins: A.coins ?? COIN_START });
       if (!A.tg && user.email) A.tg = (user.email.match(/^tg-(\d+)@/) || [])[1];
-      A.tgb = 1; A.coins = (A.coins ?? COIN_START) + TG_BONUS; A.owned = Array.isArray(A.owned) ? A.owned : []; if (!A.owned.includes(TG_FRAME)) A.owned = [...A.owned, TG_FRAME];
-      await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, got: TG_BONUS, frame: TG_FRAME, coins: A.coins });
+      A.tgb = 1; A.coins = (A.coins ?? COIN_START) + TG_BONUS; A.owned = Array.isArray(A.owned) ? A.owned : []; for (const x of [TG_FRAME, 'kzd:plane']) if (!A.owned.includes(x)) A.owned = [...A.owned, x]; A.gf = { ...(A.gf || {}), t: 1 };   // 1.51.0: the deck comes at once
+      await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, got: TG_BONUS, item: 'kzd:plane', owned: A.owned, coins: A.coins });
     }
     if (action === 'acc') return json(await ACC.mine(db, user, String(args?.op || 'state'), args || {}));
     // 1.16.0 gifts: an account → one of five skins + 500 coins after three games; Telegram → the origami deck; a confirmed e-mail → the stamp checkers + 300 coins
@@ -1384,6 +1395,13 @@ const handle = async (req: Request): Promise<Response> => {
         const [{ data: V }, { data: O }, { data: W }] = await Promise.all([db.from('ref_vouchers').select('*').eq('gone', false).order('id', { ascending: false }).limit(50), db.from('ref_orders').select('id,ref,kind,title,cost,status,code,contact,at').in('kind', ['voucher', 'personal']).order('at', { ascending: false }).limit(60), db.from('ref_wallet').select('ref,earned,bal').order('earned', { ascending: false }).limit(20)]);
         const ids = [...new Set([...(O || []), ...(W || [])].map((x: any) => x.ref))]; const { data: N } = ids.length ? await db.from('profiles').select('id,name').in('id', ids) : { data: [] as any[] }; const M = new Map((N || []).map((x: any) => [x.id, x.name]));
         return json({ ok: !err, err, V: V || [], O: (O || []).map((x: any) => ({ ...x, name: M.get(x.ref) || '' })), W: (W || []).map((x: any) => ({ name: M.get(x.ref) || '', earned: x.earned, bal: x.bal, lv: refLv(x.earned) })) }); }
+      // 1.51.0: who invited whom and how much the invited friends play (accounts of the automatic checks, «Probe…», are left out)
+      if (op === 'refs') { const { data: R } = await db.from('profiles').select('id,name,played,ach').not('ach->>refBy', 'is', null).limit(5000); const fr = (R || []).filter((x: any) => x.ach?.refBy && !/^Probe/.test(x.name || '')); const ids = [...new Set(fr.map((x: any) => String(x.ach.refBy)))]; const inv: any[] = [], wal: any[] = [], day: any[] = [];
+        for (let i = 0; i < ids.length; i += 100) { const part = ids.slice(i, i + 100); const [a, b, c] = await Promise.all([db.from('profiles').select('id,name').in('id', part), db.from('ref_wallet').select('ref,earned,bal').in('ref', part), db.from('ref_day').select('d,friend,ref,g,pts').in('ref', part).order('d', { ascending: false }).limit(5000)]); inv.push(...(a.data || [])); wal.push(...(b.data || [])); day.push(...(c.data || [])); }
+        const wk = kyivDay(Date.now() - 6 * 864e5), W = new Map(wal.map((x: any) => [x.ref, x])), D = new Map<string, { w: number; p: number }>(); for (const x of day) { const k = x.ref + x.friend, v = D.get(k) || { w: 0, p: 0 }; v.p += x.pts | 0; if (String(x.d) >= wk) v.w += x.g | 0; D.set(k, v); }
+        const list = inv.filter((x: any) => !/^Probe/.test(x.name || '')).map((x: any) => { const F = fr.filter((f: any) => f.ach.refBy === x.id).map((f: any) => { const nd = f.played | 0, kz = f.ach.kzR?.g | 0, dr = f.ach.drR?.g | 0, v = D.get(x.id + f.id) || { w: 0, p: 0 }; return { name: f.name || '', nd, kz, dr, g: nd + kz + dr, w: v.w, p: v.p, last: (f.ach.days || []).slice(-1)[0] || '' }; }).sort((a: any, b: any) => b.g - a.g); const w: any = W.get(x.id) || {};
+          return { name: x.name || '', earned: w.earned | 0, bal: w.bal | 0, lv: refLv(w.earned | 0), g: F.reduce((n: number, f: any) => n + f.g, 0), w: F.reduce((n: number, f: any) => n + f.w, 0), act: F.filter((f: any) => f.g > 0).length, F }; }).sort((a: any, b: any) => b.F.length - a.F.length || b.g - a.g);
+        return json({ ok: true, list }); }
       // 1.21.0: one Telegram message about the New Year mode: first to the admin himself, then once to everybody who linked Telegram and did not press /stop
       if (op === 'blast') { const { data: R0 } = await db.from('profiles').select('id,ach').not('ach->tg', 'is', null).limit(5000); await priv(db, R0 || []); const L0 = (R0 || []).filter((r: any) => r.ach?.tg && !r.ach.noRem), B: any = (await lgFile(db, 'blast.json')) || {}; const key = 'ny2027';
         const one = (r: any) => { const uk = r.ach?.lang !== 'en'; return tgApi('sendPhoto', { chat_id: Number(r.ach.tg), photo: 'https://kubyk-kozyr.com/img/ny2/promo.jpg', parse_mode: 'HTML', caption: uk ? '<b>У «Кубик і Козир» випав сніг</b>\n\nГірлянда горить, какао гаряче, за столом бракує тільки тебе.\n\n❄️ <b>Новорічний стіл</b> у нардах, Козлі й Дурні\n🎁 <b>Подарунок щодня:</b> п’ять днів монети, далі колода і стіл на вибір\n🎬 <b>Колекція «Кіно»</b> — п’ять скінів, яких не купиш\n🎵 <b>Різдвяне радіо</b> просто в грі\n\nОдна партія до вечері?\n\n<i>Не хочеш таких повідомлень? /stop</i>' : '<b>It is snowing in Kubyk i Kozyr</b>\n\nThe lights are on, the cocoa is hot, only you are missing at the table.\n\n❄️ <b>The New Year table</b> in nardy, Kozel and Durak\n🎁 <b>A gift every day:</b> five days of coins, then a deck and a table of your choice\n🎬 <b>The Cinema set</b> — five skins you cannot buy\n🎵 <b>Christmas radio</b> right in the game\n\nOne game before dinner?\n\n<i>No more messages like this: /stop</i>', reply_markup: { inline_keyboard: [[{ text: uk ? '🎄 Сісти за новорічний стіл' : '🎄 Sit down at the New Year table', url: 'https://t.me/' + tgName() + '?startapp=ny' }], [{ text: uk ? '👥 Покликати друга' : '👥 Invite a friend', url: 'https://t.me/share/url?url=' + encodeURIComponent('https://t.me/' + tgName() + '?startapp=ny') + '&text=' + encodeURIComponent(uk ? 'Зіграймо за новорічним столом!' : 'Let’s play at the New Year table!') }]] } }).then((x: any) => x?.ok ? 1 : 0).catch(() => 0); };

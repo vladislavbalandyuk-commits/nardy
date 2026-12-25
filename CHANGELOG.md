@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.51.0 (24.12.2026)
+- admin: who invited whom with games and coins; Telegram linking through the bot; the Telegram gift is the deck (the frame is gone)
+
 ## 1.50.0 (24.12.2026)
 - sign-in by e-mail code (mail_code, mail_in); Telegram link card on the account page; a Telegram-made account gives its link up to the nickname account
 
