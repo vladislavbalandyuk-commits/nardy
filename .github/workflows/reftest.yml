@@ -1,0 +1,23 @@
+name: reftest
+# The referral program end to end on the live server: one player invites five, they play and shop, the coins come and are exchanged. Prints codes and numbers only.
+on: { workflow_dispatch: {} }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          cat > t.mjs <<'JS'
+          const K='sb_publishable_RN7RCyueFTrdIUyOllJKWA_wxMp2Bpz',U='https://zndzvicklrkxkrpmkybg.supabase.co',R=()=>Math.floor(Math.random()*1e7);
+          const H=t=>({apikey:K,'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{})}), P=async(u,b,t)=>{ const r=await fetch(U+u,{method:'POST',headers:H(t),body:JSON.stringify(b)}); let j={}; try{ j=await r.json(); }catch(e){} return {s:r.status,...j}; }, S=ms=>new Promise(r=>setTimeout(r,ms));
+          const mk=async n=>{ const r=await P('/auth/v1/signup',{email:'uprobe'+R()+'@nardy.invalid',password:'pr0be-'+R()+'-x'}); const o={t:r.access_token,id:r.user?.id,n}; const q=await P('/rest/v1/profiles',{id:o.id,name:n+R()%99999,av:'ps1'},o.t); console.log(n,'signed up',!!o.t,q.s); return o; };
+          const G=(o,action,args)=>P('/functions/v1/game',{action,args},o.t), cut=x=>JSON.stringify(x).slice(0,260);
+          const A=await mk('ProbeA'), F=[]; for(let i=0;i<5;i++) F.push(await mk('ProbeF'+i));
+          for(const f of F) console.log('claim',cut(await G(f,'ref_claim',{inviter:A.id,ref:A.id,id:A.id,from:A.id})));
+          for(const f of F){ const r=await G(f,'shop',{op:'buy',id:'board:leather'}); if(f===F[0]) console.log('buy',cut(r)); f.b=r; }
+          const st=[]; for(const f of F) st.push(await G(f,'dur',{op:'start',mode:'throw',n:2,how:'bot'})); console.log('start',cut(st[0])); await S(50000);
+          for(let i=0;i<5;i++){ const r=await G(F[i],'dur',{op:'end',res:'win',tok:st[i].tok,t:st[i].t,id:st[i].id}); if(!i) console.log('end',cut(r)); }
+          let m=await G(A,'partner',{op:'me'}); console.log('A sees',m.s,'earned',m.earned,'bal',m.bal,'level',m.lv,'friends',m.n,JSON.stringify((m.friends||[]).map(f=>[f.g,f.p])));
+          console.log('skin too early',cut(await G(A,'partner',{op:'buy',k:'k_ck'}))); console.log('personal, too few',cut(await G(A,'partner',{op:'buy',k:'own',n:100,wish:'test',contact:'@probe'})));
+          console.log('coins',cut(await G(A,'partner',{op:'buy',k:'c1'}))); console.log('again',cut(await G(A,'partner',{op:'buy',k:'c1'}))); m=await G(A,'partner',{op:'me'}); console.log('A after',m.earned,m.bal,JSON.stringify(m.O));
+          JS
+          node t.mjs

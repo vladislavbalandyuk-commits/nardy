@@ -3,6 +3,12 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.48.0 (24.12.2026)
+- referral page instead of a window, referral shop, new referral coin icon
+- Circle of friends set: board, dice, deck, card table next to the checkers
+- things and personal exchange requests with a contact, drafts and editing in the admin
+- live end-to-end test of the referral program (reftest)
+
 ## 1.47.0 (24.12.2026)
 - referral coins: ref_wallet, ref_day, ref_vouchers, ref_orders; daily caps; atomic exchange with refund
 - five ranks by coins earned, exchange tab, voucher orders with codes, admin box for vouchers
