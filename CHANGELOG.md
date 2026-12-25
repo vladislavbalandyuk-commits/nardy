@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.52.0 (24.12.2026)
+- admin: a Referrals tab (who invited whom, games, coins spent, referral coins, the rates); accounts of our checks are left out of every figure and shown in brackets
+
 ## 1.51.0 (24.12.2026)
 - admin: who invited whom with games and coins; Telegram linking through the bot; the Telegram gift is the deck (the frame is gone)
 
