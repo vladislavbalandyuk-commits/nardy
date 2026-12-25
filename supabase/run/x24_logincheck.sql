@@ -1,0 +1,7 @@
+-- read-only: state of the admin account's sign-in and of the Telegram links (counts and times only)
+select json_build_object(
+ 'sess',(select json_agg(json_build_object('made',to_char(s.created_at at time zone 'Europe/Kiev','MM-DD HH24:MI'),'ref',to_char(s.refreshed_at at time zone 'Europe/Kiev','MM-DD HH24:MI')) order by s.refreshed_at desc nulls last) from auth.sessions s join profiles p on p.id=s.user_id where lower(p.name)='ka1p3r'),
+ 'adm',(select json_agg(json_build_object('mark',p.ach->'tg','mail',(p.ach ? 'mail') or (p.ach ? 'em'),'upd',to_char(p.updated_at at time zone 'Europe/Kiev','MM-DD HH24:MI'),'played',p.played,'privcols',(select json_agg(k) from profile_priv v, jsonb_object_keys(to_jsonb(v)) k where v.id=p.id and to_jsonb(v)->>k is not null))) from profiles p where lower(p.name)='ka1p3r'),
+ 'lostlinks',(select count(*) from profiles p left join profile_priv v on v.id=p.id where p.ach ? 'tg' and v.tg is null),
+ 'links',(select count(*) from profile_priv where tg is not null),
+ 'tgacc',(select json_agg(json_build_object('in',to_char(u.last_sign_in_at at time zone 'Europe/Kiev','MM-DD HH24:MI'),'made',to_char(u.created_at at time zone 'Europe/Kiev','MM-DD HH24:MI'),'played',p.played,'lnk',v.tg is not null) order by u.last_sign_in_at desc) from auth.users u join profiles p on p.id=u.id left join profile_priv v on v.id=u.id where u.email like 'tg-%' and u.last_sign_in_at>now()-interval '30 hours')) as r;
