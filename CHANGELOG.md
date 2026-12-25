@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.50.0 (24.12.2026)
+- sign-in by e-mail code (mail_code, mail_in); Telegram link card on the account page; a Telegram-made account gives its link up to the nickname account
+
 ## 1.49.0 (24.12.2026)
 - referral coins grow with the rank (partner_add), two secret bonuses for playing: a fifth game of the day, a return after a week
 

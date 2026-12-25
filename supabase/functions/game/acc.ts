@@ -37,7 +37,7 @@ export function makeAcc(D: any) { // D: { createClient, lgFile, lgSave, rndTok, 
   const meta = (db: any, id: string, patch: any) => db.auth.admin.updateUserById(id, { app_metadata: patch });
 
   // before sign-in
-  async function open(db: any, body: any): Promise<any | null> {
+  async function open(db: any, body: any, ip = ''): Promise<any | null> {
     const a = body.args || {};
     if (body.action === 'acc_cfg') return { ok: true, mail: mailReady() ? 1 : 0 };
     if (body.action === 'mail_login') { const m = mailNorm(a.mail), pw = String(a.pw || ''); if (!m || pw.length < 6 || pw.length > 72) return { ok: false, why: 'bad' };
@@ -46,6 +46,20 @@ export function makeAcc(D: any) { // D: { createClient, lgFile, lgSave, rndTok, 
       if (u?.email) { const c = D.createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY') ?? Deno.env.get('SUPABASE_PUBLISHABLE_KEY') ?? '', { auth: { persistSession: false } }); const r = await c.auth.signInWithPassword({ email: u.email, password: pw }); s = r.data?.session || null; }
       if (!s) { await D.lgSave(db, tp, { n: fresh ? T.n + 1 : 1, at: Date.now() }); return { ok: false, why: 'bad' }; }
       return { ok: true, at: s.access_token, rt: s.refresh_token }; }
+    // 1.50.0: sign-in by e-mail alone: a 6-digit code; an address nobody has used yet gets a new account. The answer never tells whether the address is known
+    if (body.action === 'mail_code') { if (!mailReady()) return { ok: false, why: 'nomail' }; const m = mailNorm(a.mail); if (!m) return { ok: false, why: 'mail' };
+      const day = new Date().toISOString().slice(0, 10), f = 'mailin/' + await sha(m) + '.json', C = (await D.lgFile(db, f)) || {}, sent = C.d === day ? C.s | 0 : 0; if (Date.now() - (C.at || 0) < 60e3) return { ok: false, why: 'wait' }; if (sent >= 6) return { ok: false, why: 'many' };
+      for (const [k, max] of [['ip_' + (await sha('ip' + day + ip)).slice(0, 32), 12], ['all', 200]] as [string, number][]) { const p = 'mailin/' + k + '.json', N = (await D.lgFile(db, p)) || {}, n = N.d === day ? N.n | 0 : 0; if (n >= max) return { ok: false, why: 'many' }; await D.lgSave(db, p, { d: day, n: n + 1 }); }
+      const c = code6(), en = a.lang === 'en';
+      if (!await sendMail(m, (en ? 'Your code: ' : 'Код: ') + c, en ? 'Sign in to the game' : 'Вхід у гру', en ? 'Type this code in the game. It works for 15 minutes. If it was not you, just ignore this letter.' : 'Введи цей код у грі. Він діє 15 хвилин. Якщо це не ти, просто не зважай на цей лист.', c, undefined, { en, pic: 'code' })) return { ok: false, why: 'fail' };
+      await D.lgSave(db, f, { h: await sha(m + c), at: Date.now(), exp: Date.now() + 15 * 60e3, n: 0, d: day, s: sent + 1 }); return { ok: true, to: mailMask(m) }; }
+    if (body.action === 'mail_in') { const m = mailNorm(a.mail); if (!m) return { ok: false, why: 'mail' }; const f = 'mailin/' + await sha(m) + '.json', C = await D.lgFile(db, f); if (!C?.h || Date.now() > C.exp) return { ok: false, why: 'expired' }; if (C.n >= 5) return { ok: false, why: 'many' };
+      if (C.h !== await sha(m + String(a.code || '').trim())) { await D.lgSave(db, f, { ...C, n: C.n + 1 }); return { ok: false, why: 'code' }; }
+      await D.lgSave(db, f, { d: C.d, s: C.s, at: C.at });   // one code, one sign-in
+      let u = await byMail(db, m), isNew = false;
+      if (!u) { const r = await db.auth.admin.createUser({ email: 'm' + (await sha('acc' + m)).slice(0, 24) + crypto.randomUUID().slice(0, 8) + '@nardy.invalid', email_confirm: true, app_metadata: { mail: m } }); u = r.data?.user; if (!u) return { ok: false, why: 'fail' }; isNew = true; await D.lgSave(db, 'mail/' + await sha(m) + '.json', { uid: u.id }); }
+      const { data: L, error } = await db.auth.admin.generateLink({ type: 'magiclink', email: u.email }); if (error || !L?.properties?.hashed_token) return { ok: false, why: 'fail' };
+      return { ok: true, token_hash: L.properties.hashed_token, isNew }; }
     if (body.action === 'pw_forgot') { const v = String(a.nick || '').trim().slice(0, 200), m = mailNorm(v);
       if (m && !mailReady()) return { ok: false, why: 'nomail' };
       let u: any = null; if (m) { u = await byMail(db, m); if (!u) return { ok: true, via: ['mail'] }; }   // the same answer whether the address is known or not

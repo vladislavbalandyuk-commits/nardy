@@ -1,0 +1,16 @@
+name: mailtest
+# Sign-in by e-mail on the live server: the refusals, and one letter to a public test address that throws letters away.
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          K=$(grep -o "SB_KEY *= *['\"][^'\"]*" src/index.html | head -1 | sed "s/.*['\"]//")
+          c() { curl -sS -X POST https://zndzvicklrkxkrpmkybg.supabase.co/functions/v1/game -H 'content-type: application/json' -H "apikey: $K" -H "Authorization: Bearer $K" -d "$1" | head -c 200; echo; }
+          echo "R cfg $(c '{"action":"acc_cfg"}')"
+          echo "R badmail $(c '{"action":"mail_code","args":{"mail":"zz"}}')"
+          echo "R nocode $(c '{"action":"mail_in","args":{"mail":"nobody@example.com","code":"000000"}}')"
+          echo "R sendtest $(c '{"action":"mail_code","args":{"mail":"test@blackhole.postmarkapp.com"}}')"
+          echo "R again $(c '{"action":"mail_code","args":{"mail":"test@blackhole.postmarkapp.com"}}')"

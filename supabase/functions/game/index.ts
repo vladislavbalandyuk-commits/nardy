@@ -558,7 +558,7 @@ async function tgWidgetVerify(d: any): Promise<any | null> {
 async function tgSession(db: any, tu: any) {
   const linked = await tgOwners(db, tu.id);
   let email = 'tg-' + tu.id + '@telegram.invalid', isNew = false;
-  if (linked && linked.length) { const { data: u } = await db.auth.admin.getUserById(linked[0].id); if (u?.user?.email) email = u.user.email; }
+  if (linked && linked.length) { let best = ''; for (const x of linked) { const { data: u } = await db.auth.admin.getUserById(x.id); const e = u?.user?.email || ''; if (e && (!best || best === email)) best = e; } if (best) email = best; }   // the nickname account goes before the one Telegram made
   else { const cr = await db.auth.admin.createUser({ email, email_confirm: true, user_metadata: { tg: tu.id } }); isNew = !cr.error; }
   const { data: L, error } = await db.auth.admin.generateLink({ type: 'magiclink', email }); if (error || !L?.properties?.hashed_token) return null;
   return { ok: true, token_hash: L.properties.hashed_token, isNew, tg: { id: tu.id, first: tu.first_name || '', last: tu.last_name || '', username: tu.username || '', lang: tu.language_code || '' } };
@@ -882,7 +882,7 @@ const handle = async (req: Request): Promise<Response> => {
       const out = { at: Date.now(), list }; await lgSave(db, 'tour/hist.json', out); return json(out);
     }
     // 1.15.0: accounts — e-mail, «forgot password», the public card (acc.ts)
-    if (['acc_cfg', 'mail_login', 'pw_forgot', 'pub'].includes(body0.action)) { const r = await ACC.open(db, body0); if (r) return json(r); }
+    if (['acc_cfg', 'mail_login', 'mail_code', 'mail_in', 'pw_forgot', 'pub'].includes(body0.action)) { const r = await ACC.open(db, body0, (req.headers.get('x-forwarded-for') || '').split(',')[0].trim()); if (r) return json(r); }
     if (body0.action === 'pw_reset') {
       const tok = String(body0.args?.token || ''), pw = String(body0.args?.pw || ''); if (!/^[a-z0-9]{24}$/.test(tok)) return json({ ok: false, why: 'bad' });
       if (pw.length < 6 || pw.length > 72) return json({ ok: false, why: 'short' });
@@ -943,9 +943,14 @@ const handle = async (req: Request): Promise<Response> => {
     // link Telegram to the signed-in (nickname) account, and the one-time Telegram bonus: 500 coins + the Telegram frame
     if (action === 'tg_link') {
       const tu = args?.initData ? await tgVerify(String(args.initData)) : await tgWidgetVerify(args?.data); if (!tu || !tu.id) return json({ error: 'tg_bad' }, 401);
-      const other = (await tgOwners(db, tu.id)).filter((x) => x.id !== user.id); if (other && other.length) return json({ error: 'tg_taken' }, 400);
+      if (user.is_anonymous) return json({ error: 'guest' }, 400);
+      // 1.50.0: the account Telegram itself made (tg-<id>) gives the link up to the nickname account of the same person; a link to another nickname account stays
+      const other = (await tgOwners(db, tu.id)).filter((x) => x.id !== user.id); const own: any[] = [];
+      for (const x of other) { const { data: u } = await db.auth.admin.getUserById(x.id); if (u?.user?.email === 'tg-' + tu.id + '@telegram.invalid') own.push(x); else return json({ error: 'tg_taken' }, 400); }
       const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
-      const A = { ...(p.ach || {}) }; A.tg = String(tu.id); await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, tg: A.tg });
+      const A = { ...(p.ach || {}) }; A.tg = String(tu.id);
+      for (const x of own) { const { data: o } = await db.from('profiles').select('ach').eq('id', x.id).maybeSingle(); if (o) { const B = { ...(o.ach || {}), tgb: 1 }; delete B.tg; await db.from('profiles').update({ ach: B }).eq('id', x.id); } }
+      await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, tg: A.tg, moved: own.length });
     }
     if (action === 'tg_bonus') {
       const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
