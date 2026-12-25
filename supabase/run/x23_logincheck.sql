@@ -1,0 +1,7 @@
+-- read-only: how sign-ins of the last hours ended (counts and kinds only, no names or e-mails)
+select json_build_object(
+ 'last', (select json_agg(t) from (select to_char(u.last_sign_in_at at time zone 'Europe/Kiev','HH24:MI') as at, to_char(u.created_at at time zone 'Europe/Kiev','DD HH24:MI') as made,
+   case when u.is_anonymous then 'guest' when u.email like 'tg-%' then 'telegram' when u.email like 'uprobe%' then 'probe' when u.email like '%@nardy.invalid' then 'nick' else 'other' end as kind,
+   exists(select 1 from profiles p where p.id=u.id) as prof from auth.users u where u.last_sign_in_at > now()-interval '5 hours' order by u.last_sign_in_at desc limit 25) t),
+ 'noprofile', (select json_agg(t) from (select case when u.is_anonymous then 'guest' when u.email like 'tg-%' then 'telegram' when u.email like '%@nardy.invalid' then 'nick' else 'other' end as kind, count(*) n, max(to_char(u.created_at,'MM-DD HH24:MI')) last from auth.users u where not exists(select 1 from profiles p where p.id=u.id) group by 1) t),
+ 'admin', (select json_agg(t) from (select case when u.email like 'tg-%' then 'telegram' when u.email like '%@nardy.invalid' then 'nick' else 'other' end as kind, to_char(u.last_sign_in_at at time zone 'Europe/Kiev','MM-DD HH24:MI') as at, u.banned_until is not null as ban, exists(select 1 from profile_priv v where v.id=u.id and v.tg is not null) as tg, u.encrypted_password<>'' as pw from auth.users u join profiles p on p.id=u.id where lower(p.name)='ka1p3r') t)) as r;
