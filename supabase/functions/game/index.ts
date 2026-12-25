@@ -561,6 +561,8 @@ async function tgAttach(db: any, uid: string, tid: any): Promise<any> {
   for (const x of own) { const { data: o } = await db.from('profiles').select('ach').eq('id', x.id).maybeSingle(); if (o) { const B = { ...(o.ach || {}), tgb: 1 }; delete B.tg; await db.from('profiles').update({ ach: B }).eq('id', x.id); } }
   const { error } = await db.from('profiles').update({ ach: { ...(p.ach || {}), tg: String(tid) } }).eq('id', uid); return error ? { error: 'db' } : { ok: true, tg: String(tid), moved: own.length }; }
 // one account per Telegram user: a nickname account the player linked (ach.tg), otherwise tg-<id>@telegram.invalid
+// 1.53.0: coins paid for ads (ach.adc) are spent first and never count for the referral program: watching ads gives nothing to the inviter
+function adOff(A: any, price: number) { const x = Math.min(A.adc | 0, price); if (x > 0) A.adc = (A.adc | 0) - x; return price - Math.max(0, x); }
 async function tgSession(db: any, tu: any) {
   const linked = await tgOwners(db, tu.id);
   let email = 'tg-' + tu.id + '@telegram.invalid', isNew = false;
@@ -997,7 +999,7 @@ const handle = async (req: Request): Promise<Response> => {
       adNote(A, 'r', src === 'pg' ? 'pg' : 'tg'); let pay = 500 + 50 * Math.floor(Math.random() * 11), item = ''; A.owned = Array.isArray(A.owned) ? A.owned : [];
       if (ADR_SK.includes(R.n + 1)) { const L = KINO.filter((x) => !A.owned.includes(x)); if (!L.length) pay = 1500; else if ((A.adm | 0) >= KINO_SURE || Math.random() * 100 < KINO_P) { item = L[Math.floor(Math.random() * L.length)]; A.owned = [...A.owned, item]; A.adm = 0; pay = 0; } else { A.adm = (A.adm | 0) + 1; pay = 1000; } }
       R.n += 1; R.t = Date.now(); A.adr = R; A.adrN = (A.adrN | 0) + 1; if (src) A.adrS = { ...(A.adrS || {}), [src]: ((A.adrS || {})[src] | 0) + 1 };
-      A.coins = (A.coins ?? COIN_START) + pay;
+      A.coins = (A.coins ?? COIN_START) + pay; A.adc = (A.adc | 0) + pay;
       await db.from('profiles').update({ ach: A }).eq('id', user.id); return out({ got: pay, item, owned: A.owned }); }
     if (action === 'ice') return json({ ice: await iceServers().catch(() => null) });
     // coins live in profiles.ach.coins (start 1000); the tutorial pays 200 once
@@ -1107,9 +1109,7 @@ const handle = async (req: Request): Promise<Response> => {
       // 1.47.0: referral coins: one exchange
       if (op === 'buy') { const k = args?.k === 'kolo' ? 'k_ck' : String(args?.k || ''), who = String(args?.contact || '').replace(/[<>]/g, '').trim().slice(0, 80), vid = /^v\d{1,6}$/.test(k) ? Number(k.slice(1)) : 0, uk = args?.lang !== 'en'; const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
         const own = Array.isArray(p.ach?.owned) ? p.ach.owned : []; let kind = 'coins', item = '', title = '', X: any = Object.hasOwn(REFX, k) ? REFX[k] : null;
-        if (vid) { const { data: v } = await db.from('ref_vouchers').select('id,title,place,cost,lv,qty,live,kind').eq('id', vid).maybeSingle(); if (!v || !v.live || v.qty < 1) return json({ ok: false, why: 'gone' }); if (v.kind === 't' && who.length < 4) return json({ ok: false, why: 'contact' }); kind = 'voucher'; X = { lv: v.lv, c: v.cost }; title = v.title + (v.place ? ' · ' + v.place : ''); }
-        else if (k === 'own') { const n = Math.round(Number(args?.n) || 0), wish = String(args?.wish || '').replace(/[<>]/g, '').trim().slice(0, 140); if (n < 100 || n > 1e6 || wish.length < 2) return json({ error: 'bad_args' }, 400); if (who.length < 4) return json({ ok: false, why: 'contact' });
-          const { data: wait } = await db.from('ref_orders').select('id').eq('ref', user.id).eq('kind', 'personal').eq('status', 'new').limit(1); if (wait?.length) return json({ ok: false, why: 'wait' }); kind = 'personal'; X = { lv: 1, c: n }; title = wish; }
+        if (vid) { const { data: v } = await db.from('ref_vouchers').select('id,title,place,cost,lv,qty,live,kind').eq('id', vid).maybeSingle(); if (!v || !v.live || v.qty < 1) return json({ ok: false, why: 'gone' }); if (v.kind === 't' && who.length < 4) return json({ ok: false, why: 'contact' }); if (v.kind === 'm' && !/^(\+?38)?0\d{9}$/.test(who.replace(/[\s()-]/g, ''))) return json({ ok: false, why: 'phone' }); kind = 'voucher'; X = { lv: v.lv, c: v.cost }; title = v.title + (v.place ? ' · ' + v.place : ''); }
         else if (!X) return json({ error: 'bad_args' }, 400);
         else if (X.n) { item = String(X.n); title = X.n + (uk ? ' монет' : ' coins'); }
         else { kind = 'skin'; if (X.it) { if (own.includes(X.it)) return json({ ok: false, why: 'own' }); item = X.it; } else { const rr = k === 'leg' ? 'l' : 'e', L = ['board', 'ck', 'dice', 'kzd', 'kzt'].flatMap((c) => Object.keys(SHOP_R[c]).filter((z) => SHOP_R[c][z] === rr).map((z) => c + ':' + z)).filter((id) => shopPrice(id) > 0 && !own.includes(id)); if (!L.length) return json({ ok: false, why: 'own' }); item = L[crypto.getRandomValues(new Uint32Array(1))[0] % L.length]; } title = item; }
@@ -1314,8 +1314,8 @@ const handle = async (req: Request): Promise<Response> => {
         const id = String(args?.id || ''); let price = shopCost(id); if (!price) return json({ error: 'not_for_sale' }, 400); if (id === shopDeal() && FAIR.diceDeal(A)) price = Math.round(price * 0.75 / 10) * 10;
         if (A.owned.includes(id)) return json({ ok: true, coins: A.coins ?? COIN_START, owned: A.owned });
         const coins = A.coins ?? COIN_START; if (coins < price) return json({ error: 'no_coins', coins }, 400);
-        A.coins = coins - price; A.owned = [...A.owned, id]; await db.from('profiles').update({ ach: A }).eq('id', user.id);
-        await prNote(user.id, A, 0, price); return json({ ok: true, coins: A.coins, owned: A.owned, price });
+        A.coins = coins - price; const paid = adOff(A, price); A.owned = [...A.owned, id]; await db.from('profiles').update({ ach: A }).eq('id', user.id);
+        await prNote(user.id, A, 0, paid); return json({ ok: true, coins: A.coins, owned: A.owned, price });
       }
       if (op === 'case') {
         const ck = String(args?.id || ''), C = CASES[ck]; if (!C) return json({ error: 'not_for_sale' }, 400);
@@ -1326,31 +1326,31 @@ const handle = async (req: Request): Promise<Response> => {
         const tot = pool.reduce((a, r) => a + CASE_ODDS[r], 0); let x = R * tot, rar = pool[pool.length - 1]; for (const r of pool) { if (x < CASE_ODDS[r]) { rar = r; break; } x -= CASE_ODDS[r]; }
         const ofR = C.items.filter((i: string) => rarOf(i) === rar), fresh = ofR.filter((i: string) => !A.owned.includes(i));
         const R2 = crypto.getRandomValues(new Uint32Array(1))[0]; const got = (fresh.length ? fresh : ofR)[R2 % (fresh.length || ofR.length)]; const dup = !fresh.length;
-        A.coins = coins - C.price; if (!dup) A.owned = [...A.owned, got]; else FAIR.give(A, got);   // 1.3: a duplicate turns into shards
+        A.coins = coins - C.price; const paid = adOff(A, C.price); if (!dup) A.owned = [...A.owned, got]; else FAIR.give(A, got);   // 1.3: a duplicate turns into shards
         P[ck] = rar === 'e' || rar === 'l' ? 0 : pity; A.cpity = P; A.cases = (A.cases | 0) + 1;
         await db.from('profiles').update({ ach: A }).eq('id', user.id);
-        await prNote(user.id, A, 0, C.price); return json({ ok: true, got, rar, dup, refund: 0, sh: dup ? (SH_DUP[rar] | 0) : 0, shards: A.sh | 0, coins: A.coins, owned: A.owned, pity: P[ck] });
+        await prNote(user.id, A, 0, paid); return json({ ok: true, got, rar, dup, refund: 0, sh: dup ? (SH_DUP[rar] | 0) : 0, shards: A.sh | 0, coins: A.coins, owned: A.owned, pity: P[ck] });
       }
       if (op === 'bundle') {
         const b = String(args?.id || ''); if (!BUNDLES[b]) return json({ error: 'not_for_sale' }, 400);
         const { miss, price } = bundleCost(b, A.owned); if (!miss.length) return json({ ok: true, coins: A.coins ?? COIN_START, owned: A.owned });
         const coins = A.coins ?? COIN_START; if (coins < price) return json({ error: 'no_coins', coins }, 400);
-        A.coins = coins - price; A.owned = [...A.owned, ...miss]; await db.from('profiles').update({ ach: A }).eq('id', user.id);
-        await prNote(user.id, A, 0, price); return json({ ok: true, coins: A.coins, owned: A.owned, price, got: miss });
+        A.coins = coins - price; const paid = adOff(A, price); A.owned = [...A.owned, ...miss]; await db.from('profiles').update({ ach: A }).eq('id', user.id);
+        await prNote(user.id, A, 0, paid); return json({ ok: true, coins: A.coins, owned: A.owned, price, got: miss });
       }
       if (op === 'phpack') {
         const b = String(args?.id || ''); if (!PH_PACKS[b]) return json({ error: 'not_for_sale' }, 400);
         const { miss, price } = phPackCost(b, A.owned); if (!miss.length) return json({ ok: true, coins: A.coins ?? COIN_START, owned: A.owned });
         const coins = A.coins ?? COIN_START; if (coins < price) return json({ error: 'no_coins', coins }, 400);
-        A.coins = coins - price; A.owned = [...A.owned, ...miss]; await db.from('profiles').update({ ach: A }).eq('id', user.id);
-        await prNote(user.id, A, 0, price); return json({ ok: true, coins: A.coins, owned: A.owned, price, got: miss });
+        A.coins = coins - price; const paid = adOff(A, price); A.owned = [...A.owned, ...miss]; await db.from('profiles').update({ ach: A }).eq('id', user.id);
+        await prNote(user.id, A, 0, paid); return json({ ok: true, coins: A.coins, owned: A.owned, price, got: miss });
       }
       if (op === 'pack') {
         const b = String(args?.id || ''); if (!PT_PACKS[b]) return json({ error: 'not_for_sale' }, 400);
         const { miss, price } = packCost(b, A.owned); if (!miss.length) return json({ ok: true, coins: A.coins ?? COIN_START, owned: A.owned });
         const coins = A.coins ?? COIN_START; if (coins < price) return json({ error: 'no_coins', coins }, 400);
-        A.coins = coins - price; A.owned = [...A.owned, ...miss]; await db.from('profiles').update({ ach: A }).eq('id', user.id);
-        await prNote(user.id, A, 0, price); return json({ ok: true, coins: A.coins, owned: A.owned, price, got: miss });
+        A.coins = coins - price; const paid = adOff(A, price); A.owned = [...A.owned, ...miss]; await db.from('profiles').update({ ach: A }).eq('id', user.id);
+        await prNote(user.id, A, 0, paid); return json({ ok: true, coins: A.coins, owned: A.owned, price, got: miss });
       }
       return json({ error: 'bad_op' }, 400);
     }
@@ -1386,12 +1386,14 @@ const handle = async (req: Request): Promise<Response> => {
         return json({ ok: true, list: L.slice().sort((a, b) => a.d < b.d ? 1 : -1) }); }
       // 1.47.0: vouchers and their orders
       if (op === 'ref') { const S = (x: any, n: number) => String(x ?? '').replace(/[<>]/g, '').trim().slice(0, n), I = (x: any, a: number, b: number) => Math.max(a, Math.min(b, Math.round(Number(x) || 0))); let err = '';
-        if (args?.add) { const v = args.add, title = S(v.title, 60), cost = I(v.cost, 0, 1e6); if (!title || cost < 1) return json({ error: 'bad_args' }, 400); const { error } = await db.from('ref_vouchers').insert({ title, place: S(v.place, 60), cost, lv: I(v.lv, 3, 5), qty: I(v.qty, 1, 999), kind: v.kind === 't' ? 't' : 'v' }); if (error) err = 'save'; }
+        if (args?.add) { const v = args.add, title = S(v.title, 60), cost = I(v.cost, 0, 1e6); if (!title || cost < 1) return json({ error: 'bad_args' }, 400); const { error } = await db.from('ref_vouchers').insert({ title, place: S(v.place, 60), cost, lv: I(v.lv, 3, 5), qty: I(v.qty, 1, 999), kind: ['t', 'm'].includes(v.kind) ? v.kind : 'v' }); if (error) err = 'save'; }
         if (args?.off) await db.from('ref_vouchers').update({ live: false }).eq('id', I(args.off, 0, 1e9)); if (args?.on) await db.from('ref_vouchers').update({ live: true }).eq('id', I(args.on, 0, 1e9)); if (args?.rm) await db.from('ref_vouchers').update({ live: false, gone: true }).eq('id', I(args.rm, 0, 1e9));
         if (args?.set) { const v = args.set, title = S(v.title, 60), cost = I(v.cost, 0, 1e6); if (!title || cost < 1) return json({ error: 'bad_args' }, 400); await db.from('ref_vouchers').update({ title, place: S(v.place, 60), cost, lv: I(v.lv, 3, 5), qty: I(v.qty, 0, 999) }).eq('id', I(v.id, 0, 1e9)); }
         if (args?.no) { const { data } = await db.rpc('ref_back', { _id: I(args.no, 0, 1e12), _only_new: true }); if (!data) err = 'done'; }
         if (args?.give) { const code = S(args.code, 80); if (!code) return json({ error: 'bad_args' }, 400); const { data } = await db.from('ref_orders').update({ status: 'done', code, done_at: new Date().toISOString() }).eq('id', I(args.give, 0, 1e12)).eq('status', 'new').select('ref,title'); if (!data?.length) err = 'done';
           else try { const { data: o } = await db.from('profiles').select('id,ach').eq('id', data[0].ref).maybeSingle(); if (o?.ach?.push) await pushTo(db, [o], { title: o.ach.lang === 'en' ? 'Your voucher is ready' : 'Твій ваучер готовий', body: data[0].title, tag: 'ref', url: '/' }); } catch (_) { /* it is on his page anyway */ } }
+        // a phone number is kept only until the top-up is done or cancelled
+        if (args?.give || args?.no) await db.from('ref_orders').update({ contact: '' }).eq('id', I(args.give || args.no, 0, 1e12)).neq('status', 'new').in('item', ((await db.from('ref_vouchers').select('id').eq('kind', 'm')).data || []).map((x: any) => String(x.id))).eq('kind', 'voucher');
         const [{ data: V }, { data: O }, { data: W }] = await Promise.all([db.from('ref_vouchers').select('*').eq('gone', false).order('id', { ascending: false }).limit(50), db.from('ref_orders').select('id,ref,kind,title,cost,status,code,contact,at').in('kind', ['voucher', 'personal']).order('at', { ascending: false }).limit(60), db.from('ref_wallet').select('ref,earned,bal').order('earned', { ascending: false }).limit(20)]);
         const ids = [...new Set([...(O || []), ...(W || [])].map((x: any) => x.ref))]; const { data: N } = ids.length ? await db.from('profiles').select('id,name').in('id', ids) : { data: [] as any[] }; const M = new Map((N || []).map((x: any) => [x.id, x.name]));
         return json({ ok: !err, err, V: V || [], O: (O || []).map((x: any) => ({ ...x, name: M.get(x.ref) || '' })), W: (W || []).map((x: any) => ({ name: M.get(x.ref) || '', earned: x.earned, bal: x.bal, lv: refLv(x.earned) })) }); }
@@ -1403,8 +1405,9 @@ const handle = async (req: Request): Promise<Response> => {
           return { name: x.name || '', earned: w.earned | 0, bal: w.bal | 0, lv: refLv(w.earned | 0), g: F.reduce((n: number, f: any) => n + f.g, 0), w: F.reduce((n: number, f: any) => n + f.w, 0), s: F.reduce((n: number, f: any) => n + f.s, 0), act: F.filter((f: any) => f.g > 0).length, F }; }).sort((a: any, b: any) => b.F.length - a.F.length || b.g - a.g);
         return json({ ok: true, list }); }
       // 1.21.0: one Telegram message about the New Year mode: first to the admin himself, then once to everybody who linked Telegram and did not press /stop
-      if (op === 'blast') { const { data: R0 } = await db.from('profiles').select('id,ach').not('ach->tg', 'is', null).limit(5000); await priv(db, R0 || []); const L0 = (R0 || []).filter((r: any) => r.ach?.tg && !r.ach.noRem), B: any = (await lgFile(db, 'blast.json')) || {}; const key = 'ny2027';
-        const one = (r: any) => { const uk = r.ach?.lang !== 'en'; return tgApi('sendPhoto', { chat_id: Number(r.ach.tg), photo: 'https://kubyk-kozyr.com/img/ny2/promo.jpg', parse_mode: 'HTML', caption: uk ? '<b>У «Кубик і Козир» випав сніг</b>\n\nГірлянда горить, какао гаряче, за столом бракує тільки тебе.\n\n❄️ <b>Новорічний стіл</b> у нардах, Козлі й Дурні\n🎁 <b>Подарунок щодня:</b> п’ять днів монети, далі колода і стіл на вибір\n🎬 <b>Колекція «Кіно»</b> — п’ять скінів, яких не купиш\n🎵 <b>Різдвяне радіо</b> просто в грі\n\nОдна партія до вечері?\n\n<i>Не хочеш таких повідомлень? /stop</i>' : '<b>It is snowing in Kubyk i Kozyr</b>\n\nThe lights are on, the cocoa is hot, only you are missing at the table.\n\n❄️ <b>The New Year table</b> in nardy, Kozel and Durak\n🎁 <b>A gift every day:</b> five days of coins, then a deck and a table of your choice\n🎬 <b>The Cinema set</b> — five skins you cannot buy\n🎵 <b>Christmas radio</b> right in the game\n\nOne game before dinner?\n\n<i>No more messages like this: /stop</i>', reply_markup: { inline_keyboard: [[{ text: uk ? '🎄 Сісти за новорічний стіл' : '🎄 Sit down at the New Year table', url: 'https://t.me/' + tgName() + '?startapp=ny' }], [{ text: uk ? '👥 Покликати друга' : '👥 Invite a friend', url: 'https://t.me/share/url?url=' + encodeURIComponent('https://t.me/' + tgName() + '?startapp=ny') + '&text=' + encodeURIComponent(uk ? 'Зіграймо за новорічним столом!' : 'Let’s play at the New Year table!') }]] } }).then((x: any) => x?.ok ? 1 : 0).catch(() => 0); };
+      if (op === 'blast') { const { data: R0 } = await db.from('profiles').select('id,ach').not('ach->tg', 'is', null).limit(5000); await priv(db, R0 || []); const L0 = (R0 || []).filter((r: any) => r.ach?.tg && !r.ach.noRem), B: any = (await lgFile(db, 'blast.json')) || {}; const RF = args?.c === 'ref', key = RF ? 'ref1' : 'ny2027';   // 1.53.0: two messages: the New Year mode and «Call friends»; each goes to everybody once
+        const refMsg = (r: any) => { const uk = r.ach?.lang !== 'en'; return tgApi('sendPhoto', { chat_id: Number(r.ach.tg), photo: 'https://kubyk-kozyr.com/img/ref/' + (uk ? 'promo' : 'promo-en') + '.jpg', parse_mode: 'HTML', caption: uk ? '<b>Клич друзів, заробляй бонуси</b>\n\nДрузі грають, а тобі капають реферальні коїни:\n\n🎲 друг дограв партію\n🛍 друг щось купив за монети в магазині\n📅 друг грав три дні за тиждень\n\nКоїни міняй на монети й скіни «Коло друзів», яких у звичайному магазині немає. Що вищий рівень, то більше коїнів за те саме.\n\n<i>Не хочеш таких повідомлень? /stop</i>' : '<b>Call friends, earn bonuses</b>\n\nYour friends play and you get referral coins:\n\n🎲 a friend finished a game\n🛍 a friend bought something for coins in the shop\n📅 a friend played on three days of a week\n\nExchange them for game coins and the Circle of friends skins, which the usual shop does not have. The higher your level, the more coins for the same things.\n\n<i>No more messages like this: /stop</i>', reply_markup: { inline_keyboard: [[{ text: uk ? 'Покликати друзів' : 'Call friends', url: 'https://t.me/' + tgName() + '?startapp=ref' }]] } }).then((x: any) => x?.ok ? 1 : 0).catch(() => 0); };
+        const one = (r: any) => { if (RF) return refMsg(r); const uk = r.ach?.lang !== 'en'; return tgApi('sendPhoto', { chat_id: Number(r.ach.tg), photo: 'https://kubyk-kozyr.com/img/ny2/promo.jpg', parse_mode: 'HTML', caption: uk ? '<b>У «Кубик і Козир» випав сніг</b>\n\nГірлянда горить, какао гаряче, за столом бракує тільки тебе.\n\n❄️ <b>Новорічний стіл</b> у нардах, Козлі й Дурні\n🎁 <b>Подарунок щодня:</b> п’ять днів монети, далі колода і стіл на вибір\n🎬 <b>Колекція «Кіно»</b> — п’ять скінів, яких не купиш\n🎵 <b>Різдвяне радіо</b> просто в грі\n\nОдна партія до вечері?\n\n<i>Не хочеш таких повідомлень? /stop</i>' : '<b>It is snowing in Kubyk i Kozyr</b>\n\nThe lights are on, the cocoa is hot, only you are missing at the table.\n\n❄️ <b>The New Year table</b> in nardy, Kozel and Durak\n🎁 <b>A gift every day:</b> five days of coins, then a deck and a table of your choice\n🎬 <b>The Cinema set</b> — five skins you cannot buy\n🎵 <b>Christmas radio</b> right in the game\n\nOne game before dinner?\n\n<i>No more messages like this: /stop</i>', reply_markup: { inline_keyboard: [[{ text: uk ? '🎄 Сісти за новорічний стіл' : '🎄 Sit down at the New Year table', url: 'https://t.me/' + tgName() + '?startapp=ny' }], [{ text: uk ? '👥 Покликати друга' : '👥 Invite a friend', url: 'https://t.me/share/url?url=' + encodeURIComponent('https://t.me/' + tgName() + '?startapp=ny') + '&text=' + encodeURIComponent(uk ? 'Зіграймо за новорічним столом!' : 'Let’s play at the New Year table!') }]] } }).then((x: any) => x?.ok ? 1 : 0).catch(() => 0); };
         if (args?.go === 'me') { const me = (R0 || []).find((r: any) => r.id === user.id); return json({ ok: !!me && !!(await one(me)), why: me ? '' : 'tg', n: L0.length, done: B[key] || null }); }
         if (args?.go === 'all') { if (B[key]) return json({ ok: false, why: 'done', n: L0.length, done: B[key] }); B[key] = { at: Date.now(), n: L0.length, ok: 0 }; await lgSave(db, 'blast.json', B); let ok = 0; for (const r of L0) { ok += await one(r); await new Promise((z) => setTimeout(z, 45)); } B[key].ok = ok; await lgSave(db, 'blast.json', B); return json({ ok: true, n: L0.length, done: B[key] }); }
         return json({ ok: true, n: L0.length, done: B[key] || null }); }
