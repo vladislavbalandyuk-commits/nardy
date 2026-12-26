@@ -1,0 +1,16 @@
+name: patest
+# Does the Playgama Ad script load and start on the live site? No ad is requested or shown.
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          npm i playwright >/dev/null 2>&1; npx playwright install --with-deps chromium >/dev/null 2>&1
+          cat > t.js <<'J'
+          const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const x=await b.newContext({timezoneId:'Europe/Kiev',viewport:{width:1366,height:768}});const p=await x.newPage();const R=[];p.on('response',r=>{if(/playgama/.test(r.url()))R.push(r.status()+' '+new URL(r.url()).host+new URL(r.url()).pathname)});p.on('pageerror',e=>console.log('R PE',e.message.slice(0,150)));
+          await p.goto('https://kubyk-kozyr.com/');await p.waitForTimeout(6000);console.log('R before',R.length,await p.evaluate(()=>[typeof __pa,__pa.on(),__pa.ok()].join(' ')));
+          const ok=await p.evaluate(()=>__pa.load());console.log('R init',ok,await p.evaluate(()=>window.pgAds?Object.keys(window.pgAds).join(',').slice(0,300):'none'));console.log('R net',R.slice(0,12).join(' | '));
+          console.log('R ads.txt',JSON.stringify((await (await p.request.get('https://kubyk-kozyr.com/ads.txt')).text())));await b.close()})();
+          J
+          node t.js
