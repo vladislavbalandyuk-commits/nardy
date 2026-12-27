@@ -1,4 +1,5 @@
 window.__NEWS=[
+{v:'1.55.1',d:'27.12.2026',uk:['Нові сторінки «Про гру» і «Контакти», посилання на них у налаштуваннях і внизу сторінок правил'],en:['New About and Contact pages, linked from the settings and the footer of the rules pages']},
 {v:'1.55.0',d:'24.12.2026',uk:['Ролики за монети тепер є і на сайті, не лише в Telegram. Реклама вмикається тільки після твоєї згоди','Вибір щодо реклами можна змінити в профілі'],en:['Videos for coins now work on the website too, not only in Telegram. Ads start only after you agree','You can change your choice about ads in the profile']},
 {v:'1.54.1',d:'24.12.2026',uk:['Коли ролика немає, показуємо лише одне вікно, без зайвого поверх'],en:['When there is no video, only one window is shown']},
 {v:'1.54.0',d:'24.12.2026',uk:['Кнопка «Вийти з акаунта» тепер у профілі. Вихід діє лише на цьому пристрої','У Telegram після виходу можна одразу зайти знову одним дотиком'],en:['«Sign out» is now in the profile and works on this device only','Inside Telegram you can sign in again with one tap after signing out']},

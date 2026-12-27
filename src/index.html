@@ -12065,7 +12065,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.55.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.55.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -14369,6 +14369,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.55.1',d:'27.12.2026',uk:['Нові сторінки «Про гру» і «Контакти», посилання на них у налаштуваннях і внизу сторінок правил'],en:['New About and Contact pages, linked from the settings and the footer of the rules pages']},
 {v:'1.55.0',d:'24.12.2026',uk:['Ролики за монети тепер є і на сайті, не лише в Telegram. Реклама вмикається тільки після твоєї згоди','Вибір щодо реклами можна змінити в профілі'],en:['Videos for coins now work on the website too, not only in Telegram. Ads start only after you agree','You can change your choice about ads in the profile']},
 {v:'1.54.1',d:'24.12.2026',uk:['Коли ролика немає, показуємо лише одне вікно, без зайвого поверх'],en:['When there is no video, only one window is shown']},
 {v:'1.54.0',d:'24.12.2026',uk:['Кнопка «Вийти з акаунта» тепер у профілі. Вихід діє лише на цьому пристрої','У Telegram після виходу можна одразу зайти знову одним дотиком'],en:['«Sign out» is now in the profile and works on this device only','Inside Telegram you can sign in again with one tap after signing out']},
@@ -21123,7 +21124,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
    <div class="ystats">${[[L('партій','games'),P.played||0],[L('перемог','wins'),P.won||0],[L('відсоток','win rate'),P.played?Math.round((P.won||0)/P.played*100)+'%':'—'],[L('монет','coins'),kn(coins())]].map(([k,v])=>`<div class="ycard yp"><span class="yh2 big${String(v).length>4?' yfit':''}">${v}</span><span class="ymu">${k}</span></div>`).join('')}</div><div class="pfB"><button class="ybtn dk" data-ya="go" data-t="friends">${L('Друзі','Friends')} →</button>${uid?`<button class="ybtn dk stX" data-ya="out">${L('Вийти з акаунта','Sign out')}</button>`:''}</div></section>
    <section class="yc"><h1>${L('НАЛАШТУВАННЯ','SETTINGS')}</h1>${setGrid()}
    <div class="yset"><b style="flex:1">${L('Мова','Language')}</b><div class="ytabs">${[['uk','Українська'],['en','English']].map(([k,n])=>`<button class="${(typeof lang!=='undefined'?lang:'uk')===k?'on':''}" data-ya="lang" data-k="${k}">${n}</button>`).join('')}</div></div>
-   <div class="stL"><button data-ya="go" data-t="levels">${L('Рівні й нагороди','Levels and rewards')} →</button>${paOn()?`<button data-ya="adok">${L('Реклама: ','Ads: ')}${paOk()?L('дозволена','allowed'):L('вимкнена','off')}</button>`:''}<button data-ya="setrs">${L('Скинути налаштування','Reset settings')}</button><a href="/${lang==='uk'?'uk':'en'}/">${L('Правила ігор','Rules of the games')} →</a><a href="/privacy/">${L('Конфіденційність','Privacy')} →</a><a href="licenses/">${L('Ліцензії','Licenses')} →</a></div></section></div>`; }
+   <div class="stL"><button data-ya="go" data-t="levels">${L('Рівні й нагороди','Levels and rewards')} →</button>${paOn()?`<button data-ya="adok">${L('Реклама: ','Ads: ')}${paOk()?L('дозволена','allowed'):L('вимкнена','off')}</button>`:''}<button data-ya="setrs">${L('Скинути налаштування','Reset settings')}</button><a href="/${lang==='uk'?'uk':'en'}/">${L('Правила ігор','Rules of the games')} →</a><a href="/${lang==='uk'?'uk/pro-hru':'en/about'}/">${L('Про гру','About')} →</a><a href="/${lang==='uk'?'uk/kontakty':'en/contact'}/">${L('Контакти','Contact')} →</a><a href="/privacy/">${L('Конфіденційність','Privacy')} →</a><a href="licenses/">${L('Ліцензії','Licenses')} →</a></div></section></div>`; }
 
  // ---- 1.15.0 accounts: a recovery e-mail, forgotten passwords, everybody's own link ----
  const ACC={mail:0,at:0,st:null,busy:0,u:''};

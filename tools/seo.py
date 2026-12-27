@@ -14,8 +14,8 @@ img.shot{width:100%;height:auto;display:block;margin:22px 0;border:2px solid #2C
 .ex{background:#1E1E1E;border-left:5px solid #3FB8A4;padding:16px 18px;margin:18px 0}.ex p:last-child{margin:0}
 .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin:10px 0 30px}.cd{background:#1E1E1E;text-decoration:none;color:#F4EAD7;display:block}.cd img{width:100%;height:auto;display:block}.cd div{padding:16px 18px 20px}.cd b{font:400 24px/1.1 'Dela Gothic One',sans-serif;display:block;margin-bottom:8px}.cd span{color:#C9BFAE;font-size:16px;line-height:1.5;display:block}
 footer{border-top:2px solid #2C2C2C;margin-top:40px;color:#A79D8D;font-size:15px}footer .in{padding-top:22px;padding-bottom:40px;display:flex;flex-wrap:wrap;gap:8px 20px}footer a{color:#C9BFAE}"""
-U={'nav':['Ігри','Нарди','Козел','Дурень'],'slug':['','pravyla/','kozel/','duren/'],'brand':'Кубик <i>і</i> Козир','play':'Грати безкоштовно','rules':'Правила','priv':'Політика конфіденційності','lic':'Ліцензії','tg':'Гра в Telegram','name':'Українська'}
-E={'nav':['Games','Nardy','Kozel','Durak'],'slug':['','rules/','kozel/','durak/'],'brand':'Kubyk <i>i</i> Kozyr','play':'Play for free','rules':'Rules','priv':'Privacy policy','lic':'Licences','tg':'Play in Telegram','name':'English'}
+U={'nav':['Ігри','Нарди','Козел','Дурень'],'slug':['','pravyla/','kozel/','duren/'],'brand':'Кубик <i>і</i> Козир','play':'Грати безкоштовно','rules':'Правила','priv':'Політика конфіденційності','lic':'Ліцензії','tg':'Гра в Telegram','name':'Українська','about':'Про гру','contact':'Контакти'}
+E={'nav':['Games','Nardy','Kozel','Durak'],'slug':['','rules/','kozel/','durak/'],'brand':'Kubyk <i>i</i> Kozyr','play':'Play for free','rules':'Rules','priv':'Privacy policy','lic':'Licences','tg':'Play in Telegram','name':'English','about':'About','contact':'Contact'}
 T={'uk':U,'en':E}
 def ul(L,t='ul'): return f'<{t}>'+''.join(f'<li>{x}</li>' for x in L)+f'</{t}>'
 def faq(L): return ''.join(f'<h3>{a}</h3><p>{b}</p>' for a,b in L)
@@ -76,8 +76,9 @@ def head(lg,title,desc,u,alts,ld):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}/og.png"><meta property="og:url" content="{SITE}{u}">
 <meta name="theme-color" content="#121212"><link rel="icon" href="/favicon.svg"><style>{CSS}</style><script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script></head>'''
 def fld(F): return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":a,"acceptedAnswer":{"@type":"Answer","text":b}} for a,b in F]}
-def foot(lg,langs): t=T.get(lg,E); return f'<footer><div class="in"><a href="/privacy/">{t["priv"]}</a><a href="/licenses/">{t["lic"]}</a><a href="https://t.me/kubyk_kozyr_bot" rel="noopener">{t["tg"]}</a>'+''.join(f'<a href="{u}" hreflang="{l}">{n}</a>' for l,u,n in langs)+'</div></footer>'
+def foot(lg,langs): t=T.get(lg,E); x='en' if lg=='en' else 'uk'; return f'<footer><div class="in"><a href="/{x}/{AB[x][0]}/">{t["about"]}</a><a href="/{x}/{AB[x][1]}/">{t["contact"]}</a><a href="/privacy/">{t["priv"]}</a><a href="/licenses/">{t["lic"]}</a><a href="https://t.me/kubyk_kozyr_bot" rel="noopener">{t["tg"]}</a>'+''.join(f'<a href="{u}" hreflang="{l}">{n}</a>' for l,u,n in langs)+'</div></footer>'
 def brand(lg): return f'<a class="brand" href="/" rel="home"><img src="/favicon.svg" alt="" width="34" height="34"><span>{T.get(lg,E if lg!="ru" else U)["brand"]}</span></a>'
+AB={'uk':('pro-hru','kontakty'),'en':('about','contact')}
 urls=['/','/privacy/','/licenses/']
 def put(u,s): os.makedirs('.'+u,exist_ok=True); open('.'+u+'index.html','w',encoding='utf8').write(s); urls.append(u)
 for (lg,i),p in P.items():
@@ -91,6 +92,36 @@ for lg,c in OLD.items():
         body=''.join(f'<p>{e(x)}</p>' for x in c['p0'])+f'<img class="shot" src="/img/pg/nardy.webp" width="1280" height="720" alt="{e(c["h0"])}" loading="lazy">' if i==0 else f'<h2>{e(c["rt"])}</h2>'+ul([e(x) for x in c['rules']],'ol')+f'<h2>{e(c["tt"])}</h2>'+''.join(f'<h3>{e(a)}</h3><p>{e(b)}</p>' for a,b in c['terms'])+f'<h2>{e(c["fq"])}</h2>'+faq([(e(a),e(b)) for a,b in c['faq']])
         nav=''.join(f'<a href="/{lg}/{(c["slugs"][1]+"/") if j else ""}"{" class=on" if j==i else ""}>{e(c["nav"][j])}</a>' for j in (0,1))
         put(u,head(lg,c['t1'] if i else c['t0'],c['d1'] if i else c['d0'],u,alts,fld(c['faq']))+f'<body><header><div class="in">{brand(lg)}<nav>{nav}</nav></div></header><section class="hero"><div class="in"><h1>{e(c["h1"] if i else c["h0"])}</h1><a class="btn" href="/">{e(c["play"])} →</a></div></section><main>{body}</main>{foot(lg,[(l,f"/{l}/{T[l]["slug"][i]}",T[l]["name"]) for l in T])}</body></html>')
+# ---------------------------------------------------------------- about + contact (uk, en)
+TG='<a href="https://t.me/kubyk_kozyr_bot" rel="noopener">@kubyk_kozyr_bot</a>'
+AC={'uk':{
+ 'about':('Про гру «Кубик і Козир»','Хто робить «Кубик і Козир», які ігри тут є і як гра заробляє.','Про гру',
+  '<p>«Кубик і Козир» це безкоштовні довгі нарди та карткові ігри Козел і Дурень у браузері. Їх знають у кожному українському дворі, і ми хотіли, щоб за стіл можна було сісти з будь-якого пристрою, без завантажень і реєстрації.</p>'
+  '<h2>Хто це робить</h2><p>Гру робить незалежний розробник з України. Дизайн, правила й тексти ми робимо самі, а нові функції додаємо щотижня. Що змінилося, видно в розділі новин у самій грі.</p>'
+  '<h2>Що тут є</h2>'+ul(['<a href="/uk/pravyla/">Довгі нарди</a>: онлайн-суперник, гра з другом за посиланням, бот, силу якого можна обрати, і навчання.','<a href="/uk/kozel/">Козел</a>: гра на взятки на двох, трьох або чотирьох, учетвером у парах.','<a href="/uk/duren/">Дурень</a>: звичайний, підкидний, перекидний і молдавський, від двох до шести гравців.','Рейтинг, досягнення, щоденні завдання й колекція дощок, шашок, колод і столів.'])+
+  '<h2>Як гра заробляє</h2><p>Грати можна безкоштовно. Монети в грі тільки ігрові, купити їх за гроші не можна. Гра живе з реклами: між партіями та з роликів, які гравець сам обирає подивитися за монети. Посеред ходу реклами немає.</p>'
+  '<h2>Де ще грати</h2><p>Та сама гра є в Telegram ('+TG+'), а онлайн, рейтинг і предмети спільні для всіх версій.</p>'),
+ 'contact':('Контакти · Кубик і Козир','Як написати розробникам «Кубик і Козир»: помилки, ідеї, видалення акаунта.','Контакти',
+  '<p>Найшвидше нас можна застати в Telegram: напиши боту '+TG+'. Повідомлення читає розробник гри.</p>'
+  '<h2>З чим можна звертатися</h2>'+ul(['Помилка в грі: напиши, яка гра, на якому пристрої й що сталося. Скриншот дуже допомагає.','Ідея чи побажання: нові режими, правила вашого двору, скіни.','Видалення акаунта і всіх його даних. Детальніше в <a href="/privacy/">політиці конфіденційності</a>.','Співпраця, розміщення гри на порталі чи інше.'])+
+  '<h2>Перед тим як писати</h2><p>Правила ігор з прикладами є на сторінках <a href="/uk/pravyla/">нардів</a>, <a href="/uk/kozel/">Козла</a> і <a href="/uk/duren/">Дурня</a>.</p>')},
+'en':{
+ 'about':('About Kubyk i Kozyr','Who makes Kubyk i Kozyr, which games it has and how it is funded.','About the game',
+  '<p>Kubyk i Kozyr is free long nardy (backgammon) and the card games Kozel and Durak in your browser. These are the games every Ukrainian yard knows, and we wanted anyone to sit down at the table from any device, with no download and no sign-up.</p>'
+  '<h2>Who makes it</h2><p>The game is made by an independent developer from Ukraine. We do the design, rules and texts ourselves and add new features every week. The news section inside the game lists what changed.</p>'
+  '<h2>What is here</h2>'+ul(['<a href="/en/rules/">Long nardy</a>: online opponents, play with a friend by link, a bot whose strength you choose, and a tutorial.','<a href="/en/kozel/">Kozel</a>: a trick-taking game for two, three or four, in pairs with four.','<a href="/en/durak/">Durak</a>: classic, throw-in, transfer and Moldovan, for two to six players.','Ratings, achievements, daily quests and a collection of boards, checkers, decks and tables.'])+
+  '<h2>How the game is funded</h2><p>The game is free to play. Coins are in-game only and cannot be bought for money. The game is funded by ads between games and by videos a player chooses to watch for coins. There are never ads in the middle of a move.</p>'
+  '<h2>Where else to play</h2><p>The same game runs in Telegram ('+TG+'), and online play, ratings and items are shared across all versions.</p>'),
+ 'contact':('Contact · Kubyk i Kozyr','How to reach the makers of Kubyk i Kozyr: bugs, ideas, account deletion.','Contact',
+  '<p>The quickest way to reach us is Telegram: write to the bot '+TG+'. The game developer reads the messages.</p>'
+  '<h2>What you can write about</h2>'+ul(['A bug: tell us which game, which device and what happened. A screenshot helps a lot.','An idea or wish: new modes, your house rules, skins.','Deleting your account and all its data. See the <a href="/privacy/">privacy policy</a>.','Partnerships, putting the game on a portal, or anything else.'])+
+  '<h2>Before you write</h2><p>The rules with examples are on the <a href="/en/rules/">nardy</a>, <a href="/en/kozel/">Kozel</a> and <a href="/en/durak/">Durak</a> pages.</p>')}}
+for lg,pg in AC.items():
+    t=T[lg]; nav=''.join(f'<a href="/{lg}/{t["slug"][j]}">{n}</a>' for j,n in enumerate(t['nav'])); o='uk' if lg=='en' else 'en'
+    for k,i in (('about',0),('contact',1)):
+        ti,de,h,b=pg[k]; u=f'/{lg}/{AB[lg][i]}/'; alts=[(l,f'/{l}/{AB[l][i]}/') for l in AB]+[('x-default',f'/en/{AB["en"][i]}/')]
+        ld={"@context":"https://schema.org","@type":"AboutPage" if i==0 else "ContactPage","name":ti,"url":SITE+u}
+        put(u,head(lg,ti,de,u,alts,ld)+f'<body><header><div class="in">{brand(lg)}<nav>{nav}</nav></div></header><section class="hero"><div class="in"><h1>{h}</h1><a class="btn" href="/">{t["play"]} →</a></div></section><main>{b}<p style="margin-top:34px"><a class="btn r" href="/">{t["play"]} →</a></p></main>{foot(lg,[(o,f"/{o}/{AB[o][i]}/",T[o]["name"])])}</body></html>')
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls)+'</urlset>\n')
 open('robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: /beta/\n# app states, not pages: the game opens these and they have no content of their own\nDisallow: /*?go=\nDisallow: /*&go=\nDisallow: /*?fr=\nDisallow: /*?club=\nDisallow: /*?portal=\nDisallow: /*?lang=\nSitemap: {SITE}/sitemap.xml\n')
 print(len(urls),'urls')
