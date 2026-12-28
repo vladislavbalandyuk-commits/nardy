@@ -3,6 +3,12 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.56.0 (28.12.2026)
+- achievements: the last emoji (🤝 🗓 🛍 🃏 🍷 📈 🧭 and others) map to Phosphor duotone icons in LICO/EMO_ICO; the Kozel goat achievement uses a shield
+- palette: no neon cyan #3ee6ff / #7fefff (now teal #36b5a0 / #7fd3c4) and no red-to-pink gradients (level badge and bar, club badge, season bar, challenge bar, notification count, arena node); shop rarity colours from the palette (rare teal, epic gold, legendary red, special salmon); rank tier colours and confetti in the palette
+- game modes: online in Kozel and Durak shows cards instead of a die, «with a bot» shows a robot instead of a star, «one device» shows a phone
+- nardy: the ⋯ menu sheet is flat #121212 with a red top line and skewed rows, teal icons, red for «resign»; the board's roll button is red and skewed without the black offset shadow; on desktop the leave button carries its label
+
 ## 1.55.3 (28.12.2026)
 - Russian: back in the new settings (Українська / Русский / English); the new interface's L()/NT() and the Kozel texts look the Ukrainian line up in `ru.json` «_L» (1 080 lines, loaded only for Russian); the rules link opens /ru/ in Russian
 - manifest description: no «Турніри»; the win-rate tile in the game hubs says «відсоток перемог» instead of a second «перемог»
