@@ -1,0 +1,7 @@
+-- read-only: why ads say «no ad» / «limit» on 28.12 — the admin account's ad counters and the last no-ad reasons (reasons only, no names) across players
+select json_build_object(
+ 'adm',(select json_agg(json_build_object('adr',p.ach->'adr','adrN',p.ach->'adrN','adrS',p.ach->'adrS','adw',p.ach->'adw','adl',(select json_agg(x) from jsonb_array_elements(case when jsonb_typeof(p.ach->'adl')='array' then p.ach->'adl' else '[]'::jsonb end) x where x->>'d'>='2026-12-26'),'tg',p.ach ? 'tg')) from profiles p where lower(p.name)='ka1p3r'),
+ 'days',(select json_agg(t order by t.d desc, t.s) from (select x->>'d' d, x->>'s' s, sum((x->>'r')::int) r, sum((x->>'i')::int) i, sum((x->>'n')::int) n, count(distinct p.id) u from profiles p, jsonb_array_elements(case when jsonb_typeof(p.ach->'adl')='array' then p.ach->'adl' else '[]'::jsonb end) x where x->>'d'>='2026-12-25' group by 1,2) t),
+ 'why',(select json_agg(t) from (select w->>'w' w, count(*) c, to_char(to_timestamp(max((w->>'at')::bigint)/1000) at time zone 'Europe/Kiev','MM-DD HH24:MI') last from profiles p, jsonb_array_elements(case when jsonb_typeof(p.ach->'adw')='array' then p.ach->'adw' else '[]'::jsonb end) w where (w->>'at')::bigint > extract(epoch from now()-interval '3 days')*1000 group by 1 order by 2 desc limit 25) t),
+ 'limit_today',(select count(*) from profiles p where p.ach->'adr'->>'d'=to_char(now() at time zone 'Europe/Kiev','YYYY-MM-DD') and (p.ach->'adr'->>'n')::int>=6)
+);
