@@ -3,7 +3,7 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
-## 1.55.2 (28.12.2026) — preview only
+## 1.55.2 (28.12.2026)
 - ads for coins: a chain of networks, the next one is tried when one has no ad (site: Playgama, then Google H5 once H5ADS.pub is set; Telegram: Adsgram, then Playgama only when PGAD.tg is true)
 
 ## 1.55.1 (27.12.2026)
