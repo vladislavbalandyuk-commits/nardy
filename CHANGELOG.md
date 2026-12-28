@@ -3,6 +3,13 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.55.3 (28.12.2026)
+- Russian: back in the new settings (Українська / Русский / English); the new interface's L()/NT() and the Kozel texts look the Ukrainian line up in `ru.json` «_L» (1 080 lines, loaded only for Russian); the rules link opens /ru/ in Russian
+- manifest description: no «Турніри»; the win-rate tile in the game hubs says «відсоток перемог» instead of a second «перемог»
+- nardy coach button: cream, skewed, a drawn bulb instead of 💡; on phones it sits in the middle of the board's left half instead of over the borne-off counter; hint outlines teal/red instead of cyan/pink (texts follow)
+- card games: the deck and «у колоді N» above the side players' hand fans (.kzdeck z-index 7)
+- classList.add/remove that change nothing are skipped (the 1.3 guard covered setAttribute/className/textContent only)
+
 ## 1.55.2 (28.12.2026)
 - ads for coins: a chain of networks, the next one is tried when one has no ad (site: Playgama, then Google H5 once H5ADS.pub is set; Telegram: Adsgram, then Playgama only when PGAD.tg is true)
 
