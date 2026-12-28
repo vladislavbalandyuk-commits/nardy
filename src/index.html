@@ -8882,6 +8882,7 @@ setTimeout(function(){if(!st)end()},1500);setTimeout(end,8000)}catch(e){}})();
 (function(){ try{ const P=DOMTokenList.prototype, a=P.add, r=P.remove;
   P.add=function(){ for(let i=0;i<arguments.length;i++) if(!this.contains(arguments[i])) return a.apply(this,arguments); };
   P.remove=function(){ for(let i=0;i<arguments.length;i++) if(this.contains(arguments[i])) return r.apply(this,arguments); }; }catch(e){} })();
+window.__ruUk=function(o){ try{ const R=window.__RU, m=R&&R._L; if(!m) return o; const r={}; for(const k in o){ const v=o[k]; r[k]=(typeof v==='string'&&m[v])||v; } return r; }catch(e){ return o; } };
 window.__ru=function(u){ try{ const R=window.__RU; if(!R||typeof u!=='string') return u; const m=R._L; if(m&&m[u]) return m[u];
   // lines built from parts («Ще 3 до …», «На 5-му рівні»): patterns from ru.json «_P»
   if(R._P){ if(!R.__p) R.__p=R._P.map(([a,b])=>[new RegExp(a),b]); for(const [re,b] of R.__p) if(re.test(u)) return u.replace(re,b); } return u; }catch(e){ return u; } };
@@ -8980,7 +8981,7 @@ const store={ get(k,d){ try{ const v=localStorage.getItem('nardy_'+k); return v=
 let lang = store.get('lang', (()=>{ const n=(navigator.language||'en').toLowerCase(); return n.startsWith('uk')?'uk':/^(ru|be|kk|ky)/.test(n)?'ru':'en'; })());
 // 0.63: Russian — ru.js (window.__RU); anything missing falls back to Ukrainian
 if(!T.uk.back) T.uk.back='Назад'; if(!T.en.back) T.en.back='Back';
-T.ru=Object.assign({}, T.uk, window.__RU||{});
+T.ru=Object.assign({}, __ruUk(T.uk), window.__RU||{});
 const LOC=()=>lang==='uk'?'uk-UA':lang==='ru'?'ru-RU':'en-GB';
 const t_ = (k, vars) => t(k, vars);
 const t = (k, vars) => { if(PORTAL==='crazygames' && k==='login') k='cg73B'; if(PORTAL && PORTAL!=='crazygames' && (k==='cgInvHint'||k==='p75GuestD')) k=k==='cgInvHint'?'p114Inv':'p114GuestD'; let s = (T[lang][k] ?? (lang!=='en' && window.__ct ? __ct(k) : undefined) ?? T.en[k] ?? k); if(vars) for(const [a,b] of Object.entries(vars)) s=s.split('{'+a+'}').join(b); if(s.includes('{g}')||s.includes('{p}')){ try{ s=s.split('{g}').join(evG()).split('{p}').join(evP()); }catch(e){} } return s; };
@@ -13037,7 +13038,7 @@ function bigApply(){ const on=!!store.get('bigFont',false); if(on && !_bigCss){ 
 function calmApply(){ const on=store.get('calm', matchMedia('(prefers-reduced-motion: reduce)').matches); document.body.classList.toggle('calm', !!on); const tg=$('togCalm'); if(tg) tg.classList.toggle('on', !!on); return on; }
 // ---- 12. the English texts and the full «What's new» list are separate files on the site (smaller first load) ----
 function loadJs(src){ return new Promise((res,rej)=>{ const sc=document.createElement('script'); sc.src=src; sc.onload=res; sc.onerror=rej; document.head.appendChild(sc); }); }
-async function ensureRu(){ if(window.__RU || !window.__RUSRC) { T.ru=Object.assign({}, T.uk, window.__RU||{}); return; } try{ await loadJs(window.__RUSRC); }catch(e){} T.ru=Object.assign({}, T.uk, window.__RU||{}); }
+async function ensureRu(){ if(window.__RU || !window.__RUSRC) { T.ru=Object.assign({}, __ruUk(T.uk), window.__RU||{}); return; } try{ await loadJs(window.__RUSRC); }catch(e){} T.ru=Object.assign({}, __ruUk(T.uk), window.__RU||{}); }
 async function ensureEn(){ if(T.en && T.en.brandName) return; if(window.__ENSRC){ try{ if(!window.__EN) await loadJs(window.__ENSRC); Object.assign(T.en, window.__EN||{}); }catch(e){} } }
 async function newsAll(){ if(window.__NEWSSRC && !window.__NEWS){ try{ await loadJs(window.__NEWSSRC); }catch(e){} } if(window.__NEWS) NEWS=window.__NEWS; }
 // ================= 0.29.0: dice-throw and win effects (from the beta), the story campaign =================
@@ -21027,7 +21028,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
    A2.push(['acc','boards3','▦',3,()=>own('board:'),{coins:300}],['acc','boards6','▦',6,()=>own('board:'),{coins:700}],['acc','cks5','●',5,()=>own('ck:'),{coins:500}],['acc','dice5','⚂',5,()=>own('dice:'),{coins:500}],['acc','lv5','⭐',5,()=>lv().L,{coins:300}],['acc','lv10','🌟',10,()=>lv().L,{coins:700}],['acc','lv20','🏆',20,()=>lv().L,{coins:1500}]);
    const U={a2_boards3:'Три дошки',a2D_boards3:'Май 3 дошки з магазину',a2_boards6:'Колекціонер дошок',a2D_boards6:'Май 6 дошок',a2_cks5:'Повна жменя',a2D_cks5:'Май 5 наборів шашок',a2_dice5:'Кубикова скринька',a2D_dice5:'Май 5 наборів кубиків',a2_lv5:'Рівень 5',a2D_lv5:'Досягни 5-го рівня',a2_lv10:'Рівень 10',a2D_lv10:'Досягни 10-го рівня',a2_lv20:'Рівень 20',a2D_lv20:'Досягни 20-го рівня'};
    const E={a2_boards3:'Three boards',a2D_boards3:'Own 3 boards from the shop',a2_boards6:'Board collector',a2D_boards6:'Own 6 boards',a2_cks5:'A full hand',a2D_cks5:'Own 5 checker sets',a2_dice5:'Dice box',a2D_dice5:'Own 5 dice sets',a2_lv5:'Level 5',a2D_lv5:'Reach level 5',a2_lv10:'Level 10',a2D_lv10:'Reach level 10',a2_lv20:'Level 20',a2D_lv20:'Reach level 20'};
-   Object.assign(T.uk,U,{achReadyT:'Досягнення «{n}»: заберіть нагороду в «Подіях»'}); Object.assign(T.en,E,{achReadyT:'Achievement «{n}». Take the reward in Events'}); if(T.ru) Object.assign(T.ru,U); } }catch(e){}
+   Object.assign(T.uk,U,{achReadyT:'Досягнення «{n}»: заберіть нагороду в «Подіях»'}); Object.assign(T.en,E,{achReadyT:'Achievement «{n}». Take the reward in Events'}); if(T.ru) Object.keys(U).forEach(k=>{ T.ru[k]=__ru(U[k]); }); } }catch(e){}
 
  // ---- 1.2.0: the new achievement set ----
  try{ if(!A2.some(a=>a[1]==='y_n1')){ const pa=()=>{ try{ return profile.ach||{}; }catch(e){ return {}; } }, own=p=>{ try{ return myOwned().filter(x=>String(x).startsWith(p)).length; }catch(e){ return 0; } }, c=k=>((pa().c||{})[k]|0), kz=k=>((pa().kzR||{})[k]|0), dr=k=>((pa().drR||{})[k]|0);
@@ -21066,7 +21067,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
     ['ydr','y_dw1','♦',1,()=>dr('w'),{coins:200},'Не я дурень','Not the fool','Вийди з гри першим у Дурні','Get out first in a Durak game'],
     ['ydr','y_dg50','♠',50,()=>dr('g'),{coins:600},'Колода в руках','Cards in hand','Зіграй 50 партій у Дурня','Play 50 Durak games'],
     ['ydr','y_dw25','♥',25,()=>dr('w'),{coins:1500},'Ніколи не дурень','Never the fool','Вийди першим у Дурні 25 разів','Get out first in Durak 25 times']];
-   const U={},E={}; for(let i=A2.length-1;i>=0;i--) if(!String(A2[i][1]).startsWith('y_')) A2.splice(i,1); Y.forEach(y=>{ A2.push(y.slice(0,6)); U['a2_'+y[1]]=y[6]; E['a2_'+y[1]]=y[7]; U['a2D_'+y[1]]=y[8]; E['a2D_'+y[1]]=y[9]; }); Object.assign(T.uk,U); Object.assign(T.en,E); if(T.ru) Object.assign(T.ru,U); } }catch(e){}
+   const U={},E={}; for(let i=A2.length-1;i>=0;i--) if(!String(A2[i][1]).startsWith('y_')) A2.splice(i,1); Y.forEach(y=>{ A2.push(y.slice(0,6)); U['a2_'+y[1]]=y[6]; E['a2_'+y[1]]=y[7]; U['a2D_'+y[1]]=y[8]; E['a2D_'+y[1]]=y[9]; }); Object.assign(T.uk,U); Object.assign(T.en,E); if(T.ru) Object.keys(U).forEach(k=>{ T.ru[k]=__ru(U[k]); }); } }catch(e){}
  const AG={acc:['yacc'],nd:['ynd'],kz:['ykz'],dr:['ydr']};
  function achItems(g){ const out=[];
   if(g==='kz'){ const m='kz'; try{ const Q=window.__q171, a=Q.aState(m); Object.entries(Q.AD[m]).forEach(([k,d])=>{ const p=Math.min(a.p[k]||0,d[0]); out.push({id:m+':'+k,t:L(d[3],d[4]),d:L(d[5],d[6]),p,n:d[0],got:!!a.c[k],ok:p>=d[0],rw:`${COIN}${sp(d[1])}`,ic:d[2],take:async()=>{ if(await Q.claim(m,'ach',k,d[1])){ const s=Q.aState(m); s.c[k]=1; store.set('a171'+m,s); return true; } return false; }}); }); }catch(e){} }
