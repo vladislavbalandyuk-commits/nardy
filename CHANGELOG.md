@@ -3,6 +3,16 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.58.1 (29.12.2026)
+- one face everywhere: a guest's own avatar is always a Personas face (guestAv becomes a `ps` key, older keys are mapped once); a signed-in player without a chosen avatar gets the same face the collection shows (`'ps'+psOf('',name)`); the new interface's avatar and the collection read `avKey()` (profile.av or selfAv0()); a nardy bot whose face matches yours gets another one
+- one name: the collection says «Гравець» like the profile instead of «Гість»
+- nardy in «ти»: you «Ти», «Твій хід», «Кидай кубик(и)…», the «(ти)» tag online, spectator, resign and reconnect lines, chances, calibration, the bot's turn-notification and friend invite texts
+- the top bar says «Хто ходить першим?» while the lot is open instead of «Хід бота»/«Хід суперника»
+- win rate «—» before the first game in the game menus (was 0%); the profile tile says «відсоток перемог»
+- home: «Грати →» on the nardy and Durak cards on wide computers too; on phones all three cards carry the same small arrow button (Kozel's big button hidden there); the ad strip «Монети за рекламу» shows in the right column on computers; the level card no longer repeats «Завдання дня» while they are locked
+- game menus on phones: the lesson button next to «З КИМ ГРАЄШ?» only (the big lesson card was shown again at the bottom); it says «Забери подарунок» when the gift is waiting
+- the old interface layer is inert under the new one everywhere, Telegram included; the bell's label is Ukrainian
+
 ## 1.58.0 (29.12.2026)
 - Kozel: «Зайти» and «Перебити» buttons next to «Скинути»/«Пас» (lead and beat were drag-only); Durak already had «Походити»/«Відбити»/«Підкинути»
 - both card games: a second tap on a picked card plays it (lead, beat, throw in, or transfer in Durak) when the play is legal, otherwise it unpicks as before; setting «Хід подвійним дотиком», on by default on touch screens (pointer: coarse)
