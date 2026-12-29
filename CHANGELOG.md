@@ -3,6 +3,13 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.58.0 (29.12.2026)
+- Kozel: «Зайти» and «Перебити» buttons next to «Скинути»/«Пас» (lead and beat were drag-only); Durak already had «Походити»/«Відбити»/«Підкинути»
+- both card games: a second tap on a picked card plays it (lead, beat, throw in, or transfer in Durak) when the play is legal, otherwise it unpicks as before; setting «Хід подвійним дотиком», on by default on touch screens (pointer: coarse)
+- settings section «Козел і Дурень»: «Карти за старшинством» (rank, then suit) or by suit as before; trumps always on the right
+- hints say «торкнись … і тисни …» instead of «перетягни»; shorter lead hint on phones; Russian strings added to ru.json
+- tools/perf/cards.js: phone screenshots of both games at 360/390/428 px with the button and hand boxes, run by the perf workflow
+
 ## 1.57.0 (29.12.2026)
 - start: 13 functions came out of cold.json because the start called them, and each call loaded the whole cold.js with a synchronous request (≈170 ms of main thread on a 4x-slow phone, longer on a slow network): onl54 (every lobby presence sync, guests too), and for signed-in players b116Boot/b116Hook, seenPing, refOnSignIn/refCheck/refEnforce, shopMigrate/shopEnforce, frHome, ssLoad, arnHome, gameRef
 - tools/perf/prof.js: a CPU profile of the phone start (own and total time per function) and every synchronous cold.js load with where it came from; the perf workflow runs it for prod, the branch and the branch in Russian

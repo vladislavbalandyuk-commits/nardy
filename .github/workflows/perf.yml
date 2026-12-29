@@ -20,6 +20,7 @@ jobs:
           node prof.js prod https://kubyk-kozyr.com/ | tee prof_prod.txt || true
           node prof.js branch http://127.0.0.1:8080/ | tee prof_branch.txt || true
           node prof.js branch_ru http://127.0.0.1:8080/ ru | tee prof_branch_ru.txt || true
+          node cards.js http://127.0.0.1:8080/ | tee cards.txt || true
       - name: save the results on the branch (tools/perf/out)
         run: |
           mkdir -p tools/perf/out && cp tools/perf/*.txt tools/perf/out/ && cp tools/perf/*.png tools/perf/out/ 2>/dev/null || true
