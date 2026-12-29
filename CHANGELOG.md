@@ -11,7 +11,9 @@ The beta at `/beta` is not versioned until its features reach the main site.
 - win rate «—» before the first game in the game menus (was 0%); the profile tile says «відсоток перемог»
 - home: «Грати →» on the nardy and Durak cards on wide computers too; on phones all three cards carry the same small arrow button (Kozel's big button hidden there); the ad strip «Монети за рекламу» shows in the right column on computers; the level card no longer repeats «Завдання дня» while they are locked
 - game menus on phones: the lesson button next to «З КИМ ГРАЄШ?» only (the big lesson card was shown again at the bottom); it says «Забери подарунок» when the gift is waiting
-- the old interface layer is inert under the new one everywhere, Telegram included; the bell's label is Ukrainian
+- the old interface layer is inert under the new one everywhere, Telegram included; the bell's label follows the language
+- a guest's nickname and face from the first screen or the collection survive a reload (`store name` / `guestAv` are read at start; they lived only in memory)
+- the home's ad strip: the first render ran before the ads block was set up and came out empty; the home is drawn once more when the block is ready
 
 ## 1.58.0 (29.12.2026)
 - Kozel: «Зайти» and «Перебити» buttons next to «Скинути»/«Пас» (lead and beat were drag-only); Durak already had «Походити»/«Відбити»/«Підкинути»
