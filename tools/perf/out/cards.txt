@@ -1,6 +1,6 @@
-CARDS {"name":"cards_kz_360","fail":"locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('button:visible').filter({ hasText: /^\\s*ГРАТИ\\s*$/ }).first()\n","errs":[]}
-CARDS {"name":"cards_dr_360","fail":"locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('button:visible').filter({ hasText: /^\\s*ГРАТИ\\s*$/ }).first()\n","errs":[]}
-CARDS {"name":"cards_kz_390","fail":"locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('button:visible').filter({ hasText: /^\\s*ГРАТИ\\s*$/ }).first()\n","errs":[]}
-CARDS {"name":"cards_dr_390","fail":"locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('button:visible').filter({ hasText: /^\\s*ГРАТИ\\s*$/ }).first()\n","errs":[]}
-CARDS {"name":"cards_kz_428","fail":"locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('button:visible').filter({ hasText: /^\\s*ГРАТИ\\s*$/ }).first()\n","errs":[]}
-CARDS {"name":"cards_dr_428","fail":"locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('button:visible').filter({ hasText: /^\\s*ГРАТИ\\s*$/ }).first()\n","errs":[]}
+CARDS {"name":"cards_kz_360","fail":"locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('#yaApp .ymode.mkz').first()\n","errs":[]}
+CARDS {"name":"cards_dr_360","fail":"locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('#yaApp .ymode.mdr').first()\n","errs":[]}
+CARDS {"name":"cards_kz_390","fail":"locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('#yaApp .ymode.mkz').first()\n","errs":[]}
+CARDS {"name":"cards_dr_390","fail":"locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('#yaApp .ymode.mdr').first()\n","errs":[]}
+CARDS {"name":"cards_kz_428","fail":"locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('#yaApp .ymode.mkz').first()\n","errs":[]}
+CARDS {"name":"cards_dr_428","fail":"locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('#yaApp .ymode.mdr').first()\n","errs":[]}
