@@ -11,6 +11,7 @@ const url = process.argv[2];
     const name = 'cards_' + g + '_' + w;
     try {
       await page.goto(url, { waitUntil: 'load', timeout: 60000 }); await page.waitForTimeout(3500);
+      const skip = page.getByText('Спершу роздивлюся'); if (await skip.count()) { await skip.first().click({ timeout: 5000 }).catch(() => {}); await page.waitForTimeout(1200); }
       await page.locator(g === 'kz' ? '#yaApp .ymode.mkz' : '#yaApp .ymode.mdr').first().click({ timeout: 8000 }); await page.waitForTimeout(1200);
       const bot = page.locator('#yaApp [data-ya="who"][data-w="bots"]'); if (await bot.count()) { await bot.first().click(); await page.waitForTimeout(500); }
       await page.locator('#yaApp .ybtn.huge').first().click({ timeout: 8000 }); await page.waitForTimeout(9000);
