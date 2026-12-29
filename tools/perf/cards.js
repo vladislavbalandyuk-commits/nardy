@@ -11,9 +11,9 @@ const url = process.argv[2];
     const name = 'cards_' + g + '_' + w;
     try {
       await page.goto(url, { waitUntil: 'load', timeout: 60000 }); await page.waitForTimeout(3500);
-      await page.locator('button:visible', { hasText: g === 'kz' ? 'КОЗЕЛ' : 'ДУРЕНЬ' }).first().click({ timeout: 8000 }); await page.waitForTimeout(1200);
-      const bot = page.getByRole('radio', { name: /З БОТАМИ/ }); if (await bot.count()) { await bot.first().click(); await page.waitForTimeout(400); }
-      await page.locator('button:visible', { hasText: /^\s*ГРАТИ\s*$/ }).first().click({ timeout: 8000 }); await page.waitForTimeout(9000);
+      await page.locator(g === 'kz' ? '#yaApp .ymode.mkz' : '#yaApp .ymode.mdr').first().click({ timeout: 8000 }); await page.waitForTimeout(1200);
+      const bot = page.locator('#yaApp [data-ya="who"][data-w="bots"]'); if (await bot.count()) { await bot.first().click(); await page.waitForTimeout(500); }
+      await page.locator('#yaApp .ybtn.huge').first().click({ timeout: 8000 }); await page.waitForTimeout(9000);
       await page.screenshot({ path: name + '_a.png' });
       const pg = g === 'kz' ? '#kzPg' : '#drPg'; const cards = page.locator(pg + ' .kzhand .kzc');
       if (await cards.count()) { await cards.nth(1).click({ force: true }); await page.waitForTimeout(600); }
