@@ -8882,6 +8882,9 @@ setTimeout(function(){if(!st)end()},1500);setTimeout(end,8000)}catch(e){}})();
 (function(){ try{ const P=DOMTokenList.prototype, a=P.add, r=P.remove;
   P.add=function(){ for(let i=0;i<arguments.length;i++) if(!this.contains(arguments[i])) return a.apply(this,arguments); };
   P.remove=function(){ for(let i=0;i<arguments.length;i++) if(this.contains(arguments[i])) return r.apply(this,arguments); }; }catch(e){} })();
+// 1.58.0: card games — hand order and play by a second tap (settings «Козел і Дурень»)
+window.cardByRank=function(){ try{ return store.get('cardSort','suit')==='rank'; }catch(e){ return false; } };
+window.cardTap2=function(){ try{ const v=store.get('cardTap2',null); return v===null ? matchMedia('(pointer:coarse)').matches : !!v; }catch(e){ return false; } };
 window.__ruUk=function(o){ try{ const R=window.__RU, m=R&&R._L; if(!m) return o; const r={}; for(const k in o){ const v=o[k]; r[k]=(typeof v==='string'&&m[v])||v; } return r; }catch(e){ return o; } };
 window.__ru=function(u){ try{ const R=window.__RU; if(!R||typeof u!=='string') return u; const m=R._L; if(m&&m[u]) return m[u];
   // lines built from parts («Ще 3 до …», «На 5-му рівні»): patterns from ru.json «_P»
@@ -18598,8 +18601,8 @@ const TXT={
   rules:'Коротко про правила',order:'Старшинство',points:'Очки',pen:'Штрафні за раунд',penRows:[['понад 60 очок','0'],['31–60','+2'],['до 30','+4'],['без відбою','+6']],to12:'Гра до 12 штрафних. 60 на 60 — «яйця», нічия.',
   howto:'Як грати',round:'Раунд {n}',trump:'Козир',trumpCh:'Козир змінився: {s}',inDeck:'у колоді {n}',to:'до 12',you:'Ти',partner:'партнер',
   cards:'{n} карт',cards1:'{n} карта',cards2:'{n} карти',pile:'відбій {n}',pileN:'відбій: {n}',hidN:'сорочкою вгору — дізнаєшся в кінці раунду',pileT:'Очок: {n}',pileS:'{n} карт',penS:'штраф {n}',
-  lead:'Зайти',beat:'Перебити',disc:'Скинути {n}',stop:'Стоп-гра',hintLead:'Твій хід: перетягни карту на стіл. Кілька однієї масті — спершу торкнись їх.',hintLeadStop:'У тебе {w} — тисни «Стоп-гра», ходиш поза чергою.',
-  hintBeat2:'{p} перебив ({c}) — перетягни на стіл, щоб перебити, або скинь {n}.',hintBeat:'{p} заходить ({c}) — перетягни на стіл, щоб перебити, або скинь {n}.',needN:'Треба {c} — торкнись ще, потім перетягни.',hintRe:'{p} перебив тебе — перетягни, щоб перебити ще раз, або пас.',pass:'Пас',hintDisc:'Ти вже скинув у цій взятці — перебивати не можна, скинь {n}.',hintCantP:'Коло повернулось до тебе, а бити нічим — тисни «Пас», взятку забирає той, хто перебив.',hintCant:'Перебити нічим — торкнись {c} і натисни «Скинути».',
+  lead:'Зайти',beat:'Перебити',disc:'Скинути {n}',stop:'Стоп-гра',hintLead:'Твій хід: торкнись карти й тисни «Зайти» або перетягни її на стіл. Кілька однієї масті — торкнись усіх.',hintLeadStop:'У тебе {w} — тисни «Стоп-гра», ходиш поза чергою.',
+  hintBeat2:'{p} перебив ({c}) — вибери карти й тисни «Перебити» або скинь {n}.',hintBeat:'{p} заходить ({c}) — вибери карти й тисни «Перебити» або скинь {n}.',needN:'Треба {c} — торкнись ще.',hintRe:'{p} перебив тебе — перебий ще раз або тисни «Пас».',pass:'Пас',hintDisc:'Ти вже скинув у цій взятці — перебивати не можна, скинь {n}.',hintCantP:'Коло повернулось до тебе, а бити нічим — тисни «Пас», взятку забирає той, хто перебив.',hintCant:'Перебити нічим — торкнись {c} і натисни «Скинути».',
   hintWait:'Ходить {p}…',hintPick:'Обери {n} карт',sameSuit:'Заходити можна лише картами однієї масті',noBeat:'Ці карти не б\'ють',
   wentIn:'{p} заходить · {n}',beatL:'{p} перебив',discL:'{p} скинув {n}',wentInMe:'Ти заходиш · {n}',beatLMe:'Ти перебив',discLMe:'Ти скинув {n}',passL:'{p} пас',takes:'{p} забирає {v} оч',
   letter:'письмо',over40:'понад 40 очок десятками й тузами',stopBy:'{p}: стоп-гра! {c}: десятки й тузи — перебий усі або скинь {n}.',letterBy:'{p}: письмо! 5 карт однієї масті — перебий усі або скинь 5.',stopL:'Стоп-гра · {p}',letterL:'Письмо · {p}',letterB:'Письмо',closed:'',closedD:'',
@@ -18614,8 +18617,8 @@ const TXT={
   rules:'Rules in short',order:'Card order',points:'Points',pen:'Penalty per round',penRows:[['over 60 points','0'],['31–60','+2'],['30 or less','+4'],['no pile at all','+6']],to12:'Play to 12 penalty points. 60–60 is «eggs», a draw.',
   howto:'How to play',round:'Round {n}',trump:'Trump',trumpCh:'Trump changed: {s}',inDeck:'{n} in deck',to:'to 12',you:'You',partner:'partner',
   cards:'{n} cards',cards1:'{n} card',cards2:'{n} cards',pile:'pile {n}',pileN:'pile: {n}',hidN:'face down — you’ll see them at the end of the round',pileT:'Points: {n}',pileS:'{n} cards',penS:'penalty {n}',
-  lead:'Lead',beat:'Beat',disc:'Throw {n}',stop:'Stop game',hintLead:'Your turn: drag a card to the table. Several of one suit — tap them first.',hintLeadStop:'You have {w} — press «Stop game» to play out of turn.',
-  hintBeat2:'{p} beat with {c} — drag to the table to beat, or throw {n}.',hintBeat:'{p} leads {c} — drag to the table to beat, or throw {n}.',needN:'You need {c} — tap more, then drag.',hintRe:'{p} beat you — drag to beat again, or pass.',pass:'Pass',hintDisc:'You already threw in this trick — you can’t beat now, throw {n}.',hintCantP:'The circle is back to you and you have nothing to beat with — press Pass, the last one to beat takes the trick.',hintCant:'Nothing beats it — tap {c} and press Throw.',
+  lead:'Lead',beat:'Beat',disc:'Throw {n}',stop:'Stop game',hintLead:'Your turn: tap a card and press «Lead», or drag it to the table. Several of one suit — tap them all.',hintLeadStop:'You have {w} — press «Stop game» to play out of turn.',
+  hintBeat2:'{p} beat with {c} — pick cards and press «Beat», or throw {n}.',hintBeat:'{p} leads {c} — pick cards and press «Beat», or throw {n}.',needN:'You need {c} — tap more.',hintRe:'{p} beat you — beat again, or press «Pass».',pass:'Pass',hintDisc:'You already threw in this trick — you can’t beat now, throw {n}.',hintCantP:'The circle is back to you and you have nothing to beat with — press Pass, the last one to beat takes the trick.',hintCant:'Nothing beats it — tap {c} and press Throw.',
   hintWait:'{p} is playing…',hintPick:'Pick {n} cards',sameSuit:'You can only lead cards of one suit',noBeat:'These cards don\'t beat it',
   wentIn:'{p} leads · {n}',beatL:'{p} beat it',discL:'{p} threw {n}',wentInMe:'You lead · {n}',beatLMe:'You beat it',discLMe:'You threw {n}',passL:'{p} passed',takes:'{p} takes {v} pts',
   letter:'a letter',over40:'over 40 points in tens and aces',stopBy:'{p}: stop game! {c}: tens and aces — beat them all or throw {n}.',letterBy:'{p}: a letter! 5 cards of one suit — beat them all or throw 5.',stopL:'Stop game · {p}',letterL:'Letter · {p}',letterB:'Letter',closed:'',closedD:'',
@@ -19004,7 +19007,7 @@ const isBig=c=>c.r==='10'||c.r==='A';
 const stopCards=(p,why)=>{ const H=K.pl[p].hand; return why==='letter'?H.slice():H.filter(isBig); };
 function newDeck(){ const d=[]; SUITS.forEach(s=>RANKS.forEach(r=>d.push({r,s,id:r+s}))); for(let i=d.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [d[i],d[j]]=[d[j],d[i]]; } return d; }
 const nxt=p=>(p+1)%K.n;
-function sortHand(h){ const tr=K.trump, so={s:0,h:1,c:2,d:3}; h.sort((a,b)=>((a.s===tr)-(b.s===tr))||(so[a.s]-so[b.s])||(RV[a.r]-RV[b.r])); }
+function sortHand(h){ const tr=K.trump, so={s:0,h:1,c:2,d:3}, rk=window.cardByRank&&cardByRank(); h.sort((a,b)=>((a.s===tr)-(b.s===tr))||(rk?(RV[a.r]-RV[b.r])||(so[a.s]-so[b.s]):(so[a.s]-so[b.s])||(RV[a.r]-RV[b.r]))); }
 
 function kzNewMatch(n){ const nicks=(window.nickGen?nickGen(6,isEn()):(window.__KZN||['Kozak_UA','Галя_з_Полтави','Мольфар']).slice()); let avs=(window.__KZA||[]).slice(); if(avs.length<3){ avs=[]; for(let i=1;i<=12;i++) avs.push('n'+i,'m'+i); }
  for(let i=nicks.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [nicks[i],nicks[j]]=[nicks[j],nicks[i]]; } for(let i=avs.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [avs[i],avs[j]]=[avs[j],avs[i]]; }
@@ -19171,10 +19174,10 @@ function paintMe(st){ const L=LAY; const me=el('kzme'+(K.turn===0?' turn':'')); 
  const sel=selCards(); const P=K.pl[0];
  const s=(K.phase==='play'&&!K.busy)?canStop(0):null; if(s){ const sb=btn(T(s==='letter'?'letterB':'stop')+' · '+stopCards(0,s).length,'stop',true,()=>stopNow()); ac.appendChild(sb); }
  if(K.phase==='play'&&K.turn===0&&!K.busy){ const t=K.trick;
-  if(!t){ const ok=sel.length>0&&sel.every(c=>c.s===sel[0].s);
+  if(!t){ const ok=sel.length>0&&sel.every(c=>c.s===sel[0].s); ac.appendChild(btn(T('lead'),'go',ok,()=>human('lead',sel)));
    hint.textContent=s?T('hintLeadStop',{w:T(s)}):(sel.length&&!ok?T('sameSuit'):T('hintLead')); }
   else { const n=t.n; const dd=discd(0); const can=!dd&&covers(P.hand,t.top.cards,K.trump).length>0; const okB=!dd&&sel.length===n&&!!cover(sel,t.top.cards,K.trump); const okD=sel.length===n;
-   const pl=played(0); const db=pl?btn(T('pass'),'',true,()=>human('pass')):btn(T('disc',{n}),'',okD,()=>human('disc',sel)); ac.appendChild(db);
+   const pl=played(0); const db=pl?btn(T('pass'),'',true,()=>human('pass')):btn(T('disc',{n}),'',okD,()=>human('disc',sel)); ac.appendChild(db); if(can) ac.appendChild(btn(T('beat'),'go',okB,()=>human('beat',sel)));
    const re=pl;
    hint.textContent=dd?T('hintDisc',{n}):s&&!sel.length?T('hintLeadStop',{w:T(s)}):sel.length===n&&!okB&&can?T('noBeat'):!can&&pl?T('hintCantP'):!can?T('hintCant',{n,c:nAcc(n)}):re?T('hintRe',{p:pName(t.top.p),n}):T((t.plays.filter(x=>x.kind==='lead'||x.kind==='beat').pop()||{}).kind==='beat'?'hintBeat2':'hintBeat',{p:pName(t.top.p),n,c:nCards(n)}); } }
  else if(K.phase==='play'&&K.turn>0){ hint.style.display='none'; }
@@ -19193,6 +19196,7 @@ function paintHand(st){ const L=LAY, h=K.pl[0].hand; const hd=el('kzhand'); hd.s
  st.appendChild(hd); }
 
 function toggleSel(c){ const t=K.trick; if(K.ui.sel.has(c.id)) K.ui.sel.delete(c.id); else { if(t&&K.ui.sel.size>=t.n){ const f=[...K.ui.sel][0]; K.ui.sel.delete(f); } if(!t){ const s=selCards(); if(s.length&&s[0].s!==c.s) K.ui.sel.clear(); } K.ui.sel.add(c.id); } }
+function tapPlay(){ const t=K.trick, sel=selCards(); if(!sel.length) return false; if(!t){ if(!sel.every(c=>c.s===sel[0].s)) return false; human('lead',sel); return true; } if(discd(0)||sel.length!==t.n||!cover(sel,t.top.cards,K.trump)) return false; human('beat',sel); return true; }
 function dropPlay(cards){ const t=K.trick;
  if(!t){ if(!cards.every(c=>c.s===cards[0].s)){ K.msg=T('sameSuit'); paint(); return; } human('lead',cards); return; }
  if(cards.length<t.n){ cards.forEach(c=>K.ui.sel.add(c.id)); K.msg=T('needN',{c:nAcc(t.n)}); paint(); return; }
@@ -19208,7 +19212,7 @@ function dragable(e,c){ e.style.touchAction='none';
      ghost.dataset.w=cw; pg.appendChild(ghost); pg.querySelectorAll('.kzhand .kzc').forEach(h=>{ if(group.some(g=>g.id===h.dataset.id)) h.classList.add('lifted'); }); try{ tvSnd('tick'); }catch(_){} }
    const cw=+ghost.dataset.w; ghost.style.left=(m.clientX-cw/2)+'px'; ghost.style.top=(m.clientY-cw*.72)+'px'; felt.classList.toggle('drop',over(m.clientX,m.clientY)); };
   const up=u=>{ window.removeEventListener('pointermove',mv); window.removeEventListener('pointerup',up); window.removeEventListener('pointercancel',up);
-   if(!ghost){ toggleSel(c); K.msg=null; try{ tvSnd('tick'); }catch(_){} paint(); return; }
+   if(!ghost){ if(K.ui.sel.has(c.id)&&window.cardTap2&&cardTap2()&&tapPlay()) return; toggleSel(c); K.msg=null; try{ tvSnd('tick'); }catch(_){} paint(); return; }
    ghost.remove(); felt.classList.remove('drop'); if(u.type!=='pointercancel'&&over(u.clientX,u.clientY)) dropPlay(group); else paint(); };
   window.addEventListener('pointermove',mv); window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up); }); }
 function legalIds(){ if(K.phase!=='play'||K.turn!==0) return null; const t=K.trick; if(!t) return null; const cs=covers(K.pl[0].hand,t.top.cards,K.trump); if(!cs.length) return null; const s=new Set(); cs.forEach(S=>S.forEach(c=>s.add(c.id))); return s; }
@@ -19725,11 +19729,11 @@ function dealCount(p){ const n=D.n, ord=(p-D.att+n)%n; let c=0; for(let k=0;k<6;
 function paintNewTrump(st){ const t=D.nt, b=el('kzbanner ntb'+(red(D.trump)?' r':'')); b.append(sH('small',null,t.old===D.trump?NT('Козир лишається','Trump stays'):NT('Новий козир','New trump')), cardEl(t.c,'mini rv'), sH('b',null,sName(D.trump)), sH('small',null,t.p===ME()?NT('Останню карту взяв ти','You drew the last card'):NT('Остання карта в гравця ','The last card went to ')+pName(t.p))); st.appendChild(b); }
 function paintFirst(st){ const b=el('kzbanner'+(red(D.trump)?' r':'')); const f=D.firstBy; b.append(sH('small',null,NT('Козир — ','Trump — ')+sName(D.trump))); if(f){ const c=cardEl(f.c,'mini rv'); b.appendChild(c); b.append(sH('b',null,f.p===ME()?NT('Твій найменший козир — ходиш першим','Your lowest trump — you go first'):NT(pName(f.p)+' ходить першим',pName(f.p)+' goes first'))); } else b.append(sH('b',null,NT('Ні в кого нема козиря — ходить ','Nobody has a trump — first: ')+pName(D.att))); st.appendChild(b); }
 function hintText(){ const me=ME(), P=D.pl[me], sel=selCards(); if(D.phase!=='play'||D.turn!==me||D.busy) return '';
- if(D.step==='lead') return sel.length&&!sel.every(c=>c.r===sel[0].r)?NT('Ходити можна лише картами одного значення','You can only lead cards of one rank'):D.mode==='mold'?NT('Твій хід: перетягни одну карту на стіл','Your turn: drag one card to the table'):NT('Твій хід: перетягни карту на стіл. Кілька однакових — спершу торкнись їх.','Your turn: drag a card to the table. Several of one rank — tap them first.');
+ if(D.step==='lead') return sel.length&&!sel.every(c=>c.r===sel[0].r)?NT('Ходити можна лише картами одного значення','You can only lead cards of one rank'):D.mode==='mold'?NT('Твій хід: торкнись карти й тисни «Походити»','Your turn: tap a card and press Lead'):NT('Твій хід: торкнись карти й тисни «Походити» або перетягни її на стіл. Кілька однакових — торкнись усіх.','Your turn: tap a card and press Lead, or drag it to the table. Several of one rank — tap them all.');
  if(D.step==='defend'){ const tr=canTransferAny(me); const can=D.table.some((x,i)=>!x.d&&P.hand.some(c=>beats(c,x.a,D.trump)));
   if(!can) return tr?NT('Нема чим відбити — переведи на '+pName(nextAct(me))+' або бери','Nothing beats it — transfer to '+pName(nextAct(me))+' or take'):NT('Нема чим відбити — тисни «Беру»','Nothing beats it — press Take');
-  return NT('Відбивайся: перетягни свою карту на карту '+pName(D.att)+(tr?' або переведи':'')+'. Не хочеш — «Беру».','Defend: drag your card onto '+(D.att===me?'':pName(D.att)+'’s ')+'card'+(tr?' or transfer':'')+'. Or press Take.'); }
- if(D.step==='add'){ const rs=[...ranksOn()].map(rLab).join(', '); return D.taking?NT(pName(D.def)+' бере — можеш докинути '+rs+' або «Пас»',pName(D.def)+' takes — add '+rs+' or Pass'):NT('Можна підкинути '+rs+' — перетягни на стіл або тисни «Бито»','You can throw in '+rs+' — drag to the table or press Done'); }
+  return tr?NT('Відбивайся: торкнись своєї карти й тисни «Відбити» або «Перевести». Не хочеш — «Беру».','Defend: tap your card and press Beat or Transfer. Or press Take.'):NT('Відбивайся: торкнись своєї карти й тисни «Відбити». Не хочеш — «Беру».','Defend: tap your card and press Beat. Or press Take.'); }
+ if(D.step==='add'){ const rs=[...ranksOn()].map(rLab).join(', '); return D.taking?NT(pName(D.def)+' бере — можеш докинути '+rs+' або «Пас»',pName(D.def)+' takes — add '+rs+' or Pass'):NT('Можна підкинути '+rs+' — торкнись карти й тисни «Підкинути» або «Бито»','You can throw in '+rs+' — tap a card and press Throw in, or Done'); }
  return ''; }
 function paintMe(st){ const L=LAY, me=ME(), P=D.pl[me]; const m=el('kzme'+(D.turn===me&&D.phase==='play'?' turn':'')); m.style.left=L.meBox[0]+'px'; m.style.top=L.meBox[1]+'px'; m.appendChild(avEl(me,L.port?52:60)); const bx=el('box'); bx.append(sH('b',null,(!P.name||P.name===NT('Гравець','Player')||P.name==='Гравець')?NT('Ти','You'):P.name)); const r=role(me); bx.append(sH('small',null,P.out?r:nCards(P.hand.length)+(r&&D.phase==='play'?' · '+r:''))); m.appendChild(bx); st.appendChild(m);
  const ac=el('kzacts'); ac.style.left=L.acts[0]+'px'; ac.style.top=L.acts[1]+'px'; const hint=el('kzhint'); hint.style.left=L.hint[0]+'px'; hint.style.top=L.hint[1]+'px';
@@ -19745,7 +19749,7 @@ function paintMe(st){ const L=LAY, me=ME(), P=D.pl[me]; const m=el('kzme'+(D.tur
  st.append(ac,hint); }
 function btn(t,cls,ok,fn){ const b=sH('button','kzbtn'+(cls?' '+cls:'')+(ok?'':' off'),t); b.type='button'; b.onclick=()=>{ if(!ok){ try{ tvSnd('tick'); }catch(e){} return; } try{ vib('tap'); }catch(e){} fn(); }; return b; }
 const selCards=()=>D.pl[ME()].hand.filter(c=>D.ui.sel.has(c.id));
-function sortHand(h){ const tr=D.trump, so={s:0,h:1,c:2,d:3}; h.sort((a,b)=>((a.s===tr)-(b.s===tr))||(so[a.s]-so[b.s])||(RV[a.r]-RV[b.r])); }
+function sortHand(h){ const tr=D.trump, so={s:0,h:1,c:2,d:3}, rk=window.cardByRank&&cardByRank(); h.sort((a,b)=>((a.s===tr)-(b.s===tr))||(rk?(RV[a.r]-RV[b.r])||(so[a.s]-so[b.s]):(so[a.s]-so[b.s])||(RV[a.r]-RV[b.r]))); }
 function myTargets(){ const me=ME(); if(D.phase!=='play'||D.turn!==me||D.step!=='defend'||D.taking||D.busy) return null; const s=new Set(), sel=selCards(); D.table.forEach((x,i)=>{ if(x.d) return; if(sel.length===1?beats(sel[0],x.a,D.trump):D.pl[me].hand.some(c=>beats(c,x.a,D.trump))) s.add(i); }); return s; }
 function bestTarget(c){ let best=-1; D.table.forEach((x,i)=>{ if(x.d||!beats(c,x.a,D.trump)) return; if(best<0||(x.a.s===c.s)>(D.table[best].a.s===c.s)||RV[x.a.r]>RV[D.table[best].a.r]) best=i; }); return best; }
 function tapTarget(i){ const sel=selCards(); if(sel.length!==1){ D.msg=NT('Спершу торкнись своєї карти, потім карти на столі','Tap your card first, then the card on the table'); paint(); return; } if(!legal(ME(),'beat',sel,i)){ D.msg=NT('Ця карта її не б’є','That card doesn’t beat it'); paint(); return; } myDo('beat',sel,i); }
@@ -19759,6 +19763,11 @@ function paintHand(st){ const L=LAY, me=ME(), h=D.pl[me].hand; const hd=el('kzha
  st.appendChild(hd); }
 function toggleSel(c){ const s=D.ui.sel; if(s.has(c.id)){ s.delete(c.id); return; }
  if(D.step==='defend') s.clear(); else if(D.step==='lead'){ const f=selCards()[0]; if(f&&(f.r!==c.r||D.mode==='mold')) s.clear(); } s.add(c.id); }
+function tapPlay(){ const me=ME(), sel=selCards(); if(!sel.length) return false; D.msg=null;
+ if(D.step==='lead'&&legal(me,'lead',sel)){ myDo('lead',sel); return true; }
+ if(D.step==='add'&&legal(me,'add',sel)){ myDo('add',sel); return true; }
+ if(D.step==='defend'){ if(sel.length===1){ const b=bestTarget(sel[0]); if(b>=0&&legal(me,'beat',sel,b)){ myDo('beat',sel,b); return true; } } if(legal(me,'transfer',sel)){ myDo('transfer',sel); return true; } }
+ return false; }
 function dropPlay(cards,x,y){ const me=ME(); D.msg=null;
  if(D.step==='lead'){ if(!cards.every(c=>c.r===cards[0].r)){ D.msg=NT('Ходити можна лише картами одного значення','You can only lead cards of one rank'); paint(); return; } if(!legal(me,'lead',cards)){ D.msg=NT('Стільки карт не можна — у суперника менше','Too many cards for the defender'); paint(); return; } myDo('lead',cards); return; }
  if(D.step==='add'){ if(!legal(me,'add',cards)){ D.msg=cards.length>room()?NT('Більше не можна: '+room(),'No more than '+room()):NT('Підкидати можна лише те, що вже є на столі','Only ranks already on the table'); paint(); return; } myDo('add',cards); return; }
@@ -19777,7 +19786,7 @@ function dragable(e,c){ e.style.touchAction='none';
      ghost.dataset.w=cw; pg.appendChild(ghost); pg.querySelectorAll('.kzhand .kzc').forEach(h=>{ if(group.some(g=>g.id===h.dataset.id)) h.classList.add('lifted'); }); try{ tvSnd('tick'); }catch(_){} }
    const cw=+ghost.dataset.w; ghost.style.left=(m.clientX-cw/2)+'px'; ghost.style.top=(m.clientY-cw*.72)+'px'; felt.classList.toggle('drop',over(m.clientX,m.clientY)); };
   const up=u=>{ window.removeEventListener('pointermove',mv); window.removeEventListener('pointerup',up); window.removeEventListener('pointercancel',up);
-   if(!ghost){ toggleSel(c); D.msg=null; try{ tvSnd('tick'); }catch(_){} paint(); return; }
+   if(!ghost){ if(D.ui.sel.has(c.id)&&window.cardTap2&&cardTap2()&&tapPlay()) return; toggleSel(c); D.msg=null; try{ tvSnd('tick'); }catch(_){} paint(); return; }
    ghost.remove(); felt.classList.remove('drop'); if(u.type!=='pointercancel'&&over(u.clientX,u.clientY)) dropPlay(group,u.clientX,u.clientY); else paint(); };
   window.addEventListener('pointermove',mv); window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up); }); }
 // ---------- flow ----------
@@ -21153,7 +21162,8 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  function setList(){ const S=(k,d)=>store.get(k,d), ph=()=>'vibrate' in navigator, ck=id=>()=>{ const e=document.getElementById(id); if(e) e.click(); };
   return [[L('Звук','Sound'),[['sound',L('Звуки гри','Game sounds'),L('Кубики, карти, шашки','Dice, cards, checkers'),!!prefs.sound,()=>{ prefs.sound=!prefs.sound; store.set('sound',prefs.sound); },true],ph()&&['vib',L('Вібрація','Vibration'),L('Коли твій хід і випали кубики','On your turn and on the dice'),S('vib',true)!==false,()=>store.set('vib',S('vib',true)===false),true]]],
    [L('Ефекти','Effects'),[['anim',L('Анімації','Animations'),L('Рух на сторінках і за столом','Motion on the pages and at the table'),!document.body.classList.contains('calm'),()=>{ store.set('calm',!document.body.classList.contains('calm')); calmApply(); },true],(window.nySeason&&nySeason())&&['snow',L('Сніг','Snow'),L('На головній і за новорічним столом','On the home page and at the New Year table'),S('snow',true)!==false,()=>{ store.set('snow',S('snow',true)===false); snowCls(); },true],['cin',L('Заставка','Opening film'),L('Короткий ролик, поки гра вантажиться','A short film while the game loads'),S('cin',true)!==false,()=>store.set('cin',S('cin',true)===false),true]]],
-   [L('Нарди','Nardy'),[['odds',L('Шанси на перемогу','Win chances'),L('Відсоток під гравцями','The percent under the players'),!!prefs.odds,ck('togOdds'),true],['ar',L('Кидати кубики за мене','Roll the dice for me'),L('На твоєму ході самі','By themselves on your turn'),S('autoRoll',false)===true,()=>store.set('autoRoll',S('autoRoll',false)!==true),false],['flip',L('Перевернути дошку','Flip the board'),L('Твій дім з іншого боку','Your home on the other side'),!!prefs.flip,ck('togFlip'),false]]]].map(([h,L_])=>[h,L_.filter(Boolean)]); }
+   [L('Нарди','Nardy'),[['odds',L('Шанси на перемогу','Win chances'),L('Відсоток під гравцями','The percent under the players'),!!prefs.odds,ck('togOdds'),true],['ar',L('Кидати кубики за мене','Roll the dice for me'),L('На твоєму ході самі','By themselves on your turn'),S('autoRoll',false)===true,()=>store.set('autoRoll',S('autoRoll',false)!==true),false],['flip',L('Перевернути дошку','Flip the board'),L('Твій дім з іншого боку','Your home on the other side'),!!prefs.flip,ck('togFlip'),false]]],
+    [L('Козел і Дурень','Kozel and Durak'),[['csort',L('Карти за старшинством','Cards by rank'),L('Інакше — за мастю. Козирі завжди праворуч','Otherwise by suit. Trumps are always on the right'),S('cardSort','suit')==='rank',()=>{ store.set('cardSort',S('cardSort','suit')==='rank'?'suit':'rank'); },false],['ctap',L('Хід подвійним дотиком','Play with a second tap'),L('Торкнись вибраної карти ще раз, щоб походити','Tap a picked card again to play it'),!!(window.cardTap2&&cardTap2()),()=>{ store.set('cardTap2',!(window.cardTap2&&cardTap2())); },false]]]].map(([h,L_])=>[h,L_.filter(Boolean)]); }
  const snowCls=()=>document.body.classList.toggle('nosnow',store.get('snow',true)===false); snowCls();
  function setGrid(){ return setList().map(([h,R])=>`<h3 class="stH">${h}</h3><div class="stG">${R.map(([k,a,b,on])=>`<button class="rmS ${on?'on':''}" role="switch" aria-checked="${on}" data-ya="tog" data-k="${k}"><span><b>${a}</b><small>${b}</small></span><i></i></button>`).join('')}</div>`).join(''); }
  function vProfile(){ const P=profile||{}; const reg=(typeof isReg==='function')&&isReg();
