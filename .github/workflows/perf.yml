@@ -27,6 +27,7 @@ jobs:
           node prof.js branch http://127.0.0.1:8080/ | tee prof_branch.txt || true
           node prof.js branch_ru http://127.0.0.1:8080/ ru | tee prof_branch_ru.txt || true
           fi
+          for i in $(seq 90); do curl -s -o /dev/null http://127.0.0.1:8080/ && break; sleep 2; done
           node cards.js http://127.0.0.1:8080/ | tee cards.txt || true
       - name: save the results on the branch (tools/perf/out)
         run: |
