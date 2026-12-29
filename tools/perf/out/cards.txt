@@ -1,6 +1,6 @@
-CARDS {"name":"cards_kz_360","fail":"locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('#yaApp .ymode.mkz').first()\n","errs":[]}
-CARDS {"name":"cards_dr_360","fail":"locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('#yaApp .ymode.mdr').first()\n","errs":[]}
-CARDS {"name":"cards_kz_390","fail":"locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('#yaApp .ymode.mkz').first()\n","errs":[]}
-CARDS {"name":"cards_dr_390","fail":"locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('#yaApp .ymode.mdr').first()\n","errs":[]}
-CARDS {"name":"cards_kz_428","fail":"locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('#yaApp .ymode.mkz').first()\n","errs":[]}
-CARDS {"name":"cards_dr_428","fail":"locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('#yaApp .ymode.mdr').first()\n","errs":[]}
+CARDS {"name":"cards_kz_360","acts":["Скинути 3 106x34 @127,667"],"hand":{"n":5,"left":26,"right":334,"w":66,"h":96,"vw":360},"errs":[]}
+CARDS {"name":"cards_dr_360","acts":["Підказка 97x34 @93,667","Беру 72x34 @195,667"],"hand":{"n":6,"left":9,"right":351,"w":66,"h":96,"vw":360},"errs":[]}
+CARDS {"name":"cards_kz_390","acts":["Зайти 87x37 @152,722"],"hand":{"n":5,"left":28,"right":362,"w":72,"h":104,"vw":390},"errs":[]}
+CARDS {"name":"cards_dr_390","acts":["Підказка 106x37 @49,722","Відбити 99x37 @160,722","Беру 77x37 @264,722"],"hand":{"n":6,"left":10,"right":380,"w":72,"h":104,"vw":390},"errs":[]}
+CARDS {"name":"cards_kz_428","acts":["Скинути 3 126x40 @86,792","Перебити 124x40 @218,792"],"hand":{"n":5,"left":30,"right":398,"w":78,"h":114,"vw":428},"errs":[]}
+CARDS {"name":"cards_dr_428","acts":["Підказка 116x40 @92,792","Походити 122x40 @214,792"],"hand":{"n":6,"left":11,"right":417,"w":78,"h":114,"vw":428},"errs":[]}
