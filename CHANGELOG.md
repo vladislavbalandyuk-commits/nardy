@@ -3,6 +3,11 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.60.0 (29.12.2026)
+- the profile as a player card (vProfile): a cream hero with the face, name, role, level bar, totals of all three games (games, wins, win rate, coins) and the buttons Акаунт / Змінити аватар / Налаштування; «Ранги» with rkNd/rkKz/rkDr, each opening that game's rating, with games and win rate under it; «Останні партії» mixes myGames() with kzSt/drSt history (6 newest); the code, link, gifts and friends below
+- «Вітрина»: three slots for boards, checkers, dice, decks and tables the player owns (store `show`, picked in a dialog); it rides in the `look` sync as `sh` and the server keeps only `c:k` keys of those kinds
+- settings on a page of their own (Y.tab `set`, «Налаштування» in the profile): sections Звук · Вигляд · Ігри · Акаунт with a sticky jump bar; volume sliders for effects (vSfx), music at the table (vMus) and the radio (radVol); «Ефекти» became «Вигляд» and got «Великий текст» (bigFont) and «Чотири кольори мастей» (fourC: body.fourc, cardSVG paints diamonds blue and clubs green, picture decks stay as they are); language, account, sign-out and the links moved there
+
 ## 1.59.0 (29.12.2026)
 - collection by game: a switch Профіль · Нарди · Козел · Дурень (Y.cg), then the game's own slots with what is on its table now (nardy: board, checkers, dice; Kozel/Durak: deck, table); the last slot of each game is remembered; the New Year card sits under the slots
 - Durak's own deck and table: drDeck/drTable with «Як у Козлі» (drSame, on by default); deckGet/deckSet/tableGetRaw/tableSet read and write by the game that is meant (the open table, else the game picked in the collection, else Kozel); picking a deck or table in Durak's collection turns «Як у Козлі» off and copies Kozel's other item first

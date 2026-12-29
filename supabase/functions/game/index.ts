@@ -1586,6 +1586,7 @@ const handle = async (req: Request): Promise<Response> => {
     // 1.59.0: the look of every game (nardy board/checkers/dice, Kozel and Durak deck/table) kept in the account, so a new phone gets it too
     if (action === 'look') { const l = args?.l || {}, K = ['board', 'ck', 'dice', 'kzd', 'kzt', 'drd', 'drt']; const look: Record<string, unknown> = { at: Math.min(Number(l.at) || Date.now(), Date.now() + 60000), drs: l.drs ? 1 : 0 };
       for (const k of K) { const v = String(l[k] ?? ''); if (/^[a-z0-9_-]{1,40}$/i.test(v)) look[k] = v; }
+      { const sh = String(l.sh ?? '').split(',').filter((x) => /^(board|ck|dice|kzd|kzt):[a-z0-9_-]{1,40}$/i.test(x)).slice(0, 3); look.sh = sh.join(','); }
       const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
       const A = { ...(p.ach || {}) }; A.look = look; await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true }); }
     if (action === 'learn') { const g = String(args?.g || ''), IT = LEARN[g]; if (!IT) return json({ error: 'bad_game' }, 400);
