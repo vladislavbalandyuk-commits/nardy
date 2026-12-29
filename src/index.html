@@ -8993,7 +8993,7 @@ function applyLang(){ setTimeout(()=>{ try{ ntfPaint(); }catch(e){} },0); setTim
   document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on', b.dataset.l===lang));
   { const rl=document.getElementById('btnRulesPg'); if(rl) rl.href=lang==='uk'?'/uk/pravyla/':lang==='ru'?'/ru/pravila/':'/en/rules/'; }
   { const sq=document.getElementById('setQ'); if(sq){ sq.placeholder=t('setQ'); sq.setAttribute('aria-label',t('setQ')); } }
-  const lbl={btnLb:'lbOpen',btnSet:'settingsT',btnCopy2:'copy',btnVoice:'vcOn',btnSpk:'spkB',btnChat:'emojiB',btnResign:'resignB',btnUndoB:'undo'};
+  const lbl={btnLearn:'mnLearn',btnLb:'lbOpen',btnSet:'settingsT',btnCopy2:'copy',btnVoice:'vcOn',btnSpk:'spkB',btnChat:'emojiB',btnResign:'resignB',btnUndoB:'undo'};
   for(const id in lbl){ const e=document.getElementById(id); if(e){ e.setAttribute('aria-label',t(lbl[id])); e.title=t(lbl[id]); } }
   document.querySelectorAll('.xbtn').forEach(e=>e.setAttribute('aria-label',t('close')));
   const lv=document.getElementById('btnLeave2'); if(lv && !lv.textContent.trim()){ lv.setAttribute('aria-label',t('leaveB')); lv.title=t('leaveB'); }
@@ -11644,7 +11644,7 @@ function renderBanner(){
   const key=[title,sub,btn,wait,gs.turn,gs.rollId].join('|');
   if(key===lastBannerKey) return; lastBannerKey=key;
   el.className='tb'+(wait?' wait':''); el.innerHTML='';
-  const h=document.createElement('div'); h.className='tbt'+(wait?' dots':''); h.textContent=title; el.appendChild(h);
+  const h=document.createElement('div'); h.className='tbt'+(wait?' dots':''); h.textContent=wait?String(title).replace(/(…|\.\.\.)\s*$/,''):title; el.appendChild(h);
   if(sub){ const p=document.createElement('div'); p.className='tbs'; p.textContent=sub; el.appendChild(p); }
   if(btn){ const b=document.createElement('button'); b.className='cta'; b.textContent=btn; b.onclick=e=>{ e.stopPropagation(); roll(); }; el.appendChild(b); }
 }
@@ -21160,7 +21160,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
    <div class="ystats">${[[L('партій','games'),P.played||0],[L('перемог','wins'),P.won||0],[L('відсоток','win rate'),P.played?Math.round((P.won||0)/P.played*100)+'%':'—'],[L('монет','coins'),kn(coins())]].map(([k,v])=>`<div class="ycard yp"><span class="yh2 big${String(v).length>4?' yfit':''}">${v}</span><span class="ymu">${k}</span></div>`).join('')}</div><div class="pfB"><button class="ybtn dk" data-ya="go" data-t="friends">${L('Друзі','Friends')} →</button>${uid?`<button class="ybtn dk stX" data-ya="out">${L('Вийти з акаунта','Sign out')}</button>`:''}</div></section>
    <section class="yc"><h1>${L('НАЛАШТУВАННЯ','SETTINGS')}</h1>${setGrid()}
    <div class="yset"><b style="flex:1">${L('Мова','Language')}</b><div class="ytabs">${[['uk','Українська'],['ru','Русский'],['en','English']].map(([k,n])=>`<button class="${(typeof lang!=='undefined'?lang:'uk')===k?'on':''}" data-ya="lang" data-k="${k}">${n}</button>`).join('')}</div></div>
-   <div class="stL"><button data-ya="go" data-t="levels">${L('Рівні й нагороди','Levels and rewards')} →</button>${paOn()?`<button data-ya="adok">${L('Реклама: ','Ads: ')}${paOk()?L('дозволена','allowed'):L('вимкнена','off')}</button>`:''}<button data-ya="setrs">${L('Скинути налаштування','Reset settings')}</button><a href="/${lang==='en'?'en':lang==='ru'?'ru':'uk'}/">${L('Правила ігор','Rules of the games')} →</a><a href="/${lang==='uk'?'uk/pro-hru':'en/about'}/">${L('Про гру','About')} →</a><a href="/${lang==='uk'?'uk/kontakty':'en/contact'}/">${L('Контакти','Contact')} →</a><a href="/privacy/">${L('Конфіденційність','Privacy')} →</a><a href="licenses/">${L('Ліцензії','Licenses')} →</a></div></section></div>`; }
+   <div class="stL"><button data-ya="go" data-t="levels">${L('Рівні й нагороди','Levels and rewards')} →</button>${paOn()?`<button data-ya="adok">${L('Реклама: ','Ads: ')}${paOk()?L('дозволена','allowed'):L('вимкнена','off')}</button>`:''}<button data-ya="setrs">${L('Скинути налаштування','Reset settings')}</button><a href="/${lang==='en'?'en':lang==='ru'?'ru':'uk'}/">${L('Правила ігор','Rules of the games')} →</a><a href="/${lang==='en'?'en/about':'uk/pro-hru'}/">${L('Про гру','About')} →</a><a href="/${lang==='en'?'en/contact':'uk/kontakty'}/">${L('Контакти','Contact')} →</a><a href="/privacy/">${L('Конфіденційність','Privacy')} →</a><a href="licenses/">${L('Ліцензії','Licenses')} →</a></div></section></div>`; }
 
  // ---- 1.15.0 accounts: a recovery e-mail, forgotten passwords, everybody's own link ----
  const ACC={mail:0,at:0,st:null,busy:0,u:''};

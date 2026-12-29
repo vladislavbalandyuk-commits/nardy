@@ -17,6 +17,8 @@ jobs:
           (cd ../.. && for f in *.html *.js *.css lib/*.js fonts/*.woff2; do gzip -k -9 -f "$f"; node -e "const z=require('zlib'),fs=require('fs');fs.writeFileSync(process.argv[1]+'.br',z.brotliCompressSync(fs.readFileSync(process.argv[1]),{params:{[z.constants.BROTLI_PARAM_QUALITY]:11}}))" "$f"; done && npx -y http-server -p 8080 -s -c-1 -b -g >/dev/null 2>&1 &) ; sleep 6
           node perf.js prod https://kubyk-kozyr.com/ 3 | tee prod.txt
           node perf.js branch http://127.0.0.1:8080/ 3 | tee branch.txt
+          node prof.js prod https://kubyk-kozyr.com/ | tee prof_prod.txt || true
+          node prof.js branch http://127.0.0.1:8080/ | tee prof_branch.txt || true
       - name: save the results on the branch (tools/perf/out)
         run: |
           mkdir -p tools/perf/out && cp tools/perf/*.txt tools/perf/out/ && cp tools/perf/*.png tools/perf/out/ 2>/dev/null || true
