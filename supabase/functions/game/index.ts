@@ -1583,6 +1583,11 @@ const handle = async (req: Request): Promise<Response> => {
       A.tut = 1; await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ coins: A.coins ?? COIN_START });   // 1.37.0: the coins and the set come from «learn»
     }
     // 1.37.0: a finished lesson gives 500 coins and a set of the game, once; a thing the player already has becomes 200 coins
+    // 1.59.0: the look of every game (nardy board/checkers/dice, Kozel and Durak deck/table) kept in the account, so a new phone gets it too
+    if (action === 'look') { const l = args?.l || {}, K = ['board', 'ck', 'dice', 'kzd', 'kzt', 'drd', 'drt']; const look: Record<string, unknown> = { at: Math.min(Number(l.at) || Date.now(), Date.now() + 60000), drs: l.drs ? 1 : 0 };
+      for (const k of K) { const v = String(l[k] ?? ''); if (/^[a-z0-9_-]{1,40}$/i.test(v)) look[k] = v; }
+      const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
+      const A = { ...(p.ach || {}) }; A.look = look; await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true }); }
     if (action === 'learn') { const g = String(args?.g || ''), IT = LEARN[g]; if (!IT) return json({ error: 'bad_game' }, 400);
       const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
       const A = { ...(p.ach || {}) }; A.lrn = { ...(A.lrn || {}) }; A.owned = Array.isArray(A.owned) ? A.owned : []; if (g === 'nd' && !A.tut) return json({ error: 'not_done' }, 400);

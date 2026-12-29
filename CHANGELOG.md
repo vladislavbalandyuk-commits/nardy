@@ -3,6 +3,12 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.59.0 (29.12.2026)
+- collection by game: a switch Профіль · Нарди · Козел · Дурень (Y.cg), then the game's own slots with what is on its table now (nardy: board, checkers, dice; Kozel/Durak: deck, table); the last slot of each game is remembered; the New Year card sits under the slots
+- Durak's own deck and table: drDeck/drTable with «Як у Козлі» (drSame, on by default); deckGet/deckSet/tableGetRaw/tableSet read and write by the game that is meant (the open table, else the game picked in the collection, else Kozel); picking a deck or table in Durak's collection turns «Як у Козлі» off and copies Kozel's other item first
+- «Твій стіл» card on the nardy, Kozel and Durak pages: thumbnails and names of what is in use, «Змінити» opens the collection of that game
+- the look goes to the account: server action `look` keeps {board, ck, dice, kzd, kzt, drs, drd, drt, at} in profiles.ach.look; the client sends it 1.5 s after a change and, on another device, takes it when it is newer than the local one (items it does not own are skipped)
+
 ## 1.58.1 (29.12.2026)
 - one face everywhere: a guest's own avatar is always a Personas face (guestAv becomes a `ps` key, older keys are mapped once); a signed-in player without a chosen avatar gets the same face the collection shows (`'ps'+psOf('',name)`); the new interface's avatar and the collection read `avKey()` (profile.av or selfAv0()); a nardy bot whose face matches yours gets another one
 - one name: the collection says «Гравець» like the profile instead of «Гість»

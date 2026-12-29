@@ -8386,6 +8386,27 @@ html body.yar.gm2.ingame .pl.nds .pav .chip.mini.w,html body.yar.gm2.ingame .pl.
 #yaApp .trh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 #yaApp .tryw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:20px;align-items:start}
 #yaApp .tryr{min-width:0;display:flex;flex-direction:column;gap:14px}
+/* 1.59.0 the collection by game */
+#yaApp .tryr .ycgs button{height:46px;font-size:15px}#yaApp .tryr .ycgs button.on{background:#E2412C;color:#fff}
+#yaApp .ycsl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-top:-6px}
+#yaApp .ycsl button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-height:54px;min-width:0;padding:8px 14px;background:#1E1E1E;color:#F4EAD7;text-align:left;cursor:pointer}
+#yaApp .ycsl button:hover{background:#262626}
+#yaApp .ycsl b{font:700 14px/1.1 'Rubik',sans-serif}
+#yaApp .ycsl small{max-width:100%;font:500 12.5px/1.2 'Rubik',sans-serif;color:#A79E93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#yaApp .ycsl button.on{background:#F4EAD7;color:#121212;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}#yaApp .ycsl button.on small{color:#5B544C}
+#yaApp .tryr .ydrs{min-height:56px;background:#1E1E1E}
+@media (max-width:860px){#yaApp .ycsl{margin-top:-4px}#yaApp .ycsl button{min-height:50px;padding:7px 12px}#yaApp .tryr .ycgs button{height:44px;font-size:14px}}
+/* 1.59.0 «Твій стіл» on the game pages */
+#yaApp .ylook{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;background:#1E1E1E;color:#F4EAD7;text-align:left;cursor:pointer}
+#yaApp .ylook:hover{background:#262626}
+#yaApp .ylook .ylkT{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+#yaApp .ylook .ylkT b{font:700 15px/1.2 'Rubik',sans-serif}
+#yaApp .ylook .ylkT small{font:500 13px/1.25 'Rubik',sans-serif;color:#A79E93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#yaApp .ylook .ylkI{display:flex;gap:6px;flex:none}
+#yaApp .ylook .ylkI>*{width:52px;height:52px;overflow:hidden;background:#2C2C2C;display:flex;align-items:center;justify-content:center}
+#yaApp .ylook .ylkI .mhth{width:52px!important;height:52px!important;min-height:0!important;padding:0!important;gap:2px}
+#yaApp .ylook em{flex:none;font:700 14px/1 'Rubik',sans-serif;font-style:normal;background:#F4EAD7;color:#121212;padding:10px 12px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+@media (max-width:420px){#yaApp .ylook .ylkI>*{width:44px;height:44px}#yaApp .ylook .ylkI .mhth{width:44px!important;height:44px!important}#yaApp .ylook em{padding:9px 10px;font-size:13px}}
 #yaApp .tryr .ytabs{gap:4px;flex-wrap:nowrap!important;margin:0}#yaApp .tryr .ytabs button.on{transform:none;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}#yaApp .tryr .ytabs button{flex:1 1 auto;padding:0 8px;font-size:14.5px;white-space:nowrap;text-align:center}
 #yaApp .tryr .ynyc{margin:0;order:0;padding:6px 16px 6px 14px}#yaApp .tryr .ynyc i{margin-left:auto}#yaApp .tryr .ynyc img{width:32px}
 #yaApp .trys{position:relative;overflow:hidden;background:var(--tg,#1A7567);height:calc(100vh - 116px);min-height:380px;display:flex;flex-direction:column;container-type:size;color:#F4EAD7}
@@ -8988,6 +9009,15 @@ const T = {
 // 0.72: game portals (CrazyGames and others): ?portal=crazygames, a build-time flag, or the referrer
 const PORTAL=(()=>{ try{ const q=new URLSearchParams(location.search).get('portal'); if(q && /^[a-z]{2,20}$/.test(q)) return q; if(window.__PORTAL) return String(window.__PORTAL); const r=document.referrer||''; if(/crazygames\./.test(r)) return 'crazygames'; if(/poki\./.test(r)) return 'poki'; if(/gamedistribution\./.test(r)) return 'gd'; }catch(e){} return ''; })();
 const store={ get(k,d){ try{ const v=localStorage.getItem('nardy_'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }, set(k,v){ try{localStorage.setItem('nardy_'+k,JSON.stringify(v));}catch(e){} } };
+// 1.59.0: the look of each game on its own. Kozel keeps kzDeck/kzTable; Durak has drDeck/drTable, or Kozel's while «Як у Козлі» (drSame) is on.
+// Which game is meant: the table that is open, else the game picked in the collection (window.__lookG), else Kozel.
+function lookCtx(){ try{ if(document.getElementById('drPg')) return 'dr'; if(document.getElementById('kzPg')) return 'kz'; if(window.__lookG) return window.__lookG; }catch(e){} return 'kz'; }
+function drSame(){ return store.get('drSame',true)!==false; }
+function deckGet(){ const kz=store.get('kzDeck','korchma'); return lookCtx()==='dr'&&!drSame()?store.get('drDeck',kz):kz; }
+function tableGetRaw(){ const kz=store.get('kzTable','green'); return lookCtx()==='dr'&&!drSame()?store.get('drTable',kz):kz; }
+function drSplit(){ if(!drSame()) return; store.set('drDeck',store.get('kzDeck','korchma')); store.set('drTable',store.get('kzTable','green')); store.set('drSame',false); }
+function deckSet(k){ if(lookCtx()==='dr'){ drSplit(); store.set('drDeck',k); } else store.set('kzDeck',k); try{ window.__lookPush&&__lookPush(); }catch(e){} }
+function tableSet(k){ if(lookCtx()==='dr'){ drSplit(); store.set('drTable',k); } else store.set('kzTable',k); try{ window.__lookPush&&__lookPush(); }catch(e){} }
 let lang = store.get('lang', (()=>{ const n=(navigator.language||'en').toLowerCase(); return n.startsWith('uk')?'uk':/^(ru|be|kk|ky)/.test(n)?'ru':'en'; })());
 // 0.63: Russian — ru.js (window.__RU); anything missing falls back to Ukrainian
 if(!T.uk.back) T.uk.back='Назад'; if(!T.en.back) T.en.back='Back';
@@ -12110,7 +12140,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.58.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.59.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -14416,6 +14446,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.59.0',d:'29.12.2026',uk:['Колекція тепер по іграх: Профіль, Нарди, Козел і Дурень. У кожної гри свої слоти, і видно, що стоїть на столі зараз','Дурень може мати свої колоду й стіл, окремо від Козла, або «Як у Козлі»','На сторінках ігор з’явилась картка «Твій стіл»: одним дотиком у колекцію саме цієї гри','З акаунтом вигляд усіх ігор зберігається й переїжджає на новий телефон'],en:['The collection is now by game: Profile, Nardy, Kozel and Durak, each with its own slots and what is on its table now','Durak can have its own deck and table, apart from Kozel, or «Same as Kozel»','The game pages have a «Your table» card: one tap opens the collection of that very game','With an account the look of every game is saved and moves to a new phone']},
 {v:'1.58.1',d:'29.12.2026',uk:['Твій аватар однаковий у профілі, колекції й за столом, а бот більше не сідає з твоїм обличчям','У нардах усе на «ти»: «Твій хід», «Ти», а до жеребу вгорі пише «Хто ходить першим?», а не «Хід бота»','Кнопка «Грати» на всіх трьох картках ігор, а на комп’ютері в правій колонці головної — «Монети за рекламу»','На телефоні «Навчання» в меню гри показано один раз; відсоток перемог до першої партії — «—»'],en:['Your avatar is the same in the profile, the collection and at the table, and a bot no longer sits down with your face','Before the lot the top bar says «Who goes first?» instead of «Bot’s turn»','A Play button on all three game cards, and «Coins for ads» in the home screen’s right column on computers','On phones the lesson shows once in the game menu; the win rate shows «—» before the first game']},
 {v:'1.58.0',d:'29.12.2026',uk:['Козел і Дурень зручніші на телефоні: торкнись карти й тисни «Зайти», «Перебити» чи «Походити», без перетягування','Можна ходити й подвійним дотиком: торкнись вибраної карти ще раз. На телефоні це ввімкнено одразу, вимкнути можна в налаштуваннях','У налаштуваннях з’явився розділ «Козел і Дурень»: карти в руці за мастю або за старшинством, козирі завжди праворуч'],en:['Kozel and Durak are easier on a phone: tap a card and press Lead, Beat or Play, no dragging needed','You can also play with a second tap on a picked card. It is on by default on phones and can be turned off in the settings','The settings have a new Kozel and Durak section: cards in hand by suit or by rank, trumps always on the right']},
 {v:'1.57.0',d:'29.12.2026',uk:['Гра швидше відкривається: на старті сторінка більше не підвантажує зайвий код, який гальмував телефон, особливо з акаунтом','Дрібні виправлення російської: підпис «Обучение», без зайвої крапки в «Бот бросает кубик…», «Об игре» й «Контакты» відкривають сторінку українською'],en:['The game opens faster: the page no longer loads spare code at the start, which slowed phones down, especially when signed in','Small fixes in Russian: the «Learn» label, no extra dot in «the bot rolls…», About and Contact open the Ukrainian page']},
@@ -15266,7 +15297,7 @@ async function shopBuy(c,k){ const price=shCost(c,k), id=c+':'+k; if(!price || o
   else { store.set('coins', coinsNow()-price); store.set('owned', myOwned().concat(id)); }
   coinsPaint(); coinFly(-price); sfx('win'); return true; }
 const SH_KEY={board:'board2',ck:'ck',dice:'dice',table:'table'};
-function shopPut(c,k){ if(!owns(c,k)) return; prefs[c]=k; store.set(SH_KEY[c],k); try{ window._applyTheme(); }catch(e){} }
+function shopPut(c,k){ if(!owns(c,k)) return; prefs[c]=k; store.set(SH_KEY[c],k); try{ window._applyTheme(); }catch(e){} try{ window.__lookPush&&__lookPush(); }catch(e){} }
 const shName=(c,k)=>t({board:'st_',ck:'ck_',dice:'dice_',table:'tb_',frm:'frm_',med:'med_'}[c]+k);
 const shList=c=> (c==='med'?MED_K : c==='frm'?FRM_K : c==='board'?Object.keys(BOARDS) : c==='ck'?CKS : c==='dice'?DICES : TABLES).filter(k=>k!=='cup' && p75Ok(c+':'+k));
 const sH=(tag,cls,txt)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
@@ -18675,7 +18706,7 @@ DECKS.ynight={paper:'#1E1E1E',ink:'#F4EAD7',red:'#EC6A52',blk:'#F4EAD7',font:'De
  /* 1.3 packs: Kozel decks */ DECKS.koza={paper:'#F4EAD7',ink:'#2A1D14',red:'#B3261E',blk:'#2A1D14',font:'Dela Gothic One,Unbounded,system-ui',fw:400,frame:'arch',orn:'zigzag',acc:'#D9A93B',faces:FACE}; DECKS.vysh={paper:'#EDE3CF',ink:'#161412',red:'#C1271D',blk:'#161412',font:'Dela Gothic One,Unbounded,system-ui',fw:400,frame:'rect',orn:'zigzag',acc:'#161412',faces:FACE}; DECKS.train={paper:'#1C2A4A',ink:'#F4EAD7',red:'#E86A52',blk:'#E6C770',font:'Dela Gothic One,Unbounded,system-ui',fw:400,frame:'rect',orn:'double',faces:FACE,dark:1}; DECKS.mozaika={paper:'#F1E6D0',ink:'#121212',red:'#C8553D',blk:'#2456A6',font:'Dela Gothic One,Unbounded,system-ui',fw:400,frame:'circle',orn:'corner',faces:FACE}; DECKS.kozab={paper:'#2A1D14',ink:'#F1E2BF',red:'#E86A4A',blk:'#F1E2BF',font:'Dela Gothic One,Unbounded,system-ui',fw:400,frame:'gothic',orn:'rope',faces:FACE,dark:1};
 DECKS.yar={paper:'#F4EAD7',ink:'#121212',red:'#E2412C',blk:'#121212',font:'Dela Gothic One,Unbounded,system-ui',fw:400,frame:'rect',orn:'thin',faces:FACE}; // 0.189 «Ярмарок»: the base deck, slightly reworked
 let deckNow='korchma';
-function curDeck(){ let k=deckNow; try{ k=store.get('kzDeck','korchma'); if(!DECKS[k]||!owns('kzd',k)) k='korchma'; if(k==='korchma'&&document.body.classList.contains('yar')) k='yar'; }catch(e){} deckNow=k; return k; }
+function curDeck(){ let k=deckNow; try{ k=deckGet(); if(!DECKS[k]||!owns('kzd',k)) k='korchma'; if(k==='korchma'&&document.body.classList.contains('yar')) k='yar'; }catch(e){} deckNow=k; return k; }
 function frameShape(f,x,y,w,h){ if(f==='circle'){ const r=Math.min(w,h)/2, cx=x+w/2, cy=y+h/2; return `<circle cx="${cx}" cy="${cy}" r="${r}"/>`; }
  if(f==='arch') return `<path d="M${x} ${y+h} V${y+w/2} A${w/2} ${w/2} 0 0 1 ${x+w} ${y+w/2} V${y+h}Z"/>`;
  if(f==='gothic') return `<path d="M${x} ${y+h} V${y+h*.42} Q${x} ${y+h*.12} ${x+w/2} ${y} Q${x+w} ${y+h*.12} ${x+w} ${y+h*.42} V${y+h}Z"/>`;
@@ -20204,7 +20235,7 @@ window.__drT={beats,legal,act,botMove,finishBout,doAct,loop,botFallback,paint,le
    setTimeout(()=>{ const off=e=>{ if(!w.isConnected) return removeEventListener('pointerdown',off,true); if(!w.contains(e.target)&&e.target!==b){ w.remove(); removeEventListener('pointerdown',off,true); } }; addEventListener('pointerdown',off,true); },0); };
   return b; };
  // ---------- Kozel table skins ----------
- window.kzTableNow=()=>{ let k=store.get('kzTable','green'); if(k!=='green'&&!owns('kzt',k)) k='green'; return k; };
+ window.kzTableNow=()=>{ let k=tableGetRaw(); if(k!=='green'&&!owns('kzt',k)) k='green'; return k; };
 
  // ---------- quests & achievements ----------
  const day=()=>new Date(Date.now()+2*3600e3).toISOString().slice(0,10);
@@ -20327,14 +20358,14 @@ window.__drT={beats,legal,act,botMove,finishBout,doAct,loop,botFallback,paint,le
  function hubShop(body,m){ const cats=[['kzd',L('Колоди','Decks')],['kzt',L('Столи','Tables')],['tve',L('Емоджі','Emoji')]];
   body.appendChild(el('p','mhnote',L('Монети спільні для всіх режимів. Скіни лише змінюють вигляд і не дають переваги.','Coins are shared across all modes. Skins only change the look and give no advantage.')));
   cats.forEach(([c,title])=>{ body.appendChild(el('h3','mhh',title)); const g=el('div','mhshop'); const keys=(c==='kzd'?['korchma']:c==='kzt'?['green']:c==='tve'?['base']:[]).concat(Object.keys(SHOP_R[c]));
-   keys.forEach(k=>{ const r=shopRar(c,k)||'b', o=owns(c,k); const on=c==='kzd'?store.get('kzDeck','korchma')===k:c==='kzt'?kzTableNow()===k:o;
+   keys.forEach(k=>{ const r=shopRar(c,k)||'b', o=owns(c,k); const on=c==='kzd'?deckGet()===k:c==='kzt'?kzTableNow()===k:o;
     const card=el('div','mhit r-'+r+(on&&c!=='tve'?' on':'')); card.style.setProperty('--rc',SH_RC[r]); card.append(thumb(c,k), el('span','rar',L(RN[r][0],RN[r][1])), el('b',null,nm(c,k)));
     const btn=el('button','mhbuy'); btn.type='button';
     if(!o&&!shopPrice(c,k)){ btn.textContent=k==='kozab'?L('Перемога над Козою','Beat the Goat'):L('Не продається','Not for sale'); btn.disabled=true; }
-    else if(!o){ btn.innerHTML='<i class="coin"></i>'; btn.appendChild(document.createTextNode(shopPrice(c,k).toLocaleString('uk-UA'))); btn.onclick=async()=>{ btn.disabled=true; const ok=await shopBuy(c,k); if(ok){ if(c==='kzd') store.set('kzDeck',k); if(c==='kzt') store.set('kzTable',k); } hubPaint(true); }; }
+    else if(!o){ btn.innerHTML='<i class="coin"></i>'; btn.appendChild(document.createTextNode(shopPrice(c,k).toLocaleString('uk-UA'))); btn.onclick=async()=>{ btn.disabled=true; const ok=await shopBuy(c,k); if(ok){ if(c==='kzd') deckSet(k); if(c==='kzt') tableSet(k); } hubPaint(true); }; }
     else if(c==='tve'){ btn.textContent=L('Твої','Yours'); btn.disabled=true; }
     else if(on){ btn.textContent=L('Обрано','Selected'); btn.disabled=true; }
-    else { btn.textContent=L('Вибрати','Use'); btn.onclick=()=>{ if(c==='kzd') store.set('kzDeck',k); if(c==='kzt') store.set('kzTable',k); hubPaint(true); }; }
+    else { btn.textContent=L('Вибрати','Use'); btn.onclick=()=>{ if(c==='kzd') deckSet(k); if(c==='kzt') tableSet(k); hubPaint(true); }; }
     card.appendChild(btn); g.appendChild(card); }); body.appendChild(g); }); }
  function hubHow(body,m){ const ol=el('ol','mhhow'); const R=(window.__kzRules?__kzRules():[]);
   R.forEach(x=>ol.appendChild(el('li',null,x))); body.appendChild(ol); }
@@ -20860,8 +20891,12 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  function whoTiles(g){ const w=whoOf(g), T={find:[g==='nd'?'dice':'cards',L('ОНЛАЙН','ONLINE'),L('Суперник знайдеться за кілька секунд','A rival is found in a few seconds')],bot:['bot',L('З БОТОМ','WITH A BOT'),L('Без поспіху, силу обираєш сам','No hurry, you choose the level')],bots:['bot',L('З БОТАМИ','WITH BOTS'),L('Без поспіху, силу обираєш сам','No hurry, you choose the level')],friend:['duo',L('З ДРУГОМ','WITH A FRIEND'),L('Свій стіл і посилання для друга','Your own table and a link')],local:['phone',L('НА ОДНОМУ ПРИСТРОЇ','ON ONE DEVICE'),L('Двоє за одним екраном','Two at one screen')]};
   return `<div class="gsT" role="radiogroup" aria-label="${L('З ким граєш','Who with')}">${whoL(g).map(k=>{ const [i,a,b]=T[k], ok=true; return `<button class="gsP ${w===k?'on':''}" ${ok?`data-ya="who" data-g="${g}" data-w="${k}"`:'disabled'} role="radio" aria-checked="${w===k}"><i>${ic(i,30)}</i><span><b>${a}</b><small>${ok?b:L('Відкриється на 2-му рівні','Opens at level 2')}</small></span>${ok?'<u></u>':ic('lock',18)}</button>`; }).join('')}</div>`; }
  function goBtn(g){ const w=whoOf(g), T=w==='find'?L('ЗНАЙТИ ГРУ','FIND A GAME'):w==='friend'?L('ВІДКРИТИ СТІЛ','OPEN A TABLE'):L('ГРАТИ','PLAY'); if(w==='find'&&stkOnG(g)) return stkPanel(g,'go'); if(g==='nd'&&w==='bot') return `<button class="ybtn huge" data-ya="ndbot" data-k="${gLv('nd')}">${T}</button>`; return `<button class="ybtn huge" data-ya="${g==='dr'?'du':g}" data-m="${w}">${T}</button>`; }
+ // 1.59.0 «Твій стіл» on the game pages: what this game is played with now, and the way to the collection of this very game
+ function lookOf(g){ if(g==='nd') return [['board',prefs.board],['ck',prefs.ck],['dice',prefs.dice]]; const sep=g==='dr'&&!drSame(); let d=sep?store.get('drDeck','korchma'):store.get('kzDeck','korchma'), t=sep?store.get('drTable','green'):store.get('kzTable','green'); try{ if(d!=='korchma'&&!owns('kzd',d)) d='korchma'; if(t!=='green'&&!owns('kzt',t)) t='green'; }catch(e){} return [['kzd',d],['kzt',t]]; }
+ function lookCard(g){ try{ const I=lookOf(g); const names=I.map(([c,k])=>{ try{ return gfNm(c,k); }catch(e){ return ''; } }).filter(Boolean).join(' · ');
+  return `<button class="ylook" data-ya="look" data-g="${g}"><span class="ylkI">${I.map(([c,k])=>{ try{ return gfTh(c,k); }catch(e){ return '<i></i>'; } }).join('')}</span><span class="ylkT"><b>${L('Твій стіл','Your table')}</b><small>${esc(names)}</small></span><em>${L('Змінити','Change')}</em></button>`; }catch(e){ return ''; } }
  function setupPage(g,title,side,under){ const R=gsRows(g); return `<div class="ypage">${gtop(title,`<span class="ychip">${COIN}${kn(coins())}</span>`)}<div class="ysetup gsS"><section class="yc"><span class="yh2 big gsHd">${L('З КИМ ГРАЄШ?','WHO WITH?')}${lrGot(g)?'':`<button class="lrnT" data-ya="${lrPassed(g)&&coinsOnline()?'lrnget':'lrn'}" data-g="${g}">${lrPassed(g)&&coinsOnline()?L('Забери подарунок','Take your gift'):L('Навчання','Lesson')}</button>`}</span>${whoTiles(g)}<div class="gsU">${lrCard(g)}${under||''}</div></section>
-  <section class="yc ynarrow">${R.length?`<button class="gsC" data-ya="gs" data-g="${g}"><span class="h"><b>${L('Налаштування','Settings')}</b><em>${ic('gear',16)}${L('Змінити','Change')}</em></span>${R.map(([a,b])=>`<span class="r"><i>${a}</i><b>${b}</b></span>`).join('')}</button>`:''}${g==='kz'&&kzBack()?`<button class="ybtn cr" data-ya="kzback">${L('Повернутися за стіл','Back to the table')}</button>`:''}${goBtn(g)}<div class="gsR">${side}</div></section></div>${gsSheet(g)}</div>`; }
+  <section class="yc ynarrow">${R.length?`<button class="gsC" data-ya="gs" data-g="${g}"><span class="h"><b>${L('Налаштування','Settings')}</b><em>${ic('gear',16)}${L('Змінити','Change')}</em></span>${R.map(([a,b])=>`<span class="r"><i>${a}</i><b>${b}</b></span>`).join('')}</button>`:''}${g==='kz'&&kzBack()?`<button class="ybtn cr" data-ya="kzback">${L('Повернутися за стіл','Back to the table')}</button>`:''}${goBtn(g)}<div class="gsR">${lookCard(g)}${side}</div></section></div>${gsSheet(g)}</div>`; }
  function vKozel(){ return setupPage('kz',L('КОЗЕЛ','KOZEL'),`<button class="yrkb" data-ya="rkgo" data-g="kz" title="${L('Рейтинг Козла','Kozel rating')}">${rkCard(rkKz(),true)}</button>`+`<div class="ycard yp yrules"><b>${L('Гра до 12 очок','Game to 12 points')}</b><span class="ymu">${L('Хто першим набере 12 штрафних — той козел. Правила — кнопка «?» за столом.','First to 12 penalty points is the goat. Rules: the «?» button at the table.')}</span></div>`,stCard('kz')); }
  // 1.6.0: bot level and your own numbers in the Kozel and Durak menus
  // 1.9.0 stake tables: choose a stake before «Знайти гру»
@@ -20938,7 +20973,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  const fxOn=k=>FX_LIVE&&!!FXS[k]&&!(store.get('fxOff',[])||[]).includes(k), fxCalm=()=>document.body.classList.contains('calm')||document.body.classList.contains('lowfx')||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
  const fxHtml=k=>`style="--f1:url(img/fx/${FXS[k][0]}1.svg);--f2:url(img/fx/${FXS[k][0]}2.svg)"><i></i><i></i>`;
  const fxPaint=st=>{ const o=st.querySelector('.trFx'); if(o) o.remove(); const k=st.dataset.fx; if(k&&fxOn(k)) st.querySelector('.trA').insertAdjacentHTML('afterend',`<div class="trFx ${FXS[k][3]?'fxup':''}" ${fxHtml(k)}</div>`); };
- { let cur='', el=null; const tick=()=>{ try{ let L=[]; if(!nyOn()&&!document.hidden){ if(document.querySelector('#kzPg,#drPg')) { const dk=store.get('kzDeck','korchma'); L=[kzTableNow(),owns('kzd',dk)?dk:'']; } else if(typeof gs!=='undefined'&&gs&&document.body.classList.contains('ingame')) L=[prefs.board,prefs.ck,prefs.dice]; }
+ { let cur='', el=null; const tick=()=>{ try{ let L=[]; if(!nyOn()&&!document.hidden){ if(document.querySelector('#kzPg,#drPg')) { const dk=deckGet(); L=[kzTableNow(),owns('kzd',dk)?dk:'']; } else if(typeof gs!=='undefined'&&gs&&document.body.classList.contains('ingame')) L=[prefs.board,prefs.ck,prefs.dice]; }
    const k=fxCalm()?'':L.find(fxOn)||''; if(document.hidden&&cur) return; if(k===cur) return; cur=k; if(el){ el.remove(); el=null; } if(k){ el=document.createElement('div'); el.id='tbFx'; el.setAttribute('aria-hidden','true'); if(FXS[k][3]) el.className='fxup'; el.innerHTML=''; el.style.setProperty('--f1',`url(img/fx/${FXS[k][0]}1.svg)`); el.style.setProperty('--f2',`url(img/fx/${FXS[k][0]}2.svg)`); el.innerHTML='<i></i><i></i>'; document.body.appendChild(el); } }catch(e){} }; setInterval(tick,700); }
  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-ya="fxsw"]'); if(!b) return; const k=b.dataset.k, L=(store.get('fxOff',[])||[]).filter(x=>x!==k); if(fxOn(k)) L.push(k); store.set('fxOff',L); b.classList.toggle('on',fxOn(k)); b.setAttribute('aria-checked',fxOn(k)); const st=$y('trys'); if(st) fxPaint(st); });
  // 1.27.0 «Примірка»: the chosen thing lies on a real table on the left (on top on a phone), the whole catalogue is small tiles beside it
@@ -20946,7 +20981,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  const TRW={b:['Базова','Базові','Базовий','Basic'],c:['Звичайна','Звичайні','Звичайний','Common'],r:['Рідкісна','Рідкісні','Рідкісний','Rare'],e:['Епічна','Епічні','Епічний','Epic'],l:['Легендарна','Легендарні','Легендарний','Legendary'],x:['Особлива','Особливі','Особливий','Special'],m:['Міфічна','Міфічні','Міфічний','Mythic']};
  const TRK={board:[0,'дошка','board'],ck:[1,'шашки','checkers'],dice:[1,'кубики','dice'],kzd:[0,'колода','deck'],kzt:[2,'стіл','table']};
  const trId=e=>e.dataset.c+':'+e.dataset.k, trAds=()=>Y.tab==='shop'&&Y.shop==='ads';
- const trCat=()=>Y.tab==='shop'?Y.shop:Y.col, trKey=()=>Y.tab+':'+trCat();
+ const trCat=()=>Y.tab==='shop'?Y.shop:Y.col, trKey=()=>Y.tab+':'+(Y.tab==='col'&&Y.cg==='dr'?'dr:':'')+trCat();
  function trRar(c,k){ if(k==='crest') return 'role_a'; if(k==='blue') return 'role_t'; try{ return k===SH_BASE[c]?'b':(shopRar(c,k)||'b'); }catch(e){ return 'b'; } }
  function trBoard(b,ck,z){ const w=document.createElement('div'); w.className='trB'+(z?' z':''); w.dataset.ck=ck; const src=document.getElementById('board'); if(!src){ w.innerHTML=thumb('board',b); return w; }
   const bd=src.cloneNode(true); bd.removeAttribute('id'); bd.querySelectorAll('.tb,.ub,.dice,.die,.nysp,.neon').forEach(e=>e.remove()); bd.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id')); bd.dataset.b=b; bd.dataset.shape=(BOARDS[b]&&BOARDS[b].shape)||'lane';
@@ -20955,7 +20990,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
   const tr=document.createElement('div'); tr.className='tray'; tr.dataset.b=b; tr.innerHTML='<div class="tslot"></div><div class="tslot bot"></div>'; w.append(bd,tr); return w; }
  function trCards(dk,tb){ const g=window.__kzDeckSVG, w=document.createElement('div'); w.className='trC'; const c=(r,q,cl)=>`<span class="cd ${cl||''}">${g(dk,r,q)}</span>`;
   w.innerHTML=`<span class="felt" data-tb="${tb}"></span><div class="trCp">${c('9','d','tp')}${c(null,null)}${c(null,null,'b2')}</div><div class="trCm">${c('10','h')}${c('K','h','u')}</div><div class="trCf">${[['J','c'],['Q','s'],['K','d'],['A','c'],['A','h']].map(([r,q],i)=>c(r,q,'f'+i)).join('')}</div>`; return w; }
- function trScene(c,k){ const dk=()=>store.get('kzDeck','korchma')||'korchma', tb=()=>{ try{ return kzTableNow(); }catch(e){ return 'green'; } };
+ function trScene(c,k){ const dk=()=>deckGet()||'korchma', tb=()=>{ try{ return kzTableNow(); }catch(e){ return 'green'; } };
   if(c==='kzd') return trCards(k,tb()); if(c==='kzt') return trCards(dk(),k); if(c==='board') return trBoard(k,prefs.ck);
   if(c==='ck') return trBoard(prefs.board,k,1);
   const w=trBoard(prefs.board,prefs.ck,1), d=document.createElement('div'); d.className='trD'; d.dataset.dice=k; [6,5].forEach(v=>{ try{ d.appendChild(window._dieEl(v)); }catch(e){} }); w.querySelectorAll('.prow.top .pt').forEach((pt,i)=>{ if(i===4){ const q=pt.querySelector('.stack'); if(q) q.innerHTML=''; } }); w.appendChild(d); return w; }
@@ -20976,7 +21011,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  function trH2(st){ const h=st.querySelector('h2'); if(!h) return; const w=h.clientWidth, q=h.scrollWidth; if(q>w+1){ const f=parseFloat(getComputedStyle(h).fontSize), v=Math.floor(f*w/q*10)/10; if(v>=15) h.style.fontSize=v+'px'; else { h.style.whiteSpace='normal'; h.style.fontSize='16px'; } } }
  function trSel(card){ Y.sel=Y.sel||{}; Y.sel[trKey()]=trId(card); trPaint(true); }
  // the page of the shop / collection around the table
- function trWrap(h,extra){ const i=h.indexOf('<div class="ytabs">'); return `<h1 class="trh">${Y.tab==='shop'?L('Магазин','Shop'):L('Колекція','Collection')}</h1><div class="tryw"><section class="trys" id="trys" aria-live="polite"></section><div class="tryr">${extra?h.slice(i).replace('</div>','</div>'+extra):h.slice(i)}</div></div>`; }
+ function trWrap(h,extra){ const i=h.indexOf('<div class="ytabs'); return `<h1 class="trh">${Y.tab==='shop'?L('Магазин','Shop'):L('Колекція','Collection')}</h1><div class="tryw"><section class="trys" id="trys" aria-live="polite"></section><div class="tryr">${extra?h.slice(i).replace('</div>','</div>'+extra):h.slice(i)}</div></div>`; }
  // desktop: the tiles take the whole height of the column in even rows
  window.__trFit=()=>{ const g=document.querySelector('#yaApp .tryr .ycg'); if(!g) return; if(innerWidth<=860||innerHeight<=540){ g.style.removeProperty('--ch'); return; } const av=innerHeight-g.getBoundingClientRect().top-(innerHeight<800?78:84), gap=10, rows=Math.max(2,Math.round((av+gap)/168)); g.style.setProperty('--ch',Math.floor((av+gap)/rows-gap)+'px'); };
  document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.ycd[data-ya="itv"]')){ e.preventDefault(); trSel(e.target); } });
@@ -21016,15 +21051,21 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
   ['vo:shchedryi','chPkVysh','chPkTea'].filter(x=>mine('ph:'+x)).forEach(x=>{ let tx=''; try{ tx=x.startsWith('vo:')?t('vo_'+x.slice(3)):t(x); }catch(e){} cards.push(`<div class="yitem"><div class="ypv"><span class="yphb">${esc(tx)}</span></div><div class="ybd"><span class="ymu">${L('Фраза для колеса в нардах','A phrase for the nardy wheel')}</span><div class="yrow" style="gap:6px">${x.startsWith('vo:')?`<button class="ybtn dk sm" data-ya="xphp" data-k="${x.slice(3)}">${L('Слухати','Listen')}</button>`:''}${wh.includes(x)?`<button class="ybtn sm yon" data-ya="xph" data-k="${x}">✓ ${L('Зняти','Take off')}</button>`:`<button class="ybtn cr sm" data-ya="xph" data-k="${x}">${L('На колесо','To the wheel')}</button>`}</div></div></div>`); });
   if(!cards.length) return `<div class="ycard yp"><b>${L('Тут з’являться рамки, анімації, аватари й фрази','Frames, animations, avatars and phrases will show up here')}</b><span class="ymu">${L('Вони є в скринях за завдання дня й за рівні.','They come in chests for the tasks of the day and for levels.')}</span><button class="ybtn cr sm" data-ya="go" data-t="events" style="align-self:flex-start">${L('До подій','To the events')}</button></div>`;
   return `<div class="ygrid ymore">${cards.join('')}</div>`; }
- function vCol(){ const cats=[['avatar',L('Аватари','Avatars')],['board',L('Дошки','Boards')],['ck',L('Шашки','Checkers')],['dice',L('Кубики','Dice')],['kzd',L('Колоди','Decks')],['kzt',L('Столи','Tables')]];
-  if(['kzd','kzt'].includes(Y.col)) return `<div class="yhead"><h1>${L('КОЛЕКЦІЯ','COLLECTION')}</h1></div><div class="ytabs">${cats.map(([k,n])=>`<button class="${Y.col===k?'on':''}" data-ya="col" data-k="${k}">${n}</button>`).join('')}</div><div id="yaHub" data-c="${Y.col}"></div>`;
-  // 1.3.1: «Рамки й ефекти» is hidden until frames and win effects are finished
-  if(Y.col==='more') Y.col='avatar';
-  if(Y.col==='more') return `<div class="yhead"><h1>${L('КОЛЕКЦІЯ','COLLECTION')}</h1></div><div class="ytabs">${cats.map(([k,n])=>`<button class="${Y.col===k?'on':''}" data-ya="col" data-k="${k}">${n}</button>`).join('')}</div>${vMore()}`;
+ // 1.59.0: the collection by game: Profile · Nardy · Kozel · Durak; each game shows only its own slots, with what is on its table now
+ const CGS={me:['avatar'],nd:['board','ck','dice'],kz:['kzd','kzt'],dr:['kzd','kzt']};
+ function colG(){ let g=Y.cg; if(!CGS[g]||!CGS[g].includes(Y.col)){ const c=Y.col; g=c==='avatar'?'me':['board','ck','dice'].includes(c)?'nd':['kzd','kzt'].includes(c)?(g==='dr'?'dr':'kz'):(CGS[g]?g:'nd'); } if(!CGS[g].includes(Y.col)) Y.col=CGS[g][0]; Y.cg=g; window.__lookG=(g==='kz'||g==='dr')?g:null; return g; }
+ const SLOTN={avatar:['Аватар','Avatar'],board:['Дошка','Board'],ck:['Шашки','Checkers'],dice:['Кубики','Dice'],kzd:['Колода','Deck'],kzt:['Стіл','Table']};
+ const slotNow=c=>{ try{ return c==='board'||c==='ck'||c==='dice'?prefs[c]:c==='kzd'?deckGet():c==='kzt'?kzTableNow():''; }catch(e){ return ''; } };
+ function vCol(){ const g=colG(); const G=[['me',L('Профіль','Profile')],['nd',L('Нарди','Nardy')],['kz',L('Козел','Kozel')],['dr',L('Дурень','Durak')]];
+  const sw=`<div class="ytabs ycgs" role="tablist" aria-label="${L('Гра','Game')}">${G.map(([k,n])=>`<button class="${g===k?'on':''}" data-ya="colg" data-k="${k}" role="tab" aria-selected="${g===k}">${n}</button>`).join('')}</div>`;
+  const slots=CGS[g].length>1?`<div class="ycsl">${CGS[g].map(c=>{ const k=slotNow(c); let nm=''; try{ nm=k?gfNm(c,k):''; }catch(e){} return `<button class="${Y.col===c?'on':''}" data-ya="col" data-k="${c}"><b>${L(SLOTN[c][0],SLOTN[c][1])}</b><small>${esc(nm||'—')}</small></button>`; }).join('')}</div>`:'';
+  const same=g==='dr'?`<button class="rmS ydrs ${drSame()?'on':''}" data-ya="drsame" role="switch" aria-checked="${drSame()}"><span><b>${L('Як у Козлі','Same as Kozel')}</b><small>${drSame()?L('Колода й стіл ті самі, що в Козлі. Обери інші, і Дурень матиме свої','The same deck and table as in Kozel. Pick others and Durak gets its own'):L('У Дурня свої колода й стіл','Durak has its own deck and table')}</small></span><i></i></button>`:'';
+  const top=`<div class="yhead"><h1>${L('КОЛЕКЦІЯ','COLLECTION')}</h1></div>${sw}${slots}${same}${g==='me'?'':nyCard()}`;
+  if(['kzd','kzt'].includes(Y.col)) return `${top}<div id="yaHub" data-c="${Y.col}"></div>`;
   let grid='';
   if(Y.col==='avatar'){ const cur=psOf(avKey(),myName()); grid=psOrder().map(i=>{ const ok=has(PSLV[i]); return `<button class="yav ${cur===i&&/^ps/.test(avKey())?'on':''} ${ok?'':'lk'}" ${ok?`data-ya="av" data-i="${i}"`:''} aria-label="${L('Аватар','Avatar')} ${i+1}">${psImg(i)}${ok?'':lockC(PSLV[i])}</button>`; }).join(''); }
   else grid=YL[Y.col].filter(roleIt).map(k=>{ const c=Y.col, own=owns(c,k); const pr=shopPrice(c,k); return itCard(c,k,{name:L(YN[c][k][0],YN[c][k][1]),own,dim:!own,on:own&&prefs[c]===k,left:own?itMu(L('Твоє','Yours')):pr>0?itPrice(pr):itMu(L('За досягнення','Achievement')),act:own?(prefs[c]===k?itSel():`<button class="ybtn use" data-ya="put" data-c="${c}" data-k="${k}">${L('Вибрати','Use')}</button>`):pr>0?`<button class="ybtn go" data-ya="go" data-t="shop" data-s="${c}">${L('Магазин','Shop')}</button>`:''}); }).join('');
-  return `<div class="yhead"><h1>${L('КОЛЕКЦІЯ','COLLECTION')}</h1></div><div class="ytabs">${cats.map(([k,n])=>`<button class="${Y.col===k?'on':''}" data-ya="col" data-k="${k}">${n}</button>`).join('')}</div><div class="ygrid ${Y.col==='avatar'?'yavg':'ycg'}">${grid}</div>`; }
+  return `${top}<div class="ygrid ${Y.col==='avatar'?'yavg':'ycg'}">${grid}</div>`; }
  function lvChest(m,done){ let cl=[]; try{ cl=lvClaimed(); }catch(e){} const on=(()=>{ try{ return coinsOnline(); }catch(e){ return false; } })(); if(cl.includes(m)) return `<span class="ylvc got">✓ ${L('Скриню забрано','Chest claimed')}</span>`; if(!done) return `<span class="ylvc">${L('Скриня','Chest')} ${m===25||m===50?'1000–2000':'500–1000'}</span>`; if(!on) return `<span class="ylvc">${L('Увійди, щоб забрати','Sign in to claim')}</span>`; return `<button class="ybtn sm yrpp ylvb" data-ya="lvc" data-m="${m}">${L('Забрати скриню','Claim chest')}</button>`; }
 
  // ---- 1.2.0: a reward for every level ----
@@ -21299,9 +21340,9 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
    if(back){ store.set('yaOn',1); try{ store.set('tutDone',1); }catch(_){ } } else return vFirst(); }
   const t=Y.tab; if(t==='kozel') return vKozel(); if(t==='durak') return vDurak(); if(t==='nardy') return vNardy();
   const body=t==='events'?vEvents():t==='shop'?vShop():t==='col'?vCol():t==='rating'?vRating():t==='levels'?vLevels():t==='profile'?vProfile():t==='acc'?vAcc():t==='gifts'?vGifts():t==='friends'?vFriends():t==='ref'?vRef():vHome(); const tw=t==='shop'||t==='col'; const nyIn=tw?'':t==='col'?nyCard():['shop','events','rating'].includes(t)?nyBan():'';
-  return header()+`<main class="ymain${tw?' trym':t==='friends'&&crReg()?' crm':t==='ref'?' rfm':['events','levels','profile','rating'].includes(t)?' yh1':''}">${tw?trWrap(body,t==='col'?nyCard():''):nyIn?body.replace('<div class="yhead">','<div class="yhead">'+nyIn):body}</main>`+tabbar(); }
+  return header()+`<main class="ymain${tw?' trym':t==='friends'&&crReg()?' crm':t==='ref'?' rfm':['events','levels','profile','rating'].includes(t)?' yh1':''}">${tw?trWrap(body,''):nyIn?body.replace('<div class="yhead">','<div class="yhead">'+nyIn):body}</main>`+tabbar(); }
  window.__yaRe=()=>{ if(app&&!(document.activeElement&&app.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))) render(); };
- function render(){ ensureApp(); document.body.classList.remove('cropen'); if(Y.tab==='friends'&&$y('yaCrew')&&crReg()){ const h=app.querySelector('.ytop'), x=document.createElement('div'); x.innerHTML=header(); if(h&&x.firstElementChild) h.replaceWith(x.firstElementChild); crPaint(); return; } const sy=app.scrollTop; app.innerHTML=view(); app.scrollTop=sy; if(window.nySeason&&nySeason()) snowKeep(); if(Y.tab==='shop'||Y.tab==='col'){ hubFill(); trPaint(); const tb=app.querySelector('.tryr .ytabs'), to=tb&&tb.querySelector('.on'); if(to&&tb.scrollWidth>tb.clientWidth) tb.scrollLeft=to.offsetLeft-tb.offsetLeft-(tb.clientWidth-to.offsetWidth)/2; } if(Y.tab==='events'){ const h=$y('yaLv'); if(h) try{ h.appendChild(lv57Card()); }catch(e){} } const tg=$y('yaTg'); if(tg) try{ const lk=typeof isReg==='function'&&isReg(); tg.appendChild(tgButton(lk?'link':'login',$y(lk?'yaTgM':'yaMsg')||$y('yaMsg'))); }catch(e){} if(Y.tab==='friends'){ try{ window.__crVV&&__crVV(); }catch(e){} crPaint('end'); } }
+ function render(){ ensureApp(); document.body.classList.remove('cropen'); if(Y.tab!=='col') window.__lookG=null; if(Y.tab==='friends'&&$y('yaCrew')&&crReg()){ const h=app.querySelector('.ytop'), x=document.createElement('div'); x.innerHTML=header(); if(h&&x.firstElementChild) h.replaceWith(x.firstElementChild); crPaint(); return; } const sy=app.scrollTop; app.innerHTML=view(); app.scrollTop=sy; if(window.nySeason&&nySeason()) snowKeep(); if(Y.tab==='shop'||Y.tab==='col'){ hubFill(); trPaint(); const tb=app.querySelector('.tryr .ytabs'), to=tb&&tb.querySelector('.on'); if(to&&tb.scrollWidth>tb.clientWidth) tb.scrollLeft=to.offsetLeft-tb.offsetLeft-(tb.clientWidth-to.offsetWidth)/2; } if(Y.tab==='events'){ const h=$y('yaLv'); if(h) try{ h.appendChild(lv57Card()); }catch(e){} } const tg=$y('yaTg'); if(tg) try{ const lk=typeof isReg==='function'&&isReg(); tg.appendChild(tgButton(lk?'link':'login',$y(lk?'yaTgM':'yaMsg')||$y('yaMsg'))); }catch(e){} if(Y.tab==='friends'){ try{ window.__crVV&&__crVV(); }catch(e){} crPaint('end'); } }
  window.__yaRender=render;
  // ---- 1.33.0: companies of friends (a shared chat, a weekly chest) and private messages; the server side is supabase/functions/game/crew.ts ----
  const crOk=()=>!(typeof PORTAL!=='undefined'&&PORTAL&&PORTAL!=='tg'), crReg=()=>{ try{ return !!(crOk()&&sb&&uid&&frReg()); }catch(e){ return false; } };
@@ -21518,7 +21559,10 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
   if(a==='du'){ if(d.m==='stake'){ if(!stkSel('dr')) return; const n=stkN('dr'); el.disabled=true; stkOpen('dr',stkSel('dr'),n).then(ok=>{ if(ok) try{ window.drLaunch(Y.drM||store.get('dr_mode','throw'),n,'find'); }catch(_){ } else render(); }); return; } try{ window.drLaunch(Y.drM||store.get('dr_mode','throw'),Y.drN||store.get('dr_n',2),d.m); }catch(_){ } return; }
   if(a==='tour'){ try{ openTour(); }catch(_){ } return; }
   if(a==='shop'){ Y.shop=d.k; render(); return; }
-  if(a==='col'){ Y.col=d.k; render(); return; }
+  if(a==='col'){ Y.col=d.k; (Y.colBy=Y.colBy||{})[Y.cg||'']=d.k; render(); return; }
+  if(a==='look'){ Y.cg=d.g; Y.col=CGS[d.g][0]; Y.tab='col'; render(); app.scrollTop=0; return; }
+  if(a==='colg'){ Y.cg=d.k; Y.col=(Y.colBy&&Y.colBy[d.k])||CGS[d.k][0]; render(); return; }
+  if(a==='drsame'){ if(drSame()){ window.__lookG='dr'; drSplit(); } else store.set('drSame',true); try{ window.__lookPush&&__lookPush(); }catch(_){ } render(); return; }
   if(a==='put'){ try{ shopPut(d.c,d.k); }catch(_){ } render(); return; }
   if(a==='itv'){ if(!e.target.closest('button')) trSel(el); return; }
   if(a==='tryb'){ const x=d.x, c=trCat(), id=(Y.sel||{})[trKey()], q=[...app.querySelectorAll('.tryr .ycd')].find(e=>trId(e)===id); if(x==='earn'){ if(adTab()){ Y.shop='ads'; Y.tab='shop'; } else { Y.ev='cal'; Y.tab='events'; } render(); app.scrollTop=0; return; } if(x==='shop'){ Y.sel['shop:'+c]=id; Y.tab='shop'; Y.shop=c; render(); app.scrollTop=0; return; } if(q&&q.dataset.st==='no'&&AD_SETS.includes(q.dataset.k)) Y.sel['shop:ads']=id; const t=q&&q.querySelector(x==='cr'?'.ycd-c':'.ycd-f button'); if(t) t.click(); return; }
@@ -21635,6 +21679,14 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
    if(r && r.ok){ const k=JSON.stringify([ADS.n,ADS.miss,ADS.left]); adSet(r); if((k!==JSON.stringify([ADS.n,ADS.miss,ADS.left])||!ADS.seen)&&((Y.tab==='shop'&&Y.shop==='ads')||(Y.tab==='home'||Y.tab==='shop')&&document.querySelector('#yaApp .yads1'))){ ADS.seen=1; render(); } } }
  function adSet(r){ ADS.n=r.n|0; ADS.max=(r.max|0)||6; ADS.sk=Array.isArray(r.sk)?r.sk:[4]; ADS.p=(r.p|0)||25; ADS.miss=r.miss|0; ADS.sure=(r.sure|0)||5; ADS.left=r.left==null?15:r.left|0; }
  const adTab=()=>!PORTAL||(!!adKind()&&(()=>{ try{ return coinsOnline(); }catch(e){ return false; } })());
+ // 1.59.0: the look of each game goes to the account (server action «look») and comes back on another device; the newer one wins
+ const lookNow=()=>({board:prefs.board,ck:prefs.ck,dice:prefs.dice,kzd:store.get('kzDeck','korchma'),kzt:store.get('kzTable','green'),drs:drSame()?1:0,drd:store.get('drDeck',''),drt:store.get('drTable',''),at:Date.now()});
+ let lookT=0; window.__lookPush=()=>{ const L0=lookNow(); store.set('lookAt',L0.at); clearTimeout(lookT); lookT=setTimeout(()=>{ try{ if(!coinsOnline()) return; const L1=lookNow(); L1.at=store.get('lookAt',L1.at); sb.functions.invoke('game',{body:{action:'look',args:{l:L1}}}).then(r=>{ try{ if(r&&r.data&&r.data.ok) profile.ach=Object.assign({},profile.ach||{},{look:L1}); }catch(_){ } }).catch(()=>{}); }catch(e){} },1500); };
+ let lookPulled=''; setInterval(()=>{ try{ if(typeof uid==='undefined'||!uid||lookPulled===uid||!profile||!profile.ach) return; lookPulled=uid; const R=profile.ach.look; if(!R){ window.__lookPush(); return; } if((+R.at||0)<=(+store.get('lookAt',0)||0)) return;
+   ['board','ck','dice'].forEach(c=>{ const k=R[c]; if(k&&k!==prefs[c]&&owns(c,k)){ prefs[c]=k; store.set(SH_KEY[c],k); } }); try{ window._applyTheme&&window._applyTheme(); }catch(_){ }
+   if(R.kzd&&(R.kzd==='korchma'||owns('kzd',R.kzd))) store.set('kzDeck',R.kzd); if(R.kzt&&(R.kzt==='green'||owns('kzt',R.kzt))) store.set('kzTable',R.kzt);
+   store.set('drSame',!R.drs?true:false); if(R.drs){ if(R.drd&&(R.drd==='korchma'||owns('kzd',R.drd))) store.set('drDeck',R.drd); if(R.drt&&(R.drt==='green'||owns('kzt',R.drt))) store.set('drTable',R.drt); }
+   store.set('lookAt',+R.at||0); if(!gameOn()&&(Y.tab==='col'||['nardy','kozel','durak'].includes(Y.tab))) render(); }catch(e){} },2500);
  // 1.58.1: the first home render runs before this block, so its ad strip came out empty; draw the home once more now that the ads are known
  setTimeout(()=>{ try{ if((Y.tab||'home')==='home'&&$y('yaApp')&&!document.querySelector('#yaApp .yads1')&&!gameOn()&&adStrip()) render(); }catch(e){} },0);
  const adLast=()=>ADS.sk.includes(ADS.n+1), adSure=()=>ADS.left>0&&ADS.miss>=ADS.sure;
@@ -21650,8 +21702,8 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
   let tg=''; if(on&&!k&&!over){ const S=GF.st||{}; gfLoad(false); if(!S.tg) tg=` ${L('Ролики є в Telegram.','The ads are in Telegram.')} <button class="ylinkb" data-ya="gft">${L('Прив’язати акаунт','Link the account')}</button>`; }
   const cards=KINO.map(id=>{ const [c,q]=id.split(':'), o=!!own(id), w=o&&adWorn(c,q); return itCard(c,q,{name:gfNm(c,q),th:gfTh(c,q),own:o,free:1,on:w,left:itMu(o?(w?L('Вибрано','Selected'):L('Твоє','Yours')):gfKind(c)),act:o&&!w?`<button class="ybtn use" data-ya="adput" data-c="${c}" data-k="${q}">${L('Вибрати','Use')}</button>`:''}); }).join('');
   return `<div class="ad6"><div class="ad6r" style="--n:${ADS.max}">${Array.from({length:ADS.max},(_,i)=>cell(i)).join('')}</div><span class="ymu">${odds}.${tg}</span></div><div class="ygrid ycg">${cards}</div>`; }
- function adWorn(c,k){ try{ return c==='kzd'?store.get('kzDeck','korchma')===k:c==='kzt'?kzTableNow()===k:prefs[c]===k; }catch(e){ return false; } }
- document.addEventListener('click',e=>{ const el=e.target.closest&&e.target.closest('[data-ya="adput"]'); if(!el) return; const c=el.dataset.c, k=el.dataset.k; if(c==='kzd') store.set('kzDeck',k); else if(c==='kzt') store.set('kzTable',k); else try{ shopPut(c,k); }catch(_){ } render(); });
+ function adWorn(c,k){ try{ return c==='kzd'?deckGet()===k:c==='kzt'?kzTableNow()===k:prefs[c]===k; }catch(e){ return false; } }
+ document.addEventListener('click',e=>{ const el=e.target.closest&&e.target.closest('[data-ya="adput"]'); if(!el) return; const c=el.dataset.c, k=el.dataset.k; if(c==='kzd') deckSet(k); else if(c==='kzt') tableSet(k); else try{ shopPut(c,k); }catch(_){ } render(); });
  { const _vs=vShop; vShop=function(){ const ads=Y.shop==='ads'; if(ads&&!adTab()) Y.shop='board'; const A=Y.shop==='ads'; if(A) Y.shop='kzd'; let h; try{ h=_vs.apply(this,arguments); }finally{ if(A) Y.shop='ads'; } if(!adTab()) return h;
    const b=adKind()&&ADS.at&&ADS.n<ADS.max?` <em class="ybadge">${ADS.max-ADS.n}</em>`:'', i=h.indexOf('<div class="ytabs">'), j=h.indexOf('</div>',i); if(A) h=h.replace('class="on" data-ya="shop"','class="" data-ya="shop"');
    const e=h.indexOf('</div>',i); const tab=`<button class="${A?'on':''}" data-ya="shop" data-k="ads">${L('Реклама','Ads')}${b}</button>`; return A?h.slice(0,e)+tab+'</div>'+vAds():h.slice(0,e)+tab+'</div>'+adStrip()+h.slice(e+6); }; }
@@ -21670,7 +21722,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  // 1.20.0 one window for every thing you receive: rays, the thing itself, confetti
  function adWin(id,o){ o=o||{}; const [c,k]=id.split(':'); try{ sfx('win'); }catch(_){ } const conf=Array.from({length:22},(_,i)=>`<i style="--x:${Math.round(Math.cos(i*2.4)*(110+i*7))}px;--y:${Math.round(Math.sin(i*2.4)*(70+i*5)-40)}px;--r:${i*47}deg;--c:${['#E2412C','#36B5A0','#F4EAD7','#F58A74'][i%4]};--d:${(i%6)*.03}s"></i>`).join('');
   const use=!o.noUse&&['board','ck','dice','kzd','kzt'].includes(c); const m=yaM(`<div class="ygwS"><span class="ygwR"></span><div class="yadw">${gfTh(c,k)}</div>${conf}</div><span class="ygwK">${o.kick||L('Новий скін','New skin')}</span><h2>${gfNm(c,k)}</h2><p>${gfKind(c)||''}${o.note?'. '+o.note:''}</p>${o.coins?`<span class="ygwC">${COIN}+${sp(o.coins)}</span>`:''}<div class="ygwB">${use?`<button class="ybtn" type="button">${L('Поставити','Use it')}</button>`:''}<button class="ybtn dk" type="button">${L('Забрати','Take it')}</button></div>`,'ygw');
-  const B=m.querySelectorAll('.ygwB .ybtn'); if(use) B[0].onclick=()=>{ try{ if(c==='kzd') store.set('kzDeck',k); else if(c==='kzt') store.set('kzTable',k); else shopPut(c,k); }catch(_){ } m.close(); render(); }; B[B.length-1].onclick=()=>m.close(); return m; }
+  const B=m.querySelectorAll('.ygwB .ybtn'); if(use) B[0].onclick=()=>{ try{ if(c==='kzd') deckSet(k); else if(c==='kzt') tableSet(k); else shopPut(c,k); }catch(_){ } m.close(); render(); }; B[B.length-1].onclick=()=>m.close(); return m; }
  window.__gfWin=adWin;
  // ---- 1.37.0 lessons: every game has one, with a set of its own look for the first time ----
  const LRN={nd:{it:['board:oak','ck:wood','dice:wood']},kz:{it:['kzd:koza','kzt:koza']},dr:{it:['kzd:blaz','kzt:blaz']}};
@@ -21679,7 +21731,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  const lrPassed=g=>lrLoc(g)||(g==='nd'&&tutDone());
  function lrCard(g){ if(Y.tab&&typeof PORTAL!=='undefined'&&PORTAL&&g==='nd'&&0) return ''; const got=lrGot(g); if(got) return `<button class="lrnD" data-ya="lrn" data-g="${g}">${L('Пройти навчання ще раз','Take the lesson again')}</button>`; const claim=lrPassed(g)&&coinsOnline();
   return `<button class="lrnC" data-ya="${claim?'lrnget':'lrn'}" data-g="${g}"><span class="lrT"><b>${claim?L('Забери подарунок','Take your gift'):L('Навчання','Lesson')}</b><small>${claim?L('Навчання пройдено','The lesson is done'):L('Близько двох хвилин','About two minutes')}. ${pOff()?L('Вчишся просто за столом','You learn right at the table'):g==='nd'?L('Подарунок: дошка, шашки, кубики й 500 монет','Gift: a board, checkers, dice and 500 coins'):L('Подарунок: стіл, колода й 500 монет','Gift: a table, a deck and 500 coins')}</small></span><span class="lrV">${LRN[g].it.map(i=>`<i class="lrS lt-${i.split(':')[0]}">${lrTh(...i.split(':'))}</i>`).join('')}</span></button>`; }
- function lrPut(g){ LRN[g].it.forEach(i=>{ const [c,k]=i.split(':'); try{ if(!owns(c,k)) return; if(c==='kzd') store.set('kzDeck',k); else if(c==='kzt') store.set('kzTable',k); else shopPut(c,k); }catch(e){} }); }
+ function lrPut(g){ LRN[g].it.forEach(i=>{ const [c,k]=i.split(':'); try{ if(!owns(c,k)) return; if(c==='kzd') deckSet(k); else if(c==='kzt') tableSet(k); else shopPut(c,k); }catch(e){} }); }
  function lrWin(g,d){ if(!d&&pOff()){ toast(L('Навчання пройдено. Тепер зіграй партію','Lesson complete. Now play a game')); return; } try{ sfx('win'); }catch(e){} try{ confetti(70); }catch(e){} const reg=!!d; const m=yaM(`<h2>${L('Навчання пройдено','Lesson complete')}</h2><div class="lrnG">${LRN[g].it.map(i=>{ const [c,k]=i.split(':'); return `<div><i class="lrS lt-${c}">${lrTh(c,k)}</i><b>${gfNm(c,k)}</b><small>${gfKind(c)||''}</small></div>`; }).join('')}</div><p>${reg?L('Це твоє назавжди. І ще +'+sp(d.got)+' монет.','Yours for good. And +'+sp(d.got)+' coins.'):L('Подарунок чекає на тебе: увійди в акаунт, щоб забрати його.','Your gift is waiting: sign in to take it.')}</p><button class="ybtn" type="button" data-u>${reg?L('Поставити на стіл','Use the set'):L('Увійти','Sign in')}</button><button class="ybtn dk" type="button" data-p>${g==='nd'?L('Готово','Done'):L('Зіграти з ботами','Play with bots')}</button>`,'lrnW');
   m.querySelector('[data-u]').onclick=()=>{ m.close(); if(reg){ lrPut(g); toast(L('Готово, все на столі','Done, it is on the table')); render(); } else yaOpen('acc'); }; m.querySelector('[data-p]').onclick=()=>{ m.close(); if(g==='kz') window.kzLaunch('bots',2); else if(g==='dr') window.drLaunch('throw',2,'bots'); }; }
  async function lrDone(g){ const o=Object.assign({},store.get('lrn',{})||{}); o[g]=1; store.set('lrn',o); if(lrGot(g)){ toast(L('Навчання пройдено','Lesson complete')); render(); return; } if(!coinsOnline()){ lrWin(g,null); render(); return; }
