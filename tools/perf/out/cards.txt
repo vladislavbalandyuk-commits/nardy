@@ -1,0 +1,6 @@
+CARDS {"name":"cards_kz_360","fail":"locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'ГРАТИ', exact: true }).first()\n","errs":[]}
+CARDS {"name":"cards_dr_360","fail":"locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'ГРАТИ', exact: true }).first()\n","errs":[]}
+CARDS {"name":"cards_kz_390","fail":"locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'ГРАТИ', exact: true }).first()\n","errs":[]}
+CARDS {"name":"cards_dr_390","fail":"locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'ГРАТИ', exact: true }).first()\n","errs":[]}
+CARDS {"name":"cards_kz_428","fail":"locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'ГРАТИ', exact: true }).first()\n","errs":[]}
+CARDS {"name":"cards_dr_428","fail":"locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'ГРАТИ', exact: true }).first()\n","errs":[]}
