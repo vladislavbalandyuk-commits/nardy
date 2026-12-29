@@ -3,6 +3,11 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.57.0 (29.12.2026)
+- start: 13 functions came out of cold.json because the start called them, and each call loaded the whole cold.js with a synchronous request (≈170 ms of main thread on a 4x-slow phone, longer on a slow network): onl54 (every lobby presence sync, guests too), and for signed-in players b116Boot/b116Hook, seenPing, refOnSignIn/refCheck/refEnforce, shopMigrate/shopEnforce, frHome, ssLoad, arnHome, gameRef
+- tools/perf/prof.js: a CPU profile of the phone start (own and total time per function) and every synchronous cold.js load with where it came from; the perf workflow runs it for prod, the branch and the branch in Russian
+- Russian: the old header's «Learn» label is translated; the waiting banner drops its own «…» before the animated dots; About and Contact links open the Ukrainian pages in Russian
+
 ## 1.56.0 (28.12.2026)
 - achievements: the last emoji (🤝 🗓 🛍 🃏 🍷 📈 🧭 and others) map to Phosphor duotone icons in LICO/EMO_ICO; the Kozel goat achievement uses a shield
 - palette: no neon cyan #3ee6ff / #7fefff (now teal #36b5a0 / #7fd3c4) and no red-to-pink gradients (level badge and bar, club badge, season bar, challenge bar, notification count, arena node); shop rarity colours from the palette (rare teal, epic gold, legendary red, special salmon); rank tier colours and confetti in the palette

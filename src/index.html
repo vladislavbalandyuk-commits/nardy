@@ -12098,7 +12098,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.56.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.57.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -14402,6 +14402,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.57.0',d:'29.12.2026',uk:['Гра швидше відкривається: на старті сторінка більше не підвантажує зайвий код, який гальмував телефон, особливо з акаунтом','Дрібні виправлення російської: підпис «Обучение», без зайвої крапки в «Бот бросает кубик…», «Об игре» й «Контакты» відкривають сторінку українською'],en:['The game opens faster: the page no longer loads spare code at the start, which slowed phones down, especially when signed in','Small fixes in Russian: the «Learn» label, no extra dot in «the bot rolls…», About and Contact open the Ukrainian page']},
 {v:'1.56.0',d:'28.12.2026',uk:['Досягнення з малюнками в стилі гри замість емодзі','Кольори в рівні, крамниці й підказках тепер з палітри гри: без неонового блакитного й рожевого','Меню в нардах і кнопка «Кинути жереб» у стилі «Ярмарку»','Режими гри з власними іконками: карти для онлайну в Козлі й Дурні, робот для гри з ботом, телефон для гри вдвох на одному пристрої'],en:['Achievements have drawn icons in the game style instead of emoji','Colours in the level card, shop and hints now come from the game palette: no neon blue or pink','The nardy menu and the «Roll for first move» button in the Fair style','Game modes have their own icons: cards for online Kozel and Durak, a robot for bot games, a phone for two on one device']},
 {v:'1.55.3',d:'28.12.2026',uk:['Російська мова знову є в налаштуваннях, і новий інтерфейс тепер теж перекладено','На телефоні підказка тренера в нардах більше не закриває лічильник, а колода в картах видно над віялом суперника','Сторінка менше перемальовується даремно'],en:['Russian is back in the settings, and the new interface is translated too','On phones the coach hint in nardy no longer covers the counter, and the deck in card games shows above the opponent’s hand','The page repaints less for nothing']},
 {v:'1.55.2',d:'28.12.2026',uk:['Якщо одна рекламна мережа не має ролика, гра одразу пробує наступну, а спроба не згоряє'],en:['If one ad network has no video, the game tries the next one right away, and the try is not lost']},
