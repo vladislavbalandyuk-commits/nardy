@@ -1,6 +1,6 @@
-CARDS {"name":"cards_kz_360","fail":"locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'ГРАТИ', exact: true }).first()\n","errs":[]}
-CARDS {"name":"cards_dr_360","fail":"locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'ГРАТИ', exact: true }).first()\n","errs":[]}
-CARDS {"name":"cards_kz_390","fail":"locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'ГРАТИ', exact: true }).first()\n","errs":[]}
-CARDS {"name":"cards_dr_390","fail":"locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'ГРАТИ', exact: true }).first()\n","errs":[]}
-CARDS {"name":"cards_kz_428","fail":"locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'ГРАТИ', exact: true }).first()\n","errs":[]}
-CARDS {"name":"cards_dr_428","fail":"locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'ГРАТИ', exact: true }).first()\n","errs":[]}
+CARDS {"name":"cards_kz_360","fail":"page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8080/\nCall log:\n  - navigating to \"http://127.0.0.1:8080/\", waiting until \"load\"\n","errs":[]}
+CARDS {"name":"cards_dr_360","fail":"page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8080/\nCall log:\n  - navigating to \"http://127.0.0.1:8080/\", waiting until \"load\"\n","errs":[]}
+CARDS {"name":"cards_kz_390","fail":"page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8080/\nCall log:\n  - navigating to \"http://127.0.0.1:8080/\", waiting until \"load\"\n","errs":[]}
+CARDS {"name":"cards_dr_390","fail":"page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8080/\nCall log:\n  - navigating to \"http://127.0.0.1:8080/\", waiting until \"load\"\n","errs":[]}
+CARDS {"name":"cards_kz_428","fail":"page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8080/\nCall log:\n  - navigating to \"http://127.0.0.1:8080/\", waiting until \"load\"\n","errs":[]}
+CARDS {"name":"cards_dr_428","fail":"page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8080/\nCall log:\n  - navigating to \"http://127.0.0.1:8080/\", waiting until \"load\"\n","errs":[]}
