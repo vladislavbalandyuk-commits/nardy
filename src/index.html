@@ -8466,7 +8466,7 @@ html body.yar.gm2.ingame .pl.nds .pav .chip.mini.w,html body.yar.gm2.ingame .pl.
 #yaApp .ypzT .ypzI{display:flex;align-items:center;justify-content:center;width:52px;height:52px;background:#2C2C2C;flex:none;overflow:hidden}
 #yaApp .ypzT .pvD{--cs:20px;gap:3px}#yaApp .ypzT.dn em{color:#36B5A0}
 #yaApp .ypzA{position:relative;width:40px;height:44px}#yaApp .ypzA svg{position:absolute;width:26px;height:auto;top:3px;left:2px;transform:rotate(-8deg)}#yaApp .ypzA svg+svg{left:13px;top:6px;transform:rotate(8deg)}
-#yaApp .ypzW{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+#yaApp .ypzW{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;padding:24px 32px 40px;max-width:1300px;width:100%;margin:0 auto;box-sizing:border-box}
 #yaApp .ypzS{display:flex;flex-direction:column;gap:14px}
 #yaApp .ypzQ{margin:0;font:500 16px/1.45 'Rubik',sans-serif;color:#F4EAD7}
 #yaApp .ypzF{position:relative;background:#1F4A3A center/cover no-repeat;min-height:250px;display:flex;align-items:center;justify-content:center;padding:52px 16px 26px}
@@ -8489,7 +8489,7 @@ html body.yar.gm2.ingame .pl.nds .pav .chip.mini.w,html body.yar.gm2.ingame .pl.
 #yaApp .ypzRes.best{border-color:#36B5A0}#yaApp .ypzRes.good{border-color:#F2C14E}#yaApp .ypzRes.miss{border-color:#E2412C}
 #yaApp .ypzRes b{font:400 20px/1.15 'Dela Gothic One',sans-serif;color:#F4EAD7}#yaApp .ypzRes span{font:500 14px/1.4 'Rubik',sans-serif;color:#CFC6B8}
 #yaApp .ypzSide{display:flex;flex-direction:column;gap:12px}
-@media (max-width:860px){#yaApp .ypzW{grid-template-columns:minmax(0,1fr)}#yaApp .ypzF{min-height:200px;padding:48px 8px 20px}#yaApp .ypzTop{gap:18px}#yaApp .ypzP{width:72px;height:116px}#yaApp .ypzP .pzc{width:72px}#yaApp .ypzP .pzc.up{left:12px;top:18px}#yaApp .ypzC{width:58px}#yaApp .ypzHand{gap:5px}#yaApp .ypzQ{font-size:15px}#yaApp .ypzTr,#yaApp .ypzPt{font-size:12px;padding:6px 8px}}
+@media (max-width:860px){#yaApp .ypzW{grid-template-columns:minmax(0,1fr);padding:14px}#yaApp .ypzF{min-height:200px;padding:48px 8px 20px}#yaApp .ypzTop{gap:18px}#yaApp .ypzP{width:72px;height:116px}#yaApp .ypzP .pzc{width:72px}#yaApp .ypzP .pzc.up{left:12px;top:18px}#yaApp .ypzC{width:58px}#yaApp .ypzHand{gap:5px}#yaApp .ypzQ{font-size:15px}#yaApp .ypzTr,#yaApp .ypzPt{font-size:12px;padding:6px 8px}}
 #yaApp .ystI{margin:4px 0 0;display:none}
 #yaApp .ystP{display:none;background:#1A1A1A;border-top:4px solid #E2412C;padding:16px;flex-direction:column;gap:12px;min-width:0}
 #yaApp .ystP.show{display:flex;animation:pvIn .25s ease-out}
@@ -21454,9 +21454,9 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  const pzDeck=g=>{ const kz=store.get('kzDeck','korchma'); return g==='dr'&&!drSame()?store.get('drDeck',kz):kz; };
  const pzCard=(g,c,x)=>{ let h=''; try{ h=window.__kzDeckSVG(pzDeck(g),c.r,c.s); }catch(e){} return h; };
  const PZSN=()=>({s:L('піки','spades'),c:L('трефи','clubs'),h:L('чирва','hearts'),d:L('бубна','diamonds')});
- function pzTile(g){ const done=pzDone(g), st=pzStreak(g); let art='';
+ function pzTile(g,nm){ const done=pzDone(g), st=pzStreak(g); let art='';
   try{ if(g==='nd'){ [6,2].forEach(v=>{ art+=window._dieEl(v).outerHTML; }); art=`<span class="pvD">${art}</span>`; } else art=`<span class="ypzA">${pzCard(g,{r:'A',s:'s'})}${pzCard(g,{r:'10',s:'h'})}</span>`; }catch(e){}
-  return `<button class="ylook ypzT${done?' dn':''}" data-ya="pzgo" data-g="${g}"><span class="ylkI ypzI">${art}</span><span class="ylkT"><b>${L('Задача дня','Puzzle of the day')}</b><small>${done?L('Розв’язано. Нова завтра','Solved. A new one tomorrow'):L('До 60 монет','Up to 60 coins')}${st>1?' · '+L('серія ','streak ')+st:''}</small></span><em>${done?'✓':L('Розв’язати','Solve')}</em></button>`; }
+  return `<button class="ylook ypzT${done?' dn':''}" data-ya="pzgo" data-g="${g}"><span class="ylkI ypzI">${art}</span><span class="ylkT"><b>${L('Задача дня','Puzzle of the day')}${nm?' · '+({nd:L('Нарди','Nardy'),kz:L('Козел','Kozel'),dr:L('Дурень','Durak')})[g]:''}</b><small>${done?L('Розв’язано. Нова завтра','Solved. A new one tomorrow'):L('До 60 монет','Up to 60 coins')}${st>1?' · '+L('серія ','streak ')+st:''}</small></span><em>${done?'✓':L('Розв’язати','Solve')}</em></button>`; }
  function pzHome(){ const G=[['nd',L('Нарди','Nardy')],['kz',L('Козел','Kozel')],['dr',L('Дурень','Durak')]], n=G.filter(([g])=>pzDone(g)).length;
   return `<div class="ybox ypzH"><div class="yrow" style="justify-content:space-between"><span class="yh2">${L('ЗАДАЧІ ДНЯ','DAILY PUZZLES')}</span><b class="ypzN">${n} / 3</b></div>${G.map(([g,nm])=>{ const d=pzDone(g); return `<button class="ypzR${d?' dn':''}" data-ya="pzgo" data-g="${g}"><b>${nm}</b><span>${d?L('розв’язано','solved'):L('до 60 монет','up to 60 coins')}</span><em>${d?'✓':'→'}</em></button>`; }).join('')}</div>`; }
  function vPz(){ const g=Y.pzg==='dr'?'dr':'kz', P=cpzToday(g), nm=g==='kz'?L('КОЗЕЛ','KOZEL'):L('ДУРЕНЬ','DURAK'), back=g==='kz'?'kozel':'durak';
@@ -21479,7 +21479,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
    ${done?res:`<div class="ypzB"><button class="ybtn" data-ya="pzok" ${all?'':'disabled'}>${L('Готово','Done')}</button><button class="ybtn dk sm" data-ya="pzrs">${L('Почати спочатку','Start over')}</button><button class="ylinkb" data-ya="pzgive">${L('Показати відповідь','Show the answer')}</button></div>`}
   </section><aside class="yc ypzSide"><div class="ycard yp"><b>${L('Як розв’язувати','How to solve')}</b><span class="ymu">${L('Торкнись карти на столі, потім карти в руці, якою її б’єш. Бити можна старшою картою тієї ж масті або козирем. Торкнись покритої карти, щоб забрати свою назад.','Tap a card on the table, then the card in your hand to beat it. Beat with a higher card of the same suit or a trump. Tap a covered card to take yours back.')}</span></div>
    <div class="ycard yp"><b>${L('Нагорода','Reward')}</b><span class="ymu">${L('Найкраще рішення: 60 монет. Відбився, але дорожче: 20. Одна спроба на день.','Best answer: 60 coins. Beat them but dearer: 20. One try a day.')}</span></div>
-   ${['nd','kz','dr'].filter(x=>x!==g).map(pzTile).join('')}</aside></div></div>`; }
+   ${['nd','kz','dr'].filter(x=>x!==g).map(x=>pzTile(x,1)).join('')}</aside></div></div>`; }
  function pzAct(a,d){ const g=Y.pzg, P=cpzToday(g); if(!P||!Y.pzA) return; const A=Y.pzA, SN=PZSN();
   if(a==='pzt'){ const i=+d.i; if(A.a[i]>=0){ A.a[i]=-1; } A.sel=i; A.msg=''; }
   else if(a==='pzh'){ const j=+d.j; let i=A.sel; if(A.a[i]>=0) i=A.a.findIndex(x=>x<0); if(i<0) return; if(!P.beats(j,i)){ const c=P.hand[j], t=P.top[i]; A.msg=`${c.r} ${SN[c.s]} `+L('не б’є','doesn’t beat')+` ${t.r} ${SN[t.s]}`; }
