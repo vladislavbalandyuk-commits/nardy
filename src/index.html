@@ -8443,7 +8443,9 @@ html body.yar.gm2.ingame .pl.nds .pav .chip.mini.w,html body.yar.gm2.ingame .pl.
 .ypfVt{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;overflow:hidden;background:#2C2C2C;--cs:26px;margin-bottom:4px}
 .ypfVt>*{max-width:100%;max-height:100%}
 .ypfVt img{width:100%;height:100%;object-fit:cover;max-width:none;max-height:none}
-.ypfVt .mb{width:150px!important;transform:scale(.8)}
+.ypfVt .mb{width:86%!important;height:auto!important;aspect-ratio:1.9;transform:none!important}
+#yaApp .ypfVt .shth,.ypfPk .ypfVt .shth{width:100%!important;height:100%!important;transform:none!important}
+#yaApp .ypfVt{--cs:min(30%,44px)}
 .ypfVt.lrS .shck,.ypfVt.lrS .shdc{gap:4px}
 #yaApp .ypfVi.e .ypfVt{color:#6B6157;background:#1E1E1E}
 #yaApp .ypfM .pfB{margin:0}
@@ -8453,6 +8455,8 @@ html body.yar.gm2.ingame .pl.nds .pav .chip.mini.w,html body.yar.gm2.ingame .pl.
 .ypfPk>button.on{outline:3px solid #E2412C;outline-offset:-3px}
 /* 1.60.0 the settings page */
 #yaApp .yst{display:flex;flex-direction:column;gap:14px;max-width:1000px}
+#yaApp .ystC,#yaApp .ystK{display:flex;flex-direction:column;gap:14px;min-width:0}
+@media (min-width:1100px){#yaApp .yst{max-width:none}#yaApp .ystC{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}#yaApp .ystN{display:none}}
 #yaApp .ystN{position:sticky;top:0;z-index:3;background:#121212;padding:6px 0;flex-wrap:nowrap;overflow-x:auto}
 #yaApp .ystN button{flex:none}
 #yaApp .ystS{background:#1A1A1A;padding:18px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:60px}
@@ -21329,12 +21333,12 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
   const sec=(id,h,body)=>`<section class="ystS" id="yst-${id}"><h2 class="yh2">${h}</h2>${body}</section>`;
   const NAV=[['snd',L('Звук','Sound')],['look',L('Вигляд','Look')],['game',L('Ігри','Games')],['acc',L('Акаунт','Account')]];
   return `<div class="yst"><div class="yhead"><h1>${L('НАЛАШТУВАННЯ','SETTINGS')}</h1></div><nav class="ytabs ystN" aria-label="${L('Розділи','Sections')}">${NAV.map(([k,n])=>`<button data-ya="stj" data-k="${k}">${n}</button>`).join('')}</nav>
-   ${sec('snd',L('Звук','Sound'),grid(S[0][1])+`<div class="ystVs">${sl('vSfx',1,L('Гучність гри','Game volume'),L('Наскільки голосно стукають кубики й карти','How loud the dice and cards are'))}${sl('vMus',1,L('Музика за столом','Music at the table'),L('Тихий фон під час гри','The quiet background of a game'))}${sl('radVol',.35,L('Радіо','Radio'),L('Окремо від звуків гри','Apart from the game sounds'))}</div>`)}
-   ${sec('look',S[1][0],grid(S[1][1]))}
+   <div class="ystC"><div class="ystK">${sec('snd',L('Звук','Sound'),grid(S[0][1])+`<div class="ystVs">${sl('vSfx',1,L('Гучність гри','Game volume'),L('Наскільки голосно стукають кубики й карти','How loud the dice and cards are'))}${sl('vMus',1,L('Музика за столом','Music at the table'),L('Тихий фон під час гри','The quiet background of a game'))}${sl('radVol',.35,L('Радіо','Radio'),L('Окремо від звуків гри','Apart from the game sounds'))}</div>`)}
+   ${sec('look',S[1][0],grid(S[1][1]))}</div><div class="ystK">
    ${sec('game',L('Ігри','Games'),S.slice(2).map(([h,R])=>`<h3 class="stH">${h}</h3>${grid(R)}`).join(''))}
    ${sec('acc',L('Акаунт','Account'),`<div class="yset"><b style="flex:1">${L('Мова','Language')}</b><div class="ytabs">${[['uk','Українська'],['ru','Русский'],['en','English']].map(([k,n])=>`<button class="${(typeof lang!=='undefined'?lang:'uk')===k?'on':''}" data-ya="lang" data-k="${k}">${n}</button>`).join('')}</div></div>
     <div class="ystA"><button class="ybtn cr sm" data-ya="acc">${reg?L('Акаунт і вхід','Account and sign-in'):L('Увійти або створити акаунт','Sign in or create an account')}</button>${uid?`<button class="ybtn dk sm" data-ya="out">${L('Вийти з акаунта','Sign out')}</button>`:''}</div>
-    <div class="stL"><button data-ya="go" data-t="levels">${L('Рівні й нагороди','Levels and rewards')} →</button>${paOn()?`<button data-ya="adok">${L('Реклама: ','Ads: ')}${paOk()?L('дозволена','allowed'):L('вимкнена','off')}</button>`:''}<button data-ya="setrs">${L('Скинути налаштування','Reset settings')}</button><a href="/${lang==='en'?'en':lang==='ru'?'ru':'uk'}/">${L('Правила ігор','Rules of the games')} →</a><a href="/${lang==='en'?'en/about':'uk/pro-hru'}/">${L('Про гру','About')} →</a><a href="/${lang==='en'?'en/contact':'uk/kontakty'}/">${L('Контакти','Contact')} →</a><a href="/privacy/">${L('Конфіденційність','Privacy')} →</a><a href="licenses/">${L('Ліцензії','Licenses')} →</a></div>`)}</div>`; }
+    <div class="stL"><button data-ya="go" data-t="levels">${L('Рівні й нагороди','Levels and rewards')} →</button>${paOn()?`<button data-ya="adok">${L('Реклама: ','Ads: ')}${paOk()?L('дозволена','allowed'):L('вимкнена','off')}</button>`:''}<button data-ya="setrs">${L('Скинути налаштування','Reset settings')}</button><a href="/${lang==='en'?'en':lang==='ru'?'ru':'uk'}/">${L('Правила ігор','Rules of the games')} →</a><a href="/${lang==='en'?'en/about':'uk/pro-hru'}/">${L('Про гру','About')} →</a><a href="/${lang==='en'?'en/contact':'uk/kontakty'}/">${L('Контакти','Contact')} →</a><a href="/privacy/">${L('Конфіденційність','Privacy')} →</a><a href="licenses/">${L('Ліцензії','Licenses')} →</a></div>`)}</div></div></div>`; }
  document.addEventListener('input',e=>{ const x=e.target; if(!x||!x.dataset||!x.dataset.vol) return; const k=x.dataset.vol, v=Math.max(0,Math.min(100,+x.value||0)); store.set(k,v/100); const m=x.parentNode&&x.parentNode.querySelector('em'); if(m) m.textContent=v+'%'; try{ if(k==='radVol') radApplyVol(); else window.sndApply&&sndApply(); }catch(_){ } });
 
  // ---- 1.15.0 accounts: a recovery e-mail, forgotten passwords, everybody's own link ----
