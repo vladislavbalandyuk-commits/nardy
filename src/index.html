@@ -8516,8 +8516,8 @@ html body.yar.gm2.ingame .pl.nds .pav .chip.mini.w,html body.yar.gm2.ingame .pl.
 .pvFb{transition:transform .45s}.pvFl.on .pvFb{transform:scaleX(-1)}
 .pvHm{position:absolute;right:18px;bottom:18px;font:700 12px/1 'Rubik',sans-serif;background:#E2412C;color:#fff;padding:6px 8px;transition:right .45s,left .45s}
 .pvFl.on .pvHm{right:calc(100% - 18px - 84px)}
-.pvH{position:relative;height:96px;width:calc(6*34px + 58px);margin:0 auto}
-.pvH .pvC{position:absolute;top:0;left:calc(var(--p)*34px);transition:left .5s cubic-bezier(.3,.7,.2,1)}
+.pvH{position:relative;height:100px;width:calc(6*38px + 62px);margin:0 auto 18px}.pvH .pvC{width:62px}
+.pvH .pvC{position:absolute;top:0;left:calc(var(--p)*38px);transition:left .5s cubic-bezier(.3,.7,.2,1)}
 .pvTr{position:absolute;left:12px;bottom:10px;font:700 12px/1 'Rubik',sans-serif;background:rgba(0,0,0,.55);color:#F4EAD7;padding:6px 8px}
 .pvTap{display:flex;align-items:flex-end;gap:6px;position:relative;padding-top:24px}
 .pvTap .pvC.up{transform:translateY(-18px)}
@@ -21418,7 +21418,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
   if(k==='odds') return {on,st,h:`<div class="pvNd">${pvBoard()}<div class="pvPl"><span><i class="w"></i>${L('Ти','You')}${on?'<b>62%</b>':''}</span><span><i class="b"></i>${L('Суперник','Rival')}${on?'<b>38%</b>':''}</span></div></div>`,cp:on?L('Під гравцями видно, в кого більше шансів зараз','Under the players you see who is ahead right now'):L('Без відсотків, тільки гра','No percents, just the game')};
   if(k==='ar') return {on,st,h:`<div class="pvNd pvAr ${on?'on':''}">${pvBoard()}<div class="pvArB">${pvDice()}${on?`<em>${L('Кидаю сам','Rolling for you')}</em>`:`<span class="ybtn sm">${L('Кинути','Roll')}</span>`}</div></div>`,cp:on?L('На твоєму ході кубики кидаються самі','On your turn the dice roll by themselves'):L('Кубики кидаєш ти, кнопкою','You roll the dice with a button')};
   if(k==='flip') return {on,st,h:`<div class="pvNd pvFl ${on?'on':''}"><div class="pvFb">${pvBoard()}</div><span class="pvHm">${L('Твій дім','Your home')}</span></div>`,cp:on?L('Твій дім з лівого боку дошки','Your home is on the left of the board'):L('Твій дім з правого боку дошки','Your home is on the right of the board')};
-  if(k==='csort'){ const p=pvOrder(); return {on,st:on?L('За старшинством','By rank'):L('За мастю','By suit'),h:pvFelt(`<div class="pvH">${PVH.map((c,i)=>pvCard(c[0],c[1],` data-i="${i}" style="--p:${p[i]}"`)).join('')}</div><small class="pvTr">${L('Козир: бубна','Trump: diamonds')}</small>`),cp:on?L('Від шістки до туза, козирі праворуч','From six to ace, trumps on the right'):L('Масть до масті, козирі праворуч','Suit by suit, trumps on the right')}; }
+  if(k==='csort'){ const p=pvOrder(); return {on,st:on?L('За старшинством','By rank'):L('За мастю','By suit'),h:pvFelt(`<div class="pvH">${PVH.map((c,i)=>pvCard(c[0],c[1],` data-i="${i}" style="--p:${p[i]};z-index:${p[i]+1}"`)).join('')}</div><small class="pvTr">${L('Козир: бубна','Trump: diamonds')}</small>`),cp:on?L('Від шістки до туза, козирі праворуч','From six to ace, trumps on the right'):L('Масть до масті, козирі праворуч','Suit by suit, trumps on the right')}; }
   if(k==='ctap') return {on,st,h:pvFelt(`<div class="pvTap ${on?'on':''}">${pvCard('9','s')}${pvCard('J','h',' class="pvC up"')}${pvCard('Q','c')}${on?'<b class="pvRg">2×</b>':`<span class="ybtn sm">${L('Походити','Play')}</span>`}</div>`),cp:on?L('Торкнись вибраної карти ще раз, і вона піде на стіл','Tap a picked card again and it goes to the table'):L('Вибери карту, потім натисни «Походити»','Pick a card, then press «Play»')};
   return null; }
  function pvName(k){ const it=setList().flatMap(x=>x[1]).find(x=>x[0]===k); if(it) return it[1]; return ({vSfx:L('Гучність гри','Game volume'),vMus:L('Музика за столом','Music at the table'),radVol:L('Радіо','Radio')})[k]||''; }
@@ -21426,7 +21426,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  function pvSet(k,el,force){ if(!PVK[k]||Y.tab!=='set') return; const P=document.getElementById('ystP'); if(!P) return; const same=P.dataset.k===k;
   if(pvNarrow()&&el){ const host=el.closest('.ystV')||el.closest('.stG')||el; if(P.previousElementSibling!==host){ host.after(P); P.classList.remove('show'); void P.offsetWidth; } P.classList.add('show'); }
   if(same&&!force) return; Y.pk=k; const H=P.querySelector('.pvH');
-  if(same&&k==='csort'&&H){ const p=pvOrder(), b=pvBody(k); H.querySelectorAll('.pvC[data-i]').forEach(c=>c.style.setProperty('--p',p[+c.dataset.i])); const e=P.querySelector('.ystPh em'); if(e) e.textContent=b.st; const c=P.querySelector('.ystPc'); if(c) c.textContent=b.cp; return; }
+  if(same&&k==='csort'&&H){ const p=pvOrder(), b=pvBody(k); H.querySelectorAll('.pvC[data-i]').forEach(c=>{ c.style.setProperty('--p',p[+c.dataset.i]); c.style.zIndex=p[+c.dataset.i]+1; }); const e=P.querySelector('.ystPh em'); if(e){ e.textContent=b.st; e.classList.toggle('on',!!b.on); } const c=P.querySelector('.ystPc'); if(c) c.textContent=b.cp; return; }
   P.innerHTML=pvPanel(k); P.dataset.k=k; }
  function setSync(k,el){ const M={}; setList().forEach(x=>x[1].forEach(y=>M[y[0]]=y[3])); document.querySelectorAll('#yaApp .yst3 .rmS[data-k]').forEach(b=>{ const on=!!M[b.dataset.k]; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); }); pvSet(k,el,true); }
  const pvHit=e=>{ const r=e.target&&e.target.closest&&e.target.closest('#yaApp .yst3 .rmS[data-k],#yaApp .yst3 .ystV'); if(!r) return; const k=r.dataset.k||(r.querySelector('[data-vol]')||{dataset:{}}).dataset.vol; pvSet(k,r); };
