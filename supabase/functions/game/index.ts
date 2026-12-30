@@ -1551,11 +1551,12 @@ const handle = async (req: Request): Promise<Response> => {
     }
     if (action === 'puzzle') {
       const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
-      const A = { ...(p.ach || {}) }; const P = { ...(A.pz || {}) }; const today = kyivDay(), y = kyivDay(Date.now() - 864e5);
+      const pk = args?.g === 'kz' ? 'pzkz' : args?.g === 'dr' ? 'pzdr' : 'pz';   // 1.61.0: Kozel and Durak have puzzles of their own
+      const A = { ...(p.ach || {}) }; const P = { ...(A[pk] || {}) }; const today = kyivDay(), y = kyivDay(Date.now() - 864e5);
       const res = ['best', 'good', 'miss'].includes(args?.res) ? args.res : 'miss';
       if (P.day === today) return json({ ok: true, got: 0, pz: P, coins: A.coins ?? COIN_START });
       P.streak = res === 'miss' ? 0 : (P.last === y ? (P.streak || 0) + 1 : 1); if (res !== 'miss') P.last = today; P.day = today; P.res = res; if (res !== 'miss') { P.n = (P.n | 0) + 1; P.best = Math.max(P.best | 0, P.streak | 0); }
-      const got = res === 'best' ? 60 : res === 'good' ? 20 : 0; A.pz = P; A.coins = (A.coins ?? COIN_START) + got; if (res !== 'miss') try { FAIR.pz(A); } catch (_) {}
+      const got = res === 'best' ? 60 : res === 'good' ? 20 : 0; A[pk] = P; A.coins = (A.coins ?? COIN_START) + got; if (res !== 'miss') try { FAIR.pz(A); } catch (_) {}
       await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, got, pz: P, coins: A.coins });
     }
     if (action === 'frame') {   // the rank frame to show: 0 = always the current rank, 1…8 = a rank reached once (by the best rating)

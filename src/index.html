@@ -8458,6 +8458,38 @@ html body.yar.gm2.ingame .pl.nds .pav .chip.mini.w,html body.yar.gm2.ingame .pl.
 /* 1.60.0 the settings page */
 #yaApp .yst{display:flex;flex-direction:column;gap:14px;max-width:1000px}
 #yaApp .ystC,#yaApp .ystK{display:flex;flex-direction:column;gap:14px;min-width:0}
+#yaApp .ypzH{display:flex;flex-direction:column;gap:8px}
+#yaApp .ypzN{font:700 14px/1 'Rubik',sans-serif;color:#A79E93}
+#yaApp .ypzR{display:flex;align-items:center;gap:10px;background:#232323;border:0;color:#F4EAD7;padding:10px 12px;cursor:pointer;text-align:left;font:inherit}
+#yaApp .ypzR b{font:700 15px/1.1 'Rubik',sans-serif;flex:none;min-width:70px}#yaApp .ypzR span{flex:1;font:500 13px/1.2 'Rubik',sans-serif;color:#A79E93}
+#yaApp .ypzR em{font-style:normal;font-weight:700;color:#F4EAD7}#yaApp .ypzR.dn em{color:#36B5A0}#yaApp .ypzR:hover{background:#2C2C2C}
+#yaApp .ypzT .ypzI{display:flex;align-items:center;justify-content:center;width:52px;height:52px;background:#2C2C2C;flex:none;overflow:hidden}
+#yaApp .ypzT .pvD{--cs:20px;gap:3px}#yaApp .ypzT.dn em{color:#36B5A0}
+#yaApp .ypzA{position:relative;width:40px;height:44px}#yaApp .ypzA svg{position:absolute;width:26px;height:auto;top:3px;left:2px;transform:rotate(-8deg)}#yaApp .ypzA svg+svg{left:13px;top:6px;transform:rotate(8deg)}
+#yaApp .ypzW{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+#yaApp .ypzS{display:flex;flex-direction:column;gap:14px}
+#yaApp .ypzQ{margin:0;font:500 16px/1.45 'Rubik',sans-serif;color:#F4EAD7}
+#yaApp .ypzF{position:relative;background:#1F4A3A center/cover no-repeat;min-height:250px;display:flex;align-items:center;justify-content:center;padding:52px 16px 26px}
+#yaApp .ypzTr,#yaApp .ypzPt{position:absolute;top:12px;font:700 13px/1 'Rubik',sans-serif;background:rgba(0,0,0,.6);color:#F4EAD7;padding:8px 10px}
+#yaApp .ypzTr{left:12px}#yaApp .ypzPt{right:12px}#yaApp .ypzTr b,#yaApp .ypzPt b{color:#F2C14E}
+#yaApp .ypzTop{display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
+#yaApp .ypzP{position:relative;width:96px;height:150px;background:none;border:0;padding:0;cursor:pointer}
+#yaApp .ypzP .pzc{position:absolute;left:0;top:0;width:96px}#yaApp .ypzP .pzc svg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+#yaApp .ypzP .pzc.up{left:16px;top:24px;transform:rotate(8deg);animation:pvIn .2s ease-out}
+#yaApp .ypzP.on::after{content:"";position:absolute;inset:-6px;border:3px solid #F2C14E;pointer-events:none}
+#yaApp .ypzP:disabled{cursor:default}
+#yaApp .ypzHand{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:6px 0}
+#yaApp .ypzC{width:84px;background:none;border:0;padding:0;cursor:pointer;transition:transform .15s}
+#yaApp .ypzC svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+#yaApp .ypzC:hover:not(:disabled){transform:translateY(-8px)}#yaApp .ypzC.used{opacity:.25}#yaApp .ypzC:disabled{cursor:default}
+#yaApp .ypzM{margin:0;min-height:20px;font:600 14px/1.3 'Rubik',sans-serif;color:#F2A08F;text-align:center}
+#yaApp .ypzB{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+#yaApp .ypzB .ybtn:disabled{opacity:.45;cursor:not-allowed}
+#yaApp .ypzRes{display:flex;flex-direction:column;gap:6px;padding:16px;background:#232323;border-left:6px solid #5a534c}
+#yaApp .ypzRes.best{border-color:#36B5A0}#yaApp .ypzRes.good{border-color:#F2C14E}#yaApp .ypzRes.miss{border-color:#E2412C}
+#yaApp .ypzRes b{font:400 20px/1.15 'Dela Gothic One',sans-serif;color:#F4EAD7}#yaApp .ypzRes span{font:500 14px/1.4 'Rubik',sans-serif;color:#CFC6B8}
+#yaApp .ypzSide{display:flex;flex-direction:column;gap:12px}
+@media (max-width:860px){#yaApp .ypzW{grid-template-columns:minmax(0,1fr)}#yaApp .ypzF{min-height:200px;padding:48px 8px 20px}#yaApp .ypzTop{gap:18px}#yaApp .ypzP{width:72px;height:116px}#yaApp .ypzP .pzc{width:72px}#yaApp .ypzP .pzc.up{left:12px;top:18px}#yaApp .ypzC{width:58px}#yaApp .ypzHand{gap:5px}#yaApp .ypzQ{font-size:15px}#yaApp .ypzTr,#yaApp .ypzPt{font-size:12px;padding:6px 8px}}
 #yaApp .ystI{margin:4px 0 0;display:none}
 #yaApp .ystP{display:none;background:#1A1A1A;border-top:4px solid #E2412C;padding:16px;flex-direction:column;gap:12px;min-width:0}
 #yaApp .ystP.show{display:flex;animation:pvIn .25s ease-out}
@@ -12280,7 +12312,7 @@ const BOARDS={
 };
 prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.board='classic';
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
-const APP_VERSION='1.60.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.61.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -14586,7 +14618,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
-{v:'1.60.0',d:'29.12.2026',uk:['Профіль став карткою гравця: ранги в Нардах, Козлі й Дурні, останні партії з усіх трьох ігор і загальний рахунок','Вітрина: постав три речі з колекції, якими хочеш похвалитися','Налаштування тепер на окремій сторінці, і поруч видно, як кожне виглядає в грі: шанси на дошці, карти, що самі перекладаються за старшинством чи мастю','Окрема гучність для ефектів, музики за столом і радіо','Нове у «Вигляді»: великий текст і чотири кольори мастей (бубна синя, трефа зелена)'],en:['The profile is now a player card: ranks in Nardy, Kozel and Durak, the last games of all three and your totals','A showcase: put three things from your collection on show','Settings have a page of their own, and next to them you see how each one looks in the game: the odds on a board, cards re-sorting by rank or suit','Separate volume for effects, music at the table and the radio','New in «Look»: large text and four-colour suits (diamonds blue, clubs green)']},
+{v:'1.61.0',d:'31.12.2026',uk:['Задача дня тепер у кожній грі: у Козлі й Дурні треба відбити всі карти й зберегти козирі', 'За найкраще рішення 60 монет, за правильне 20. На головній видно, скільки задач розв’язано сьогодні'],en:['A puzzle of the day in every game: in Kozel and Durak beat every card and keep your trumps', '60 coins for the best answer, 20 for a right one. The home page shows how many you solved today']},{v:'1.60.0',d:'30.12.2026',uk:['Профіль став карткою гравця: ранги в Нардах, Козлі й Дурні, останні партії з усіх трьох ігор і загальний рахунок','Вітрина: постав три речі з колекції, якими хочеш похвалитися','Налаштування тепер на окремій сторінці, і поруч видно, як кожне виглядає в грі: шанси на дошці, карти, що самі перекладаються за старшинством чи мастю','Окрема гучність для ефектів, музики за столом і радіо','Нове у «Вигляді»: великий текст і чотири кольори мастей (бубна синя, трефа зелена)'],en:['The profile is now a player card: ranks in Nardy, Kozel and Durak, the last games of all three and your totals','A showcase: put three things from your collection on show','Settings have a page of their own, and next to them you see how each one looks in the game: the odds on a board, cards re-sorting by rank or suit','Separate volume for effects, music at the table and the radio','New in «Look»: large text and four-colour suits (diamonds blue, clubs green)']},
 {v:'1.59.0',d:'29.12.2026',uk:['Колекція тепер по іграх: Профіль, Нарди, Козел і Дурень. У кожної гри свої слоти, і видно, що стоїть на столі зараз','Дурень може мати свої колоду й стіл, окремо від Козла, або «Як у Козлі»','На сторінках ігор з’явилась картка «Твій стіл»: одним дотиком у колекцію саме цієї гри','З акаунтом вигляд усіх ігор зберігається й переїжджає на новий телефон'],en:['The collection is now by game: Profile, Nardy, Kozel and Durak, each with its own slots and what is on its table now','Durak can have its own deck and table, apart from Kozel, or «Same as Kozel»','The game pages have a «Your table» card: one tap opens the collection of that very game','With an account the look of every game is saved and moves to a new phone']},
 {v:'1.58.1',d:'29.12.2026',uk:['Твій аватар однаковий у профілі, колекції й за столом, а бот більше не сідає з твоїм обличчям','У нардах усе на «ти»: «Твій хід», «Ти», а до жеребу вгорі пише «Хто ходить першим?», а не «Хід бота»','Кнопка «Грати» на всіх трьох картках ігор, а на комп’ютері в правій колонці головної — «Монети за рекламу»','На телефоні «Навчання» в меню гри показано один раз; відсоток перемог до першої партії — «—»'],en:['Your avatar is the same in the profile, the collection and at the table, and a bot no longer sits down with your face','Before the lot the top bar says «Who goes first?» instead of «Bot’s turn»','A Play button on all three game cards, and «Coins for ads» in the home screen’s right column on computers','On phones the lesson shows once in the game menu; the win rate shows «—» before the first game']},
 {v:'1.58.0',d:'29.12.2026',uk:['Козел і Дурень зручніші на телефоні: торкнись карти й тисни «Зайти», «Перебити» чи «Походити», без перетягування','Можна ходити й подвійним дотиком: торкнись вибраної карти ще раз. На телефоні це ввімкнено одразу, вимкнути можна в налаштуваннях','У налаштуваннях з’явився розділ «Козел і Дурень»: карти в руці за мастю або за старшинством, козирі завжди праворуч'],en:['Kozel and Durak are easier on a phone: tap a card and press Lead, Beat or Play, no dragging needed','You can also play with a second tap on a picked card. It is on by default on phones and can be turned off in the settings','The settings have a new Kozel and Durak section: cards in hand by suit or by rank, trumps always on the right']},
@@ -20990,7 +21022,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
    <button class="ymode mnd" data-ya="go" data-t="nardy">${onlTag('nd')}<span class="art fx fnd" aria-hidden="true"><img decoding="async" class="a1" src="img/fx/game_die.webp" alt=""><img decoding="async" class="a0" src="img/fx/game_die.webp" alt="">${nyA('b1',1)}</span>${nyS}<span class="t">${L('НАРДИ','NARDY')}</span><span class="d">${L('Довгі нарди онлайн, з ботом або другом','Long nardy online, with a bot or a friend')}</span><span class="ygo">${L('Грати','Play')} →</span></button>
    <button class="ymode mdr" data-ya="go" data-t="durak">${onlTag('dr')}<span class="art fx fdr" aria-hidden="true"><img decoding="async" class="a1" src="img/fx/club_suit.webp" alt=""><img decoding="async" class="a2" src="img/fx/diamond_suit.webp" alt=""><img decoding="async" class="a0" src="img/fx/joker.webp" alt="">${nyA('b3',1)}</span>${nyS}<span class="t">${L('ДУРЕНЬ','DURAK')}</span><span class="d">${L('Підкидний, перекидний, молдавський. Від двох до шести.','Throw-in, transfer, Moldovan. Two to six players.')}</span><span class="ygo">${L('Грати','Play')} →</span></button>
   </div>
-  <aside class="ycol">${adStrip()}${quests}
+  <aside class="ycol">${adStrip()}${quests}${pzHome()}
    ${dlyCard()}
    ${lvCard(I,next)}
   </aside></div>`; }
@@ -21038,7 +21070,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  function lookCard(g){ try{ const I=lookOf(g); const names=I.map(([c,k])=>{ try{ return lkNm(c,k); }catch(e){ return ''; } }).filter(Boolean).join(' · ');
   return `<button class="ylook" data-ya="look" data-g="${g}"><span class="ylkI lrV">${I.map(([c,k])=>{ let h=''; try{ h=lrTh(c,k); }catch(e){} return '<i class="lrS lt-'+c+'">'+h+'</i>'; }).join('')}</span><span class="ylkT"><b>${L('Твій стіл','Your table')}</b><small>${esc(names)}</small></span><em>${L('Змінити','Change')}</em></button>`; }catch(e){ return ''; } }
  function setupPage(g,title,side,under){ const R=gsRows(g); return `<div class="ypage">${gtop(title,`<span class="ychip">${COIN}${kn(coins())}</span>`)}<div class="ysetup gsS"><section class="yc"><span class="yh2 big gsHd">${L('З КИМ ГРАЄШ?','WHO WITH?')}${lrGot(g)?'':`<button class="lrnT" data-ya="${lrPassed(g)&&coinsOnline()?'lrnget':'lrn'}" data-g="${g}">${lrPassed(g)&&coinsOnline()?L('Забери подарунок','Take your gift'):L('Навчання','Lesson')}</button>`}</span>${whoTiles(g)}<div class="gsU">${lrCard(g)}${under||''}</div></section>
-  <section class="yc ynarrow">${R.length?`<button class="gsC" data-ya="gs" data-g="${g}"><span class="h"><b>${L('Налаштування','Settings')}</b><em>${ic('gear',16)}${L('Змінити','Change')}</em></span>${R.map(([a,b])=>`<span class="r"><i>${a}</i><b>${b}</b></span>`).join('')}</button>`:''}${g==='kz'&&kzBack()?`<button class="ybtn cr" data-ya="kzback">${L('Повернутися за стіл','Back to the table')}</button>`:''}${goBtn(g)}<div class="gsR">${lookCard(g)}${side}</div></section></div>${gsSheet(g)}</div>`; }
+  <section class="yc ynarrow">${R.length?`<button class="gsC" data-ya="gs" data-g="${g}"><span class="h"><b>${L('Налаштування','Settings')}</b><em>${ic('gear',16)}${L('Змінити','Change')}</em></span>${R.map(([a,b])=>`<span class="r"><i>${a}</i><b>${b}</b></span>`).join('')}</button>`:''}${g==='kz'&&kzBack()?`<button class="ybtn cr" data-ya="kzback">${L('Повернутися за стіл','Back to the table')}</button>`:''}${goBtn(g)}<div class="gsR">${lookCard(g)}${pzTile(g)}${side}</div></section></div>${gsSheet(g)}</div>`; }
  function vKozel(){ return setupPage('kz',L('КОЗЕЛ','KOZEL'),`<button class="yrkb" data-ya="rkgo" data-g="kz" title="${L('Рейтинг Козла','Kozel rating')}">${rkCard(rkKz(),true)}</button>`+`<div class="ycard yp yrules"><b>${L('Гра до 12 очок','Game to 12 points')}</b><span class="ymu">${L('Хто першим набере 12 штрафних — той козел. Правила — кнопка «?» за столом.','First to 12 penalty points is the goat. Rules: the «?» button at the table.')}</span></div>`,stCard('kz')); }
  // 1.6.0: bot level and your own numbers in the Kozel and Durak menus
  // 1.9.0 stake tables: choose a stake before «Знайти гру»
@@ -21395,6 +21427,67 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
   const o=yaM(`<h2>${L('Що поставити на вітрину?','What goes in the showcase?')}</h2>${have.length?`<div class="ypfPk">${have.map(x=>{ const [c,k]=x.split(':'); let th=''; try{ th=lrTh(c,k); }catch(e){} return `<button type="button" data-x="${esc(x)}" class="${cur.includes(x)?'on':''}"><span class="ypfVt lrS lt-${c}">${th}</span><b>${esc(lkNm(c,k))}</b><small>${gfKind(c)||''}</small></button>`; }).join('')}</div>`:`<p>${L('Поки тут нічого немає. Дошки, шашки, кубики, колоди й столи можна купити в магазині або отримати в подарунок.','Nothing here yet. Boards, checkers, dice, decks and tables come from the shop or as gifts.')}</p><button class="ybtn" type="button" data-shop>${L('До магазину','To the shop')}</button>`}${cur[i]?`<button class="ybtn dk" type="button" data-rm>${L('Прибрати з вітрини','Take it off the showcase')}</button>`:''}`,'ypfMd');
   const put=x=>{ let a=showGet(); a=a.filter(y=>y!==x); if(x) a[Math.min(i,a.length)]=x; else a.splice(i,1); store.set('show',a.filter(Boolean).slice(0,3)); try{ window.__lookPush&&__lookPush(); }catch(e){} o.close(); render(); };
   o.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>put(b.dataset.x)); const r=o.querySelector('[data-rm]'); if(r) r.onclick=()=>{ let a=showGet(); a.splice(i,1); store.set('show',a); try{ window.__lookPush&&__lookPush(); }catch(e){} o.close(); render(); }; const sp_=o.querySelector('[data-shop]'); if(sp_) sp_.onclick=()=>{ o.close(); Y.tab='shop'; render(); }; }
+ // 1.61.0 a daily puzzle in every game: Nardy keeps its own (the best move), Kozel and Durak get «beat every card, keep the trumps»
+ const pzRng=s=>{ let h=2166136261; for(const ch of s) h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0; return ()=>{ h=(h+0x6D2B79F5)>>>0; let t=h; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return ((t^t>>>14)>>>0)/4294967296; }; };
+ const PZO={kz:['6','7','8','9','J','Q','K','10','A'],dr:['6','7','8','9','10','J','Q','K','A']}, PZS=['s','c','h','d'], PZPT={J:2,Q:3,K:4,'10':10,A:11}, PZPRIZE={best:60,good:20};
+ const pzCache={};
+ function cpzMake(g,day){ const R=pzRng('kk:'+day+':'+g), O=PZO[g], rv=r=>O.indexOf(r), beats=(b,a,tr)=>b.s===a.s?rv(b.r)>rv(a.r):(b.s===tr&&a.s!==tr);
+  for(let t=0;t<2000;t++){ const deck=[]; PZS.forEach(s=>O.forEach(r=>deck.push({r,s}))); for(let i=deck.length-1;i>0;i--){ const j=Math.floor(R()*(i+1)); const x=deck[i]; deck[i]=deck[j]; deck[j]=x; }
+   const tr=PZS[Math.floor(R()*4)]; let top;
+   if(g==='kz'){ const n=2+(R()<.4?1:0), s=PZS.filter(x=>x!==tr)[Math.floor(R()*3)]; top=deck.filter(c=>c.s===s).slice(0,n); }
+   else { const n=2+(R()<.5?1:0); top=deck.filter(c=>!(c.s===tr&&rv(c.r)>4)).slice(0,n); }
+   const hand=deck.filter(c=>!top.includes(c)).slice(0,g==='kz'?5:6).sort((a,b)=>(a.s===tr)-(b.s===tr)||PZS.indexOf(a.s)-PZS.indexOf(b.s)||rv(a.r)-rv(b.r));
+   const cost=a=>a.reduce((s,j)=>s+(hand[j].s===tr?20+rv(hand[j].r):rv(hand[j].r)),0), sols=[];
+   const go=(i,used,acc)=>{ if(i===top.length){ sols.push(acc.slice()); return; } hand.forEach((h,j)=>{ if(!used.includes(j)&&beats(h,top[i],tr)){ acc.push(j); go(i+1,used.concat(j),acc); acc.pop(); } }); }; go(0,[],[]);
+   if(sols.length<3) continue; const cs=sols.map(cost), mn=Math.min(...cs); if(Math.max(...cs)-mn<6) continue;
+   return {g,day,tr,top,hand,mn,best:sols[cs.indexOf(mn)],cost,beats:(j,i)=>beats(hand[j],top[i],tr)}; }
+  return null; }
+ const cpzToday=g=>{ const d=kyivDay(); if(!pzCache[g]||pzCache[g].day!==d) pzCache[g]=cpzMake(g,d); return pzCache[g]; };
+ function cpzSt(g){ let p; try{ p=coinsOnline()?((profile.ach||{})['pz'+g]):store.get('pz'+g,{}); }catch(e){ p=null; } return p&&typeof p==='object'?p:{}; }
+ const pzDone=g=>{ try{ return g==='nd'?pzSolvedToday():cpzSt(g).day===kyivDay(); }catch(e){ return false; } };
+ const pzStreak=g=>{ try{ const p=g==='nd'?pzState():cpzSt(g), y=kyivDay(Date.now()-864e5); return (p.last===kyivDay()||p.last===y)?(p.streak|0):0; }catch(e){ return 0; } };
+ function cpzJudge(g,res){ const today=kyivDay(); let p=Object.assign({},cpzSt(g)); if(p.day===today) return 0; const y=kyivDay(Date.now()-864e5);
+  p.streak=res==='miss'?0:(p.last===y?(p.streak|0)+1:1); if(res!=='miss'){ p.last=today; p.n=(p.n|0)+1; p.best=Math.max(p.best|0,p.streak|0); } p.day=today; p.res=res; const got=PZPRIZE[res]||0;
+  if(coinsOnline()){ profile.ach=Object.assign({},profile.ach||{},{['pz'+g]:p}); try{ sb.functions.invoke('game',{body:{action:'puzzle',args:{res,g}}}).then(({data})=>{ if(data&&data.ok){ profile.ach=Object.assign({},profile.ach||{},{['pz'+g]:data.pz,coins:data.coins}); try{ coinsPaint(); }catch(_){ } if(data.got) try{ coinFly(data.got); }catch(_){ } render(); } }).catch(()=>{}); }catch(_){ } }
+  else { store.set('pz'+g,p); if(got){ try{ store.set('coins',coinsNow()+got); coinsPaint(); coinFly(got); }catch(_){ } } }
+  return got; }
+ const pzDeck=g=>{ const kz=store.get('kzDeck','korchma'); return g==='dr'&&!drSame()?store.get('drDeck',kz):kz; };
+ const pzCard=(g,c,x)=>{ let h=''; try{ h=window.__kzDeckSVG(pzDeck(g),c.r,c.s); }catch(e){} return h; };
+ const PZSN=()=>({s:L('піки','spades'),c:L('трефи','clubs'),h:L('чирва','hearts'),d:L('бубна','diamonds')});
+ function pzTile(g){ const done=pzDone(g), st=pzStreak(g); let art='';
+  try{ if(g==='nd'){ [6,2].forEach(v=>{ art+=window._dieEl(v).outerHTML; }); art=`<span class="pvD">${art}</span>`; } else art=`<span class="ypzA">${pzCard(g,{r:'A',s:'s'})}${pzCard(g,{r:'10',s:'h'})}</span>`; }catch(e){}
+  return `<button class="ylook ypzT${done?' dn':''}" data-ya="pzgo" data-g="${g}"><span class="ylkI ypzI">${art}</span><span class="ylkT"><b>${L('Задача дня','Puzzle of the day')}</b><small>${done?L('Розв’язано. Нова завтра','Solved. A new one tomorrow'):L('До 60 монет','Up to 60 coins')}${st>1?' · '+L('серія ','streak ')+st:''}</small></span><em>${done?'✓':L('Розв’язати','Solve')}</em></button>`; }
+ function pzHome(){ const G=[['nd',L('Нарди','Nardy')],['kz',L('Козел','Kozel')],['dr',L('Дурень','Durak')]], n=G.filter(([g])=>pzDone(g)).length;
+  return `<div class="ybox ypzH"><div class="yrow" style="justify-content:space-between"><span class="yh2">${L('ЗАДАЧІ ДНЯ','DAILY PUZZLES')}</span><b class="ypzN">${n} / 3</b></div>${G.map(([g,nm])=>{ const d=pzDone(g); return `<button class="ypzR${d?' dn':''}" data-ya="pzgo" data-g="${g}"><b>${nm}</b><span>${d?L('розв’язано','solved'):L('до 60 монет','up to 60 coins')}</span><em>${d?'✓':'→'}</em></button>`; }).join('')}</div>`; }
+ function vPz(){ const g=Y.pzg==='dr'?'dr':'kz', P=cpzToday(g), nm=g==='kz'?L('КОЗЕЛ','KOZEL'):L('ДУРЕНЬ','DURAK'), back=g==='kz'?'kozel':'durak';
+  const top=gtop(L('ЗАДАЧА ДНЯ · ','PUZZLE · ')+nm,`<span class="ychip">${COIN}${kn(coins())}</span>`).replace('data-t="home"',`data-t="${back}"`);
+  if(!P) return `<div class="ypage">${top}<p class="ymu">${L('Сьогодні задачі немає','No puzzle today')}</p></div>`;
+  const St=cpzSt(g), done=St.day===kyivDay(); if(!Y.pzA||Y.pzA.g!==g||Y.pzA.day!==P.day) Y.pzA={g,day:P.day,a:Array(P.top.length).fill(-1),sel:0,msg:''};
+  const A=done?(Y.pzA.fin||P.best):Y.pzA.a, used=new Set(A.filter(j=>j>=0)), all=A.every(j=>j>=0), SN=PZSN();
+  const pts=P.top.reduce((s,c)=>s+(PZPT[c.r]||0),0)+A.filter(j=>j>=0).reduce((s,j)=>s+(PZPT[P.hand[j].r]||0),0);
+  const n3=P.top.length===3, task=g==='kz'?(n3?L('Суперник заходить трьома картами однієї масті. Перебий усі й забери взятку, але козирі бережи: бий найдешевше.','Your rival leads three cards of one suit. Beat them all and take the trick, but save your trumps: beat as cheaply as you can.'):L('Суперник заходить двома картами однієї масті. Перебий обидві й забери взятку, але козирі бережи: бий найдешевше.','Your rival leads two cards of one suit. Beat both and take the trick, but save your trumps: beat as cheaply as you can.')):(n3?L('Тебе атакують трьома картами. Відбий усі, але козирі бережи на потім: бий найдешевше.','You are attacked with three cards. Beat them all, but keep your trumps for later: beat as cheaply as you can.'):L('Тебе атакують двома картами. Відбий обидві, але козирі бережи на потім: бий найдешевше.','You are attacked with two cards. Beat both, but keep your trumps for later: beat as cheaply as you can.'));
+  let res=''; if(done){ const r=St.res, mine=Y.pzA.fin;
+   res=`<div class="ypzRes ${r}"><b>${r==='best'?L('Найкраще рішення!','The best answer!'):r==='good'?L('Відбився, але можна дешевше','You beat them, but it could be cheaper'):L('Ось найкраще рішення','Here is the best answer')}</b><span>${r==='best'?L('+60 монет','+60 coins'):r==='good'?L('+20 монет. На столі показано найдешевший варіант','+20 coins. The table shows the cheapest way'):L('Наступного разу вийде. Нова задача завтра','You’ll get it next time. A new puzzle tomorrow')}${(St.streak|0)>1?' · '+L('серія ','streak ')+St.streak:''}</span></div>`; }
+  const pair=(c,i)=>{ const j=A[i]; return `<button class="ypzP${!done&&Y.pzA.sel===i&&j<0?' on':''}" data-ya="pzt" data-i="${i}" ${done?'disabled':''} aria-label="${esc(c.r+' '+SN[c.s])}"><span class="pzc">${pzCard(g,c)}</span>${j>=0?`<span class="pzc up">${pzCard(g,P.hand[j])}</span>`:''}</button>`; };
+  return `<div class="ypage ypz">${top}<div class="ypzW"><section class="yc ypzS">
+   <p class="ypzQ">${task}</p>
+   <div class="ypzF" style="background-image:url(img/tb2/${(()=>{ let t=String((g==='dr'&&!drSame()?store.get('drTable',''):'')||store.get('kzTable','green')); return /^[a-z0-9-]+$/.test(t)&&t!=='auto'?t:'green'; })()}.svg)">
+    <span class="ypzTr">${L('Козир','Trump')}: <b>${SN[P.tr]}</b></span>${g==='kz'?`<span class="ypzPt">${L('Очок у взятці','Points in the trick')}: <b>${pts}</b></span>`:''}
+    <div class="ypzTop">${P.top.map(pair).join('')}</div></div>
+   <div class="ypzHand" role="group" aria-label="${L('Твої карти','Your cards')}">${P.hand.map((c,j)=>`<button class="ypzC${used.has(j)?' used':''}${c.s===P.tr?' tr':''}" data-ya="pzh" data-j="${j}" ${done||used.has(j)?'disabled':''} aria-label="${esc(c.r+' '+SN[c.s])}">${pzCard(g,c)}</button>`).join('')}</div>
+   <p class="ypzM" aria-live="polite">${esc(Y.pzA.msg||'')}</p>
+   ${done?res:`<div class="ypzB"><button class="ybtn" data-ya="pzok" ${all?'':'disabled'}>${L('Готово','Done')}</button><button class="ybtn dk sm" data-ya="pzrs">${L('Почати спочатку','Start over')}</button><button class="ylinkb" data-ya="pzgive">${L('Показати відповідь','Show the answer')}</button></div>`}
+  </section><aside class="yc ypzSide"><div class="ycard yp"><b>${L('Як розв’язувати','How to solve')}</b><span class="ymu">${L('Торкнись карти на столі, потім карти в руці, якою її б’єш. Бити можна старшою картою тієї ж масті або козирем. Торкнись покритої карти, щоб забрати свою назад.','Tap a card on the table, then the card in your hand to beat it. Beat with a higher card of the same suit or a trump. Tap a covered card to take yours back.')}</span></div>
+   <div class="ycard yp"><b>${L('Нагорода','Reward')}</b><span class="ymu">${L('Найкраще рішення: 60 монет. Відбився, але дорожче: 20. Одна спроба на день.','Best answer: 60 coins. Beat them but dearer: 20. One try a day.')}</span></div>
+   ${['nd','kz','dr'].filter(x=>x!==g).map(pzTile).join('')}</aside></div></div>`; }
+ function pzAct(a,d){ const g=Y.pzg, P=cpzToday(g); if(!P||!Y.pzA) return; const A=Y.pzA, SN=PZSN();
+  if(a==='pzt'){ const i=+d.i; if(A.a[i]>=0){ A.a[i]=-1; } A.sel=i; A.msg=''; }
+  else if(a==='pzh'){ const j=+d.j; let i=A.sel; if(A.a[i]>=0) i=A.a.findIndex(x=>x<0); if(i<0) return; if(!P.beats(j,i)){ const c=P.hand[j], t=P.top[i]; A.msg=`${c.r} ${SN[c.s]} `+L('не б’є','doesn’t beat')+` ${t.r} ${SN[t.s]}`; }
+   else { A.a[i]=j; A.msg=''; const n=A.a.findIndex(x=>x<0); A.sel=n<0?i:n; } }
+  else if(a==='pzrs'){ A.a=A.a.map(()=>-1); A.sel=0; A.msg=''; }
+  else if(a==='pzok'){ if(!A.a.every(x=>x>=0)) return; const c=P.cost(A.a); A.fin=A.a.slice(); const r=c<=P.mn?'best':'good'; cpzJudge(g,r); if(r==='good') A.fin=P.best; try{ sfx('win'); }catch(_){ } }
+  else if(a==='pzgive'){ A.fin=P.best; cpzJudge(g,'miss'); }
+  render(); }
  // 1.60.0 the settings page: on the right, how the setting looks in the game; on a phone the same picture opens under the row you touched
  const PVK={sound:1,vib:1,vSfx:1,vMus:1,radVol:1,anim:1,snow:1,cin:1,big:1,fourc:1,odds:1,ar:1,flip:1,csort:1,ctap:1};
  const PVH=[['10','h'],['6','s'],['A','d'],['8','h'],['K','s'],['7','d'],['Q','c']], PVT='d', pvNarrow=()=>matchMedia('(max-width:999px)').matches;
@@ -21442,7 +21535,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
    ${sec('game',L('Ігри','Games'),S.slice(2).map(([h,R])=>`<h3 class="stH">${h}</h3>${grid(R)}`).join(''))}
    ${sec('acc',L('Акаунт','Account'),`<div class="yset"><b style="flex:1">${L('Мова','Language')}</b><div class="ytabs">${[['uk','Українська'],['ru','Русский'],['en','English']].map(([k,n])=>`<button class="${(typeof lang!=='undefined'?lang:'uk')===k?'on':''}" data-ya="lang" data-k="${k}">${n}</button>`).join('')}</div></div>
     <div class="ystA"><button class="ybtn cr sm" data-ya="acc">${reg?L('Акаунт і вхід','Account and sign-in'):L('Увійти або створити акаунт','Sign in or create an account')}</button>${uid?`<button class="ybtn dk sm" data-ya="out">${L('Вийти з акаунта','Sign out')}</button>`:''}</div>
-    <div class="stL"><button data-ya="go" data-t="levels">${L('Рівні й нагороди','Levels and rewards')} →</button>${paOn()?`<button data-ya="adok">${L('Реклама: ','Ads: ')}${paOk()?L('дозволена','allowed'):L('вимкнена','off')}</button>`:''}<button data-ya="setrs">${L('Скинути налаштування','Reset settings')}</button><a href="/${lang==='en'?'en':lang==='ru'?'ru':'uk'}/">${L('Правила ігор','Rules of the games')} →</a><a href="/${lang==='en'?'en/about':'uk/pro-hru'}/">${L('Про гру','About')} →</a><a href="/${lang==='en'?'en/contact':'uk/kontakty'}/">${L('Контакти','Contact')} →</a><a href="/privacy/">${L('Конфіденційність','Privacy')} →</a><a href="licenses/">${L('Ліцензії','Licenses')} →</a></div>`)}</div><aside class="ystP" id="ystP" data-k="${Y.pk}" aria-live="polite">${pvPanel(Y.pk)}</aside></div></div>`; }
+    <div class="stL"><button data-ya="go" data-t="levels">${L('Рівні й нагороди','Levels and rewards')} →</button>${paOn()?`<button data-ya="adok">${L('Реклама: ','Ads: ')}${paOk()?L('дозволена','allowed'):L('вимкнена','off')}</button>`:''}<button data-ya="setrs">${L('Скинути налаштування','Reset settings')}</button><a href="/${lang==='en'?'en':lang==='ru'?'ru':'uk'}/">${L('Правила ігор','Rules of the games')} →</a><a href="/${lang==='en'?'en/about':'uk/pro-hru'}/">${L('Про гру','About')} →</a><a href="/${lang==='en'?'en/contact':'uk/kontakty'}/">${L('Контакти','Contact')} →</a><a href="/privacy/">${L('Конфіденційність','Privacy')} →</a></div>`)}</div><aside class="ystP" id="ystP" data-k="${Y.pk}" aria-live="polite">${pvPanel(Y.pk)}</aside></div></div>`; }
  document.addEventListener('input',e=>{ const x=e.target; if(!x||!x.dataset||!x.dataset.vol) return; const k=x.dataset.vol, v=Math.max(0,Math.min(100,+x.value||0)); store.set(k,v/100); const m=x.parentNode&&x.parentNode.querySelector('em'); if(m) m.textContent=v+'%'; try{ if(k==='radVol') radApplyVol(); else window.sndApply&&sndApply(); }catch(_){ } try{ if(x.closest('.yst3')) pvSet(k,x.closest('.ystV'),true); }catch(_){ } });
 
  // ---- 1.15.0 accounts: a recovery e-mail, forgotten passwords, everybody's own link ----
@@ -21551,7 +21644,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  function view(){ if(!store.get('yaOn',0)&&typeof PORTAL!=='undefined'&&PORTAL&&PORTAL!=='tg'){ store.set('yaOn',1); try{ store.set('tutDone',1); }catch(_){ } }   // portals: straight to the three games, the guest name is given by itself
   if(!store.get('yaOn',0)){ let back=false; try{ back=!isGuestNow() && profile && (profile.played|0)>0; }catch(_){ }
    if(back){ store.set('yaOn',1); try{ store.set('tutDone',1); }catch(_){ } } else return vFirst(); }
-  const t=Y.tab; if(t==='kozel') return vKozel(); if(t==='durak') return vDurak(); if(t==='nardy') return vNardy();
+  const t=Y.tab; if(t==='kozel') return vKozel(); if(t==='durak') return vDurak(); if(t==='nardy') return vNardy(); if(t==='pz') return vPz();
   const body=t==='events'?vEvents():t==='shop'?vShop():t==='col'?vCol():t==='rating'?vRating():t==='levels'?vLevels():t==='profile'?vProfile():t==='set'?vSet():t==='acc'?vAcc():t==='gifts'?vGifts():t==='friends'?vFriends():t==='ref'?vRef():vHome(); const tw=t==='shop'||t==='col'; const nyIn=tw?'':t==='col'?nyCard():['shop','events','rating'].includes(t)?nyBan():'';
   return header()+`<main class="ymain${tw?' trym':t==='friends'&&crReg()?' crm':t==='ref'?' rfm':['events','levels','profile','rating','set'].includes(t)?' yh1':''}">${tw?trWrap(body,''):nyIn?body.replace('<div class="yhead">','<div class="yhead">'+nyIn):body}</main>`+tabbar(); }
  window.__yaRe=()=>{ if(app&&!(document.activeElement&&app.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))) render(); };
@@ -21791,7 +21884,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
   if(a==='fcraft'){ const id=d.id; if(!await askQ(L(`Скрафтити «${pkItName(id)}» за ${pkCraft(id)} уламків?`,`Craft «${pkItName(id)}» for ${pkCraft(id)} shards?`))) return; el.disabled=true; const r=await fairDo('craft',{id}); if(r&&r.id) toast(L('Готово: ','Done: ')+pkItName(r.id)); return; }
   if(a==='av'){ profile.av='ps'+d.i; try{ store.set('av',profile.av); if(!authUser) store.set('guestAv',profile.av); await saveProfile(); }catch(_){ } render(); return; }
   if(a==='claim'){ const Q=window.__q171; if(await Q.claim(d.m,'q3','q'+d.i,150)){ const s=Q.qState(d.m); s.c[d.k]=1; store.set('q171'+d.m,s); } render(); return; }
-  if(a==='setgo'){ Y.tab='set'; render(); try{ app.scrollTop=0; }catch(_){ } return; } if(a==='stj'){ const h=$y('yst-'+d.k); if(h) h.scrollIntoView({behavior:document.body.classList.contains('calm')?'auto':'smooth',block:'start'}); return; } if(a==='shpick'){ shPick(+d.i||0); return; }
+  if(a==='pzgo'){ if(d.g==='nd'){ try{ startPuzzle(); }catch(e){} return; } Y.pzg=d.g; Y.tab='pz'; render(); try{ app.scrollTop=0; }catch(_){ } return; } if(/^pz(t|h|rs|ok|give)$/.test(a)){ pzAct(a,d); return; } if(a==='setgo'){ Y.tab='set'; render(); try{ app.scrollTop=0; }catch(_){ } return; } if(a==='stj'){ const h=$y('yst-'+d.k); if(h) h.scrollIntoView({behavior:document.body.classList.contains('calm')?'auto':'smooth',block:'start'}); return; } if(a==='shpick'){ shPick(+d.i||0); return; }
   if(a==='setrs'){ setList().forEach(([,R])=>R.forEach(x=>{ if(x[3]!==x[5]) x[4](); })); toast(L('Налаштування скинуто','Settings are back to the start')); render(); return; }
   if(a==='tog'){ const it=setList().flatMap(x=>x[1]).find(x=>x[0]===d.k); if(it) it[4](); if(d.k==='rude'){ store.set('noRude',store.get('noRude',0)?0:1); } if(Y.tab==='set'&&el.closest('.yst3')){ setSync(d.k,el); return; } render(); return; }
   if(a==='lang'){ try{ if(d.k==='en') await ensureEn(); if(d.k==='ru') await ensureRu(); lang=d.k; store.set('lang',d.k); applyLang(); }catch(_){ } render(); return; }

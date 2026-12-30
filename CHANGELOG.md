@@ -3,7 +3,12 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
-## 1.60.0 (29.12.2026)
+## 1.61.0 (31.12.2026)
+- a puzzle of the day in Kozel and Durak (cpzMake): the same for everyone, made from the Kyiv date; the rival leads (Kozel: 2–3 cards of one suit) or attacks (Durak: 2–3 cards), you beat every card with a higher one of its suit or a trump; the cheapest cover (trumps count 20 + rank) is the best answer: 60 coins, any other cover 20, «Показати відповідь» 0; one try a day, streaks kept in ach.pzkz / ach.pzdr (server action `puzzle` takes `g`)
+- «Задача дня» card on every game page next to «Твій стіл» (Nardy opens its old best-move puzzle), and «Задачі дня» on the home page with 0–3 solved today
+- the licenses link left the settings page
+
+## 1.60.0 (30.12.2026)
 - the profile as a player card (vProfile): a cream hero with the face, name, role, level bar, totals of all three games (games, wins, win rate, coins) and the buttons Акаунт / Змінити аватар / Налаштування; «Ранги» with rkNd/rkKz/rkDr, each opening that game's rating, with games and win rate under it; «Останні партії» mixes myGames() with kzSt/drSt history (6 newest); the code, link, gifts and friends below
 - «Вітрина»: three slots for boards, checkers, dice, decks and tables the player owns (store `show`, picked in a dialog); it rides in the `look` sync as `sh` and the server keeps only `c:k` keys of those kinds
 - settings on a page of their own (Y.tab `set`, «Налаштування» in the profile): sections Звук · Вигляд · Ігри · Акаунт with a sticky jump bar; volume sliders for effects (vSfx), music at the table (vMus) and the radio (radVol); «Ефекти» became «Вигляд» and got «Великий текст» (bigFont) and «Чотири кольори мастей» (fourC: body.fourc, cardSVG paints diamonds blue and clubs green, picture decks stay as they are); language, account, sign-out and the links moved there
