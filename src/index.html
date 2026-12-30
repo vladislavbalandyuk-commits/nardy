@@ -21430,7 +21430,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
   P.innerHTML=pvPanel(k); P.dataset.k=k; }
  function setSync(k,el){ const M={}; setList().forEach(x=>x[1].forEach(y=>M[y[0]]=y[3])); document.querySelectorAll('#yaApp .yst3 .rmS[data-k]').forEach(b=>{ const on=!!M[b.dataset.k]; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); }); pvSet(k,el,true); }
  const pvHit=e=>{ const r=e.target&&e.target.closest&&e.target.closest('#yaApp .yst3 .rmS[data-k],#yaApp .yst3 .ystV'); if(!r) return; const k=r.dataset.k||(r.querySelector('[data-vol]')||{dataset:{}}).dataset.vol; pvSet(k,r); };
- document.addEventListener('mouseover',e=>{ if(!pvNarrow()) pvHit(e); }); document.addEventListener('focusin',e=>{ if(!pvNarrow()) pvHit(e); });
+ try{ matchMedia('(max-width:999px)').addEventListener('change',()=>{ if(Y.tab==='set') render(); }); }catch(_){ } document.addEventListener('mouseover',e=>{ if(!pvNarrow()) pvHit(e); }); document.addEventListener('focusin',e=>{ if(!pvNarrow()) pvHit(e); });
  function vSet(){ const S=setList(), vol=(k,d)=>Math.round(Math.max(0,Math.min(1,+store.get(k,d)))*100), reg=(typeof isReg==='function')&&isReg(); if(!PVK[Y.pk]) Y.pk='odds';
   const grid=R=>`<div class="stG">${R.map(([k,a,b,on])=>`<button class="rmS ${on?'on':''}" role="switch" aria-checked="${on}" data-ya="tog" data-k="${k}"><span><b>${a}</b><small>${b}</small></span><i></i></button>`).join('')}</div>`;
   const sl=(k,d,a,b)=>`<label class="ystV"><span><b>${a}</b><small>${b}</small></span><input type="range" min="0" max="100" step="5" value="${vol(k,d)}" data-vol="${k}"><em>${vol(k,d)}%</em></label>`;
