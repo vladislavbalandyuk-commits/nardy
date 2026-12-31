@@ -16440,7 +16440,20 @@ function fetchBoot(){ const F=sb.functions; return F._b116orig('game',{body:{act
 // ================= 0.118.1: a game against a bot or a matched opponent survives a reload =================
 // (the server keeps it; until now only games between two people were remembered). On reload the «Back to the game» bar appears.
 setInterval(()=>{ try{ if(mode==='bot' && gs && gs.server && gameId && uid && !tut && !(typeof story!=='undefined' && story)){ if(gs.phase==='over') store.set('activeBot',null); else store.set('activeBot',{id:gameId, at:Date.now(), ghost:gs.ghost!=null?gs.ghost:null}); } }catch(e){} }, 3000);
-{ const _lv=leave; leave=function(){ let back=false; const gid0=gameId; try{ back=!!(mode==='bot' && gs && gs.server && gs.phase!=='over' && gameId && !tut); if(back) store.set('activeBot',{id:gameId, at:Date.now(), ghost:gs.ghost!=null?gs.ghost:null}); }catch(e){} const r=_lv.apply(this,arguments); if(back) setTimeout(()=>{ try{ store.set('rcBotNo_'+gid0,0); }catch(e){} rcBotCheck(); },900); return r; }; } // 1.62.0: leaving a bot game keeps it, and «Повернутися» shows on the home page
+{ const _lv=leave; leave=function(){ try{ if(mode==='bot' && gs && gs.server && gs.phase!=='over') store.set('activeBot',null); }catch(e){} return _lv.apply(this,arguments); }; }
+// 1.62.0: a game with a bot on this device (a guest's, not on the server) is kept for 6 hours: «Back» or a closed page lose nothing, and the home page offers «Повернутися»
+const LOCB='ndLocBot';
+function locBotOk(){ try{ return mode==='bot' && gs && !gs.server && !tut && !gs.camp && !gs.tour && !gs.pasha && !gs.gm && !(typeof story!=='undefined' && story) && String(gameId||'').startsWith('bot'); }catch(e){ return false; } }
+function locBotSave(){ try{ if(!locBotOk()) return; if(gs.phase==='over'){ store.set(LOCB,null); return; } store.set(LOCB,{id:gameId, at:Date.now(), gs:JSON.parse(JSON.stringify(gs))}); }catch(e){} }
+setInterval(locBotSave,1500); addEventListener('pagehide',locBotSave);
+{ const _lv2=leave; leave=function(){ let kept=false; try{ if(locBotOk() && gs.phase!=='over'){ locBotSave(); kept=true; } }catch(e){} const r=_lv2.apply(this,arguments); if(kept) setTimeout(locBotBar,700); return r; }; }
+function locBotBar(){ try{ if(gs || $('rcBar') || $('cin') || location.hash.length>1) return; const A=store.get(LOCB,null); if(!A || !A.gs || Date.now()-A.at>6*3600e3 || A.gs.phase==='over'){ if(A) store.set(LOCB,null); return; }
+  const d=A.gs, op=(d.names&&d.names.p2)||t('opp'); const bar=uxH('div','rcbar'); bar.id='rcBar'; bar.dataset.tb=1; const a=uxH('span','av'); try{ avatarInto(a,(d.avs&&d.avs.p2)||'',op); }catch(e){}
+  const tx=uxH('div'); tx.append(uxH('b',null,t('rcResT')), uxH('small',null,t('rcResD',{n:op, s:(d.score?d.score.p1+' : '+d.score.p2:'')})));
+  const go=uxH('button','cta',t('rcGo')); go.type='button'; go.onclick=()=>{ bar.remove(); try{ mnCloseAll(); }catch(e){} const B=store.get(LOCB,null); if(!B||!B.gs) return; mode='bot'; gameId=B.id; ref=null; gs=B.gs; botToken++; botBusy=false; route(); try{ botTick(); }catch(e){} };
+  const x=uxH('button','rcx','×'); x.type='button'; x.setAttribute('aria-label',t('close')); x.onclick=()=>{ bar.remove(); store.set(LOCB,null); };
+  bar.append(a,tx,go,x); document.body.appendChild(bar); }catch(e){} }
+setTimeout(locBotBar,3500);
 async function rcBotFind(){ const A=store.get('activeBot',null); if(A && A.id && Date.now()-A.at<6*3600e3) return A;
   if(A) store.set('activeBot',null);
   // not remembered (a reload before this version): ask for the newest unfinished bot game of this player

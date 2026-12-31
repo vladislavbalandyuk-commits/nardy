@@ -4,7 +4,7 @@ Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new feature
 The beta at `/beta` is not versioned until its features reach the main site.
 
 ## 1.62.0 (31.12.2026)
-- leaving a nardy game with a bot keeps it: activeBot stays, and the «Повернутися» bar (rcBotCheck) shows on the home page; × forgets it
+- a nardy game with a bot on this device (guests: not on the server) is saved every 1.5 s (ndLocBot, 6 hours); after «Назад» or a closed page the home page shows «У тебе незавершена партія · Повернутися», × forgets it. Server games keep their old rule: leaving one in play counts as a loss, and a closed page still offers the way back
 - the Kozel card on the home page is not cut any more: a plain rectangle on the computer; on the phone the goat, spade and heart sit top right like the art of the Nardy and Durak cards (style #mkz162)
 - shop filters (shfRow/shApply): Усі · Можу купити · Мої, and a price sort (↑, ↓, off) on boards, checkers, dice, decks and tables; cards carry data-pr next to data-st; an empty filter says why
 
