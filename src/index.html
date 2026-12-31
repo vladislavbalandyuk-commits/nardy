@@ -8897,7 +8897,7 @@ html body.yar.ingame #turnBanner.tb .cta:active{filter:brightness(.92)}
 #yaApp .yqL .ymu{grid-column:1;grid-row:2;font-size:13px}
 #yaApp .yqL>:last-child{grid-column:2;grid-row:1/3;margin:0}
 /* 1.64.0: season path strip on home */
-#yaApp .ypathM{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;cursor:pointer;color:#F4EAD7;font:inherit;background:#1b1b1b;border:2px solid #1b1b1b;padding:14px 18px}
+#yaApp .ypathM{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;cursor:pointer;color:#F4EAD7;font:inherit;background:#1b1b1b;border:2px solid #1b1b1b;padding:11px 16px;gap:7px}
 #yaApp .ypathM:hover{background:#222;border-color:#222}
 #yaApp .ypathMh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 #yaApp .ypathMh .yh2{font-size:17px;white-space:nowrap}
@@ -16592,7 +16592,9 @@ setTimeout(function rcBotBoot(){ if(!db || !uid || !sb){ if((rcBotBoot.n=(rcBotB
 // ================= 1.34.0: back to a card table after the page was closed, reloaded or lost the connection =================
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) window._tbWake=Date.now(); });
 const TBK=g=>'nardy_tb_'+g, TB_TTL=30*60e3;
-function tbRead(g){ try{ const x=JSON.parse(localStorage.getItem(TBK(g))||'null'); return x&&Date.now()-x.t<TB_TTL?x:null; }catch(e){ return null; } }
+function tbRead(g){ try{ const x=JSON.parse(localStorage.getItem(TBK(g))||'null'); return x&&Date.now()-x.t<(x.room?TB_TTL:6*3600e3)?x:null; }catch(e){ return null; } }
+// 1.64.0: a Kozel or Durak game with bots only (no room, no stake) is kept when you leave it with «Back», for 6 hours, like nardy with a bot since 1.62.0
+function tbKeepSolo(g){ let keep=false; try{ const f=window['__'+g+'Snap'], x=f&&f(); keep=!!(x&&x.role==='host'&&!x.room&&!x.stk&&x.s); if(keep){ x.t=Date.now(); x.g=g; localStorage.setItem(TBK(g),JSON.stringify(x)); } }catch(e){ keep=false; } if(!keep) tbForget(g); }
 function tbForget(g){ try{ localStorage.removeItem(TBK(g)); }catch(e){} }
 function tbMe(g,room){ const x=tbRead(g); return x&&x.room===room?x.me:''; }
 function tbSave(){ ['kz','dr'].forEach(g=>{ try{ const f=window['__'+g+'Snap'], x=f&&f(); if(x===0) tbForget(g); else if(x){ x.t=Date.now(); x.g=g; localStorage.setItem(TBK(g),JSON.stringify(x)); } }catch(e){} }); }
@@ -19685,7 +19687,7 @@ window.openKozel=function(){ try{ $('shopPg')&&closeShopPg(); }catch(e){} try{ i
  kzNewMatch(Math.max(2,Math.min(4,store.get('kz_n',2)|0))); let pg=$('kzPg'); if(!pg){ pg=sH('div'); pg.id='kzPg'; document.body.appendChild(pg);
   if(!document.getElementById('kzDefs')){ const defs=document.createElementNS('http://www.w3.org/2000/svg','svg'); defs.setAttribute('width','0'); defs.setAttribute('height','0'); defs.style.position='absolute'; defs.innerHTML='<defs><linearGradient id="kzPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ead7"/><stop offset="1" stop-color="#efe1c6"/></linearGradient></defs>'; document.body.appendChild(defs); defs.id='kzDefs'; } }
  paint(); try{ hsSync(); }catch(e){} };
-window.closeKozel=function(){ if(K&&!K.remote&&!K.dead) tbForget('kz'); window.__kzBoss=0; try{ netClose(true); }catch(e){} if(K) clearTimeout(K._t); K=null; const pg=$('kzPg'); if(pg) pg.remove(); try{ hsSync(); }catch(e){} try{ route(); }catch(e){} };
+window.closeKozel=function(){ if(K&&!K.remote&&!K.dead) tbKeepSolo('kz'); window.__kzBoss=0; try{ netClose(true); }catch(e){} if(K) clearTimeout(K._t); K=null; const pg=$('kzPg'); if(pg) pg.remove(); try{ hsSync(); }catch(e){} try{ route(); }catch(e){} };
 try{ UI_PAGES.unshift('kzPg'); }catch(e){}
 window.addEventListener('resize',()=>{ if(K&&$('kzPg')){ clearTimeout(window._kzRs); window._kzRs=setTimeout(paint,150); } });
 window.__kzCardEl=(c,cls)=>{ if(!document.getElementById('kzDefs')){ const defs=document.createElementNS('http://www.w3.org/2000/svg','svg'); defs.setAttribute('width','0'); defs.setAttribute('height','0'); defs.style.position='absolute'; defs.innerHTML='<defs><linearGradient id="kzPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ead7"/><stop offset="1" stop-color="#efe1c6"/></linearGradient></defs>'; defs.id='kzDefs'; document.body.appendChild(defs); } return cardEl(c,cls); };
@@ -20450,7 +20452,7 @@ function openDurak(){ try{ $('shopPg')&&closeShopPg(); }catch(e){} try{ if($('kz
  drCss(); window.__kzNoPts=1; let pg=$('drPg'); if(!pg){ pg=sH('div'); pg.id='drPg'; document.body.appendChild(pg); }
  try{ window.__kzCardEl(null); }catch(e){}
  try{ hsSync(); }catch(e){} }
-function closeDurak(){ if(D&&!D.remote&&!D.dead) tbForget('dr'); try{ netClose(true); }catch(e){} if(D) clearTimeout(D._t); D=null; window.__kzNoPts=0; const pg=$('drPg'); if(pg) pg.remove(); try{ hsSync(); }catch(e){} try{ route(); }catch(e){} }
+function closeDurak(){ if(D&&!D.remote&&!D.dead) tbKeepSolo('dr'); try{ netClose(true); }catch(e){} if(D) clearTimeout(D._t); D=null; window.__kzNoPts=0; const pg=$('drPg'); if(pg) pg.remove(); try{ hsSync(); }catch(e){} try{ route(); }catch(e){} }
 window.openDurak=openDurak; window.closeDurak=closeDurak;
 try{ UI_PAGES.unshift('drPg'); }catch(e){}
 window.addEventListener('resize',()=>{ if(D&&$('drPg')){ clearTimeout(window._drRs); window._drRs=setTimeout(paint,150); } });

@@ -8,6 +8,7 @@ The beta at `/beta` is not versioned until its features reach the main site.
 - a badge with the number of rewards ready on «Події» in the top and bottom menus (pathMark)
 - the path reloads at most every 90 s when home or Events is shown, so points from a finished game show up without a reload
 - guest «Завдання дня» card in one row on desktop too
+- Kozel and Durak with bots only: leaving with «Back» keeps the game for 6 hours (tbKeepSolo), and the «Партія триває · Повернутися» bar brings it back; tables with people keep the old 30 minutes
 
 ## 1.63.1 (01.01.2027)
 - home «Задачі дня» header and «0 / 3» stay on one line (EN «DAILY PUZZLES» wrapped on desktop)
