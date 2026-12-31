@@ -21538,7 +21538,8 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  function pathReady(){ const P=Y.path; if(!P||!P.steps) return 0; return P.steps.filter((st,i)=>P.p>=st.p&&!P.cl.includes(i)).length; }
  async function loadPath(force){ if(Y._pathL&&!force) return; Y._pathL=1; let r=null; try{ r=await srvCall('path',{}); }catch(e){} if(r&&r.ok) Y.path=r; else if(!Y.path) Y.path={guest:1}; if(Y.tab==='events') render(); }
  function vPath(){ const reg=(typeof isReg==='function')&&isReg()&&typeof coinsOnline==='function'&&coinsOnline();
-  if(reg&&!Y.path) loadPath(); const P=reg&&Y.path&&Y.path.steps?Y.path:{p:0,cl:[],steps:PSTEPS0,ends:0,guest:1}; if(P.guest&&/\.pages\.dev$/.test(location.hostname)&&/[?&]pathdemo=1/.test(location.search)){ P.p=40; P.cl=[0,1,2]; P.guest=0; P.ends=Date.UTC(2027,0,31,22); }   // preview check only const S=P.steps, last=S[S.length-1].p, pts=P.p|0;
+  if(reg&&!Y.path) loadPath(); const P=reg&&Y.path&&Y.path.steps?Y.path:{p:0,cl:[],steps:PSTEPS0,ends:0,guest:1}; if(P.guest&&/\.pages\.dev$/.test(location.hostname)&&/[?&]pathdemo=1/.test(location.search)){ P.p=40; P.cl=[0,1,2]; P.guest=0; P.ends=Date.UTC(2027,0,31,22); }   // preview check only
+  const S=P.steps, last=S[S.length-1].p, pts=P.p|0;
   let mon=''; try{ mon=new Date(Date.now()+2*3600e3).toLocaleDateString(LOC(),{month:'long',timeZone:'UTC'}); mon=mon.charAt(0).toUpperCase()+mon.slice(1); }catch(e){}
   const left=P.ends?Math.max(0,Math.ceil((P.ends-Date.now())/864e5)):0;
   const head=`<section class="ypath"><div class="ypathH"><div><span class="ysm">${L('ШЛЯХ СЕЗОНУ','SEASON PATH')}${mon?' · '+esc(mon):''}</span><b class="ypathP">${sp(pts)} <small>${L('очок','points')}</small></b></div><div class="ypathR"><span>${L('Перемога','Win')} <b>+3</b></span><span>${L('Будь-яка інша партія','Any other game')} <b>+1</b></span>${left?`<span>${L('До кінця сезону','Season ends in')} <b>${left} ${L('дн.','d')}</b></span>`:''}</div></div>
