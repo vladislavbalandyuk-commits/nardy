@@ -8,6 +8,9 @@ The beta at `/beta` is not versioned until its features reach the main site.
 - a badge with the number of rewards ready on «Події» in the top and bottom menus (pathMark)
 - the path reloads at most every 90 s when home or Events is shown, so points from a finished game show up without a reload
 - guest «Завдання дня» card in one row on desktop too
+- friends: the list shows what a friend plays now (Nardy / Kozel / Durak, looking for an opponent, playing) from the lobby presence; a host's open Kozel or Durak table waiting for players goes into presence (tb), and friends see «Відкриті столи друзів» with «Підсісти» (kzJoin / drJoin)
+- profile «Статистика»: per game the current win streak, the best streak and the favourite way to play (nardy online or with a bot, Kozel table size, Durak mode); counted on this device (ndSx from the nardy games list, kzSt/drSt cs, bs, sz, md)
+- «Архів задач» (vPzArc, tab pzarc): the puzzles of the last 7 days in all three games, for practice with no coins (Y.pzArc for Kozel/Durak, startPuzzle(day) with tut.pz.arc for nardy; solved ones marked in pzArc on this device). Links from the home puzzles box and the puzzle page
 - Kozel and Durak with bots only: leaving with «Back» keeps the game for 6 hours (tbKeepSolo), and the «Партія триває · Повернутися» bar brings it back; tables with people keep the old 30 minutes
 
 ## 1.63.1 (01.01.2027)
