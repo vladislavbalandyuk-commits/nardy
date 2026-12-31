@@ -3,6 +3,10 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.62.0 (31.12.2026)
+- leaving a nardy game with a bot keeps it: activeBot stays, and the «Повернутися» bar (rcBotCheck) shows on the home page; × forgets it
+- shop filters (shfRow/shApply): Усі · Можу купити · Мої, and a price sort (↑, ↓, off) on boards, checkers, dice, decks and tables; cards carry data-pr next to data-st; an empty filter says why
+
 ## 1.61.1 (31.12.2026)
 - the opening film plays once a day (nardy_cinDay), not at every visit
 - Friends page for guests: padding under the header (yh1) and a card «Зіграти з другом можна й без акаунта» with Nardy / Kozel / Durak buttons that open the game page on «З другом»
