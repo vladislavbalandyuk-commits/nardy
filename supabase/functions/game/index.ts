@@ -387,6 +387,13 @@ function kzRate(R0: any, res: string, n: number, clean: boolean, fr: boolean) { 
   R.r = Math.max(kzFloor(old), old + d); R.g++; R.pk = Math.max(R.pk | 0, R.r); R.h = (String(R.h || '') + (res === 'win' ? 'W' : res === 'mid' ? 'M' : 'G')).slice(-10); R.at = Date.now();
   return { R, d: R.r - old }; }
 // 1.63.0: rating history for the chart in the profile — the last 60 changes per game: [unix seconds, rating]
+// 1.63.0: «Шлях сезону» — a free track for the month (Kyiv time): every finished game in any of the three games gives points
+// (a win 3, any other end 1); each step gives coins or an item, claimed by hand; an item already owned gives coins instead
+const SP_STEPS: any[] = [{ p: 4, c: 100 }, { p: 8, c: 150 }, { p: 12, i: 'kzd:kava' }, { p: 18, c: 200 }, { p: 24, c: 250 }, { p: 30, i: 'board:linen' }, { p: 38, c: 300 }, { p: 46, c: 350 },
+  { p: 54, i: 'dice:onyx' }, { p: 64, c: 400 }, { p: 74, c: 450 }, { p: 84, i: 'ck:stone' }, { p: 96, c: 500 }, { p: 108, c: 600 }, { p: 120, i: 'kzt:terra' }];
+const SP_DUP = 300;
+function spRoll(A: any) { const s = ssId(); if (!A.sp || A.sp.s !== s) A.sp = { s, p: 0, cl: [] }; return A.sp; }
+function spAdd(A: any, won: boolean) { try { const S = spRoll(A); A.sp = { ...S, p: (S.p | 0) + (won ? 3 : 1) }; } catch (_) { /* never block the game */ } }
 function rhPush(A: any, k: string, r: number) { try { const H = { ...(A.rg || {}) }; const L = Array.isArray(H[k]) ? H[k].slice(-59) : []; L.push([Math.floor(Date.now() / 1000), Math.round(r)]); H[k] = L; A.rg = H; } catch (_) { /* never block the rating */ } }
 const KZ_ACH: any = { first: 300, letter: 500, stop: 300, eggs: 400, clean5: 500, team: 400, streak5: 800, big40: 600 };
 const SHOP_OPEN = Date.UTC(2026, 10, 7, 10, 0);   // accounts made before the shop opened get 3000 coins once, for the skins that became paid
@@ -1138,7 +1145,7 @@ const handle = async (req: Request): Promise<Response> => {
       if (op === 'start') { A.dur = { at: Date.now(), st: 'on' }; await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true }); }
       if (op === 'end') { const T = A.dur; if (!T || T.st !== 'on') return json({ error: 'no_run' }, 400); A.dur = { ...T, st: 'done' }; const res = String(args?.res || '');
         let d = 0, got = 0; if (Date.now() - T.at >= 45e3 && ['win', 'lose', 'draw'].includes(res)) { const n = Math.max(2, Math.min(6, Number(args?.n) | 0)), win = res !== 'lose', mode = String(args?.mode || '');
-          const R0 = A.drR || { r: 0, g: 0, w: 0 }; d = res === 'lose' ? -5 : res === 'draw' ? 4 : 8 + 2 * (n - 2); A.drR = { r: Math.max(0, (R0.r | 0) + d), g: (R0.g | 0) + 1, w: (R0.w | 0) + (res === 'win' ? 1 : 0) }; rhPush(A, 'dr', A.drR.r);
+          const R0 = A.drR || { r: 0, g: 0, w: 0 }; d = res === 'lose' ? -5 : res === 'draw' ? 4 : 8 + 2 * (n - 2); A.drR = { r: Math.max(0, (R0.r | 0) + d), g: (R0.g | 0) + 1, w: (R0.w | 0) + (res === 'win' ? 1 : 0) }; rhPush(A, 'dr', A.drR.r); spAdd(A, res === 'win');
           markMode(A, 'dr'); if (res === 'win') await CREW.win(db, user.id); try { FAIR.durak(A, win, n, mode, !!args?.fr); } catch (_) { /* never block the game */ }
           const day = kyivDay(); const td = A.drDay && A.drDay.d === day ? A.drDay : { d: day, n: 0 }; got = res === 'win' ? 30 + 10 * (n - 2) : res === 'draw' ? 10 : 0; if (A.stk && A.stk.g === 'dr' && (A.stk.st === 'on' ? Date.now() - A.stk.at < 3 * 3600e3 : A.stk.st === 'done' && Date.now() - (A.stk.end || 0) < 120e3)) got = 0; got = Math.max(0, Math.min(got, 200 - td.n)); td.n += got; A.drDay = td; A.coins = (A.coins ?? COIN_START) + got; }
         const rp5 = ref5(A, p.played); await db.from('profiles').update({ ach: A }).eq('id', user.id); await rp5(); if (Date.now() - T.at >= 45e3 && ['win', 'lose', 'draw'].includes(res)) await prNote(user.id, A, 1, 0); return json({ ok: true, drR: A.drR || null, d, got, coins: A.coins ?? COIN_START }); }
@@ -1154,7 +1161,7 @@ const handle = async (req: Request): Promise<Response> => {
       if (op === 'end') { const T = A.kz; if (!T || T.st !== 'on') return json({ error: 'no_run' }, 400); const res = String(args?.res || 'goat'); let n = KZ_PAY[res] | 0; if (Date.now() - T.at < 120e3) n = 0; if (A.stk && A.stk.g === 'kz' && (A.stk.st === 'on' ? Date.now() - A.stk.at < 3 * 3600e3 : A.stk.st === 'done' && Date.now() - (A.stk.end || 0) < 120e3)) n = 0;
         const td = A.kzDay && A.kzDay.d === day ? A.kzDay : { d: day, n: 0 }; n = Math.max(0, Math.min(n, KZ_CAP - td.n)); td.n += n; A.kzDay = td; A.coins = (A.coins ?? COIN_START) + n; A.kz = { ...T, st: 'done' };
         let rk: any = null; if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) { const np = Math.max(2, Math.min(4, Number(args?.n) | 0)); rk = kzRate(A.kzR, res, np, !!args?.clean && res === 'win', !!args?.fr); A.kzR = rk.R; rhPush(A, 'kz', rk.R.r | 0); }
-        if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) { markMode(A, 'kz'); if (res === 'win') await CREW.win(db, user.id); }
+        if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) { markMode(A, 'kz'); spAdd(A, res === 'win'); if (res === 'win') await CREW.win(db, user.id); }
         if (Date.now() - T.at >= 120e3 && ['win', 'mid', 'goat'].includes(res)) try { FAIR.kozel(A, res, args?.ev, !!args?.boss, !!args?.fr); } catch (_) { /* never block the game */ }
         const rp5 = ref5(A, p.played); await db.from('profiles').update({ ach: A }).eq('id', user.id); await rp5(); if (Date.now() - T.at >= 120e3) await prNote(user.id, A, 1, 0); return json({ ok: true, coins: A.coins, got: n, kzR: A.kzR || null, d: rk ? rk.d : 0 }); }
       if (op === 'top') { const { data: rows } = await db.from('profiles').select('id,name,av,kzR:ach->kzR').not('ach->kzR', 'is', null).limit(3000);
@@ -1201,6 +1208,14 @@ const handle = async (req: Request): Promise<Response> => {
       const nm: any = {}; M.forEach((x: any) => nm[x.id] = x.n);
       return json({ ok: true, got, coins: A.coins, cost: CL_COST, max: CL_MAX, prize: CL_PRIZE, ends: lgEnd(C.wk), club: { id: C.id, name: C.name, tag: C.tag, own: C.owner === user.id, n: C.m.length, avg, wp: M.reduce((s: number, x: any) => s + x.wp, 0),
         m: M, chat: (C.chat || []).slice(-40), pz: (C.pz || {})[user.id] | 0, last: C.last ? { wk: C.last.wk, top: C.last.top.map((x: any) => ({ n: nm[x.u] || '—', p: x.p, me: x.u === user.id ? 1 : 0 })) } : null }, clubs: op === 'mine' ? await list() : [] }); }
+    if (action === 'path') { const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
+      const A = { ...(p.ach || {}) }; const S = spRoll(A); const cl = Array.isArray(S.cl) ? S.cl : []; const op = String(args?.op || '');
+      if (op === 'claim') { const i = Math.round(Number(args?.i)); const st = SP_STEPS[i]; if (!st || cl.includes(i) || (S.p | 0) < st.p) return json({ ok: false, why: 'none' });
+        let got = st.c | 0, item = ''; A.owned = Array.isArray(A.owned) ? A.owned : [];
+        if (st.i) { if (A.owned.includes(st.i)) got = SP_DUP; else { A.owned = [...A.owned, st.i]; item = st.i; } }
+        A.coins = (A.coins ?? COIN_START) + got; A.sp = { ...S, cl: [...cl, i] }; await db.from('profiles').update({ ach: A }).eq('id', user.id);
+        return json({ ok: true, got, item, coins: A.coins, p: A.sp.p | 0, cl: A.sp.cl }); }
+      return json({ ok: true, s: S.s, ends: ssEnds(), p: S.p | 0, cl, steps: SP_STEPS, dup: SP_DUP }); }
     if (action === 'season') { const { data: p } = await db.from('profiles').select('ach,rating').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
       const A = { ...(p.ach || {}) }; const before = JSON.stringify([A.ss, A.ssEnd]); const S = ssRoll(A, p.rating | 0); const op = String(args?.op || '');
       if (op === 'end') { if (!A.ssEnd) return json({ ok: false, why: 'none' }); const ti = ssTier(A.ssEnd.pk), got = SS_PRIZE[ti]; A.coins = (A.coins ?? COIN_START) + got; A.sbad = [...(Array.isArray(A.sbad) ? A.sbad : []), { s: A.ssEnd.s, t: ti }].slice(-24); delete A.ssEnd;
@@ -1824,6 +1839,7 @@ const handle = async (req: Request): Promise<Response> => {
         if (st.arn && s === 'p1') try { st.arnRes = arnApply(ach.A, won, st); if (st.arnRes?.flaw) { const H = (await lgFile(db, 'arena/hall.json')) || []; H.push({ n: String(p?.name || '').slice(0, 20), av: String(p?.av || '').slice(0, 24), at: Date.now() }); await lgSave(db, 'arena/hall.json', H.slice(-200)); } } catch (_) { /* never block the rating */ }
         if (fullGame && !tourG) try { ssUpd(ach.A, won, !!st.result.mars, myR, Math.max(100, myR + d[s]), !calSkip && rg + 1 >= CALIB); } catch (_) { /* never block the rating */ }
         if (d[s]) rhPush(ach.A, 'nd', Math.max(100, myR + d[s]));
+        spAdd(ach.A, won);   // any finished game counts for the season path, bots included
         await db.from('profiles').update({ rating: Math.max(100, myR + d[s]), rgames: (p?.rgames ?? 0) + (calSkip ? 0 : 1), played: (p?.played ?? 0) + 1, won: (p?.won ?? 0) + (won ? 1 : 0), ach: ach.A, updated_at: new Date().toISOString() }).eq('id', id);
       }
       if (gh) { const gw = st.result.winner === 'p2'; await db.from('ghosts').update({ rating: Math.max(100, gh.rating + dGhost), played: gh.played + 1, won: gh.won + (gw ? 1 : 0), updated_at: new Date().toISOString() }).eq('id', gh.id); }
