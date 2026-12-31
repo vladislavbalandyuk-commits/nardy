@@ -8458,6 +8458,15 @@ html body.yar.gm2.ingame .pl.nds .pav .chip.mini.w,html body.yar.gm2.ingame .pl.
 /* 1.60.0 the settings page */
 #yaApp .yst{display:flex;flex-direction:column;gap:14px;max-width:1000px}
 #yaApp .ystC,#yaApp .ystK{display:flex;flex-direction:column;gap:14px;min-width:0}
+#yaApp .ypstW{display:flex;flex-direction:column;gap:14px;padding:24px 32px 40px;max-width:1400px;width:100%;margin:0 auto;box-sizing:border-box}
+#yaApp .ypstT{align-self:flex-start}
+#yaApp .ypstG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#yaApp .ypstF{margin:0;display:flex;flex-direction:column;gap:10px}
+#yaApp .ypstI{aspect-ratio:4/5;background:#1A1A1A;display:flex;align-items:center;justify-content:center}
+#yaApp .ypstI img{display:block;width:100%;height:100%;object-fit:contain}
+#yaApp .ypstF figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#yaApp .ypstF figcaption b{font:700 16px/1.2 'Rubik',sans-serif;color:#F4EAD7}
+@media (max-width:860px){#yaApp .ypstW{padding:14px}#yaApp .ypstG{grid-template-columns:minmax(0,1fr)}}
 #yaApp .ypzH{display:flex;flex-direction:column;gap:8px}
 #yaApp .ypzN{font:700 14px/1 'Rubik',sans-serif;color:#A79E93}
 #yaApp .ypzR{display:flex;align-items:center;gap:10px;background:#232323;border:0;color:#F4EAD7;padding:10px 12px;cursor:pointer;text-align:left;font:inherit}
@@ -21417,7 +21426,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
   const tot=G.reduce((a,x)=>a+x[2].pl,0), totW=G.reduce((a,x)=>a+x[2].wn,0);
   const hero=`<section class="ypfH"><div class="ypfT"><div class="ypfA">${myAv()}</div><div class="ypfI"><span class="ysm">${L('Гравець','Player')}</span><span class="ypfNm"><span class="yh2 big">${esc(P.name||L('Гравець','Player'))}</span>${uid?roleHtml(uid):''}</span><span class="ypfL"><b>${L('Рівень','Level')} ${I.L}</b><span class="ybar"><i style="width:${Math.max(3,Math.round(I.xp/I.need*100))}%"></i></span><small>${sp(I.need-I.xp)} ${L('досвіду до наступного','XP to the next')}</small></span></div></div>
    <div class="ypfN"><span><b>${sp(tot)}</b><small>${L('партій','games')}</small></span><span><b>${sp(totW)}</b><small>${L('перемог','wins')}</small></span><span><b>${tot?Math.round(totW/tot*100)+'%':'—'}</b><small>${L('відсоток перемог','win rate')}</small></span><span><b>${kn(coins())}</b><small>${L('монет','coins')}</small></span></div>
-   <div class="ypfB"><button class="ybtn sm" data-ya="acc">${reg?L('Акаунт','Account'):L('Увійти або створити акаунт','Sign in or create an account')}</button><button class="ybtn dk sm" data-ya="go" data-t="col">${L('Змінити аватар','Change avatar')}</button><button class="ybtn dk sm ypfSet" data-ya="setgo">${ic('gear',16)}<span>${L('Налаштування','Settings')}</span></button></div></section>`;
+   <div class="ypfB"><button class="ybtn sm" data-ya="acc">${reg?L('Акаунт','Account'):L('Увійти або створити акаунт','Sign in or create an account')}</button><button class="ybtn dk sm" data-ya="go" data-t="col">${L('Змінити аватар','Change avatar')}</button><button class="ybtn dk sm ypfSet" data-ya="setgo">${ic('gear',16)}<span>${L('Налаштування','Settings')}</span></button><button class="ybtn dk sm" data-ya="go" data-t="poster">${L('Постер перемоги','Victory poster')}</button></div></section>`;
   const ranks=`<section class="ypfS"><span class="yh2">${L('РАНГИ','RANKS')}</span><div class="ypfR">${G.map(([g,n,s,R])=>`<button class="ypfRk" data-ya="rkgo" data-g="${g}">${rkCard(R,false)}<span class="ypfG">${sp(s.pl)} ${L('партій','games')} · ${s.pl?Math.round(s.wn/s.pl*100)+'%':'—'} ${L('перемог','wins')}</span></button>`).join('')}</div></section>`;
   const recent=`<section class="ypfS"><span class="yh2">${L('ОСТАННІ ПАРТІЇ','LAST GAMES')}</span>${Rc.length?`<div class="ypfLs">${Rc.map(x=>`<div class="ypfX ${x.r}"><i aria-hidden="true"></i><span><b>${pfRes(x)}${x.m?' · '+L('марс','mars'):''}</b><small>${GN[x.g]}${x.o?' · '+esc(x.o):''}</small></span><em>${pfAgo(x.t)}</em></div>`).join('')}</div>`:`<p class="ymu">${L('Тут з’являться твої партії в усіх трьох іграх.','Your games in all three games show up here.')}</p>`}</section>`;
   const vit=`<section class="ypfS"><span class="yh2">${L('ВІТРИНА','SHOWCASE')}</span><span class="ymu">${L('Три речі з твоєї колекції, якими хочеш похвалитися','Three things from your collection to show off')}</span><div class="ypfV">${[0,1,2].map(i=>{ const x=sh[i]; if(!x) return `<button class="ypfVi e" data-ya="shpick" data-i="${i}"><span class="ypfVt">${ic('star',26)}</span><b>${L('Вибрати','Pick')}</b><small>${L('порожнє місце','empty spot')}</small></button>`; const [c,k]=x.split(':'); let th=''; try{ th=lrTh(c,k); }catch(e){} return `<button class="ypfVi" data-ya="shpick" data-i="${i}"><span class="ypfVt lrS lt-${c}">${th}</span><b>${esc(lkNm(c,k))}</b><small>${gfKind(c)||''}</small></button>`; }).join('')}</div></section>`;
@@ -21427,6 +21436,55 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
   const o=yaM(`<h2>${L('Що поставити на вітрину?','What goes in the showcase?')}</h2>${have.length?`<div class="ypfPk">${have.map(x=>{ const [c,k]=x.split(':'); let th=''; try{ th=lrTh(c,k); }catch(e){} return `<button type="button" data-x="${esc(x)}" class="${cur.includes(x)?'on':''}"><span class="ypfVt lrS lt-${c}">${th}</span><b>${esc(lkNm(c,k))}</b><small>${gfKind(c)||''}</small></button>`; }).join('')}</div>`:`<p>${L('Поки тут нічого немає. Дошки, шашки, кубики, колоди й столи можна купити в магазині або отримати в подарунок.','Nothing here yet. Boards, checkers, dice, decks and tables come from the shop or as gifts.')}</p><button class="ybtn" type="button" data-shop>${L('До магазину','To the shop')}</button>`}${cur[i]?`<button class="ybtn dk" type="button" data-rm>${L('Прибрати з вітрини','Take it off the showcase')}</button>`:''}`,'ypfMd');
   const put=x=>{ let a=showGet(); a=a.filter(y=>y!==x); if(x) a[Math.min(i,a.length)]=x; else a.splice(i,1); store.set('show',a.filter(Boolean).slice(0,3)); try{ window.__lookPush&&__lookPush(); }catch(e){} o.close(); render(); };
   o.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>put(b.dataset.x)); const r=o.querySelector('[data-rm]'); if(r) r.onclick=()=>{ let a=showGet(); a.splice(i,1); store.set('show',a); try{ window.__lookPush&&__lookPush(); }catch(e){} o.close(); render(); }; const sp_=o.querySelector('[data-shop]'); if(sp_) sp_.onclick=()=>{ o.close(); Y.tab='shop'; render(); }; }
+ // 1.61.0 the victory poster: three looks for each game, drawn on a canvas so it can be shared as a picture with the invite on it
+ const PG={nd:{c:'#2B5C9E',d:'#173A6A',n:()=>L('НАРДИ','NARDY'),in:()=>L('у довгих нардах','in long nardy'),art:['game_die','game_die']},kz:{c:'#E2412C',d:'#8E1C10',n:()=>L('КОЗЕЛ','KOZEL'),in:()=>L('у Козлі','in Kozel'),art:['goat','spade_suit','heart_suit']},dr:{c:'#1F8A7A',d:'#0E4F45',n:()=>L('ДУРЕНЬ','DURAK'),in:()=>L('у Дурні','in Durak'),art:['joker','club_suit','diamond_suit']}};
+ const PSTY=[['afisha',()=>L('Афіша','Fair poster')],['ticket',()=>L('Квиток','Ticket')],['plakat',()=>L('Плакат','Placard')]];
+ const pImg=src=>new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src=src; });
+ async function pAssets(g){ try{ await Promise.all(["400 120px 'Dela Gothic One'","700 40px Rubik","500 30px Rubik"].map(f=>document.fonts.load(f))); }catch(e){}
+  const art=await Promise.all(PG[g].art.map(a=>pImg('img/fx/'+a+'.webp'))); let av=null;
+  try{ const s=avatarSVG(selfAv0(),profile.name||''); if(/^<svg/.test(s.trim())) av=await pImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)); else { const m=/src="([^"]+)"/.exec(s); if(m) av=await pImg(m[1]); } }catch(e){}
+  return {art,av}; }
+ function pText(x,t,X,Y,size,font,col,al,mw){ let px=size; const f=()=>font.replace('PX',px+'px'); x.font=f(); if(mw) while(px>18&&x.measureText(t).width>mw){ px-=3; x.font=f(); } x.fillStyle=col; x.textAlign=al||'left'; x.fillText(t,X,Y); return px; }
+ function pAv(x,A,X,Y,S,bg){ x.save(); x.fillStyle=bg||'#2C2C2C'; x.fillRect(X,Y,S,S); if(A.av){ x.beginPath(); x.rect(X,Y,S,S); x.clip(); x.drawImage(A.av,X,Y,S,S); } x.restore(); }
+ function pArt(x,im,X,Y,S,rot){ if(!im) return; x.save(); x.translate(X,Y); x.rotate((rot||0)*Math.PI/180); const w=S, h=S*im.height/im.width; x.drawImage(im,-w/2,-h/2,w,h); x.restore(); }
+ function pSlant(x,X,Y,W,H,k,col){ x.fillStyle=col; x.beginPath(); x.moveTo(X+k,Y); x.lineTo(X+W,Y); x.lineTo(X+W-k,Y+H); x.lineTo(X,Y+H); x.closePath(); x.fill(); }
+ async function posterDraw(sty,g,D){ const A=await pAssets(g), P=PG[g], cv=document.createElement('canvas'); cv.width=1080; cv.height=1350; const x=cv.getContext('2d'), DG="400 PX 'Dela Gothic One',sans-serif", RB="700 PX Rubik,sans-serif", RM="500 PX Rubik,sans-serif";
+  const nm=D.name||L('Гравець','Player'), code=D.code?L('мій код ','my code ')+D.code:'', site='kubyk-kozyr.com', inv=L('Зіграєш зі мною?','Will you play me?');
+  if(sty==='afisha'){ x.fillStyle='#F4EAD7'; x.fillRect(0,0,1080,1350);
+   pText(x,'КУБИК і КОЗИР',70,110,44,DG,'#121212');
+   pText(x,D.date||'',1010,108,30,RB,'#121212','right');
+   x.save(); x.translate(540,520); x.rotate(-4*Math.PI/180); x.fillStyle=P.c; x.fillRect(-470,-300,940,600); x.restore();
+   pArt(x,A.art[1],290,420,190,-14); pArt(x,A.art[2]||A.art[1],800,600,170,12); pArt(x,A.art[0],560,520,420,g==='nd'?18:-4);
+   pText(x,L('ПЕРЕМОГА','VICTORY'),540,975,170,DG,'#121212','center',960);
+   pText(x,P.in()+(D.score?' · '+D.score:''),540,1050,46,RB,'#121212','center',940);
+   x.fillStyle='#121212'; x.fillRect(0,1110,1080,240); pAv(x,A,70,1150,160,'#2C2C2C');
+   pText(x,nm,260,1210,52,DG,'#F4EAD7','left',740); pText(x,inv,260,1268,38,RB,'#F2C14E','left',740); pText(x,site+(code?'  ·  '+code:''),260,1318,32,RM,'#CFC6B8','left',760); }
+  else if(sty==='ticket'){ x.fillStyle=P.d; x.fillRect(0,0,1080,1350); x.fillStyle=P.c; for(let i=-2;i<12;i++){ x.save(); x.translate(i*140,0); x.rotate(.35); x.fillRect(0,-200,56,1900); x.restore(); }
+   pArt(x,A.art[0],540,250,380,g==='nd'?-16:6);
+   const TX=110,TY=400,TW=860,TH=840; x.fillStyle='#F4EAD7'; x.fillRect(TX,TY,TW,TH); x.fillStyle=P.d; [TY+600].forEach(y=>{ x.beginPath(); x.arc(TX,y,38,0,7); x.fill(); x.beginPath(); x.arc(TX+TW,y,38,0,7); x.fill(); });
+   x.strokeStyle='#121212'; x.setLineDash([18,14]); x.lineWidth=4; x.beginPath(); x.moveTo(TX+60,TY+600); x.lineTo(TX+TW-60,TY+600); x.stroke(); x.setLineDash([]);
+   pText(x,L('ЗАПРОШЕННЯ ЗА СТІЛ','AN INVITE TO THE TABLE'),540,TY+80,40,RB,'#121212','center',760);
+   pText(x,P.n(),540,TY+250,190,DG,P.c,'center',780);
+   pText(x,L('Перемога','Victory')+(D.score?' · '+D.score:''),540,TY+330,52,RB,'#121212','center',760);
+   pAv(x,A,TX+70,TY+390,150,'#E5D9C2'); pText(x,nm,TX+250,TY+455,56,DG,'#121212','left',540); pText(x,D.date||'',TX+250,TY+515,34,RM,'#5a534c','left',540);
+   pText(x,inv,540,TY+690,52,DG,'#121212','center',760); pText(x,site,540,TY+760,44,RB,P.c,'center',760); if(code) pText(x,code,540,TY+810,34,RM,'#5a534c','center',760);
+   pText(x,'КУБИК і КОЗИР',540,1305,36,DG,'#F4EAD7','center'); }
+  else { x.fillStyle=P.c; x.fillRect(0,0,1080,1350); x.fillStyle='#121212'; x.fillRect(50,50,980,1250); x.fillStyle=P.c; x.fillRect(70,70,940,1210);
+   pArt(x,A.art[0],720,430,560,g==='nd'?20:-8); if(A.art[1]&&g!=='nd') pArt(x,A.art[1],240,250,200,-18);
+   x.fillStyle='#121212'; x.fillRect(70,70,330,74); pText(x,'КУБИК і КОЗИР',96,122,34,DG,'#F4EAD7');
+   pText(x,L('МОЯ','MY'),110,820,190,DG,'#121212','left',860); pText(x,L('ПЕРЕМОГА','VICTORY'),110,990,170,DG,'#F4EAD7','left',860);
+   pSlant(x,110,1030,560,80,18,'#121212'); pText(x,P.in()+(D.score?' · '+D.score:''),140,1085,40,RB,'#F4EAD7','left',500);
+   pAv(x,A,110,1140,110,'#121212'); pText(x,nm,240,1185,46,DG,'#121212','left',700); pText(x,inv+'  '+site,240,1238,32,RB,'#121212','left',730); if(code) pText(x,code,960,1238,28,RM,'#121212','right'); }
+  return cv; }
+ const pData=g=>({name:profile&&profile.name||'',code:(()=>{ try{ const c=pcGet(); return c?pcFmt(c):''; }catch(e){ return ''; } })(),date:new Date().toLocaleDateString(lang==='en'?'en-GB':lang==='ru'?'ru-RU':'uk-UA',{day:'numeric',month:'long',year:'numeric'}),score:Y.pstScore||''});
+ async function pstShare(sty,g){ const cv=await posterDraw(sty,g,pData(g)); cv.toBlob(async b=>{ if(!b) return; const f=new File([b],'kubyk-kozyr-'+g+'.png',{type:'image/png'}), txt=L('Перемога в «Кубик і Козир». Зіграєш зі мною? ','A win in Kubyk & Kozyr. Will you play me? ')+'https://kubyk-kozyr.com/';
+   try{ if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],text:txt}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+   const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=f.name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },2000); },'image/png'); }
+ function vPoster(){ const g=['nd','kz','dr'].includes(Y.pstg)?Y.pstg:'kz', top=gtop(L('ПОСТЕР ПЕРЕМОГИ','VICTORY POSTER'),'');
+  setTimeout(async()=>{ for(const [s] of PSTY){ const h=document.querySelector(`#yaApp [data-pst="${s}"]`); if(!h||h.dataset.g===g) continue; h.dataset.g=g; try{ const cv=await posterDraw(s,g,pData(g)); if(Y.pstg&&Y.pstg!==g) return; h.innerHTML=''; const im=new Image(); im.alt=''; im.src=cv.toDataURL('image/png'); h.appendChild(im); }catch(e){} } },0);
+  return `<div class="ypage ypst">${top}<div class="ypstW"><nav class="ytabs ypstT">${[['nd',L('Нарди','Nardy')],['kz',L('Козел','Kozel')],['dr',L('Дурень','Durak')]].map(([k,n])=>`<button class="${g===k?'on':''}" data-ya="pstg" data-g="${k}">${n}</button>`).join('')}</nav>
+   <p class="ymu">${L('Після перемоги можна поділитися постером. На ньому твоє ім’я, аватар і запрошення зіграти.','After a win you can share a poster. It has your name, face and an invite to play.')}</p>
+   <div class="ypstG">${PSTY.map(([s,n])=>`<figure class="ypstF"><div class="ypstI" data-pst="${s}"><span class="ymu">${L('Малюю…','Drawing…')}</span></div><figcaption><b>${n()}</b><button class="ybtn sm" data-ya="pstsh" data-s="${s}" data-g="${g}">${L('Поділитися','Share')}</button></figcaption></figure>`).join('')}</div></div></div>`; }
  // 1.61.0 a daily puzzle in every game: Nardy keeps its own (the best move), Kozel and Durak get «beat every card, keep the trumps»
  const pzRng=s=>{ let h=2166136261; for(const ch of s) h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0; return ()=>{ h=(h+0x6D2B79F5)>>>0; let t=h; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return ((t^t>>>14)>>>0)/4294967296; }; };
  const PZO={kz:['6','7','8','9','J','Q','K','10','A'],dr:['6','7','8','9','10','J','Q','K','A']}, PZS=['s','c','h','d'], PZPT={J:2,Q:3,K:4,'10':10,A:11}, PZPRIZE={best:60,good:20};
@@ -21644,7 +21702,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  function view(){ if(!store.get('yaOn',0)&&typeof PORTAL!=='undefined'&&PORTAL&&PORTAL!=='tg'){ store.set('yaOn',1); try{ store.set('tutDone',1); }catch(_){ } }   // portals: straight to the three games, the guest name is given by itself
   if(!store.get('yaOn',0)){ let back=false; try{ back=!isGuestNow() && profile && (profile.played|0)>0; }catch(_){ }
    if(back){ store.set('yaOn',1); try{ store.set('tutDone',1); }catch(_){ } } else return vFirst(); }
-  const t=Y.tab; if(t==='kozel') return vKozel(); if(t==='durak') return vDurak(); if(t==='nardy') return vNardy(); if(t==='pz') return vPz();
+  const t=Y.tab; if(t==='kozel') return vKozel(); if(t==='durak') return vDurak(); if(t==='nardy') return vNardy(); if(t==='pz') return vPz(); if(!Y._pq){ Y._pq=1; if(/[?&]poster\b/.test(location.search)) return (Y.tab='poster',vPoster()); } if(t==='poster') return vPoster();
   const body=t==='events'?vEvents():t==='shop'?vShop():t==='col'?vCol():t==='rating'?vRating():t==='levels'?vLevels():t==='profile'?vProfile():t==='set'?vSet():t==='acc'?vAcc():t==='gifts'?vGifts():t==='friends'?vFriends():t==='ref'?vRef():vHome(); const tw=t==='shop'||t==='col'; const nyIn=tw?'':t==='col'?nyCard():['shop','events','rating'].includes(t)?nyBan():'';
   return header()+`<main class="ymain${tw?' trym':t==='friends'&&crReg()?' crm':t==='ref'?' rfm':['events','levels','profile','rating','set'].includes(t)?' yh1':''}">${tw?trWrap(body,''):nyIn?body.replace('<div class="yhead">','<div class="yhead">'+nyIn):body}</main>`+tabbar(); }
  window.__yaRe=()=>{ if(app&&!(document.activeElement&&app.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))) render(); };
@@ -21884,7 +21942,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
   if(a==='fcraft'){ const id=d.id; if(!await askQ(L(`Скрафтити «${pkItName(id)}» за ${pkCraft(id)} уламків?`,`Craft «${pkItName(id)}» for ${pkCraft(id)} shards?`))) return; el.disabled=true; const r=await fairDo('craft',{id}); if(r&&r.id) toast(L('Готово: ','Done: ')+pkItName(r.id)); return; }
   if(a==='av'){ profile.av='ps'+d.i; try{ store.set('av',profile.av); if(!authUser) store.set('guestAv',profile.av); await saveProfile(); }catch(_){ } render(); return; }
   if(a==='claim'){ const Q=window.__q171; if(await Q.claim(d.m,'q3','q'+d.i,150)){ const s=Q.qState(d.m); s.c[d.k]=1; store.set('q171'+d.m,s); } render(); return; }
-  if(a==='pzgo'){ if(d.g==='nd'){ try{ startPuzzle(); }catch(e){} return; } Y.pzg=d.g; Y.tab='pz'; render(); try{ app.scrollTop=0; }catch(_){ } return; } if(/^pz(t|h|rs|ok|give)$/.test(a)){ pzAct(a,d); return; } if(a==='setgo'){ Y.tab='set'; render(); try{ app.scrollTop=0; }catch(_){ } return; } if(a==='stj'){ const h=$y('yst-'+d.k); if(h) h.scrollIntoView({behavior:document.body.classList.contains('calm')?'auto':'smooth',block:'start'}); return; } if(a==='shpick'){ shPick(+d.i||0); return; }
+  if(a==='pstg'){ Y.pstg=d.g; render(); return; } if(a==='pstsh'){ pstShare(d.s,d.g); return; } if(a==='pzgo'){ if(d.g==='nd'){ try{ startPuzzle(); }catch(e){} return; } Y.pzg=d.g; Y.tab='pz'; render(); try{ app.scrollTop=0; }catch(_){ } return; } if(/^pz(t|h|rs|ok|give)$/.test(a)){ pzAct(a,d); return; } if(a==='setgo'){ Y.tab='set'; render(); try{ app.scrollTop=0; }catch(_){ } return; } if(a==='stj'){ const h=$y('yst-'+d.k); if(h) h.scrollIntoView({behavior:document.body.classList.contains('calm')?'auto':'smooth',block:'start'}); return; } if(a==='shpick'){ shPick(+d.i||0); return; }
   if(a==='setrs'){ setList().forEach(([,R])=>R.forEach(x=>{ if(x[3]!==x[5]) x[4](); })); toast(L('Налаштування скинуто','Settings are back to the start')); render(); return; }
   if(a==='tog'){ const it=setList().flatMap(x=>x[1]).find(x=>x[0]===d.k); if(it) it[4](); if(d.k==='rude'){ store.set('noRude',store.get('noRude',0)?0:1); } if(Y.tab==='set'&&el.closest('.yst3')){ setSync(d.k,el); return; } render(); return; }
   if(a==='lang'){ try{ if(d.k==='en') await ensureEn(); if(d.k==='ru') await ensureRu(); lang=d.k; store.set('lang',d.k); applyLang(); }catch(_){ } render(); return; }
