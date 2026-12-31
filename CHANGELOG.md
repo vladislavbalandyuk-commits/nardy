@@ -5,6 +5,8 @@ The beta at `/beta` is not versioned until its features reach the main site.
 
 ## 1.63.0 (01.01.2027)
 - rating chart in the profile (rgChart): Nardy / Kozel / Durak tabs, line of the last 60 rating changes with now, change over the shown games and the best; nardy also uses the older last-20 list (ach.rh)
+- Kozel «Розбір кону» (kzRvBox): every trick of the round with who led, beat, threw or passed, the cards, who took it and the points; Durak «Розбір партії» (drRvBox): every bout, attack → defence card, beaten off or taken. Recorded in K.rv / D.rv on this device (not in bot simulations), button on the round / game end screen
+- preview only: ?autoplay=1 on *.pages.dev lets the bots play your seat in Kozel and Durak (window.__autoMe)
 - server: every rating change is kept in ach.rg = {nd,kz,dr: [[unix s, rating]…]}, 60 per game (rhPush in the nardy result, Kozel kzRate, Durak result)
 
 ## 1.62.0 (31.12.2026)
