@@ -8,6 +8,7 @@ The beta at `/beta` is not versioned until its features reach the main site.
 - Friends page for guests: padding under the header (yh1) and a card «Зіграти з другом можна й без акаунта» with Nardy / Kozel / Durak buttons that open the game page on «З другом»
 - Events calendar: on today's tile the amount moved up next to the day, so the coin keeps its size
 - Nardy on a phone (portrait): the win-chance percentages are back on both player cards (gmpct) when «Шанси на перемогу» is on
+- Kozel/Durak table for friends: no sideways scroll on a phone (kzroom overflow-x hidden)
 - the New Year look already ends by itself on 14 January (winterNow), nothing to change
 
 ## 1.61.0 (31.12.2026)

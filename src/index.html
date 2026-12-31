@@ -5026,7 +5026,7 @@ body.gm2.ingame #vGame details,body.gm2.ingame #vGame .sec h3{font-family:'Unbou
 /* 0.136: the odds — a percentage on each card, a bigger bar and the chart of the game */
 .gmpct{flex:none;font-weight:800;font-size:13px;font-variant-numeric:tabular-nums;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.06);color:#c9cfdb;margin-left:auto}
 .gmpct.up{background:rgba(244,234,215,.14);color:#f4ead7}
-@media (max-width:860px) and (orientation:portrait){html body.yar.gm2.ingame #plBot .gmpct,html body.yar.gm2.ingame #plTop .gmpct{display:inline-flex!important;align-items:center;margin:0 6px 0 auto;padding:6px 8px;border-radius:0;background:#2C2C2C;color:#A79E93;font:400 13px/1 'Dela Gothic One','Rubik',sans-serif;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}html body.yar.gm2.ingame #plBot .gmpct.up,html body.yar.gm2.ingame #plTop .gmpct.up{background:#E2412C;color:#F4EAD7}}
+@media (max-width:860px) and (orientation:portrait){html body.yar.gm2.ingame #plBot .gmpct,html body.yar.gm2.ingame #plTop .gmpct{display:inline-flex!important;align-items:center;margin:0 6px 0 auto;padding:6px 8px;border-radius:0;background:#2C2C2C;color:#A79E93;font:400 13px/1 'Dela Gothic One','Rubik',sans-serif;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}html body.yar.gm2.ingame #plBot .gmpct.up,html body.yar.gm2.ingame #plTop .gmpct.up{background:#E2412C;color:#F4EAD7}html body.yar.gm2.ingame #plBot.nds .gmpct{position:absolute;left:10px;bottom:-11px;margin:0;padding:5px 7px;font-size:12px;z-index:2}}
 .pl .gmpct+.sc{margin-left:8px}
 body.gm2.ingame #odds .ol{font-size:13px}body.gm2.ingame #odds .ol b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
 body.gm2.ingame #odds .obar{height:12px!important}
@@ -6049,6 +6049,7 @@ html body .hsMode.hs-tour.tclosed{filter:grayscale(.6) brightness(.8)}@media(min
 #kzPg .kzroom{position:absolute;inset:70px 24px 24px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:center;color:#f4ead7;z-index:3}
 #kzPg .kzroom.port{inset:64px 12px 12px;grid-template-columns:1fr;align-content:start;gap:16px;overflow:auto}
 #kzPg .kzroom .hd{grid-column:1/-1;text-align:center}
+:is(#kzPg,#drPg) .kzroom{overflow-x:hidden}
 #kzPg .kzroom .hd small{font:700 12px 'Onest',system-ui;letter-spacing:.08em;text-transform:uppercase;color:#e2412c}
 #kzPg .kzroom .hd h1{margin:6px 0 4px;font:800 clamp(28px,4vw,44px)/1.05 'Unbounded',system-ui;letter-spacing:-.03em}
 #kzPg .kzroom .hd p{margin:0;color:#cfc6ba;font-size:15px}
