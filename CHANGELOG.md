@@ -5,6 +5,7 @@ The beta at `/beta` is not versioned until its features reach the main site.
 
 ## 1.62.0 (31.12.2026)
 - leaving a nardy game with a bot keeps it: activeBot stays, and the «Повернутися» bar (rcBotCheck) shows on the home page; × forgets it
+- the Kozel card on the home page is not cut any more: a plain rectangle on the computer; on the phone the goat, spade and heart sit top right like the art of the Nardy and Durak cards (style #mkz162)
 - shop filters (shfRow/shApply): Усі · Можу купити · Мої, and a price sort (↑, ↓, off) on boards, checkers, dice, decks and tables; cards carry data-pr next to data-st; an empty filter says why
 
 ## 1.61.1 (31.12.2026)
