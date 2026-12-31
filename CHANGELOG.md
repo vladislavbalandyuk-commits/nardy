@@ -3,6 +3,10 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.63.0 (01.01.2027)
+- rating chart in the profile (rgChart): Nardy / Kozel / Durak tabs, line of the last 60 rating changes with now, change over the shown games and the best; nardy also uses the older last-20 list (ach.rh)
+- server: every rating change is kept in ach.rg = {nd,kz,dr: [[unix s, rating]…]}, 60 per game (rhPush in the nardy result, Kozel kzRate, Durak result)
+
 ## 1.62.0 (31.12.2026)
 - a nardy game with a bot on this device (guests: not on the server) is saved every 1.5 s (ndLocBot, 6 hours); after «Назад» or a closed page the home page shows «У тебе незавершена партія · Повернутися», × forgets it. Server games keep their old rule: leaving one in play counts as a loss, and a closed page still offers the way back
 - the Kozel card on the home page is not cut any more: a plain rectangle on the computer; on the phone the goat, spade and heart sit top right like the art of the Nardy and Durak cards (style #mkz162)
