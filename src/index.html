@@ -21231,8 +21231,9 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  const itSel=()=>`<span class="ybtn yon">${L('Вибрано','Selected')}</span>`;
  // 1.62.0: shop filters — all / I can buy / mine, and sort by price (on the cards already drawn: data-st, data-pr)
  function shfRow(){ const f=Y.shf||'all', so=Y.shs||''; setTimeout(shApply,0); return `<div class="yshf" role="group" aria-label="${L('Фільтр','Filter')}">${[['all',L('Усі','All')],['can',L('Можу купити','I can buy')],['mine',L('Мої','Mine')]].map(([k,n])=>`<button class="${f===k?'on':''}" data-ya="shf" data-k="${k}" aria-pressed="${f===k}">${n}</button>`).join('')}<button class="yshs ${so?'on':''}" data-ya="shs" aria-label="${L('Сортувати за ціною','Sort by price')}">${so==='desc'?L('Ціна ↓','Price ↓'):L('Ціна ↑','Price ↑')}</button></div>`; }
- function shApply(){ try{ if(Y.tab!=='shop') return; const f=Y.shf||'all', so=Y.shs||''; document.querySelectorAll('#yaApp .ycg').forEach(g=>{ let n=0; [...g.querySelectorAll(':scope>.ycd[data-st]')].forEach(c=>{ const st=c.dataset.st, ok=f==='all'||(f==='can'&&st==='buy')||(f==='mine'&&st==='own'); c.hidden=!ok; if(ok) n++; const pr=+c.dataset.pr||0; c.style.order=so?String(so==='asc'?(pr||(st==='own'?0:999999)):-(pr||0)):''; });
-   let e=g.nextElementSibling; if(!e||!e.classList.contains('yshE')){ e=document.createElement('p'); e.className='ymu yshE'; g.after(e); } e.hidden=!!n||f==='all'; e.textContent=f==='can'?L('Поки нема речей, на які вистачає монет. Монети дають за партії, задачі дня й рекламу.','Nothing you can afford yet. Coins come from games, daily puzzles and ads.'):L('Тут ще нічого твого','Nothing of yours here yet'); }); }catch(e){} }
+ function shApply(){ try{ if(Y.tab!=='shop') return; const f=Y.shf||'all', so=Y.shs||''; document.querySelectorAll('#yaApp .ycg').forEach(g=>{ let n=0; const C=[...g.querySelectorAll(':scope>.ycd[data-st]')]; if(!C.length) return; C.forEach((c,i)=>{ if(c.dataset.i==null) c.dataset.i=i; c.style.order=''; const st=c.dataset.st, ok=f==='all'||(f==='can'&&st==='buy')||(f==='mine'&&st==='own'); c.hidden=!ok; if(ok) n++; });
+   const key=c=>{ const pr=+c.dataset.pr||0, st=c.dataset.st; return so==='asc'?(st==='own'?-1:pr||1e9):so==='desc'?-(pr||0):+c.dataset.i; }; C.slice().sort((x,y)=>(key(x)-key(y))||(+x.dataset.i-+y.dataset.i)).forEach(c=>g.appendChild(c));
+   let e=g.nextElementSibling; if(!e||!e.classList.contains('yshE')){ e=document.createElement('p'); e.className='ymu yshE'; g.after(e); } e.hidden=!!n||f==='all'; e.textContent=f==='can'?L('Поки нема речей, на які вистачає монет. Монети дають за партії, задачі дня й рекламу.','Nothing you can afford yet. Coins come from games, daily puzzles and ads.'):L('Тут ще нічого твого','Nothing of yours here yet'); }); try{ window.__ypFit&&__ypFit(); }catch(e){} }catch(e){} }
  window.shApply=shApply;
  function vShop(){ if(Y.shop==='packs') Y.shop='board'; const tabs=[['board',L('Дошки','Boards')],['ck',L('Шашки','Checkers')],['dice',L('Кубики','Dice')],['kzd',L('Колоди','Decks')],['kzt',L('Столи','Tables')]];
   if(['kzd','kzt'].includes(Y.shop)) return `<div class="yhead"><h1>${L('МАГАЗИН','SHOP')}</h1><span class="ymu">${L('Монети спільні для всіх ігор. Скіни лише змінюють вигляд','Coins are shared by all games. Skins only change the look')}</span></div><div class="ytabs">${tabs.map(([k,n])=>`<button class="${Y.shop===k?'on':''}" data-ya="shop" data-k="${k}">${n}</button>`).join('')}</div>${shfRow()}<div id="yaHub" data-c="${Y.shop}"></div>`;
@@ -22339,10 +22340,10 @@ try{ addEventListener('pageshow',e=>{ if(e.persisted && mode==='online' && ref){
   function fit0(){ try{ const app=document.getElementById('yaApp'); if(!app) return; const old=app.querySelector('.ypgr'); if(old) old.remove();
     try{ window.__trFit&&__trFit(); }catch(e){}
     const C=app.querySelector('.ymain .ygrid, .ymain .ylvls2, .ymain .ylbw, .ymain .yacg, .ymain .mhshop'); if(!C) return;
-    const items=[...C.children].filter(e=>!e.classList.contains('yhd')&&!e.classList.contains('ylbg')&&!e.classList.contains('ymu'));
+    const items=[...C.children].filter(e=>!e.classList.contains('yhd')&&!e.classList.contains('ylbg')&&!e.classList.contains('ymu')&&!e.hidden);
     items.forEach(e=>{ e.style.display=''; });
     if(innerWidth<=860||innerHeight<=540||items.length<4) return;
-    const Y=window.__yaY?__yaY():{}; const key=[Y.tab,C.className,Y.shop,Y.col,Y.rg,Y.ag,Y.ev].join('|');
+    const Y=window.__yaY?__yaY():{}; const key=[Y.tab,C.className,Y.shop,Y.col,Y.rg,Y.ag,Y.ev,Y.shf,Y.shs].join('|');
     app.scrollTop=0; const main=app.querySelector('.ymain'); if(main) main.scrollTop=0;
     const r0=items[0].getBoundingClientRect(), top=r0.top; let cols=0; for(const e of items){ if(Math.abs(e.getBoundingClientRect().top-top)<2) cols++; else break; }
     cols=Math.max(1,cols); const second=items[cols]; const rowH=second?second.getBoundingClientRect().top-top:r0.height+10;
