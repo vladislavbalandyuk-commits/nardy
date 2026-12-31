@@ -8912,7 +8912,7 @@ html body.yar.ingame #turnBanner.tb .cta:active{filter:brightness(.92)}
 }
 </style>
 <style id="pa164">
-#yaApp .ypzArc>.ymu{max-width:640px;margin:4px 0 16px}
+#yaApp .ypzArc>.ymu{max-width:640px;margin:4px 0 16px;padding:0 14px}
 #yaApp .ypzAL{display:flex;flex-direction:column;gap:10px;max-width:720px}
 #yaApp .ypzAR{background:#1b1b1b;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 #yaApp .ypzAR>b{font-size:14px;color:#F4EAD7}
@@ -10180,7 +10180,7 @@ function pzCoach(){ if(tut.pz.camp) return campPzCoach();
   const pz=tut.pz.data, r=tut.pz.res, p=pzState();
   $('coachStep').textContent=t('pzT')+' · '+new Date(pz.day+'T12:00:00Z').toLocaleDateString(LOC(),{day:'numeric',month:'long'});
   const back=$('coachBack'), next=$('coachNext'); back.textContent=t('pzExit'); back.disabled=false;
-  if(!r){ $('coachT').textContent=t('pzTask',{a:pz.dice[0],b:pz.dice[1]}); $('coachD').textContent=pzSolvedToday() ? t('pzAgain') : t('pzHint',{n:PZ_PRIZE.best}); next.textContent=t('pzReset'); next.disabled=!gs.rolled; return; }
+  if(!r){ $('coachT').textContent=t('pzTask',{a:pz.dice[0],b:pz.dice[1]}); $('coachD').textContent=tut.pz.arc ? (lang==='en'?'An archive puzzle: find the best way to play. No coins, just practice.':lang==='ru'?'Задача из архива: найди лучший ход. Без монет, это тренировка.':'Задача з архіву: знайди найкращий хід. Без монет, це тренування.') : pzSolvedToday() ? t('pzAgain') : t('pzHint',{n:PZ_PRIZE.best}); next.textContent=t('pzReset'); next.disabled=!gs.rolled; return; }
   $('coachT').textContent=t('pzR_'+r.res); 
   $('coachD').textContent=(r.res==='best' ? t('pzBestD') : t('pzRankD',{r:r.rank,n:r.n})+' '+t('pzBestIs',{m:pzLine(pz.best.path)})) + (tut.pz.prize ? ' '+t('pzPrize',{n:tut.pz.prize}) : '') + (p.streak>1 && p.day===kyivDay() && r.res!=='miss' ? ' '+t('pzStreak',{n:p.streak}) : '');
   next.textContent=tut.pz.showing ? t('pzShown') : t('pzShow'); next.disabled=!!tut.pz.showing || r.res==='best';
