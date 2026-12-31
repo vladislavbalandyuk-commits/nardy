@@ -3,6 +3,12 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.64.0 (01.01.2027)
+- home: «Шлях сезону» strip in the side column (pathHome): points / 120, a bar, the next reward and how many points are left, or that a reward is waiting; guests see that the path needs an account. Tap opens Events → path
+- a badge with the number of rewards ready on «Події» in the top and bottom menus (pathMark)
+- the path reloads at most every 90 s when home or Events is shown, so points from a finished game show up without a reload
+- guest «Завдання дня» card in one row on desktop too
+
 ## 1.63.1 (01.01.2027)
 - home «Задачі дня» header and «0 / 3» stay on one line (EN «DAILY PUZZLES» wrapped on desktop)
 - guest profile rating chart: «Графік рейтингу веде акаунт» with a sign-in button instead of a number and a promise
