@@ -3,6 +3,13 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.61.1 (31.12.2026)
+- the opening film plays once a day (nardy_cinDay), not at every visit
+- Friends page for guests: padding under the header (yh1) and a card «Зіграти з другом можна й без акаунта» with Nardy / Kozel / Durak buttons that open the game page on «З другом»
+- Events calendar: on today's tile the amount moved up next to the day, so the coin keeps its size
+- Nardy on a phone (portrait): the win-chance percentages are back on both player cards (gmpct) when «Шанси на перемогу» is on
+- the New Year look already ends by itself on 14 January (winterNow), nothing to change
+
 ## 1.61.0 (31.12.2026)
 - a puzzle of the day in Kozel and Durak (cpzMake): the same for everyone, made from the Kyiv date; the rival leads (Kozel: 2–3 cards of one suit) or attacks (Durak: 2–3 cards), you beat every card with a higher one of its suit or a trump; the cheapest cover (trumps count 20 + rank) is the best answer: 60 coins, any other cover 20, «Показати відповідь» 0; one try a day, streaks kept in ach.pzkz / ach.pzdr (server action `puzzle` takes `g`)
 - «Задача дня» card on every game page next to «Твій стіл» (Nardy opens its old best-move puzzle), and «Задачі дня» on the home page with 0–3 solved today
