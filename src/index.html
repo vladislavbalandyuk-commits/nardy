@@ -8885,6 +8885,23 @@ html body.yar.ingame #turnBanner.tb .cta:active{filter:brightness(.92)}
 #kzPg .kzrvC .kzc.mini{position:relative;width:38px;height:54px;transform:none;margin:0}
 #kzPg .kzrvC .kzc.dsc{opacity:.55}
 </style>
+<style id="fx1631">
+/* 1.63.1 */
+#yaApp .ypzH .yrow{flex-wrap:nowrap;gap:8px}
+#yaApp .ypzH .yh2{white-space:nowrap;font-size:clamp(17px,1.45vw,22px)}
+#yaApp .ypzN{white-space:nowrap;flex:none}
+#yaApp .yrgG{justify-content:space-between;flex-wrap:wrap}
+#yaApp .yrgG span{flex:1 1 220px;color:#cfc6b8;font-size:14px;line-height:1.4}
+@media (max-width:860px){
+ #yaApp .yqL{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;row-gap:2px;padding-top:12px;padding-bottom:12px}
+ #yaApp .yqL .yh2{grid-column:1;grid-row:1;font-size:17px}
+ #yaApp .yqL .ymu{grid-column:1;grid-row:2;font-size:13px}
+ #yaApp .yqL>:last-child{grid-column:2;grid-row:1/3;margin:0}
+}
+@media (max-width:860px) and (min-height:541px){
+ #yaApp .trys.av{height:min(210px,28vh);min-height:180px}
+}
+</style>
 <style id="rg163">
 /* 1.63.0: rating chart in the profile */
 #yaApp .yrgT{display:flex;gap:6px;margin:10px 0 12px}
@@ -12435,7 +12452,7 @@ prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.boar
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
 // 1.63.0: a preview check only — on *.pages.dev with ?autoplay=1 the bots also play your seat in Kozel and Durak, so a whole game can be watched
 window.__autoMe=()=>/\.pages\.dev$/.test(location.hostname)&&/[?&]autoplay=1/.test(location.search);
-const APP_VERSION='1.63.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.63.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -21170,7 +21187,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
   let quests='';
   if(has(4)&&Y.fair&&(()=>{ try{ return window.__tqOn||coinsOnline(); }catch(e){ return false; } })()){ const F=Y.fair; quests=`<div class="ybox yquest"><div class="yrow">${ic('list',22)}<span class="yh2">${L('ЗАВДАННЯ ДНЯ','TASKS OF THE DAY')}</span></div>${F.tasks.map((q,i)=>fairTaskRow(q,i,F,true)).join('')}<div class="yfwk"><span>${L('Скриня дня','Daily chest')}</span>${F.dayChest===2?`<b class="ok">✓</b>`:F.dayChest===1?`<button class="ybtn sm" data-ya="fdaychest">${L('Відкрити','Open')}</button>`:`<b class="yfwn">${F.tasks.filter(q=>q.got).length} / 3</b>`}</div></div>`; }
   else if(has(4)){ const on=(()=>{ try{ return coinsOnline(); }catch(e){ return false; } })(); quests=`<div class="ybox yquest"><div class="yrow">${ic('list',22)}<span class="yh2">${L('ЗАВДАННЯ ДНЯ','TASKS OF THE DAY')}</span></div>${on?`<span class="ymu">${Y.fairErr?L('Не вдалося завантажити','Couldn’t load'):L('Завантажуємо…','Loading…')}</span>`:`<span class="ymu">${L('Завдання зберігаються в акаунті','Tasks are kept in your account')}</span><button class="ybtn sm" data-ya="login">${L('Увійти','Sign in')}</button>`}</div>`; }
-  else quests=`<div class="ycard yp"><span class="yh2">${L('ЗАВДАННЯ ДНЯ','DAILY QUESTS')}</span><span class="ymu">${L('Відкриються на 4-му рівні','Open at level 4')}</span>${lockC(4)}</div>`;
+  else quests=`<div class="ycard yp yqL"><span class="yh2">${L('ЗАВДАННЯ ДНЯ','DAILY QUESTS')}</span><span class="ymu">${L('Відкриються на 4-му рівні','Open at level 4')}</span>${lockC(4)}</div>`;
   const tour=true?`<button class="ytour" data-ya="tour"><span class="ysm">${L('ЩОСУБОТИ','EVERY SATURDAY')}</span><span class="yrow" style="justify-content:space-between;align-items:flex-start"><span class="yh2 big">${L('ТУРНІР','TOURNAMENT')}</span>${ic('cup',36,'#E2412C')}</span><span>${L('Відкрити розклад і запис','Schedule and sign-up')}</span></button>`:`<div class="ycard yp"><span class="yh2">${L('ТУРНІРИ','TOURNAMENTS')}</span><span class="ymu">${L('З 10-го рівня','From level 10')}</span>${lockC(10)}</div>`;
   const NY=!!(window.nySeason&&nySeason()), nyA=(b,h)=>NY?`<img class="nyb" src="img/ny2/${b}.svg" alt="">${h?'<img class="nyh" src="img/ny2/hat.svg" alt="">':''}`:'', nyS=NY?'<i class="nys" aria-hidden="true"></i>':'';
   return `<div class="yhome${NY?' ny':''}">
@@ -21327,6 +21344,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
   if(c==='ck') return trBoard(prefs.board,k,1);
   const w=trBoard(prefs.board,prefs.ck,1), d=document.createElement('div'); d.className='trD'; d.dataset.dice=k; [6,5].forEach(v=>{ try{ d.appendChild(window._dieEl(v)); }catch(e){} }); w.querySelectorAll('.prow.top .pt').forEach((pt,i)=>{ if(i===4){ const q=pt.querySelector('.stack'); if(q) q.innerHTML=''; } }); w.appendChild(d); return w; }
  function trPaint(anim){ const st=$y('trys'); if(!st) return; let c=trCat();
+  st.classList.toggle('av',c==='avatar');
   if(c==='avatar'){ const i=psOf(avKey(),myName()); st.style.setProperty('--tg','#1A7567'); st.innerHTML=`<div class="trA"><div class="trAv">${psImg(i)}</div></div><div class="trp"><div class="trpN"><span class="trpK">${L('Твій аватар','Your avatar')}</span><h2 class="${myName().length>9?'m':''}">${esc(myName()||L('Гравець','Player'))}</h2></div><div class="trpA"><span class="ymu">${L('Його бачать суперники за столом','Opponents see it at the table')}</span></div></div>`; trH2(st); return; }
   const cards=[...app.querySelectorAll('.tryr .ycd')]; if(!cards.length) return; Y.sel=Y.sel||{}; const key=trKey();
   let card=cards.find(e=>trId(e)===Y.sel[key]); if(!card){ card=(Y.tab==='shop'&&(trAds()&&cards.find(e=>e.dataset.st!=='own')||cards.find(e=>!e.classList.contains('on')&&e.dataset.st==='buy')||cards.find(e=>e.dataset.st==='buy'||e.dataset.st==='poor')))||cards.find(e=>e.classList.contains('on'))||cards[0]; Y.sel[key]=trId(card); }
@@ -21604,7 +21622,9 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  function rgChart(){ const g=Y.rgG||'nd', {S,cur}=rgSeries(g), GN={nd:L('Нарди','Nardy'),kz:L('Козел','Kozel'),dr:L('Дурень','Durak')};
   const tabs=`<div class="yrgT" role="tablist">${['nd','kz','dr'].map(k=>`<button role="tab" aria-selected="${k===g}" class="${k===g?'on':''}" data-ya="rgt" data-g="${k}">${GN[k]}</button>`).join('')}</div>`;
   let body;
-  if(S.length<2){ body=`<div class="yrgE"><b>${sp(cur)}</b><span>${L('Графік з’явиться після кількох рейтингових партій.','The chart shows up after a few rated games.')}</span></div>`; }
+  const guestRg=!((typeof isReg==='function')&&isReg());
+  if(S.length<2&&guestRg){ body=`<div class="yrgE yrgG"><span>${L('Графік рейтингу веде акаунт: кожна рейтингова партія зберігається на сервері.','The rating chart needs an account: every rated game is kept on the server.')}</span><button class="ybtn sm" data-ya="login">${L('Увійти','Sign in')}</button></div>`; }
+  else if(S.length<2){ body=`<div class="yrgE"><b>${sp(cur)}</b><span>${L('Графік з’явиться після кількох рейтингових партій.','The chart shows up after a few rated games.')}</span></div>`; }
   else { const v=S.map(x=>x[1]), lo0=Math.min(...v), hi0=Math.max(...v), pad=Math.max(10,Math.round((hi0-lo0)*.15)), lo=lo0-pad, hi=hi0+pad, W=600, H=170;
    const X=i=>S.length===1?W/2:i*(W/(S.length-1)), Yp=r=>H-(r-lo)/(hi-lo)*H;
    const pts=S.map((x,i)=>X(i).toFixed(1)+','+Yp(x[1]).toFixed(1)), line='M'+pts.join('L'), area=line+`L${W},${H}L0,${H}Z`;

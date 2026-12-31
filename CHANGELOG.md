@@ -3,6 +3,12 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.63.1 (01.01.2027)
+- home «Задачі дня» header and «0 / 3» stay on one line (EN «DAILY PUZZLES» wrapped on desktop)
+- guest profile rating chart: «Графік рейтингу веде акаунт» with a sign-in button instead of a number and a promise
+- guest «Завдання дня» card on phones in one row (title, level-4 note, lock)
+- Collection on phones: the avatar stage is lower (about 210 px), so the avatars come up sooner
+
 ## 1.63.0 (01.01.2027)
 - «Шлях сезону» (Events tab path, vPath): a free track for the Kyiv month; every finished game gives points (win 3, else 1: nardy any server game, Kozel from 2 min, Durak from 45 s); 15 steps up to 120 points: coins 100–600 and five items (kzd:kava, board:linen, dice:onyx, ck:stone, kzt:terra; an owned one gives 300 coins). Server: ach.sp {s,p,cl}, action `path` (get / claim i). Guests see the track and a sign-in card
 - rating chart in the profile (rgChart): Nardy / Kozel / Durak tabs, line of the last 60 rating changes with now, change over the shown games and the best; nardy also uses the older last-20 list (ach.rh)
