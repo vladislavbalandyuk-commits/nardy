@@ -8829,7 +8829,7 @@ html body.yar.ingame #turnBanner.tb .cta:active{filter:brightness(.92)}
 #drPg .kzrvb{background:#2C2C2C;color:#F4EAD7}
 #drPg .kzrv{display:flex;flex-direction:column;gap:10px;max-height:min(62vh,560px);overflow-y:auto;overflow-x:hidden;text-align:left}
 #drPg .kzrvR{background:#1b1b1b;padding:10px 12px;border-left:4px solid #3a3a3a}
-#drPg .kzrvR.me{border-left-color:#1F8A7A}
+#drPg .kzrvR.kzrvMe{border-left-color:#1F8A7A}
 #drPg .kzrvH{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;font:600 13px 'Rubik',sans-serif;color:#9a9284}
 #drPg .kzrvH b{color:#F4EAD7}
 #drPg .kzrvL{display:grid;grid-template-columns:minmax(90px,140px) 56px 1fr;align-items:center;gap:8px;padding:4px 0}
@@ -8842,7 +8842,7 @@ html body.yar.ingame #turnBanner.tb .cta:active{filter:brightness(.92)}
 #kzPg .kzrvb{background:#2C2C2C;color:#F4EAD7}
 #kzPg .kzrv{display:flex;flex-direction:column;gap:10px;max-height:min(62vh,560px);overflow-y:auto;overflow-x:hidden;text-align:left}
 #kzPg .kzrvR{background:#1b1b1b;padding:10px 12px;border-left:4px solid #3a3a3a}
-#kzPg .kzrvR.me{border-left-color:#1F8A7A}
+#kzPg .kzrvR.kzrvMe{border-left-color:#1F8A7A}
 #kzPg .kzrvH{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;font:600 13px 'Rubik',sans-serif;color:#9a9284}
 #kzPg .kzrvH b{color:#F4EAD7}
 #kzPg .kzrvL{display:grid;grid-template-columns:minmax(90px,140px) 64px 1fr;align-items:center;gap:8px;padding:4px 0}
@@ -19593,7 +19593,7 @@ function paintRoundEnd(st){ const R=K.rres; const ov=el('kzmodal'); const bx=el(
 // 1.63.0: «Розбір кону» — the round trick by trick: who led, who beat or threw what, who took it and for how many points
 function kzRvBtn(ac){ if(!K||!K.rv||!K.rv.length) return; const b=sH('button','kzbtn kzrvb',isEn()?'Round review':__ru('Розбір кону')); b.type='button'; b.onclick=kzRvBox; ac.prepend(b); }
 function kzRvBox(){ const w=el('kzrv'); const KN={lead:isEn()?'leads':__ru('заходить'),beat:isEn()?'beats':__ru('б’є'),disc:isEn()?'throws':__ru('скидає'),pass:isEn()?'passes':__ru('пас')};
- K.rv.forEach((t,i)=>{ const r=el('kzrvR'+(side(t.w)===side(0)?' me':'')); const hd=el('kzrvH'); hd.append(sH('b',null,(isEn()?'Trick ':__ru('Хід '))+(i+1)), sH('span',null,(t.w===0?(isEn()?'You take':__ru('Ти забираєш')):pName(t.w)+' '+(isEn()?'takes':__ru('забирає')))+(t.v?' · '+t.v+' '+(isEn()?'pts':__ru('оч.')):''))); r.appendChild(hd);
+ K.rv.forEach((t,i)=>{ const r=el('kzrvR'+(side(t.w)===side(0)?' kzrvMe':'')); const hd=el('kzrvH'); hd.append(sH('b',null,(isEn()?'Trick ':__ru('Хід '))+(i+1)), sH('span',null,(t.w===0?(isEn()?'You take':__ru('Ти забираєш')):pName(t.w)+' '+(isEn()?'takes':__ru('забирає')))+(t.v?' · '+t.v+' '+(isEn()?'pts':__ru('оч.')):''))); r.appendChild(hd);
   t.pl.forEach((x,j)=>{ const ln=el('kzrvL'+(x.p===t.w?' win':'')); const who=el('kzrvW'); who.append(avEl(x.p,22), sH('span',null,pName(x.p))); const k=sH('em',null,j===0&&x.k!=='pass'?KN.lead:(KN[x.k]||'')); const cs=el('kzrvC'); x.c.forEach(c=>{ const e=cardEl(c,'mini'); delete e.dataset.id; if(c.s===t.tr) e.classList.add('tr'); else e.classList.remove('tr'); if(x.k==='disc') e.classList.add('dsc'); cs.appendChild(e); }); ln.append(who,k,cs); r.appendChild(ln); });
   w.appendChild(r); });
  modal((isEn()?'Round ':__ru('Кон '))+K.round,w); }
@@ -20162,7 +20162,7 @@ function paintEnd(st){ const me=ME(), ov=el('kzmodal'), bx=el('box'); const L=D.
 // 1.63.0: «Розбір партії» — every bout: who attacked with what, what beat it, and whether the defender beat it off or took it
 function drRvBtn(ac){ if(!D||!D.rv||!D.rv.length) return; const b=sH('button','kzbtn kzrvb',NT('Розбір партії','Game review')); b.type='button'; b.onclick=drRvBox; ac.prepend(b); }
 function drRvBox(){ const w=el('kzrv'), me=ME();
- D.rv.forEach((t,i)=>{ const r=el('kzrvR'+(t.def===me?' me':'')); const hd=el('kzrvH'); hd.append(sH('b',null,NT('Відбій ','Bout ')+(i+1)), sH('span',null,t.def===me?(t.taken?NT('Ти забираєш','You take'):NT('Ти відбиваєшся','You beat it off')):pName(t.def)+' '+(t.taken?NT('забирає','takes'):NT('відбивається','beats it off')))); r.appendChild(hd);
+ D.rv.forEach((t,i)=>{ const r=el('kzrvR'+(t.def===me?' kzrvMe':'')); const hd=el('kzrvH'); hd.append(sH('b',null,NT('Відбій ','Bout ')+(i+1)), sH('span',null,t.def===me?(t.taken?NT('Ти забираєш','You take'):NT('Ти відбиваєшся','You beat it off')):pName(t.def)+' '+(t.taken?NT('забирає','takes'):NT('відбивається','beats it off')))); r.appendChild(hd);
   t.t.forEach(x=>{ const ln=el('kzrvL'); const who=el('kzrvW'); who.append(avEl(x.ap,22), sH('span',null,pName(x.ap))); const cs=el('kzrvC'); const ca=cardEl(x.a,'mini'); delete ca.dataset.id; cs.appendChild(ca); cs.appendChild(sH('i','kzrvA',x.d?'→':'')); if(x.d){ const cd=cardEl(x.d,'mini'); delete cd.dataset.id; cs.appendChild(cd); } else cs.appendChild(sH('em',null,NT('не побита','not beaten'))); ln.append(who,sH('em',null,NT('ходить','plays')),cs); r.appendChild(ln); });
   w.appendChild(r); });
  modal(NT('Розбір партії','Game review'),w); }
