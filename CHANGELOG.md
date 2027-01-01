@@ -3,6 +3,10 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.65.0 (02.01.2027)
+- ranks window (rkPop) from the profile and the Kozel / Durak pages instead of a jump to the rating: every tier, the threshold, your place, the reward and a claim button; a «Нагорода» mark on a rank card with something to take
+- server action `rank` {g,i}: one reward for every tier ever reached (best of the current rating, ach.peak / kzR.pk and the rating history), kept in ach.rkc; an owned item gives 300 coins more
+
 ## 1.64.1 (02.01.2027)
 - desktop: fitPg() after every render and resize takes air out step by step (classes f1…f6 on #yaApp) until home, profile, settings, events and the game pages fit the window; the home side column had grown to six cards and scrolled on a 13-inch MacBook
 - puzzles card: the archive link moved to the header row; profile: three columns from 1240 px

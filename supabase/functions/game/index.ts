@@ -392,6 +392,8 @@ function kzRate(R0: any, res: string, n: number, clean: boolean, fr: boolean) { 
 const SP_STEPS: any[] = [{ p: 4, c: 100 }, { p: 8, c: 150 }, { p: 12, i: 'kzd:kava' }, { p: 18, c: 200 }, { p: 24, c: 250 }, { p: 30, i: 'board:linen' }, { p: 38, c: 300 }, { p: 46, c: 350 },
   { p: 54, i: 'dice:onyx' }, { p: 64, c: 400 }, { p: 74, c: 450 }, { p: 84, i: 'ck:stone' }, { p: 96, c: 500 }, { p: 108, c: 600 }, { p: 120, i: 'kzt:terra' }];
 const SP_DUP = 300;
+const RK_T: any = { nd: [1000, 1204, 1456, 1756, 2104, 2500, 2944, 3436], kz: [0, 100, 250, 450, 700, 1000, 1400, 1900], dr: [0, 40, 120, 250, 450, 750, 1100] };
+const RK_W: any = { nd: [0, { c: 150 }, { c: 250 }, { c: 300, i: 'dice:ruby' }, { c: 500 }, { c: 600, i: 'board:cobalt' }, { c: 1000 }, { c: 1500 }], kz: [0, { c: 100 }, { c: 200 }, { c: 300 }, { c: 400, i: 'kzt:rlomber' }, { c: 600 }, { c: 700, i: 'kzd:casino' }, { c: 1500 }], dr: [0, { c: 100 }, { c: 200 }, { c: 300, i: 'kzt:rwine' }, { c: 500 }, { c: 700, i: 'kzd:medieval' }, { c: 1500 }] };
 function spRoll(A: any) { const s = ssId(); if (!A.sp || A.sp.s !== s) A.sp = { s, p: 0, cl: [] }; return A.sp; }
 function spAdd(A: any, won: boolean) { try { const S = spRoll(A); A.sp = { ...S, p: (S.p | 0) + (won ? 3 : 1) }; } catch (_) { /* never block the game */ } }
 function rhPush(A: any, k: string, r: number) { try { const H = { ...(A.rg || {}) }; const L = Array.isArray(H[k]) ? H[k].slice(-59) : []; L.push([Math.floor(Date.now() / 1000), Math.round(r)]); H[k] = L; A.rg = H; } catch (_) { /* never block the rating */ } }
@@ -1208,6 +1210,15 @@ const handle = async (req: Request): Promise<Response> => {
       const nm: any = {}; M.forEach((x: any) => nm[x.id] = x.n);
       return json({ ok: true, got, coins: A.coins, cost: CL_COST, max: CL_MAX, prize: CL_PRIZE, ends: lgEnd(C.wk), club: { id: C.id, name: C.name, tag: C.tag, own: C.owner === user.id, n: C.m.length, avg, wp: M.reduce((s: number, x: any) => s + x.wp, 0),
         m: M, chat: (C.chat || []).slice(-40), pz: (C.pz || {})[user.id] | 0, last: C.last ? { wk: C.last.wk, top: C.last.top.map((x: any) => ({ n: nm[x.u] || '—', p: x.p, me: x.u === user.id ? 1 : 0 })) } : null }, clubs: op === 'mine' ? await list() : [] }); }
+    // 1.65.0: one reward for every rank reached in each game, once (the table is the same as RKW in the site)
+    if (action === 'rank') { const g = String(args?.g || ''), i = Math.round(Number(args?.i)); const W = RK_W[g]?.[i]; if (!W) return json({ ok: false, why: 'none' });
+      const { data: p } = await db.from('profiles').select('ach,rating,rgames').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
+      const A = { ...(p.ach || {}) }; const C = { ...(A.rkc || {}) }; const cl: number[] = Array.isArray(C[g]) ? C[g] : [];
+      let pk = 0; if (g === 'nd') { if ((p.rgames ?? 0) >= 10) pk = Math.max(p.rating ?? 1000, A.peak | 0); } else if (g === 'kz') pk = Math.max(A.kzR?.r | 0, A.kzR?.pk | 0); else pk = A.drR?.r | 0;
+      if (g !== 'nd' || (p.rgames ?? 0) >= 10) for (const x of ((A.rg || {})[g] || [])) pk = Math.max(pk, x[1] | 0);
+      if (cl.includes(i) || pk < RK_T[g][i]) return json({ ok: false, why: 'none' });
+      let got = W.c | 0, item = ''; A.owned = Array.isArray(A.owned) ? A.owned : []; if (W.i) { if (A.owned.includes(W.i)) got += SP_DUP; else { A.owned = [...A.owned, W.i]; item = W.i; } }
+      A.coins = (A.coins ?? COIN_START) + got; C[g] = [...cl, i]; A.rkc = C; await db.from('profiles').update({ ach: A }).eq('id', user.id); return json({ ok: true, got, item, coins: A.coins, rkc: A.rkc }); }
     if (action === 'path') { const { data: p } = await db.from('profiles').select('ach').eq('id', user.id).maybeSingle(); if (!p) return json({ error: 'no_profile' }, 400);
       const A = { ...(p.ach || {}) }; const S = spRoll(A); const cl = Array.isArray(S.cl) ? S.cl : []; const op = String(args?.op || '');
       if (op === 'claim') { const i = Math.round(Number(args?.i)); const st = SP_STEPS[i]; if (!st || cl.includes(i) || (S.p | 0) < st.p) return json({ ok: false, why: 'none' });
