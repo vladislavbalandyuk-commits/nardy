@@ -1364,7 +1364,7 @@ body.v7 .avstack .av{width:30px;height:30px;margin-right:-8px;box-shadow:0 0 0 2
 body.v7 .avstack em{font-style:normal;font-size:12.5px;color:var(--muted);margin-left:16px;display:flex;align-items:center;gap:7px}
 body.v7 .avstack em::before{content:"";width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px rgba(54,181,160,.22);animation:live118 2.2s ease-in-out infinite;will-change:opacity}
 @keyframes live118{50%{opacity:.4}}
-@keyframes livePulse{70%{box-shadow:0 0 0 8px rgba(54,181,160,0)}100%{box-shadow:0 0 0 0 rgba(54,181,160,0)}}
+
 body.v7 #vHome .sec:first-child .onl,body.v7 #vHome>.sec:has(>h1) .onl{display:none}
 body.v7 .rkcard{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--surf);border:1px solid var(--line2);border-radius:22px;padding:14px 16px;cursor:pointer;transition:border-color .2s}
 body.v7 .rkcard:hover{border-color:var(--line)}
@@ -5146,7 +5146,7 @@ html body.dark button:disabled svg.i{color:inherit}
 #gm2Top .gm2turn.me i::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(226,65,44,.6);animation:gmPing2 1.6s ease-out infinite;will-change:transform,opacity}
 @keyframes gmPing2{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(3);opacity:0}}
 #gm2Top .gm2turn.low span{color:#ff7a6b}
-@keyframes gmPing{70%{box-shadow:0 0 0 8px rgba(226,65,44,0)}100%{box-shadow:0 0 0 0 rgba(226,65,44,0)}}
+
 @media (max-width:699px){ #gm2Top .gm2turn{display:none} }
 body.calm #gm2Top .gm2turn i,body.calm #gm2Top .gm2turn i::after{animation:none}
 /* 0.137.1: player cards never push the score out — the name and details shrink instead */
@@ -7650,7 +7650,7 @@ body.yar #kzPg[data-tb="rwine"] .kzfelt:not(#_y1):not(#_y2):not(#_y3):not(#_y4):
 body.yar #kzPg .kzfelt[data-tb]::before{}
 body.yar #kzPg .kzlab.kzturn{background:#121212!important;color:#F4EAD7!important;font:400 20px/1 'Dela Gothic One',sans-serif!important;text-transform:uppercase;padding:14px 22px!important;border:0!important;box-shadow:6px 6px 0 rgba(0,0,0,.35)!important}
 body.yar #kzPg .kzlab.kzturn.me{background:#E2412C!important;color:#fff!important}
-@keyframes kzTurnIn{from{scale:.85;opacity:0}}
+
 #yaApp #yaLv .lvbox{font-size:11px;color:#9A9188;text-align:center;line-height:1.2}
 #yaApp #yaLv .lvm.ready .lvbox{color:#fff}
 #yaApp #yaLv .ttr{display:none!important}
@@ -7937,7 +7937,7 @@ body.stkon #plBot::after,body.stkon #gBot::after{content:var(--stkbank,"");displ
 #nyBg .bl{left:0;bottom:0;background-image:url(img/ny/bl.webp)} #nyBg .br{right:0;bottom:0;background-image:url(img/ny/br.webp)}
 @media (orientation:portrait){ #nyBg b{width:min(64vw,44vh)} }
 #nyBg i{position:absolute;inset:0;opacity:.95}#nyBg[data-t="0"] i:nth-child(1),#nyBg[data-t="1"] i:nth-child(2),#nyBg[data-t="2"] i:nth-child(3){opacity:.2}
-@keyframes nyTw{0%,100%{opacity:1}50%{opacity:.15}}
+
 #nyBg .tl i:nth-child(1){background:radial-gradient(circle at 5.7% 8.2%,rgba(255,106,74,.75) 0,rgba(255,106,74,.28) 2.2%,transparent 5%),radial-gradient(circle at 34.6% 19.2%,rgba(255,106,74,.75) 0,rgba(255,106,74,.28) 2.2%,transparent 5%),radial-gradient(circle at 66.0% 5.5%,rgba(255,106,74,.75) 0,rgba(255,106,74,.28) 2.2%,transparent 5%),radial-gradient(circle at 6.0% 5.9%,rgba(255,106,74,.75) 0,rgba(255,106,74,.28) 2.2%,transparent 5%),radial-gradient(circle at 18.9% 35.7%,rgba(255,106,74,.75) 0,rgba(255,106,74,.28) 2.2%,transparent 5%),radial-gradient(circle at 7.5% 64.1%,rgba(255,106,74,.75) 0,rgba(255,106,74,.28) 2.2%,transparent 5%)}
 #nyBg .tl i:nth-child(2){background:radial-gradient(circle at 16.8% 5.7%,rgba(255,226,196,.75) 0,rgba(255,226,196,.28) 2.2%,transparent 5%),radial-gradient(circle at 46.1% 16.0%,rgba(255,226,196,.75) 0,rgba(255,226,196,.28) 2.2%,transparent 5%),radial-gradient(circle at 77.4% 8.4%,rgba(255,226,196,.75) 0,rgba(255,226,196,.28) 2.2%,transparent 5%),radial-gradient(circle at 6.0% 17.6%,rgba(255,226,196,.75) 0,rgba(255,226,196,.28) 2.2%,transparent 5%),radial-gradient(circle at 17.1% 44.2%,rgba(255,226,196,.75) 0,rgba(255,226,196,.28) 2.2%,transparent 5%),radial-gradient(circle at 6.6% 75.8%,rgba(255,226,196,.75) 0,rgba(255,226,196,.28) 2.2%,transparent 5%)}
 #nyBg .tl i:nth-child(3){background:radial-gradient(circle at 25.4% 13.8%,rgba(79,214,192,.75) 0,rgba(79,214,192,.28) 2.2%,transparent 5%),radial-gradient(circle at 55.7% 9.0%,rgba(79,214,192,.75) 0,rgba(79,214,192,.28) 2.2%,transparent 5%),radial-gradient(circle at 88.5% 5.3%,rgba(79,214,192,.75) 0,rgba(79,214,192,.28) 2.2%,transparent 5%),radial-gradient(circle at 11.0% 27.3%,rgba(79,214,192,.75) 0,rgba(79,214,192,.28) 2.2%,transparent 5%),radial-gradient(circle at 9.1% 52.8%,rgba(79,214,192,.75) 0,rgba(79,214,192,.28) 2.2%,transparent 5%),radial-gradient(circle at 4.2% 87.2%,rgba(79,214,192,.75) 0,rgba(79,214,192,.28) 2.2%,transparent 5%)}
@@ -8919,6 +8919,24 @@ html body.yar.ingame #turnBanner.tb .cta:active{filter:brightness(.92)}
 .rkL li.on{background:#F4EAD7;color:#121212}.rkL li.on .rkN small{color:#B5301F;font-weight:700}.rkL li.on .rkW em{color:#4A4238}.rkL li.on .rkB u{color:#14695D}.rkL li.far .rkN b{color:#A79E93}.rkL li.got:not(.on){opacity:.75}
 #yaApp .ypfRk,#yaApp .yrkb{position:relative}#yaApp .rkRd{position:absolute;right:10px;top:10px;padding:5px 10px;background:#E2412C;color:#fff;font:700 12px/1 'Rubik',sans-serif;font-style:normal;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
 @media (max-width:600px){.rkL li{grid-template-columns:minmax(0,1fr) auto auto;gap:8px;padding:5px 10px}.rkL .rkW em{display:none}.rkL .rkN b{font-size:14.5px}.rkL .rkW i{min-width:0}.rkM .yamdC{padding:20px 14px}}
+/* 1.66.0 */
+.rkb{display:block;flex:none}#yaApp .yrk .yrki.bdg{background:none!important;overflow:visible}#yaApp .yrk .yrki.bdg svg{width:100%;height:100%}.rkbW{flex:none;display:flex}
+.rkL li{grid-template-columns:42px minmax(0,1fr) auto 112px}.rkL li.far .rkb{opacity:.42}
+body.yar :is(#kzPg,#drPg) .kzbtn.off{opacity:1;background:#3A3632!important;color:#9A9188!important}
+#yaApp .yh2:not(.ypfNm .yh2){text-transform:uppercase}
+html body.yar.gm2.ingame #plTop .nm{white-space:nowrap}
+.rkUp{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;background:#121212;color:#F4EAD7;overflow:hidden;animation:rkuI .25s both}
+.rkUpS{position:absolute;left:-20%;right:-20%;top:50%;height:46vh;margin-top:-23vh;background:#E2412C;transform:skewY(-6deg);animation:rkuS .5s cubic-bezier(.2,.8,.2,1) both}
+.rkUpC{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px;text-align:center;max-width:min(560px,100%)}.rkUpC small{font:600 16px/1 'Rubik',sans-serif}.rkUpC>span{font:700 17px/1 'Rubik',sans-serif;margin-top:8px}
+.rkUpC h2{margin:0;font:400 clamp(34px,7vw,64px)/1.05 'Dela Gothic One','Rubik',sans-serif;text-transform:uppercase;overflow-wrap:anywhere;animation:rkuT .4s .75s both}
+.rkUpB{position:relative;width:200px;height:200px}.rkUpB i{position:absolute;inset:0;filter:drop-shadow(8px 8px 0 rgba(18,18,18,.55))}.rkUpB .a{animation:rkuA .45s .35s cubic-bezier(.5,0,.9,.4) both}.rkUpB .b{animation:rkuB .6s .6s cubic-bezier(.2,1.25,.35,1) both}
+.rkUpA{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px;animation:rkuT .3s 1.05s both}
+.rkUpA .ybtn{min-height:52px;padding:0 26px;border:0;background:#F4EAD7;color:#121212;font:700 17px/1 'Rubik',sans-serif;cursor:pointer;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}.rkUpA .ybtn.dk{background:#121212;color:#F4EAD7}.rkUpA .ybtn:focus-visible{outline:3px solid #36B5A0;outline-offset:-6px}
+@keyframes rkuI{from{opacity:0}}@keyframes rkuS{from{transform:skewY(-6deg) scaleX(0)}}@keyframes rkuT{from{opacity:0;transform:translateY(18px)}}@keyframes rkuA{to{transform:translate(-120px,140px) rotate(-38deg);opacity:0}}@keyframes rkuB{from{transform:translateY(-70vh) rotate(24deg) scale(1.3)}}
+@media (prefers-reduced-motion:reduce){.rkUp,.rkUp *{animation:none!important}.rkUpB .a{display:none}}body.calm .rkUp,body.calm .rkUp *{animation:none!important}body.calm .rkUpB .a{display:none}
+@media (max-width:860px){#yaApp .ypfB{display:grid;grid-template-columns:1fr 1fr;gap:8px}#yaApp .ypfB .ybtn{width:100%;justify-content:center;padding-left:8px;padding-right:8px;white-space:nowrap;min-width:0;font-size:14px}#yaApp .ypfB.gst .ybtn:first-child,#yaApp .ypfB.gst .ybtn:last-child{grid-column:1/-1}}
+@media (max-width:600px){.rkL li{grid-template-columns:38px minmax(0,1fr) auto auto}.rkL li .rkb{width:38px;height:38px}}
+@media (max-width:860px) and (orientation:portrait){html body.yar.gm2.ingame #plTop.nds .gmpct{position:absolute!important;left:8px;bottom:-4px;margin:0!important;padding:5px 8px!important;font-size:12px!important;z-index:3}html body.yar.gm2.ingame #plTop.nds{overflow:visible}}
 /* 1.64.1 one screen on a computer: fitPg() adds f1…f6 one after another */
 #yaApp .ypzHr{display:flex;align-items:baseline;gap:12px;white-space:nowrap}#yaApp .ypzHr .ypzAr{font-size:13px}#yaApp .ypzG{grid-template-columns:repeat(3,minmax(0,1fr))!important}#yaApp .ypzR{min-width:0}@media (min-width:861px) and (max-width:1400px){#yaApp .yhome .ypzR{padding-left:8px;padding-right:8px;justify-content:center}#yaApp .yhome .ypzR:not(.dn) em{display:none}#yaApp .yhome .yqL .yh2,#yaApp .yhome .yqL .ymu{white-space:nowrap}#yaApp .yhome .yqL .yh2{font-size:15px}#yaApp .yhome .yqL{column-gap:8px;padding-left:14px;padding-right:12px}#yaApp .yhome .yqL .ymu{font-size:12px}}
 @media (min-width:861px){
@@ -12514,7 +12532,7 @@ prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.boar
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
 // 1.63.0: a preview check only — on *.pages.dev with ?autoplay=1 the bots also play your seat in Kozel and Durak, so a whole game can be watched
 window.__autoMe=()=>/\.pages\.dev$/.test(location.hostname)&&/[?&]autoplay=1/.test(location.search);
-const APP_VERSION='1.65.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.66.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -12548,7 +12566,7 @@ function build2D(){
     const cs = land ? Math.max(16, Math.min((r.width-14)/14.35, (innerHeight-Math.max(0,r.top)-10)/12.15)) : narrow ? Math.min((r.width-8)/13.95, 56, Math.max(20,(innerHeight-70-170)/13.4)) : Math.max(24, Math.min((r.width-28)/14.35, (r.height-22)/12.15, 96));
     // 0.88: a tall phone held upright — the points grow longer (up to 7 cells instead of 5.2) to use the height instead of leaving empty space
     let pr=5.2, c2=cs;
-    if(document.body.classList.contains('pg41') && r.height>100){ const cw=Math.min((r.width-10)/12.95, 64); pr=Math.max(5.2, Math.min(8.5, ((r.height-14)/cw - 3)/2)); /* 0.105: up to 8.5 cells, so a tall phone has no empty band */ c2=Math.max(18, Math.min(cw, (r.height-14)/(2*pr+3))); }
+    if(document.body.classList.contains('pg41') && r.height>100){ const cw=Math.min((r.width-10)/12.95, 64); pr=Math.max(5.2, Math.min(9.6, ((r.height-14)/cw - 3)/2)); /* 0.105: up to 8.5 cells, so a tall phone has no empty band */ c2=Math.max(18, Math.min(cw, (r.height-14)/(2*pr+3))); }
     else if(narrow && r.height>200){ const cw=cs; pr=Math.max(5.2, Math.min(7, ((r.height-70)/cw - 3.2)/2)); }
     document.documentElement.style.setProperty('--cs', c2.toFixed(2)+'px');
     document.documentElement.style.setProperty('--prow', pr.toFixed(2));
@@ -14740,7 +14758,7 @@ let lastDelta=null, rankUp=null;
 function showRankUp(){
   const box=$('rankUp'); if(!box) return; box.className='rup'; box.innerHTML='';
   if(!rankUp) return;
-  const ru=rankUp; rankUp=null; const r=profile.rating;
+  const ru=rankUp; rankUp=null; const r=profile.rating; if(ru.tier) setTimeout(()=>{ try{ window.__rkUp('nd',ru.after.ti); }catch(e){} },700);
   box.className='rup on'+(ru.tier?' tier':''); box.style.setProperty('--tc', TIER_COL[ru.after.ti]);
   if(ru.tier){ const lw=document.createElement('div'); lw.className='ruplot'; box.appendChild(lw); setTimeout(()=>lotInto(lw,'rank'),300); }
   const a=document.createElement('span'); a.className='av'; avatarInto(a, profile.av, profile.name||'?');
@@ -14820,6 +14838,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.66.0',d:'02.01.2027',uk:['23 нові значки рангів: у кожного рангу в Нардах, Козлі й Дурні свій','Новий ранг тепер святкуємо на весь екран, і нагороду можна забрати одразу','На телефоні карти більші, підказки коротші, а дошка в нардах займає всю висоту'],en:['23 new rank badges: every rank in Nardy, Kozel and Durak has its own','A new rank now gets a full-screen moment, and you can claim the reward at once','On phones the cards are bigger, hints are shorter and the nardy board uses the full height']},
 {v:'1.65.0',d:'02.01.2027',uk:['Натисни на свій ранг: побачиш усі ранги гри, де ти зараз і скільки лишилося до наступного','За кожен ранг у Нардах, Козлі й Дурні є нагорода: монети, а за деякі ще й річ','Нагороди за вже досягнуті ранги можна забрати одразу'],en:['Tap your rank to see every rank of the game, where you are and how far the next one is','Each rank in Nardy, Kozel and Durak has a reward: coins, and for some an item too','Rewards for ranks you already reached can be claimed at once']},
 {v:'1.64.1',d:'02.01.2027',uk:['Головна, профіль, події й налаштування знову вміщаються на один екран комп’ютера без прокрутки','Профіль тепер у три колонки'],en:['Home, profile, events and settings fit one computer screen again, with no scrolling','The profile is now in three columns']},
 {v:'1.64.0',d:'01.01.2027',uk:['Шлях сезону видно на головній, а на «Подіях» з’являється цифра, коли нагорода чекає','Партія з ботами в Козлі й Дурні тепер чекає 6 годин, навіть якщо вийти','У профілі серії перемог по кожній грі, а задачі минулих днів у новому архіві'],en:['The season path is on the home page, and Events shows a number when a reward is waiting','A Kozel or Durak game with bots now waits 6 hours, even if you leave it','The profile shows win streaks per game, and past puzzles are in a new archive']},
@@ -19554,8 +19573,8 @@ function layout(){ const W=innerWidth, H=innerHeight, port=H>W*1.05;
   LAY={port,sw,sh,sc,felt:[150,96,sw-300,470],center:[cx+40,330],deck:[cx-320,300],seats:{me:[cx,700],top:[cx,70],left:[100,300],right:[sw-100,300],tl:[100,300],tr:[sw-100,300]},hand:[cx,538,112],hint:[cx,468],acts:[sw-28,650],meBox:[24,630],pile:[sw-28,520]}; }
  return LAY; }
 // 2.0 New Year table: big cards — a taller hand and a bigger trick, the rest moves up to make room
-layout=(orig=>function(){ orig(); if(!(window.nyOn&&nyOn())) return LAY; const L=LAY, cx=L.sw/2;
- if(L.port){ const cw=L.sh<1330?158:190, d=Math.round((cw-132)*1.45); L.hand=[360,L.hand[1]-d,cw]; L.hint=[360,L.hint[1]-d]; L.felt[3]-=d; L.center[1]-=d/2-14; L.discY-=d/2; L.deck[1]-=d/2; L.center[0]=405; L.deck[0]=132; L.tcw=L.sh<1330?116:146; }
+layout=(orig=>function(){ orig(); if(!(window.nyOn&&nyOn())&&!LAY.port) return LAY; const L=LAY, cx=L.sw/2;   // 1.66.0: on a phone every table has the big cards
+ if(L.port){ const cw=L.sh<1330?158:190, d=Math.round((cw-132)*1.45); L.hand=[360,L.hand[1]-d,cw]; L.hint=[360,L.hint[1]-d]; L.felt[3]-=d; L.center[1]-=d/2-14; L.discY-=d/2; L.deck[1]-=d/2; L.center[0]=405; L.deck[0]=132; if(L.sh<1330) L.deck[1]+=16; L.tcw=L.sh<1330?116:146; }
  else if(L.land){ L.hand=[cx,350,142]; L.hint=[cx,322]; L.felt=[150,52,L.sw-300,300]; L.center=[cx+40,196]; L.deck=[cx-320,180]; L.tcw=112; }
  else { L.hand=[cx,474,164]; L.hint=[cx,438]; L.felt=[150,76,L.sw-300,412]; L.center=[cx+40,280]; L.deck=[cx-330,270]; L.pile=[L.sw-28,452]; L.tcw=138; }
  return L; })(layout);
@@ -19616,11 +19635,11 @@ function paintMe(st){ const L=LAY; const me=el('kzme'+(K.turn===0?' turn':'')); 
  const s=(K.phase==='play'&&!K.busy)?canStop(0):null; if(s){ const sb=btn(T(s==='letter'?'letterB':'stop')+' · '+stopCards(0,s).length,'stop',true,()=>stopNow()); ac.appendChild(sb); }
  if(K.phase==='play'&&K.turn===0&&!K.busy){ const t=K.trick;
   if(!t){ const ok=sel.length>0&&sel.every(c=>c.s===sel[0].s); ac.appendChild(btn(T('lead'),'go',ok,()=>human('lead',sel)));
-   hint.textContent=s?T('hintLeadStop',{w:T(s)}):(sel.length&&!ok?T('sameSuit'):T('hintLead')); }
+   hint.textContent=s?T('hintLeadStop',{w:T(s)}):(sel.length&&!ok?T('sameSuit'):T('hintLead')); if(L.port&&!s){ const en=document.documentElement.lang==='en'; hint.textContent=sel.length&&!ok?(en?'Only cards of one suit':__ru('Лише карти однієї масті')):(en?'Your turn: pick cards':__ru('Твій хід: вибери карти')); if(sel.length&&ok) hint.style.display='none'; } }
   else { const n=t.n; const dd=discd(0); const can=!dd&&covers(P.hand,t.top.cards,K.trump).length>0; const okB=!dd&&sel.length===n&&!!cover(sel,t.top.cards,K.trump); const okD=sel.length===n;
    const pl=played(0); const db=pl?btn(T('pass'),'',true,()=>human('pass')):btn(T('disc',{n}),'',okD,()=>human('disc',sel)); ac.appendChild(db); if(can) ac.appendChild(btn(T('beat'),'go',okB,()=>human('beat',sel)));
    const re=pl;
-   hint.textContent=dd?T('hintDisc',{n}):s&&!sel.length?T('hintLeadStop',{w:T(s)}):sel.length===n&&!okB&&can?T('noBeat'):!can&&pl?T('hintCantP'):!can?T('hintCant',{n,c:nAcc(n)}):re?T('hintRe',{p:pName(t.top.p),n}):T((t.plays.filter(x=>x.kind==='lead'||x.kind==='beat').pop()||{}).kind==='beat'?'hintBeat2':'hintBeat',{p:pName(t.top.p),n,c:nCards(n)}); } }
+   hint.textContent=dd?T('hintDisc',{n}):s&&!sel.length?T('hintLeadStop',{w:T(s)}):sel.length===n&&!okB&&can?T('noBeat'):!can&&pl?T('hintCantP'):!can?T('hintCant',{n,c:nAcc(n)}):re?T('hintRe',{p:pName(t.top.p),n}):T((t.plays.filter(x=>x.kind==='lead'||x.kind==='beat').pop()||{}).kind==='beat'?'hintBeat2':'hintBeat',{p:pName(t.top.p),n,c:nCards(n)}); if(L.port&&!s&&!dd){ const en=document.documentElement.lang==='en', R_=__ru; hint.textContent=sel.length===n&&!okB&&can?(en?'These cards do not beat':R_('Ці карти не б’ють')):can?(en?'Beat or discard: '+n:R_('Перебий або скинь: '+n)):pl?(en?'Nothing beats it: pass':R_('Бити нічим: пас')):(en?'Nothing beats it, discard: '+n:R_('Бити нічим, скинь: '+n)); if(sel.length===n&&(okB||!can)) hint.style.display='none'; } } }
  else if(K.phase==='play'&&K.turn>0){ hint.style.display='none'; }
  else hint.style.display='none';
  if(K.msg){ hint.textContent=K.msg; hint.style.display=''; hint.classList.remove('soft'); }
@@ -20135,7 +20154,8 @@ const cardEl=(c,cls)=>{ const e=window.__kzCardEl(c,cls); if(c&&D&&c.s===D.trump
 let LAY=null;
 function layout(){ const W=innerWidth, H=innerHeight, port=H>W*1.05, n4=D&&D.n===4;
  if(port){ const sw=720, sh=Math.round(Math.max(1180,Math.min(1600,sw*H/W))), sc=Math.min(W/sw,H/sh), many=D&&D.n>4, fb=sh-540, ft=n4?410:many?440:300, cy=Math.round((ft+fb)/2);
-  LAY={port,sw,sh,sc,felt:[24,ft,672,fb-ft],center:[434,cy+6],cw:92,colW:132,rowH:150,deck:[142,ft+(n4?146:many?130:150)],disc:[142,fb-52],seats:{me:[360,sh-90],top:[360,n4?240:250],left:many?[122,356]:[140,374],right:many?[598,356]:[580,374],tl:[180,265],tr:[540,265],tl5:[D&&D.n>5?122:220,216],tr5:[D&&D.n>5?598:500,216],top6:[360,216]},hand:[360,sh-422,132],hint:[360,sh-505],acts:[360,sh-188],meBox:[24,sh-86]}; }
+  LAY={port,sw,sh,sc,felt:[24,ft,672,fb-ft],center:[434,cy+6],cw:92,colW:132,rowH:150,deck:[142,ft+(n4?146:many?130:150)],disc:[142,fb-52],seats:{me:[360,sh-90],top:[360,n4?240:250],left:many?[122,356]:[140,374],right:many?[598,356]:[580,374],tl:[180,265],tr:[540,265],tl5:[D&&D.n>5?122:220,216],tr5:[D&&D.n>5?598:500,216],top6:[360,216]},hand:[360,sh-422,132],hint:[360,sh-505],acts:[360,sh-188],meBox:[24,sh-86]};
+  { const cw=sh<1330?150:190, d=Math.round((cw-132)*1.45), L=LAY; L.hand=[360,L.hand[1]-d,cw]; L.hint=[360,L.hint[1]-d]; L.felt[3]-=d; L.center[1]-=d/2; L.disc[1]-=d+36; L.deck[1]-=sh<1330?d/2:0; if(sh>=1330){ L.cw=many?100:116; L.colW=many?136:152; L.rowH=many?162:184; L.center[0]=446; } } }   // 1.66.0: bigger cards in the hand and on the table
  else if(H<=540){ const sh=560, sw=Math.round(Math.max(1000,Math.min(1400,sh*W/H))), sc=Math.min(W/sw,H/sh), cx=sw/2;
   LAY={port,land:1,sw,sh,sc,felt:[150,58,sw-300,326],center:[cx+20,222],cw:80,colW:128,rowH:112,deck:[cx-300,200],disc:[cx+320,200],seats:{me:[cx,545],top:[cx+210,62],left:[100,215],right:[sw-100,215],tl:[100,215],tr:[sw-100,215],tl5:[cx-190,62],tr5:[cx+300,62],top6:[cx+55,62]},hand:[cx,386,112],hint:[cx,342],acts:[sw-28,505],meBox:[24,482]}; }
  else { const sh=720, sw=Math.round(Math.max(1180,Math.min(1560,sh*W/H))), sc=Math.min(W/sw,H/sh), cx=sw/2;
@@ -20181,6 +20201,9 @@ function dealCount(p){ const n=D.n, ord=(p-D.att+n)%n; let c=0; for(let k=0;k<6;
 function paintNewTrump(st){ const t=D.nt, b=el('kzbanner ntb'+(red(D.trump)?' r':'')); b.append(sH('small',null,t.old===D.trump?NT('Козир лишається','Trump stays'):NT('Новий козир','New trump')), cardEl(t.c,'mini rv'), sH('b',null,sName(D.trump)), sH('small',null,t.p===ME()?NT('Останню карту взяв ти','You drew the last card'):NT('Остання карта в гравця ','The last card went to ')+pName(t.p))); st.appendChild(b); }
 function paintFirst(st){ const b=el('kzbanner'+(red(D.trump)?' r':'')); const f=D.firstBy; b.append(sH('small',null,NT('Козир — ','Trump — ')+sName(D.trump))); if(f){ const c=cardEl(f.c,'mini rv'); b.appendChild(c); b.append(sH('b',null,f.p===ME()?NT('Твій найменший козир — ходиш першим','Your lowest trump — you go first'):NT(pName(f.p)+' ходить першим',pName(f.p)+' goes first'))); } else b.append(sH('b',null,NT('Ні в кого нема козиря — ходить ','Nobody has a trump — first: ')+pName(D.att))); st.appendChild(b); }
 function hintText(){ const me=ME(), P=D.pl[me], sel=selCards(); if(D.phase!=='play'||D.turn!==me||D.busy) return '';
+ if(LAY.port){ if(D.step==='lead') return sel.length&&!sel.every(c=>c.r===sel[0].r)?NT('Лише карти одного значення','Only cards of one rank'):sel.length?'':NT('Твій хід: вибери карту','Your turn: pick a card');   // 1.66.0: one short line, the buttons say the rest
+  if(D.step==='defend'){ const can=D.table.some((x,i)=>!x.d&&P.hand.some(c=>beats(c,x.a,D.trump))); return sel.length?'':can?NT('Відбивайся або бери','Defend or take'):canTransferAny(me)?NT('Переведи або бери','Transfer or take'):NT('Відбити нічим','Nothing beats it'); }
+  if(D.step==='add'){ const rs=[...ranksOn()].map(rLab).join(', '); return sel.length?'':NT('Можна підкинути: ','You can throw in: ')+rs; } }
  if(D.step==='lead') return sel.length&&!sel.every(c=>c.r===sel[0].r)?NT('Ходити можна лише картами одного значення','You can only lead cards of one rank'):D.mode==='mold'?NT('Твій хід: торкнись карти й тисни «Походити»','Your turn: tap a card and press Lead'):NT('Твій хід: торкнись карти й тисни «Походити». Кілька однакових — торкнись усіх.','Your turn: tap a card and press Lead. Several of one rank — tap them all.');
  if(D.step==='defend'){ const tr=canTransferAny(me); const can=D.table.some((x,i)=>!x.d&&P.hand.some(c=>beats(c,x.a,D.trump)));
   if(!can) return tr?NT('Нема чим відбити — переведи на '+pName(nextAct(me))+' або бери','Nothing beats it — transfer to '+pName(nextAct(me))+' or take'):NT('Нема чим відбити — тисни «Беру»','Nothing beats it — press Take');
@@ -20209,7 +20232,7 @@ function legalIds(){ const me=ME(); if(D.phase!=='play'||D.turn!==me||D.busy) re
  if(D.step==='defend'&&!D.taking){ H.forEach(c=>{ if(D.table.some(x=>!x.d&&beats(c,x.a,D.trump))||(canTransferAny(me)&&c.r===D.table[0].a.r)) s.add(c.id); }); }
  else if(D.step==='add'){ const rs=ranksOn(); H.forEach(c=>{ if(rs.has(c.r)) s.add(c.id); }); } else return null; return s; }
 function paintHand(st){ const L=LAY, me=ME(), h=D.pl[me].hand; const hd=el('kzhand'); hd.style.left=L.hand[0]+'px'; hd.style.top=L.hand[1]+'px';
- const n=D.phase==='deal'?Math.min(h.length,dealCount(me)):h.length; const cw=L.hand[2], gap=n<2?0:L.port?Math.min(cw*.92,552/(n-1)):Math.min(cw*.86,(L.sw-520)/(n-1)); const lg=legalIds();
+ const n=D.phase==='deal'?Math.min(h.length,dealCount(me)):h.length; const cw=L.hand[2], gap=n<2?0:L.port?Math.min(cw*.92,(700-cw)/(n-1)):Math.min(cw*.86,(L.sw-520)/(n-1)); const lg=legalIds();
  for(let i=0;i<n;i++){ const c=h[i]; const e=cardEl(c,'hc'); e.style.width=cw+'px'; const off=i-(n-1)/2; e.style.left=(off*gap-cw/2)+'px'; const k=n>8?8/n:1; e.style.setProperty('--r',(off*4*k)+'deg'); e.style.setProperty('--y',(Math.abs(off*k)*Math.abs(off*k)*3)+'px'); e.style.zIndex=i+1;
   if(D.ui.sel.has(c.id)) e.classList.add('sel'); if(lg&&lg.has(c.id)) e.classList.add('can'); if(D.newIds&&D.newIds.has(c.id)) e.classList.add('drawn'); dragable(e,c); hd.appendChild(e); }
  st.appendChild(hd); }
@@ -20263,7 +20286,7 @@ function paintEnd(st){ const me=ME(), ov=el('kzmodal'), bx=el('box'); const L=D.
  const tie=i=>L===-1&&D.pl[i].ob===D.bouts; bx.append(sH('p','sub',mName(D.mode)+' · '+nCards(36)+(D.pl[me].place===1&&!tie(me)?NT(' · ти вийшов першим',' · you went out first'):'')));
  const tb=el('tbl'); D.pl.map((P,i)=>i).sort((a,b)=>(D.pl[a].place||99)-(D.pl[b].place||99)).forEach(i=>{ const P=D.pl[i]; const row=el('row'+(i===me?' me':'')+(i===L?' lost':'')); const nm=el('nm'); nm.appendChild(avEl(i,26)); nm.append(sH('b',null,pName(i)));
   row.append(nm, sH('span','tot',i===L?NT('дурень','durak'):L===-1&&(!P.place||tie(i))?NT('нічия','draw'):P.place+NT('-й','')+(isEn()?['st','nd','rd','th'][Math.min(3,P.place-1)]:''))); tb.appendChild(row); }); bx.appendChild(tb);
- try{ const R=window.__drRes||(window.__stk&&window.__stk.g==='dr'&&window.__stk.st==='done'?{start:D.start,on:true,d:null,r:null}:null); if(R&&R.start===D.start){ const w=el('drrk'); const tx=el('tx'); const parts=[];
+ try{ const R=window.__drRes||(window.__stk&&window.__stk.g==='dr'&&window.__stk.st==='done'?{start:D.start,on:true,d:null,r:null}:null); if(R&&R.start===D.start){ const w=el('drrk'); const tx=el('tx'); const parts=[]; if(R.r!=null) try{ const q=sH('span','rkbW'); q.innerHTML=window.__rkBadge('dr',window.__rkTi('dr',R.r),48); w.appendChild(q); }catch(e){}
    try{ const S=window.__stk; if(S&&S.g==='dr'&&S.st==='done') parts.push(S.got>S.s?NT('банк +','bank +')+S.got:S.got===S.s?NT('ставку повернуто','stake returned'):NT('ставка −','stake −')+(S.s-S.got)); if(S&&S.g==='dr'&&S.st==='done'&&S.part) parts.push(NT('денний ліміт: решту ставки повернуто','daily limit: the rest of the stake is back')); }catch(e){}
    if(R.got) parts.push('+'+R.got+' '+NT('монет','coins'));
    if(R.d!=null) parts.push(R.d?(R.d>0?'+':'−')+Math.abs(R.d)+' '+NT('рейтингу','rating'):NT('рейтинг без змін','rating unchanged'));
@@ -20698,7 +20721,7 @@ window.__drT={beats,legal,act,botMove,finishBout,doAct,loop,botFallback,paint,le
    try{ const K0=window.__stk; if(K0&&K0.g==='dr'&&K0.st==='on'){ K0.st='closing'; window.__stkP=srvCall('stake',{op:'close',id:K0.id,res,l:res==='draw'?0:1}).then(z=>{ K0.st='done'; K0.part=z&&z.part; K0.got=z&&z.ok?(z.got|0):0; window.__stkSet&&__stkSet(z); try{ window.__drT&&__drT.paint&&__drT.paint(); }catch(_){ } }); } }catch(e){}
    srvAfter('dur',{op:'end',res,n:d.n,mode:d.mode,fr}).then(x=>{ try{ if(x&&x.drR) profile.ach=Object.assign({},profile.ach||{},{drR:x.drR}); }catch(_){ }
     try{ const on=coinsOnline(); let g=x&&x.ok?(x.got|0):0; if(!on){ g=res==='win'?30+10*((d.n|0)-2):res==='draw'?10:0; if(g) store.set('coins',coinsNow()+g); } let ld=null, lr=null; if(!on&&d.start&&Date.now()-d.start>=45e3){ const R0=store.get('drRloc',{r:0,g:0,w:0}); ld=res==='lose'?-5:res==='draw'?4:8+2*((d.n|0)-2); const R1={r:Math.max(0,(R0.r|0)+ld),g:(R0.g|0)+1,w:(R0.w|0)+(res==='win'?1:0)}; store.set('drRloc',R1); lr=R1.r; ld=R1.r-(R0.r|0); }
-    window.__drRes={start:d.start,got:g,d:x&&x.ok?(x.d|0):ld,r:x&&x.drR?(x.drR.r|0):lr,on,res}; if(g){ try{ coinsPaint(); coinFly(g); }catch(e){} } try{ window.__drT&&__drT.paint&&__drT.paint(); }catch(e){} }catch(_){ } try{ if(window.__fairDirty) window.__fairDirty(); }catch(_){ } }); }catch(e){} };
+    window.__drRes={start:d.start,got:g,d:x&&x.ok?(x.d|0):ld,r:x&&x.drR?(x.drR.r|0):lr,on,res}; try{ const Q=window.__drRes, ti=window.__rkTi; if(x&&x.drR) profile.ach=Object.assign({},profile.ach||{},{drR:x.drR}); if(Q.r!=null&&Q.d>0&&ti&&ti('dr',Q.r)>ti('dr',Q.r-Q.d)) setTimeout(()=>{ try{ window.__rkUp('dr',ti('dr',Q.r)); }catch(e){} },900); }catch(e){} if(g){ try{ coinsPaint(); coinFly(g); }catch(e){} } try{ window.__drT&&__drT.paint&&__drT.paint(); }catch(e){} }catch(_){ } try{ if(window.__fairDirty) window.__fairDirty(); }catch(_){ } }); }catch(e){} };
 
 
  // ---------- hubs ----------
@@ -21023,10 +21046,10 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
   else { const z=rate(store.get('kzR',null),o.res,o.n,o.clean,o.fr); R=z.R; d=z.d; store.set('kzR',R); }
   const up=tierI(R.r)>tierI(before.r|0);
   window.__kzRk={start:o.start,R,d,up,res:o.res,clean:o.clean,fr:o.fr,streak:R.st|0};
-  if(up) setTimeout(()=>{ try{ toast(L('Новий ранг: ','New rank: ')+tierName(tierI(R.r))); sfx&&sfx('win'); }catch(e){} },900);
+  if(up) setTimeout(()=>{ try{ window.__rkUp('kz',tierI(R.r)); }catch(e){} },900);
   inject(); };
  function rkRow(){ const k=window.__kzRk; const K=window.__kz&&window.__kz(); if(!k||!K||k.start!==K.start) return null; const w=el('div','kzrk'+(k.up?' up':''));
-  const i=tierI(k.R.r); w.append(badge(k.R.r)); const tx=el('div','tx'); tx.append(el('b',null,k.d?(k.d>0?'+':'−')+Math.abs(k.d)+' '+L('слави','glory'):L('Слава без змін','Glory unchanged')), el('small',null,(k.up?L('Новий ранг · ','New rank · '):'')+tierName(i)+' · '+k.R.r));
+  const i=tierI(k.R.r); { const q=el('span','rkbW'); try{ q.innerHTML=window.__rkBadge('kz',i,48); w.append(q); }catch(e){ w.append(badge(k.R.r)); } } const tx=el('div','tx'); tx.append(el('b',null,k.d?(k.d>0?'+':'−')+Math.abs(k.d)+' '+L('слави','glory'):L('Слава без змін','Glory unchanged')), el('small',null,(k.up?L('Новий ранг · ','New rank · '):'')+tierName(i)+' · '+k.R.r));
   const tags=[]; if(k.res==='win'&&k.streak>1) tags.push(L('серія ×','streak ×')+k.streak); if(k.clean) tags.push(L('сухий матч','clean match')); if(k.fr&&k.res==='win') tags.push(L('стіл з друзями ×1.5','friends table ×1.5')); if(k.res==='goat'&&k.d===0) tags.push(L('ранг не згорає','rank protected')); if(k.got) tags.unshift('+'+k.got+' '+L('монет','coins')); try{ const S=window.__stk; if(S&&S.g==='kz'&&S.st==='done') tags.unshift(S.got>S.s?L('Банк: +','Bank: +')+S.got:S.got===S.s?L('Ставку повернуто','Stake returned'):L('Ставка −','Stake −')+(S.s-S.got)); if(S&&S.g==='kz'&&S.st==='done'&&S.part) tags.push(L('денний ліміт: решту ставки повернуто','daily limit: the rest of the stake is back')); }catch(e){}
   if(tags.length) tx.append(el('em',null,tags.join(' · '))); w.append(tx); const b=el('button','kzbtn',L('Рейтинг','Rating')); b.type='button'; b.onclick=()=>{ try{ closeKozel(); }catch(e){} setTimeout(()=>{ try{ openHub('kz','rank'); }catch(e){} },60); }; w.append(b); return w; }
  window.__kzRkRow=rkRow;
@@ -21517,14 +21540,14 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
 
 
  // ---- 1.0.14: ranks per game + achievements by tab ----
- function rkNd(){ const P=profile||{}; let name='—', sub=''; try{ const cal=(P.rgames|0)<(typeof CALIB!=='undefined'?CALIB:10); if(cal){ name=L('Калібрування','Calibration'); sub=(P.rgames|0)+' / '+(typeof CALIB!=='undefined'?CALIB:10)+' '+L('партій','games'); } else { const i=tierIdx(P.rating||1000); name=t('tier_'+TIERS[i].k); const nx=TIERS[i+1]; sub=sp(P.rating||1000)+' '+L('рейтингу','rating')+(nx?' · '+L('до наступного','to next')+' '+sp(nx.min-(P.rating||1000)):''); } }catch(e){} return {g:L('Нарди','Nardy'),name,sub,ic:'dice'}; }
+ function rkNd(){ const P=profile||{}; let name='—', sub=''; try{ const cal=(P.rgames|0)<(typeof CALIB!=='undefined'?CALIB:10); if(cal){ name=L('Калібрування','Calibration'); sub=(P.rgames|0)+' / '+(typeof CALIB!=='undefined'?CALIB:10)+' '+L('партій','games'); } else { const i=tierIdx(P.rating||1000); name=t('tier_'+TIERS[i].k); const nx=TIERS[i+1]; sub=sp(P.rating||1000)+' '+L('рейтингу','rating')+(nx?' · '+L('до наступного','to next')+' '+sp(nx.min-(P.rating||1000)):''); } }catch(e){} let b=null; try{ if((P.rgames|0)>=CALIB) b=['nd',tierIdx(P.rating||1000)]; }catch(e){} return {g:L('Нарди','Nardy'),name,sub,ic:'dice',b}; }
  const KZT=[[0,'Козеня','Kid'],[100,'Козлик','Young goat'],[250,'Цап','Billy goat'],[450,'Старий цап','Old billy'],[700,'Ватажок','Ringleader'],[1000,'Отаман','Ataman'],[1400,'Пан корчми','Lord of the inn'],[1900,'Гетьман корчми','Hetman of the inn']];
  const DRT=[[0,'Новачок','Newcomer'],[40,'Гравець','Player'],[120,'Картяр','Card player'],[250,'Шулер','Sharp'],[450,'Ас','Ace'],[750,'Козирний туз','Trump ace'],[1100,'Не дурень','No fool']];
  function tierOf(T,r){ let i=0; T.forEach((x,k)=>{ if(r>=x[0]) i=k; }); return i; }
  function rkGen(T,r,unit,g,ic){ const i=tierOf(T,r), nx=T[i+1]; return {g,name:L(T[i][1],T[i][2]),sub:sp(r)+' '+unit+(nx?' · '+L('до','to')+' «'+L(nx[1],nx[2])+'» '+sp(nx[0]-r):''),pct:nx?Math.round((r-T[i][0])/(nx[0]-T[i][0])*100):100,ic}; }
- function rkKz(){ let r=0; try{ r=(window.__kzTier.mine().r|0); }catch(e){} return rkGen(KZT,r,L('слави','glory'),L('Козел','Kozel'),'cards'); }
- function rkDr(){ let r=0; try{ const R=(profile.ach&&profile.ach.drR)||store.get('drRloc',null); r=((R&&R.r)|0); }catch(e){} return rkGen(DRT,r,L('очок','points'),L('Дурень','Durak'),'cards'); }
- function rkCard(R,big){ return `<div class="yrk ${big?'big':''}"><span class="yrki">${ic(R.ic,big?30:24)}</span><span class="yc"><span class="ysm">${esc(R.g)}</span><span class="yh2">${esc(R.name.toUpperCase())}</span><span class="ymu">${esc(R.sub)}</span>${R.pct!=null?`<span class="ybar"><i style="width:${R.pct}%"></i></span>`:''}</span></div>`; }
+ function rkKz(){ let r=0; try{ r=(window.__kzTier.mine().r|0); }catch(e){} return Object.assign(rkGen(KZT,r,L('слави','glory'),L('Козел','Kozel'),'cards'),{b:['kz',tierOf(KZT,r)]}); }
+ function rkDr(){ let r=0; try{ const R=(profile.ach&&profile.ach.drR)||store.get('drRloc',null); r=((R&&R.r)|0); }catch(e){} return Object.assign(rkGen(DRT,r,L('очок','points'),L('Дурень','Durak'),'cards'),{b:['dr',tierOf(DRT,r)]}); }
+ function rkCard(R,big){ return `<div class="yrk ${big?'big':''}">${R.b?`<span class="yrki bdg">${rkBadge(R.b[0],R.b[1],big?56:48)}</span>`:`<span class="yrki">${ic(R.ic,big?30:24)}</span>`}<span class="yc"><span class="ysm">${esc(R.g)}</span><span class="yh2">${esc(R.name.toUpperCase())}</span><span class="ymu">${esc(R.sub)}</span>${R.pct!=null?`<span class="ybar"><i style="width:${R.pct}%"></i></span>`:''}</span></div>`; }
  // account achievements (server checks them too)
  try{ if(!A2.some(a=>a[1]==='boards3')){ const own=p=>{ try{ return myOwned().filter(x=>String(x).startsWith(p)).length; }catch(e){ return 0; } };
    A2.push(['acc','boards3','▦',3,()=>own('board:'),{coins:300}],['acc','boards6','▦',6,()=>own('board:'),{coins:700}],['acc','cks5','●',5,()=>own('ck:'),{coins:500}],['acc','dice5','⚂',5,()=>own('dice:'),{coins:500}],['acc','lv5','⭐',5,()=>lv().L,{coins:300}],['acc','lv10','🌟',10,()=>lv().L,{coins:700}],['acc','lv20','🏆',20,()=>lv().L,{coins:1500}]);
@@ -21728,6 +21751,35 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
    <span class="yrgY hi">${sp(hi0)}</span><span class="yrgY lo">${sp(lo0)}</span></div>
    <div class="yrgX"><span>${dt(S[0][0])}</span><span>${dt(S[S.length-1][0])}</span></div>`; }
   return `<section class="ypfS yrg"><span class="yh2">${L('РЕЙТИНГ','RATING')}</span>${tabs}${body}</section>`; }
+ // 1.66.0: a badge of its own for every rank of the three games: flat shapes drawn here, one plate, the picture grows with the rank
+ const RKBG=['#4A443E','#2E6B62','#1F8A7A','#2B5C9E','#1C3F7E','#9C2A1B','#E2412C','#D9A93B'];
+ const RKB=(()=>{ const C='#F4EAD7', K='#121212', R='#E2412C', T='#36B5A0', G='#D9A93B', B='#8A6514', W='#FFF9EC', S='#CDBFA6';
+  const p=(d,f,x='')=>`<path d="${d}" fill="${f}"${x}/>`, c=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${o}/>`, q=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${o}/>`, s=(d,f,w)=>`<path d="${d}" fill="none" stroke="${f}" stroke-width="${w}"/>`, g=(t,b)=>`<g transform="${t}">${b}</g>`;
+  const mir=b=>b+g('matrix(-1 0 0 1 64 0)',b);
+  const chk=(x,y,f,r)=>c(x,y,11,f)+`<circle cx="${x}" cy="${y}" r="6.5" fill="none" stroke="${r}" stroke-width="2"/>`;
+  const PP={1:[[0,0]],3:[[-1,-1],[0,0],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[-1,0],[-1,1],[1,-1],[1,0],[1,1]]};
+  const die=(x,y,z,n,a,f=C)=>g(`translate(${x} ${y}) rotate(${a})`,q(-z/2,-z/2,z,z,f)+PP[n].map(([i,j])=>c(i*z*.27,j*z*.27,z*.095,n===1?R:K)).join(''));
+  const laurel=(f,k=1)=>mir([[14,44,-58],[9.500,35,-20],[10.500,25,12],[16,16,40]].map(([x,y,a])=>`<ellipse cx="${x}" cy="${y}" rx="3.200" ry="${6*k}" fill="${f}" transform="rotate(${a} ${x} ${y})"/>`).join(''));
+  const crown=(x,y,w,f)=>g(`translate(${x} ${y}) scale(${w/24})`,p('M-12 8L-13 -6L-6 0L0 -10L6 0L13 -6L12 8Z',f)+q(-12,9.500,24,3.500,f)), rays=(f)=>[...Array(12)].map((_,i)=>g(`rotate(${i*30} 32 32)`,p('M30 0h4L33 14h-2Z',f))).join('');
+  // the goat: horns h 0…3, beard b 0…2, coat f
+  const goat=(h,b,f=C,o='')=>{ const H=['',mir(p('M26 24C23 20 22 17 23 13C26 16 29 19 30 23Z',S)),mir(p('M27 24C20 20 15 14 16 6C21 12 27 16 31 23Z',S)),mir(p('M28 24C17 23 8 17 9 9C10 3 17 2 19 7C15 6 13 9 15 12C18 17 25 18 31 22Z',S))][h];
+   return H+mir(p('M23 27C16 24 11 26 8 31C13 34 19 34 24 32Z',f)+p('M21 28.500C17 27.500 14 28.500 12 30.500C15 32 19 32 22 31Z','#E9A48C'))+(b?p(b>1?'M25 46L28 60L32 54L36 60L39 46Z':'M27 47L32 58L37 47Z',b>1?'#FFFFFF':S):'')+p('M21 26C24 21 40 21 43 26L39 45C37 51 27 51 25 45Z',f)+mir(c(26.500,32,2.100,K))+p('M28 42.500h8l-4 4.500Z','#B5301F')+o; };
+  const bell=p('M19 50Q32 57 45 50L44 54.500Q32 61 20 54.500Z',R)+c(32,57.500,4.200,G), hatK=p('M20 24C19 12 25 8 32 8S45 12 44 24Z',R)+p('M18 20h28v7H18Z',K)+c(32,8,2.600,G), plume=p('M44 20C53 15 56 7 52 2C47 6 43 12 42 19Z',W);
+  const card=(x,y,a,b,f=C)=>g(`translate(${x} ${y}) rotate(${a})`,q(-11,-16,22,32,K)+q(-9.800,-14.800,19.600,29.600,f)+b), SP='M0 -9C-3 -4 -8 -2 -8 2.500A4 4 0 0 0 -1.600 5L-3 9H3L1.600 5A4 4 0 0 0 8 2.500C8 -2 3 -4 0 -9Z', DI='M0 -10L7.500 0L0 10L-7.500 0Z', HE='M0 8C-7 2.500 -9 -.5 -9 -4A4.700 4.700 0 0 1 0 -6A4.700 4.700 0 0 1 9 -4C9 -.5 7 2.500 0 8Z', CL='M0 -9a4.200 4.200 0 0 1 3.900 5.800A4.200 4.200 0 1 1 1.300 3.600L2.600 9H-2.600L-1.300 3.600A4.200 4.200 0 1 1 -3.900 -3.200A4.200 4.200 0 0 1 0 -9Z';
+  const jest=p('M14 42C10 30 8 22 14 16C20 18 25 24 27 31C27 22 28 14 32 8C36 14 37 22 37 31C39 24 44 18 50 16C56 22 54 30 50 42Z',R)+p('M27 31C27 22 28 14 32 8C36 14 37 22 37 31L39 42H25Z',T)+p('M12 41h40v8H12Z',C)+c(14,15,3.600,C)+c(32,7,3.600,C)+c(50,15,3.600,C);
+  return {nd:[chk(32,32,C,S),chk(24,37,'#1E1E1E','#6B6157')+chk(39,27,C,S),die(32,32,30,3,-8),die(23,38,22,5,-12)+die(41,25,22,6,14),laurel('#CDE8E2')+die(32,32,24,5,0),
+    p('M12 46C12 24 22 14 32 8C42 14 52 24 52 46Z',S)+p('M12 42h40v8H12Z','#7C6A4C')+p('M29 42h6v14h-6Z','#7C6A4C')+p('M32 0L35 9H29Z',C)+c(32,28,5,R),
+    p('M10 38C8 22 20 14 32 14S56 22 54 38C48 46 16 46 10 38Z',W)+s('M12 34C22 26 40 24 53 31M14 41C26 34 42 33 51 40M18 24C28 18 38 17 46 21','#CDBFA6',2.500)+p('M32 20C26 12 28 4 34 1C38 6 38 13 32 20Z',T)+c(32,24,5,G)+c(32,24,2.500,R),
+    rays('#F0CF7A')+die(32,37,26,6,0)+crown(32,17,22,R)],
+   kz:[goat(0,0),goat(1,0),goat(2,1),goat(3,2,'#D9D2C6'),goat(3,1,C,bell),goat(2,1,C,hatK),goat(3,2,C,p('M14 24h36v5H14ZM22 8h20v17H22Z',K)+q(22,19,20,4,R)+plume+mir(p('M31 41C26 39 21 41 18 45C23 47 29 46 32 43Z','#6B4A2E'))),rays('#F0CF7A')+goat(3,2,C,bell+crown(32,17,26,R))],
+   dr:[card(32,32,-6,q(-7,-12,14,24,R)+p('M0 -7L5 0L0 7L-5 0Z',C),C),card(32,32,-6,g('scale(.95)',p(CL,K))),card(25,34,-16,p(HE,R))+card(39,31,12,p(CL,K)),card(32,26,8,p(SP,K))+p('M12 36h40v22H12Z','#121212')+p('M12 36h40v5H12Z',R)+c(44,49,2.200,C)+c(37,49,2.200,C),laurel('#CDE8E2')+card(32,32,0,g('scale(.95)',p(SP,K))),rays('#E8654F')+card(32,35,0,g('scale(.95)',p(DI,R)))+crown(32,13,22,G),
+    jest+`<path d="M9 55L55 9" stroke="${K}" stroke-width="9"/><path d="M9 55L55 9" stroke="${W}" stroke-width="5"/>`]}; })();
+ const rkBadge=(g,i,z=48)=>{ const A=RKB[g]||[], k=Math.max(0,Math.min(A.length-1,i|0)), n=A.length-1, bg=RKBG[Math.round(k/n*7)]; return `<svg class="rkb" width="${z}" height="${z}" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 0H64L59 64H0Z" fill="${bg}"/><g transform="translate(32 32) scale(.86) translate(-32 -32)">${A[k]||''}</g></svg>`; };
+ // 1.66.0: a new rank in Kozel, Durak or nardy: a short full-screen moment, the old badge leaves and the new one lands
+ const rkOf=(g,v)=>{ let i=0; rkT(g).forEach((x,k)=>{ if(v>=x[0]) i=k; }); return i; }; window.__rkTi=rkOf; window.__rkBadge=rkBadge;
+ window.__rkUp=function(g,i){ const T=rkT(g); if(!T[i]||i<1) return; document.querySelectorAll('.rkUp').forEach(e=>e.remove()); const w=RKW[g][i], o=document.createElement('div'); o.className='rkUp'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label',T[i][1]);
+  o.innerHTML=`<div class="rkUpS" aria-hidden="true"></div><div class="rkUpC"><small>${{nd:L('Нарди','Nardy'),kz:L('Козел','Kozel'),dr:L('Дурень','Durak')}[g]}</small><div class="rkUpB"><i class="a">${rkBadge(g,i-1,200)}</i><i class="b">${rkBadge(g,i,200)}</i></div><span>${L('Новий ранг','New rank')}</span><h2>${esc(T[i][1])}</h2><div class="rkUpA">${w?`<button class="ybtn" type="button" data-g>${L('Забрати нагороду','Claim the reward')}</button>`:''}<button class="ybtn dk" type="button" data-x>${L('Далі','Continue')}</button></div></div>`;
+  const key=e=>{ if(e.key==='Escape'){ e.stopPropagation(); cl(); } }, cl=()=>{ o.remove(); document.removeEventListener('keydown',key,true); }; document.addEventListener('keydown',key,true); o.querySelector('[data-x]').onclick=cl; const b=o.querySelector('[data-g]'); if(b) b.onclick=()=>{ cl(); rkPop(g); }; document.body.appendChild(o); try{ b?b.focus({preventScroll:true}):0; }catch(e){} try{ sfx('rankup'); }catch(e){} try{ setTimeout(()=>confetti(90),620); }catch(e){} };
  // 1.65.0: what a rank gives: a window with every rank of the game, one reward for each, once (ach.rkc keeps what was taken; the same table is on the server)
  const RKW={nd:[0,{c:150},{c:250},{c:300,i:'dice:ruby'},{c:500},{c:600,i:'board:cobalt'},{c:1000},{c:1500}],kz:[0,{c:100},{c:200},{c:300},{c:400,i:'kzt:rlomber'},{c:600},{c:700,i:'kzd:casino'},{c:1500}],dr:[0,{c:100},{c:200},{c:300,i:'kzt:rwine'},{c:500},{c:700,i:'kzd:medieval'},{c:1500}]};
  const rkT=g=>g==='kz'?KZT.map(x=>[x[0],L(x[1],x[2])]):g==='dr'?DRT.map(x=>[x[0],L(x[1],x[2])]):TIERS.map(x=>[x.min,t('tier_'+x.k)]);
@@ -21738,7 +21790,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  function rkPop(g){ const S=rkSt(g), N={nd:L('Ранги в нардах','Nardy ranks'),kz:L('Ранги в Козлі','Kozel ranks'),dr:L('Ранги в Дурні','Durak ranks')}[g], U={nd:L('рейтингу','rating'),kz:L('слави','glory'),dr:L('очок','points')}[g], on=rkAcc(), nx=S.T[S.i+1];
   const why={nd:L('Рейтинг росте за перемоги в рейтингових партіях онлайн і падає за поразки.','Your rating grows with wins in rated online games and falls with losses.'),kz:L('Слава росте за перемоги в Козлі, найбільше за чисті. Козлом бути невигідно.','Glory grows with Kozel wins, most of all clean ones. Being the goat costs it.'),dr:L('Вийшов не дурнем, отримав очки. Чим більше людей за столом, тим більше. Дурень втрачає 5.','Get out of the game and you earn points, more with more players. The durak loses 5.')}[g];
   const it=x=>{ let nm=''; try{ const [c,k]=x.split(':'); const sn=c==='board'?t('st_'+k):''; nm=sn&&sn!=='st_'+k?sn:lkNm(c,k); return `<span class="rkT lrS lt-${c}">${lrTh(c,k)}</span><em>${esc(nm)}</em>`; }catch(e){ return ''; } };
-  const rows=S.T.map((x,i)=>{ const w=RKW[g][i], got=S.cl.includes(i), ok=i<=S.best&&!S.cal&&!!w&&!got; return `<li class="${i===S.i?'on':''}${got?' got':''}${i>S.best||S.cal?' far':''}"><span class="rkN"><b>${esc(x[1])}</b><small>${i===S.i?L('Ти тут','You are here'):i?L('від ','from ')+sp(x[0]):L('початок','the start')}</small></span>${w?`<span class="rkW">${w.i?it(w.i):''}<i>${COIN}${sp(w.c)}</i></span>`:'<span class="rkW"></span>'}<span class="rkB">${got?`<u>${L('Отримано','Claimed')}</u>`:ok?(on?`<button class="ybtn sm" type="button" data-rk="${i}">${L('Забрати','Claim')}</button>`:`<button class="ybtn sm" type="button" data-in>${L('Увійти','Sign in')}</button>`):w?ic('lock',16):''}</span></li>`; }).join('');
+  const rows=S.T.map((x,i)=>{ const w=RKW[g][i], got=S.cl.includes(i), ok=i<=S.best&&!S.cal&&!!w&&!got; return `<li class="${i===S.i?'on':''}${got?' got':''}${i>S.best||S.cal?' far':''}">${rkBadge(g,i,42)}<span class="rkN"><b>${esc(x[1])}</b><small>${i===S.i?L('Ти тут','You are here'):i?L('від ','from ')+sp(x[0]):L('початок','the start')}</small></span>${w?`<span class="rkW">${w.i?it(w.i):''}<i>${COIN}${sp(w.c)}</i></span>`:'<span class="rkW"></span>'}<span class="rkB">${got?`<u>${L('Отримано','Claimed')}</u>`:ok?(on?`<button class="ybtn sm" type="button" data-rk="${i}">${L('Забрати','Claim')}</button>`:`<button class="ybtn sm" type="button" data-in>${L('Увійти','Sign in')}</button>`):w?ic('lock',16):''}</span></li>`; }).join('');
   const o=yaM(`<h2>${N}</h2><p class="rkS">${S.cal?L(`Калібрування: ${profile.rgames|0} з ${CALIB} партій. Потім побачиш свій ранг.`,`Calibration: ${profile.rgames|0} of ${CALIB} games. Then you get your rank.`):`<b>${sp(S.cur)}</b> ${U}${nx?` · ${L('до «'+nx[1]+'» ще ','to “'+nx[1]+'”: ')}<b>${sp(nx[0]-S.cur)}</b>`:` · ${L('найвищий ранг','the top rank')}`}`}</p><ol class="rkL">${rows}</ol><p class="rkH">${why} ${L('Кожну нагороду дають один раз, навіть якщо ранг потім упаде.','Each reward is given once, even if the rank falls later.')}</p>${has(7)?`<button class="ybtn dk" type="button" data-rt>${L('Таблиця рейтингу','Leaderboard')} →</button>`:''}`,'rkM');
   const me=o.querySelector('.rkL .on'); if(me&&me.scrollIntoView) try{ me.scrollIntoView({block:'nearest'}); }catch(e){}
   const rt=o.querySelector('[data-rt]'); if(rt) rt.onclick=()=>{ o.close(); Y.rg=g; Y.tab='rating'; render(); try{ app.scrollTop=0; }catch(_){ } };
@@ -21750,7 +21802,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
   const tot=G.reduce((a,x)=>a+x[2].pl,0), totW=G.reduce((a,x)=>a+x[2].wn,0);
   const hero=`<section class="ypfH"><div class="ypfT"><div class="ypfA">${myAv()}</div><div class="ypfI"><span class="ysm">${L('Гравець','Player')}</span><span class="ypfNm"><span class="yh2 big">${esc(P.name||L('Гравець','Player'))}</span>${uid?roleHtml(uid):''}</span><span class="ypfL"><b>${L('Рівень','Level')} ${I.L}</b><span class="ybar"><i style="width:${Math.max(3,Math.round(I.xp/I.need*100))}%"></i></span><small>${sp(I.need-I.xp)} ${L('досвіду до наступного','XP to the next')}</small></span></div></div>
    <div class="ypfN"><span><b>${sp(tot)}</b><small>${L('партій','games')}</small></span><span><b>${sp(totW)}</b><small>${L('перемог','wins')}</small></span><span><b>${tot?Math.round(totW/tot*100)+'%':'—'}</b><small>${L('відсоток перемог','win rate')}</small></span><span><b>${kn(coins())}</b><small>${L('монет','coins')}</small></span></div>
-   <div class="ypfB"><button class="ybtn sm" data-ya="acc">${reg?L('Акаунт','Account'):L('Увійти або створити акаунт','Sign in or create an account')}</button><button class="ybtn dk sm" data-ya="go" data-t="col">${L('Змінити аватар','Change avatar')}</button><button class="ybtn dk sm ypfSet" data-ya="setgo">${ic('gear',16)}<span>${L('Налаштування','Settings')}</span></button><button class="ybtn dk sm" data-ya="go" data-t="poster">${L('Постер перемоги','Victory poster')}</button></div></section>`;
+   <div class="ypfB${reg?'':' gst'}"><button class="ybtn sm" data-ya="acc">${reg?L('Акаунт','Account'):L('Увійти або створити акаунт','Sign in or create an account')}</button><button class="ybtn dk sm" data-ya="go" data-t="col">${L('Змінити аватар','Change avatar')}</button><button class="ybtn dk sm ypfSet" data-ya="setgo">${ic('gear',16)}<span>${L('Налаштування','Settings')}</span></button><button class="ybtn dk sm" data-ya="go" data-t="poster">${L('Постер перемоги','Victory poster')}</button></div></section>`;
   const ranks=`<section class="ypfS"><span class="yh2">${L('РАНГИ','RANKS')}</span><div class="ypfR">${G.map(([g,n,s,R])=>`<button class="ypfRk" data-ya="rkgo" data-g="${g}">${rkCard(R,false)}${rkSt(g).rd?`<em class="rkRd">${L('Нагорода','Reward')}</em>`:''}<span class="ypfG">${sp(s.pl)} ${L('партій','games')} · ${s.pl?Math.round(s.wn/s.pl*100)+'%':'—'} ${L('перемог','wins')}</span></button>`).join('')}</div></section>`;
   const recent=`<section class="ypfS"><span class="yh2">${L('ОСТАННІ ПАРТІЇ','LAST GAMES')}</span>${Rc.length?`<div class="ypfLs">${Rc.map(x=>`<div class="ypfX ${x.r}"><i aria-hidden="true"></i><span><b>${pfRes(x)}${x.m?' · '+L('марс','mars'):''}</b><small>${GN[x.g]}${x.o?' · '+esc(x.o):''}</small></span><em>${pfAgo(x.t)}</em></div>`).join('')}</div>`:`<p class="ymu">${L('Тут з’являться твої партії в усіх трьох іграх.','Your games in all three games show up here.')}</p>`}</section>`;
   const vit=`<section class="ypfS"><span class="yh2">${L('ВІТРИНА','SHOWCASE')}</span><span class="ymu">${L('Три речі з твоєї колекції, якими хочеш похвалитися','Three things from your collection to show off')}</span><div class="ypfV">${[0,1,2].map(i=>{ const x=sh[i]; if(!x) return `<button class="ypfVi e" data-ya="shpick" data-i="${i}"><span class="ypfVt">${ic('star',26)}</span><b>${L('Вибрати','Pick')}</b><small>${L('порожнє місце','empty spot')}</small></button>`; const [c,k]=x.split(':'); let th=''; try{ th=lrTh(c,k); }catch(e){} return `<button class="ypfVi" data-ya="shpick" data-i="${i}"><span class="ypfVt lrS lt-${c}">${th}</span><b>${esc(lkNm(c,k))}</b><small>${gfKind(c)||''}</small></button>`; }).join('')}</div></section>`;

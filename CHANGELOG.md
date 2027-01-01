@@ -3,6 +3,12 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.66.0 (02.01.2027)
+- rank badges rkBadge(g,i): own flat SVG, used in the ranks window, profile, game pages and the Kozel / Durak result rows
+- __rkUp(g,i): a full-screen moment for a new rank in all three games (was a toast in Kozel, nothing in Durak); off with «Анімації»
+- phones: the big cards of the New Year table on every Kozel table, the same in Durak (190/720 in the hand, 116 on the table); one-line hints; «Бито» no longer under the hint; nardy points up to 9.6 cells; the rival's chance sits under the avatar so the name fits
+- disabled card buttons are grey; section headings are capital everywhere; profile buttons in two columns on phones; 4 unused keyframes removed
+
 ## 1.65.0 (02.01.2027)
 - ranks window (rkPop) from the profile and the Kozel / Durak pages instead of a jump to the rating: every tier, the threshold, your place, the reward and a claim button; a «Нагорода» mark on a rank card with something to take
 - server action `rank` {g,i}: one reward for every tier ever reached (best of the current rating, ach.peak / kzR.pk and the rating history), kept in ach.rkc; an owned item gives 300 coins more
