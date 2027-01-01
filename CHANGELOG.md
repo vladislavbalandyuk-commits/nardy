@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.66.1 (02.01.2027)
+- rank-up moment on low screens; ru.json kept in its readable form
+
 ## 1.66.0 (02.01.2027)
 - rank badges rkBadge(g,i): own flat SVG, used in the ranks window, profile, game pages and the Kozel / Durak result rows
 - __rkUp(g,i): a full-screen moment for a new rank in all three games (was a toast in Kozel, nothing in Durak); off with «Анімації»
