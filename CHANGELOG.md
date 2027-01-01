@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.67.0 (02.01.2027)
+- three opening films (img/cin/i1…i3, l and p) take turns (nardy_cinN), once a day as before; ?film=1…3 shows one of them; sources in tools/film (poster.html/js, rotate.py), rendered by the film workflow
+
 ## 1.66.1 (02.01.2027)
 - rank-up moment on low screens; ru.json kept in its readable form
 
