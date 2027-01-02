@@ -1,5 +1,7 @@
 # The text pages next to the game: home, rules of the three games (uk, en), nardy pages (ru, ka, hy), sitemap, robots.  Run from the repo root.
-import os,html,json,datetime
+import os,sys,html,json,datetime,subprocess
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from articles import A as ART
 SITE='https://kubyk-kozyr.com'; e=html.escape; TODAY=datetime.date.today().isoformat(); PUB='ca-pub-3325814468960666'
 CSS="""@font-face{font-family:'Dela Gothic One';src:url(/fonts/dela.woff2) format('woff2');font-display:swap}@font-face{font-family:Rubik;src:url(/fonts/rubik.woff2) format('woff2');font-weight:300 900;font-display:swap}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#121212;color:#F4EAD7;font:18px/1.65 Rubik,system-ui,sans-serif}a{color:#46B9A4}
@@ -13,6 +15,7 @@ img.shot{width:100%;height:auto;display:block;margin:22px 0;border:2px solid #2C
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:8px 0 20px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #2C2C2C}th{color:#A79D8D;font-weight:600;font-size:15px}
 .ex{background:#1E1E1E;border-left:5px solid #3FB8A4;padding:16px 18px;margin:18px 0}.ex p:last-child{margin:0}
 .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin:10px 0 30px}.cd{background:#1E1E1E;text-decoration:none;color:#F4EAD7;display:block}.cd img{width:100%;height:auto;display:block}.cd div{padding:16px 18px 20px}.cd b{font:400 24px/1.1 'Dela Gothic One',sans-serif;display:block;margin-bottom:8px}.cd span{color:#C9BFAE;font-size:16px;line-height:1.5;display:block}
+svg.bd{width:100%;height:auto;display:block;margin:14px 0}details{background:#1E1E1E;margin:0 0 30px}summary{cursor:pointer;padding:16px 18px;font-weight:700;color:#F4EAD7}summary:hover{background:#2A2A2A}details>*:not(summary){margin-left:18px;margin-right:18px}details>svg{width:calc(100% - 36px)}details>p{padding-bottom:16px}.nw{border-top:2px solid #2C2C2C;padding:18px 0 6px}.nw h2{margin:0 0 2px;font-size:20px}.nw time{color:#A79D8D;font-size:15px}.nw ul{margin-top:8px}.by{color:#A79D8D;font-size:15px}
 footer{border-top:2px solid #2C2C2C;margin-top:40px;color:#A79D8D;font-size:15px}footer .in{padding-top:22px;padding-bottom:40px;display:flex;flex-wrap:wrap;gap:8px 20px}footer a{color:#C9BFAE}"""
 U={'nav':['Ігри','Нарди','Козел','Дурень'],'slug':['','pravyla/','kozel/','duren/'],'brand':'Кубик <i>і</i> Козир','play':'Грати безкоштовно','rules':'Правила','priv':'Політика конфіденційності','lic':'Ліцензії','tg':'Гра в Telegram','name':'Українська','about':'Про гру','contact':'Контакти'}
 E={'nav':['Games','Nardy','Kozel','Durak'],'slug':['','rules/','kozel/','durak/'],'brand':'Kubyk <i>i</i> Kozyr','play':'Play for free','rules':'Rules','priv':'Privacy policy','lic':'Licences','tg':'Play in Telegram','name':'English','about':'About','contact':'Contact'}
@@ -80,18 +83,42 @@ def foot(lg,langs): t=T.get(lg,E); x='en' if lg=='en' else 'uk'; return f'<foote
 def brand(lg): return f'<a class="brand" href="/" rel="home"><img src="/favicon.svg" alt="" width="34" height="34"><span>{T.get(lg,E if lg!="ru" else U)["brand"]}</span></a>'
 AB={'uk':('pro-hru','kontakty'),'en':('about','contact')}
 urls=['/','/privacy/','/licenses/']
+SA={'uk':('statti','Статті'),'en':('articles','Articles')}; SN={'uk':('novyny','Новини'),'en':('news','News')}
+def navi(lg,on=None): t=T[lg]; return ''.join(f'<a href="/{lg}/{u}"{" class=on" if k==on else ""}>{n}</a>' for k,u,n in [(j,t['slug'][j],n) for j,n in enumerate(t['nav'])]+[('a',SA[lg][0]+'/',SA[lg][1]),('n',SN[lg][0]+'/',SN[lg][1])])
+def more(lg,L,skip=None): return f'<h2>{"Читай також" if lg=="uk" else "Read next"}</h2>'+ul([f'<a href="/{lg}/{SA[lg][0]}/{a[lg]}/">{a[lg[0].upper()]["h"] if 0 else a["U" if lg=="uk" else "E"]["h"]}</a>: {a["U" if lg=="uk" else "E"]["d"]}' for a in ART if a['k'] in L and a['k']!=skip])
+REL={0:['strat','kz','dr'],1:['strat','odds','puz','diff'],2:['kz'],3:['dr']}
 def put(u,s): os.makedirs('.'+u,exist_ok=True); open('.'+u+'index.html','w',encoding='utf8').write(s); urls.append(u)
 for (lg,i),p in P.items():
     t=T[lg]; u=f'/{lg}/{t["slug"][i]}'; alts=[(l,f'/{l}/{T[l]["slug"][i]}') for l in T]+[('x-default',f'/en/{E["slug"][i]}')]
-    if i<2: alts+= [(l,f'/{l}/'+(OLD[l]['slugs'][1]+'/' if i else '')) for l in OLD]
-    nav=''.join(f'<a href="/{lg}/{t["slug"][j]}"{" class=on" if j==i else ""}>{n}</a>' for j,n in enumerate(t['nav']))
-    put(u,head(lg,p['t'],p['d'],u,alts,fld(p['faq']))+f'<body><header><div class="in">{brand(lg)}<nav>{nav}</nav></div></header><section class="hero"><div class="in"><h1>{p["h"]}</h1><p>{p["lead"]}</p><a class="btn" href="/">{t["play"]} →</a></div></section><main{" class=wide" if i==0 else ""}>{p["b"](p["faq"])}<p style="margin-top:34px"><a class="btn r" href="/">{t["play"]} →</a></p></main>{foot(lg,[(l,f"/{l}/{T[l]["slug"][i]}",T[l]["name"]) for l in T if l!=lg])}</body></html>')
-for lg,c in OLD.items():
-    for i in (0,1):
-        u=f'/{lg}/'+(c['slugs'][1]+'/' if i else ''); alts=[(l,f'/{l}/{T[l]["slug"][i]}') for l in T]+[(l,f'/{l}/'+(OLD[l]['slugs'][1]+'/' if i else '')) for l in OLD]+[('x-default',f'/en/{E["slug"][i]}')]
-        body=''.join(f'<p>{e(x)}</p>' for x in c['p0'])+f'<img class="shot" src="/img/pg/nardy.webp" width="1280" height="720" alt="{e(c["h0"])}" loading="lazy">' if i==0 else f'<h2>{e(c["rt"])}</h2>'+ul([e(x) for x in c['rules']],'ol')+f'<h2>{e(c["tt"])}</h2>'+''.join(f'<h3>{e(a)}</h3><p>{e(b)}</p>' for a,b in c['terms'])+f'<h2>{e(c["fq"])}</h2>'+faq([(e(a),e(b)) for a,b in c['faq']])
-        nav=''.join(f'<a href="/{lg}/{(c["slugs"][1]+"/") if j else ""}"{" class=on" if j==i else ""}>{e(c["nav"][j])}</a>' for j in (0,1))
-        put(u,head(lg,c['t1'] if i else c['t0'],c['d1'] if i else c['d0'],u,alts,fld(c['faq']))+f'<body><header><div class="in">{brand(lg)}<nav>{nav}</nav></div></header><section class="hero"><div class="in"><h1>{e(c["h1"] if i else c["h0"])}</h1><a class="btn" href="/">{e(c["play"])} →</a></div></section><main>{body}</main>{foot(lg,[(l,f"/{l}/{T[l]["slug"][i]}",T[l]["name"]) for l in T])}</body></html>')
+    if i==1: alts+= [(l,f'/{l}/') for l in OLD]
+    nav=navi(lg,i)
+    put(u,head(lg,p['t'],p['d'],u,alts,fld(p['faq']))+f'<body><header><div class="in">{brand(lg)}<nav>{nav}</nav></div></header><section class="hero"><div class="in"><h1>{p["h"]}</h1><p>{p["lead"]}</p><a class="btn" href="/">{t["play"]} →</a></div></section><main{" class=wide" if i==0 else ""}>{p["b"](p["faq"])}{more(lg,REL[i])}<p style="margin-top:34px"><a class="btn r" href="/">{t["play"]} →</a></p></main>{foot(lg,[(l,f"/{l}/{T[l]["slug"][i]}",T[l]["name"]) for l in T if l!=lg])}</body></html>')
+for lg,c in OLD.items():   # 1.70.0: the home and the rules are one page (the old /rules/ address redirects, tools/cf_build.sh)
+    u=f'/{lg}/'; alts=[(l,f'/{l}/{T[l]["slug"][1]}') for l in T]+[(l,f'/{l}/') for l in OLD]+[('x-default',f'/en/{E["slug"][1]}')]
+    body=''.join(f'<p>{e(x)}</p>' for x in c['p0'])+f'<img class="shot" src="/img/pg/nardy.webp" width="1280" height="720" alt="{e(c["h0"])}" loading="lazy"><h2>{e(c["rt"])}</h2>'+ul([e(x) for x in c['rules']],'ol')+f'<h2>{e(c["tt"])}</h2>'+''.join(f'<h3>{e(a)}</h3><p>{e(b)}</p>' for a,b in c['terms'])+f'<h2>{e(c["fq"])}</h2>'+faq([(e(a),e(b)) for a,b in c['faq']])
+    put(u,head(lg,c['t1'],c['d1'],u,alts,fld(c['faq']))+f'<body><header><div class="in">{brand(lg)}</div></header><section class="hero"><div class="in"><h1>{e(c["h0"])}</h1><a class="btn" href="/">{e(c["play"])} →</a></div></section><main>{body}</main>{foot(lg,[(l,f"/{l}/{T[l]["slug"][1]}",T[l]["name"]) for l in T])}</body></html>')
+# ---------------------------------------------------------------- articles and the news (uk, en)
+NEWS=json.loads(subprocess.check_output(['node','-e','global.window={};require(process.cwd()+"/news.js");process.stdout.write(JSON.stringify(window.__NEWS.slice(0,45)))']))
+MON={'uk':'січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня'.split(),'en':'January February March April May June July August September October November December'.split()}
+def day(lg,d): a,b,c=map(int,d.split('.')); return f'{a} {MON[lg][b-1]} {c}'
+APUB='2027-01-02'
+for lg in ('uk','en'):
+    K='U' if lg=='uk' else 'E'; o='en' if lg=='uk' else 'uk'; t=T[lg]; sa=SA[lg]
+    hd=lambda on: f'<body><header><div class="in">{brand(lg)}<nav>{navi(lg,on)}</nav></div></header>'
+    for a in ART:
+        x=a[K]; u=f'/{lg}/{sa[0]}/{a[lg]}/'; alts=[(l,f'/{l}/{SA[l][0]}/{a[l]}/') for l in T]+[('x-default',f'/en/articles/{a["en"]}/')]
+        ld={"@context":"https://schema.org","@type":"Article","headline":x['t'],"description":x['d'],"image":f"{SITE}/img/pg/{a['img']}.webp","datePublished":APUB,"dateModified":TODAY,"inLanguage":lg,"author":{"@type":"Organization","name":"Кубик і Козир" if lg=='uk' else "Kubyk i Kozyr","url":f"{SITE}/{lg}/{AB[lg][0]}/"},"mainEntityOfPage":SITE+u}
+        rel=[b['k'] for b in ART if b['g']==a['g']]+(['strat','kz','dr'] if a['g']>1 else ['kz'])
+        by=f'<p class="by">{"Команда «Кубик і Козир»" if lg=="uk" else "The Kubyk i Kozyr team"}, {day(lg,"02.01.2027")}. <a href="/{lg}/{t["slug"][a["g"]]}">{"Правила гри" if lg=="uk" else "Rules of the game"}</a></p>'
+        put(u,head(lg,x['t'],x['d'],u,alts,ld)+hd('a')+f'<section class="hero"><div class="in"><h1>{x["h"]}</h1><p>{x["lead"]}</p></div></section><main>{by}{x["b"]}{more(lg,rel,a["k"])}<p style="margin-top:34px"><a class="btn r" href="/">{t["play"]} →</a></p></main>{foot(lg,[(o,f"/{o}/{SA[o][0]}/{a[o]}/",T[o]["name"])])}</body></html>')
+    u=f'/{lg}/{sa[0]}/'; alts=[(l,f'/{l}/{SA[l][0]}/') for l in T]+[('x-default','/en/articles/')]; W={'uk':('Статті про нарди, Козла й Дурня','Стратегія, шанси на кубиках, задачі з розв’язками й поради для карткових ігор.','Статті й поради','Ми щодня граємо в ці ігри й рахуємо, що в них працює. Тут лише те, що перевірили самі: за всіма 36 кидками, за всіма роздачами або на позиціях з нашої гри.'),'en':('Articles about nardy, Kozel and Durak','Strategy, dice odds, puzzles with solutions and tips for the card games.','Articles and tips','We play these games every day and count what works in them. Here is only what we checked ourselves: over all 36 rolls, over every deal, or on positions from our own game.')}[lg]
+    cards=''.join(f'<a class="cd" href="{u}{a[lg]}/"><div><b>{a[K]["h"]}</b><span>{a[K]["lead"]}</span></div></a>' for a in ART)
+    put(u,head(lg,W[0],W[1],u,alts,{"@context":"https://schema.org","@type":"CollectionPage","name":W[0],"url":SITE+u})+hd('a')+f'<section class="hero"><div class="in"><h1>{W[2]}</h1><p>{W[3]}</p></div></section><main class="wide"><div class="g3">{cards}</div></main>{foot(lg,[(o,f"/{o}/{SA[o][0]}/",T[o]["name"])])}</body></html>')
+    u=f'/{lg}/{SN[lg][0]}/'; alts=[(l,f'/{l}/{SN[l][0]}/') for l in T]+[('x-default','/en/news/')]; W={'uk':('Новини гри «Кубик і Козир»: що змінилося','Усі останні оновлення нардів, Козла й Дурня: нові столи, режими, виправлення.','Що нового','Гра оновлюється майже щодня. Тут останні версії, найновіша зверху.'),'en':('Kubyk i Kozyr news: what has changed','The latest updates to nardy, Kozel and Durak: new tables, modes and fixes.','What is new','The game is updated almost every day. The latest versions, newest first.')}[lg]
+    days={}
+    for n in NEWS: days.setdefault(n['d'],[]).append(n)
+    nb=''.join(f'<section class="nw"><h2>{day(lg,d)}</h2><time datetime="{"-".join(reversed(d.split(".")))}">{"версії" if lg=="uk" else "versions"} {", ".join(n["v"] for n in L)}</time>'+ul([e(x) for n in L for x in n[lg]])+'</section>' for d,L in days.items())
+    put(u,head(lg,W[0],W[1],u,alts,{"@context":"https://schema.org","@type":"CollectionPage","name":W[0],"url":SITE+u,"dateModified":TODAY})+hd('n')+f'<section class="hero"><div class="in"><h1>{W[2]}</h1><p>{W[3]}</p></div></section><main>{nb}</main>{foot(lg,[(o,f"/{o}/{SN[o][0]}/",T[o]["name"])])}</body></html>')
 # ---------------------------------------------------------------- about + contact (uk, en)
 TG='<a href="https://t.me/kubyk_kozyr_bot" rel="noopener">@kubyk_kozyr_bot</a>'
 AC={'uk':{
@@ -117,7 +144,7 @@ AC={'uk':{
   '<h2>What you can write about</h2>'+ul(['A bug: tell us which game, which device and what happened. A screenshot helps a lot.','An idea or wish: new modes, your house rules, skins.','Deleting your account and all its data. See the <a href="/privacy/">privacy policy</a>.','Partnerships, putting the game on a portal, or anything else.'])+
   '<h2>Before you write</h2><p>The rules with examples are on the <a href="/en/rules/">nardy</a>, <a href="/en/kozel/">Kozel</a> and <a href="/en/durak/">Durak</a> pages.</p>')}}
 for lg,pg in AC.items():
-    t=T[lg]; nav=''.join(f'<a href="/{lg}/{t["slug"][j]}">{n}</a>' for j,n in enumerate(t['nav'])); o='uk' if lg=='en' else 'en'
+    t=T[lg]; nav=navi(lg); o='uk' if lg=='en' else 'en'
     for k,i in (('about',0),('contact',1)):
         ti,de,h,b=pg[k]; u=f'/{lg}/{AB[lg][i]}/'; alts=[(l,f'/{l}/{AB[l][i]}/') for l in AB]+[('x-default',f'/en/{AB["en"][i]}/')]
         ld={"@context":"https://schema.org","@type":"AboutPage" if i==0 else "ContactPage","name":ti,"url":SITE+u}
@@ -137,5 +164,5 @@ PV_EN=[('What we store',['<b>Your game account:</b> an internal player number, n
 ('Children',['The game is not directed at children under 13.']),
 ('Your choices and contact',['You can change your nickname and turn off notifications at any time.','To delete your account with all its data, or to ask a question, message <a href="https://t.me/kubyk_kozyr_bot" rel="noopener">@kubyk_kozyr_bot</a> in Telegram.'])]
 D=datetime.date.today(); sec=lambda L:''.join(f'<h2>{a}</h2>'+ul(b) for a,b in L)
-nav=''.join(f'<a href="/uk/{U["slug"][j]}">{n}</a>' for j,n in enumerate(U['nav']))
+nav=navi('uk')
 os.makedirs('privacy',exist_ok=True); open('privacy/index.html','w',encoding='utf8').write(head('uk','Політика конфіденційності · Privacy policy','Які дані зберігає гра «Кубик і Козир», для чого і як їх видалити. What the game stores, why, and how to delete it.','/privacy/',[],{"@context":"https://schema.org","@type":"WebPage","name":"Privacy policy","url":SITE+"/privacy/"})+f'<body><header><div class="in">{brand("uk")}<nav>{nav}</nav></div></header><main><h1>Політика конфіденційності</h1><p>«Кубик і Козир» (kubyk-kozyr.com, Telegram та ігрові портали) це безкоштовні нарди й карткові ігри онлайн. Тут написано, які дані ми зберігаємо і навіщо. Оновлено {D:%d.%m.%Y}. <a href="#en">English version below</a>.</p>{sec(PV_UK)}<h1 id="en" lang="en" style="margin-top:70px">Privacy policy</h1><div lang="en"><p>Kubyk i Kozyr (kubyk-kozyr.com, Telegram and game portals) is a free online game of nardy and cards. This page explains what we store and why. Updated {D:%d.%m.%Y}.</p>{sec(PV_EN)}</div></main>{foot("uk",[])}</body></html>')
