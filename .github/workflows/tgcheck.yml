@@ -16,7 +16,9 @@ jobs:
             await p.goto('https://kubyk-kozyr.com/',{waitUntil:'load'}); await p.waitForTimeout(6000);
             await p.evaluate(()=>__yaOpen('acc')); await p.waitForTimeout(3500);
             console.log(nm,'buttons',await p.evaluate(()=>[...document.querySelectorAll('#yaTg .tgbtn')].map(e=>e.innerText.trim()+' '+e.offsetWidth+'x'+e.offsetHeight).join(' | ')),'widget',await p.evaluate(()=>!!(window.Telegram&&Telegram.Login&&Telegram.Login.auth)));
-            const pop=c.waitForEvent('page',{timeout:12000}).catch(()=>null); const bt=p.locator('#yaTg .tgbtn').first(); await bt.click({timeout:5000}).catch(e=>console.log(nm,'click',e.message.slice(0,200)));
+            await p.locator('#yaTg .tgbtn').first().click({timeout:5000}).catch(e=>console.log(nm,'click',e.message.slice(0,200))); await p.waitForTimeout(6000);
+            console.log(nm,'bot window',await p.evaluate(()=>{ const o=document.querySelector('.yamdC'); return o?o.innerText.replace(/\s+/g,' ')+' -> '+((o.querySelector('a.ybtn')||{}).href||'').replace(/in_.*/,'in_…'):'none'; }));
+            const pop=c.waitForEvent('page',{timeout:12000}).catch(()=>null); await p.locator('.yamdC [data-w]').click({timeout:5000}).catch(e=>console.log(nm,'phone link',e.message.slice(0,200)));
             const w=await pop; if(!w) console.log(nm,'NO POPUP; url',p.url().slice(0,90)); else { await w.waitForLoadState().catch(()=>{}); await w.waitForTimeout(3000); console.log(nm,'popup',w.url().replace(/[?#].*/,'')); console.log(nm,'says',(await w.evaluate(()=>document.body.innerText).catch(e=>e.message)).replace(/\s+/g,' ').slice(0,500)); }
             console.log(nm,'toast',await p.evaluate(()=>[...document.querySelectorAll('#toast,.toast')].map(e=>e.innerText).join('|'))); await b.close(); } })();
           JS

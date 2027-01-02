@@ -664,6 +664,9 @@ async function tgTell(chat: any, text: string, btn: string, start = '') {
   const r = await tgApi('sendMessage', { chat_id: Number(chat), text, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: btn, url }]] } }).catch(() => null); return r?.ok ? 1 : 0; }
 const tgLang = (c: string) => /^(uk|ru|be)/.test(c || '') ? 'uk' : 'en';
 const nyNow = () => { const d = new Date(Date.now() + 2 * 3600e3), m = d.getUTCMonth() + 1; return m === 12 || (m === 1 && d.getUTCDate() <= 14); };
+const rnd2 = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return String(10 + a[0] % 90); };
+const tgNums = (n: string) => { const S = new Set([n]); while (S.size < 3) S.add(rnd2()); return [...S].sort(); };
+const tgInIp: any = {};
 async function tgOnUpdate(u: any, db: any = null, tok = tgTok()) {
   const m = u?.message; if (!m || !m.chat || m.chat.type !== 'private') return;
   const say = (me: string, bd: any) => tgApi(me, bd, tok);
@@ -678,6 +681,17 @@ async function tgOnUpdate(u: any, db: any = null, tok = tgTok()) {
   if (db && text.startsWith('/samples')) { const own = await tgOwners(db, m.from?.id || m.chat.id); const { data: rows } = await db.from('profiles').select('id,ach').in('id', own.map((x: any) => x.id));
     if ((rows || []).some((x: any) => x.ach?.role === 'a')) { for (const [k, sN] of [['d1', 1], ['d1', 4], ['d1', 6], ['d3', 1]] as any) { const M = remText(k, sN, 'uk'); await say('sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', text: '<b>' + M.t + '</b>\n' + M.b + '\n\n<i>' + M.off + '</i>', reply_markup: { inline_keyboard: [[{ text: M.btn, url: 'https://t.me/' + tgName() + '?startapp=gift' }]] } }); }
       await say('sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', text: '<b>Твій хід</b>\nОлег чекає за столом. Час на хід іде.', reply_markup: { inline_keyboard: [[{ text: 'До столу', url: 'https://t.me/' + tgName() + '?startapp=go' }]] } }); return; } }
+  // 1.76.0: signing in through the bot, no phone number: the site shows a two-digit number, the bot asks to pick it. The site gets a session only with its own secret, once, within five minutes
+  if (db && m.from?.id) { const uk = L === TG_TXT.uk, cf = 'tgin/c_' + m.from.id + '.json', code = (text.match(/^\/start in_([a-z0-9]{20})$/) || [])[1], rm = { reply_markup: { remove_keyboard: true } }, send = (t: string, extra: any = {}) => say('sendMessage', { chat_id: m.chat.id, text: t, ...extra });
+    if (code) { const C = await lgFile(db, 'tgin/' + code + '.json'); if (!C?.num || C.res || Date.now() > C.exp) { await send(uk ? 'Це посилання вже не діє. Натисни «Увійти через Telegram» на сайті ще раз.' : 'This link has expired. Press «Sign in with Telegram» on the site again.', rm); return; }
+      for (const x of await tgOwners(db, m.from.id)) { const { data: u } = await db.auth.admin.getUserById(x.id); if (isAdminUser(u?.user)) { await send(uk ? 'У цей акаунт входять лише за паролем або номером телефону.' : 'This account is opened only with its password or the phone number.', rm); return; } }
+      const ns = tgNums(C.num); await lgSave(db, cf, { code, num: C.num, exp: C.exp });
+      await send(uk ? 'Вхід на kubyk-kozyr.com\n\nЯке число показує сайт?\n\nЯкщо цей вхід почав не ти або число тобі хтось надіслав, натисни «Це не я».' : 'Sign-in on kubyk-kozyr.com\n\nWhich number does the site show?\n\nIf it was not you who started it, or somebody sent you the number, press «Not me».', { reply_markup: { keyboard: [ns.map((n) => ({ text: n })), [{ text: uk ? 'Це не я' : 'Not me' }]], resize_keyboard: true, one_time_keyboard: true } }); return; }
+    if (/^\d{2}$/.test(text) || text === 'Це не я' || text === 'Not me') { const C = await lgFile(db, cf); if (C?.code) { await lgSave(db, cf, {}); const f = 'tgin/' + C.code + '.json', F = await lgFile(db, f);
+      if (!F || F.res || Date.now() > C.exp) { await send(uk ? 'Час вийшов. Натисни кнопку на сайті ще раз.' : 'Time is up. Press the button on the site again.', rm); return; }
+      if (text !== C.num) { await lgSave(db, f, { ...F, res: 'no' }); await send(text.length === 2 ? (uk ? 'Число не те, вхід скасовано. Натисни кнопку на сайті ще раз.' : 'Wrong number, the sign-in is cancelled. Press the button on the site again.') : (uk ? 'Добре, нікого не впущено.' : 'OK, nobody was let in.'), rm); return; }
+      await lgSave(db, f, { ...F, res: 'ok', tu: { id: m.from.id, first_name: m.from.first_name, last_name: m.from.last_name, username: m.from.username, language_code: m.from.language_code } });
+      await send(uk ? 'Готово! Повертайся на сайт, він уже відкриває твій акаунт.' : 'Done! Go back to the site, it is opening your account.', rm); return; } } }
   // 1.51.0: linking through the bot: the site gives a one-time code, the bot shows the nickname and asks; nothing is linked without the answer
   if (db && m.from?.id) { const uk = L === TG_TXT.uk, cf = 'tglink/c_' + m.from.id + '.json', code = (text.match(/^\/start link_([a-z0-9]{20})$/) || [])[1], send = (t: string, extra: any = {}) => say('sendMessage', { chat_id: m.chat.id, text: t, ...extra });
     if (code) { const C = await lgFile(db, 'tglink/' + code + '.json'); if (!C?.uid || Date.now() > C.exp) { await send(uk ? 'Це посилання вже не діє. Натисни «Прив’язати Telegram» на сайті ще раз.' : 'This link has expired. Press «Link Telegram» on the site again.'); return; }
@@ -966,6 +980,12 @@ const handle = async (req: Request): Promise<Response> => {
       if (!tu || !tu.id) return json({ error: body0.action === 'tg_widget' && !tgTok() ? 'tg_off' : 'tg_bad' }, 401);
       const r = await tgSession(db, tu); return r ? json(r) : json({ error: 'tg_link' }, 500);
     }
+    if (body0.action === 'tg_in') { const a = body0.args || {};
+      if (!a.code) { if (!tgLive()) return json({ ok: false, why: 'off' }); const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || '-', now = Date.now(); const T = (tgInIp[ip] || []).filter((t: number) => now - t < 10 * 60e3); if (T.length >= 12) return json({ ok: false, why: 'limit' }); tgInIp[ip] = [...T, now];
+        const code = rndTok(20), k = rndTok(28), num = rnd2(), exp = now + 5 * 60e3; await lgSave(db, 'tgin/' + code + '.json', { k, num, exp }); return json({ ok: true, code, k, num, exp, url: 'https://t.me/' + tgName() + '?start=in_' + code }); }
+      const f = 'tgin/' + String(a.code).replace(/[^a-z0-9]/g, '').slice(0, 20) + '.json', C = await lgFile(db, f); if (!C?.k || C.k !== String(a.k || '') || C.res === 'used' || Date.now() > C.exp + 60e3) return json({ ok: false, why: 'gone' });
+      if (C.res === 'no') return json({ ok: false, why: 'no' }); if (C.res !== 'ok' || !C.tu?.id) return json({ ok: true, wait: 1 });
+      await lgSave(db, f, { res: 'used', exp: 0 }); const r = await tgSession(db, C.tu); return r ? json(r) : json({ ok: false, why: 'db' }, 500); }
     // 1.43.0: the path of a newcomer: only a counter per day, step and platform (nobody's id), so it works before any sign-in
     if (body0.action === 'fn') { const k = String(body0.args?.k || ''), p = String(body0.args?.p || ''); if (!['open', 'name', 'start', 'learn', 'end', 'back'].includes(k)) return json({ ok: false });
       const { error } = await db.rpc('fun_add', { _k: k, _p: ['m', 'd', 'tg', 'playgama', 'gm', 'gd', 'itch', 'crazygames'].includes(p) ? p : 'x' }); return json({ ok: !error }); }

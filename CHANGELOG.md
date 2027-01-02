@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.76.0 (02.01.2027)
+- Telegram sign-in through the bot with number matching (tg_in), survives a page reload; the phone number popup stays as the second way
+
 ## 1.75.0 (02.01.2027)
 - 36 new avatars (img/av 75-110), old free faces map to new ones, earned ones stay; Y8 first press; ru captions
 
