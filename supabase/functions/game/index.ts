@@ -451,6 +451,23 @@ const kyivDay = (t = Date.now()) => new Date(t + 2 * 3600e3).toISOString().slice
 const kyivHour = (t = Date.now()) => (new Date(t).getUTCHours() + 2) % 24;
 const primeOn = (t = Date.now()) => kyivHour(t) === 21;
 const AR_PRIZE = [500, 300, 200], AR_PLAY = 100, AR_MIN = 3;
+// 1.73.0: «your daily reward is waiting»: once a day between 18:00 and 21:00 Kyiv time, to people who linked Telegram (or allowed web push) and did not press /stop.
+// Only twice after a visit: the next evening and the third one, then silence; never to somebody who was here today
+const kyivH = (t = Date.now()) => { try { return Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Kiev', hour: '2-digit', hour12: false }).format(new Date(t))) % 24; } catch (_) { return (new Date(t).getUTCHours() + 2) % 24; } };
+function remPlan(A: any, day: string) { if (A.noRem) return null; const days = (Array.isArray(A.days) ? A.days : []).filter((x: any) => /^\d{4}-\d\d-\d\d$/.test(String(x))).sort(); const last = days[days.length - 1] || '', D = A.daily || { d: '', s: 0 };
+  if (!last || last >= day || D.d === day) return null; const y = prevDay(day), k = last === y ? 'd1' : last === prevDay(prevDay(y)) ? 'd3' : ''; if (!k) return null;
+  const s = D.d === y ? ((D.s | 0) % 7) + 1 : 1; return { k, s }; }
+function remText(k: string, s: number, lg: string) { const uk = lg !== 'en' && lg !== 'ru', ru = lg === 'ru', T = (a: string, b: string, c: string) => uk ? a : ru ? c : b;
+  const pz = (x: number) => x === 6 ? T('колода карт на вибір', 'a card deck of your choice', 'колода карт на выбор') : x === 7 ? T('стіл на вибір', 'a table of your choice', 'стол на выбор') : '+' + DAILY[x - 1] + T(' монет', ' coins', ' монет'); const nx = (s % 7) + 1;
+  return { t: k === 'd3' ? T('Твоє місце за столом вільне', 'Your seat at the table is free', 'Твоё место за столом свободно') : s > 1 ? T('День ' + s + ' з 7: нагорода чекає', 'Day ' + s + ' of 7: your reward is waiting', 'День ' + s + ' из 7: награда ждёт') : T('Щоденна нагорода чекає', 'Your daily reward is waiting', 'Ежедневная награда ждёт'),
+    b: T('Сьогодні: ', 'Today: ', 'Сегодня: ') + pz(s) + '. ' + (k === 'd3' ? T('Одна партія займе кілька хвилин.', 'One game takes a few minutes.', 'Одна партия займёт несколько минут.') : T('А завтра: ', 'Tomorrow: ', 'А завтра: ') + pz(nx) + '.'), btn: T('Забрати', 'Claim', 'Забрать'), off: T('Не нагадувати: /stop', 'No reminders: /stop', 'Не напоминать: /stop') }; }
+async function remTick(db: any, dry: boolean) { const day = kyivDay(), h = kyivH(), out: any = { h, d1: 0, d3: 0, off: 0, sent: 0 }; if (!dry && (h < 18 || h > 20)) return out;
+  const F = (await lgFile(db, 'rem_sent.json')) || {}; out.done = F[day] ? 1 : 0; if (!dry) { if (F[day]) return out; await lgSave(db, 'rem_sent.json', { [day]: Date.now() }); }
+  const { data: R1 } = await db.from('profiles').select('id,ach').not('ach->tg', 'is', null).limit(5000); const { data: R2 } = await db.from('profiles').select('id,ach').not('ach->push', 'is', null).limit(5000);
+  const seen = new Set(), RR = [...(R1 || []), ...(R2 || [])].filter((r: any) => !seen.has(r.id) && seen.add(r.id)); if (!dry) await priv(db, RR);
+  for (const r of RR) { const A = r.ach || {}; if (A.noRem) { out.off++; continue; } const P = remPlan(A, day); if (!P) continue; out[P.k]++; if (dry) continue; const M = remText(P.k, P.s, A.lang || 'uk');
+    if (A.tg) out.sent += await tgTell(A.tg, '<b>' + M.t + '</b>\n' + M.b + '\n\n<i>' + M.off + '</i>', M.btn, 'gift'); else if (A.push) out.sent += await pushTo(db, [r], { title: M.t, body: M.b, tag: 'rem-' + day, url: '/?gift=1' }); }
+  return out; }
 // activity: the days a player was here (last 60) and games per day (last 60), kept in the profile for the admin statistics
 const SK_M: [number, number][] = [[3, 50], [7, 150], [14, 300], [30, 700], [60, 1500]];
 function skInfo(A: any) { const S = new Set<string>(); (Array.isArray(A.gd) ? A.gd : []).forEach((x: any) => { if (x && ((x.h | 0) + (x.b | 0)) > 0) S.add(x.d); });
@@ -656,7 +673,11 @@ async function tgOnUpdate(u: any, db: any = null, tok = tgTok()) {
   // 0.61: /stop and /remind switch the evening reminders off and on
   if (db && (text.startsWith('/stop') || text.startsWith('/remind'))) { const off = text.startsWith('/stop'); const own = await tgOwners(db, m.from?.id || m.chat.id); const { data: rows } = await db.from('profiles').select('id,ach').in('id', own.slice(0, 1).map((x) => x.id));
     if (rows && rows[0]) { const A = { ...(rows[0].ach || {}) }; if (off) A.noRem = 1; else delete A.noRem; await db.from('profiles').update({ ach: A }).eq('id', rows[0].id); }
-    await say('sendMessage', { chat_id: m.chat.id, text: off ? (tgLang(m.from?.language_code) === 'uk' ? 'Добре, вечірніх нагадувань більше не буде. Повернути: /remind' : 'OK, no more evening reminders. To turn them back on: /remind') : (tgLang(m.from?.language_code) === 'uk' ? 'Нагадування ввімкнено 🔔' : 'Reminders are on 🔔') }); return; }
+    await say('sendMessage', { chat_id: m.chat.id, text: off ? (tgLang(m.from?.language_code) === 'uk' ? 'Добре, про нагороду більше не нагадуватиму. Повернути: /remind' : 'OK, no more reminders about the reward. To turn them back on: /remind') : (tgLang(m.from?.language_code) === 'uk' ? 'Нагадування ввімкнено. Пишу лише ввечері й не частіше ніж раз на день.' : 'Reminders are on. Only in the evening, once a day at most.') }); return; }
+  // 1.73.0: the admin can look at the reminders: /samples in the bot sends them to himself only
+  if (db && text.startsWith('/samples')) { const own = await tgOwners(db, m.from?.id || m.chat.id); const { data: rows } = await db.from('profiles').select('id,ach').in('id', own.map((x: any) => x.id));
+    if ((rows || []).some((x: any) => x.ach?.role === 'a')) { for (const [k, sN] of [['d1', 1], ['d1', 4], ['d1', 6], ['d3', 1]] as any) { const M = remText(k, sN, 'uk'); await say('sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', text: '<b>' + M.t + '</b>\n' + M.b + '\n\n<i>' + M.off + '</i>', reply_markup: { inline_keyboard: [[{ text: M.btn, url: 'https://t.me/' + tgName() + '?startapp=gift' }]] } }); }
+      await say('sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', text: '<b>Твій хід</b>\nОлег чекає за столом. Час на хід іде.', reply_markup: { inline_keyboard: [[{ text: 'До столу', url: 'https://t.me/' + tgName() + '?startapp=go' }]] } }); return; } }
   // 1.51.0: linking through the bot: the site gives a one-time code, the bot shows the nickname and asks; nothing is linked without the answer
   if (db && m.from?.id) { const uk = L === TG_TXT.uk, cf = 'tglink/c_' + m.from.id + '.json', code = (text.match(/^\/start link_([a-z0-9]{20})$/) || [])[1], send = (t: string, extra: any = {}) => say('sendMessage', { chat_id: m.chat.id, text: t, ...extra });
     if (code) { const C = await lgFile(db, 'tglink/' + code + '.json'); if (!C?.uid || Date.now() > C.exp) { await send(uk ? 'Це посилання вже не діє. Натисни «Прив’язати Telegram» на сайті ще раз.' : 'This link has expired. Press «Link Telegram» on the site again.'); return; }
@@ -921,19 +942,9 @@ const handle = async (req: Request): Promise<Response> => {
     if (body0.action === 'push_key') return json({ key: (await vapid(db)).pub });
     if (body0.action === 'push_tick') {
       try { const E = TR.tourEvent(Date.now()); if (E && Date.now() >= E.gAt && Date.now() < E.end) await tourTick(db, E); } catch (_) {}
-      // 0.61: the evening reminder (19:00 Kyiv, once a day): your streak and the gift waiting — only if the streak is alive and not claimed today
-      let remSent = 0; try { const kh = (new Date().getUTCHours() + 2) % 24, day = kyivDay(); if (kh === 19) {
-        const dl0 = await db.storage.from('srv').download('rem_sent.json'); let RJ: any = {}; if (dl0.data) { try { RJ = JSON.parse(await dl0.data.text()); } catch (_) {} }
-        if (!RJ[day]) { RJ = { [day]: Date.now() }; await db.storage.from('srv').upload('rem_sent.json', new Blob([JSON.stringify(RJ)], { type: 'application/json' }), { upsert: true });
-          const { data: R1 } = await db.from('profiles').select('id,ach').not('ach->tg', 'is', null).limit(5000); const { data: R2 } = await db.from('profiles').select('id,ach').not('ach->push', 'is', null).limit(5000);
-          const seen0 = new Set(); const RR = [...(R1 || []), ...(R2 || [])].filter((r: any) => !seen0.has(r.id) && seen0.add(r.id)); await priv(db, RR);
-          for (const r of RR) { const A = r.ach || {}; const D = A.daily || {}; if (A.noRem || D.d === day || D.d !== prevDay(day) || (D.s | 0) < 2) continue;
-            const s2 = (D.s % 7) + 1, n = DAILY[s2 - 1], uk = A.lang !== 'en', ru = A.lang === 'ru';
-            const gw = s2 === 6 ? ['колода карт на вибір', 'a deck of your choice'] : s2 === 7 ? ['стіл на вибір', 'a table of your choice'] : ['+' + n + ' монет', '+' + n + ' coins'];
-            const ttl = ru ? '🔥 Серия ' + (D.s | 0) + ' дн. — не дайте ей сгореть' : uk ? '🔥 Серія ' + (D.s | 0) + ' дн. — не дайте їй згоріти' : '🔥 ' + (D.s | 0) + '-day streak — keep it alive';
-            const body = ru ? 'Подарок дня ждёт: +' + n + ' монет. А в 21:00 — прайм-тайм: монеты ×2 и арена с призами.' : uk ? 'Подарунок дня чекає: ' + gw[0] + '. А о 21:00 — прайм-тайм: монети ×2 і арена з призами.' : 'Your daily gift is waiting: ' + gw[1] + '. And at 21:00 Kyiv — prime time: coins ×2 and an arena with prizes.';
-            if (A.tg) remSent += await tgTell(A.tg, '<b>' + ttl + '</b>\n' + body + (uk ? '\n\n<i>Вимкнути: /stop</i>' : '\n\n<i>Turn off: /stop</i>'), uk ? '🎁 Забрати' : '🎁 Claim', 'gift');
-            else if (A.push) remSent += await pushTo(db, [r], { title: ttl, body, tag: 'rem-' + day, url: '/?gift=1' }); } } } } catch (_) {}
+      // 1.73.0: the evening reminder about the daily reward: see remTick
+      if (body0.args?.dry) return json({ ok: true, dry: await remTick(db, true) });
+      let remSent = 0; try { remSent = (await remTick(db, false)).sent; } catch (_) {}
       const ev = pushEvents(Date.now()); if (!ev.length) return json({ ok: true, events: 0, rem: remSent });
       let doneJ: any = {}; const dl = await db.storage.from('srv').download('push_sent.json'); if (dl.data) { try { doneJ = JSON.parse(await dl.data.text()); } catch (_) {} }
       const EPOCH = Date.UTC(2026, 10, 7, 16, 0), season = Math.max(0, Math.floor((Date.now() - EPOCH + 3 * 864e5) / (4 * 7 * 864e5)));
@@ -1694,16 +1705,18 @@ const handle = async (req: Request): Promise<Response> => {
     }
     if (action === 'nudge') {
       const gid = String(gameId || '').toLowerCase(); const { data: g } = await db.from('games').select('state').eq('id', gid).maybeSingle(); const st = g?.state;
-      if (!st || st.phase !== 'play') return json({ ok: true, sent: 0 }); const meSlot = st.p1 === user.id ? 'p1' : st.p2 === user.id ? 'p2' : null; if (!meSlot) return json({ error: 'not_yours' }, 403);
+      const jn = args?.k === 'join'; if (!st || st.phase !== (jn ? 'opening' : 'play')) return json({ ok: true, sent: 0 }); const meSlot = st.p1 === user.id ? 'p1' : st.p2 === user.id ? 'p2' : null; if (!meSlot) return json({ error: 'not_yours' }, 403);
       const other = meSlot === 'p1' ? st.p2 : st.p1;
-      const oppTurn = st[st.turn === 'w' ? (st.white === st.p1 ? 'p1' : 'p2') : (st.white === st.p1 ? 'p2' : 'p1')] === other;
+      const oppTurn = jn ? meSlot === 'p2' : st[st.turn === 'w' ? (st.white === st.p1 ? 'p1' : 'p2') : (st.white === st.p1 ? 'p2' : 'p1')] === other;
       if (!other || String(other).startsWith('bot') || !oppTurn) return json({ ok: true, sent: 0 });
       const { data: o } = await db.from('profiles').select('id,ach').eq('id', other).maybeSingle(); if (!o) return json({ ok: true, sent: 0 });
-      await priv(db, [o]); const A = { ...(o.ach || {}) }; const N = { ...(A.nudge || {}) }; if (Date.now() - (N[gid] || 0) < 10 * 60e3) return json({ ok: true, sent: 0 });
-      N[gid] = Date.now(); for (const k of Object.keys(N)) if (Date.now() - N[k] > 864e5) delete N[k]; A.nudge = N; await db.from('profiles').update({ ach: A }).eq('id', other);
+      await priv(db, [o]); const A = { ...(o.ach || {}) }; const N = { ...(A.nudge || {}) }; const nk = jn ? 'j:' + gid : gid; if (Date.now() - (N[nk] || 0) < (jn ? 864e5 : 5 * 60e3)) return json({ ok: true, sent: 0 });
+      N[nk] = Date.now(); for (const k of Object.keys(N)) if (Date.now() - N[k] > 864e5) delete N[k]; A.nudge = N; await db.from('profiles').update({ ach: A }).eq('id', other);
       const { data: me } = await db.from('profiles').select('name').eq('id', user.id).maybeSingle(); const nm = String(me?.name || '').slice(0, 20); const en = A.lang === 'en';
-      let sent = 0; if (A.tg) sent += await tgTell(A.tg, en ? `🎲 Your turn! <b>${nm || 'Your opponent'}</b> is waiting for your move.` : `🎲 Ваш хід! <b>${nm || 'Суперник'}</b> чекає на ваш хід.`, en ? 'Play' : 'Грати', 'g-' + gid);
-      if (A.push) sent += await pushTo(db, [o], { title: en ? 'Your turn' : 'Ваш хід', body: en ? (nm || 'Your opponent') + ' is waiting for your move.' : (nm || 'Суперник') + ' чекає на ваш хід.', tag: 'turn-' + gid, url: '/' + (A.beta ? 'beta/' : '') + '#g-' + gid });
+      const ru = A.lang === 'ru', T3 = (x: string, y: string, z: string) => en ? y : ru ? z : x, who = nm.replace(/[&<>]/g, '') || T3('Суперник', 'Your opponent', 'Соперник');
+      const ttl = jn ? T3('За твоїм столом гість', 'A guest at your table', 'За твоим столом гость') : T3('Твій хід', 'Your turn', 'Твой ход'), bd = jn ? T3(who + ' уже сидить за нардами й чекає на тебе.', who + ' is at the nardy board, waiting for you.', who + ' уже сидит за нардами и ждёт тебя.') : T3(who + ' чекає за столом. Час на хід іде.', who + ' is waiting at the table. The clock is running.', who + ' ждёт за столом. Время на ход идёт.');
+      let sent = 0; if (A.tg) sent += await tgTell(A.tg, '<b>' + ttl + '</b>\n' + bd, T3('До столу', 'To the table', 'К столу'), 'g-' + gid);
+      if (A.push) sent += await pushTo(db, [o], { title: ttl, body: bd, tag: 'turn-' + gid, url: '/#g-' + gid });
       return json({ ok: true, sent });
     }
     if (action === 'crew') return await CREW.handle(db, user, args);
