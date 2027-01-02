@@ -64,7 +64,7 @@ function splitCold(css,HOT,COLD){ let core='', cold='', i=0; const only=t=>!HOT.
     s=s.slice(0,big.index)+'<script>'+ld+out+'</script>'+s.slice(big.index+big[0].length); console.log('cold.js',cold.length,'functions',pick.length,'of',list.size); }
   let items='', pagesCss='';
   const words=x=>new Set(x.match(/[A-Za-z0-9_-]+/g)||[]), HOT=words(s.replace(/<style>[\s\S]*?<\/style>/g,'')), COLD=words(coldJs); let coldCss='';
-  s=s.replace(/<style>([\s\S]*?)<\/style>/g,(m,c)=>{ const min0=new CleanCSS({level:1}).minify(c).styles; const [min,cc]=splitCold(min0,HOT,COLD); coldCss+=cc; const [core0,it]=splitCss(min); items+=it; const [core,pg]=splitPages(core0); pagesCss+=pg; return '<style>'+core+'</style>'; });
+  s=s.replace(/<style>([\s\S]*?)<\/style>/g,(m,c)=>{ const min0=new CleanCSS({level:1}).minify(c).styles.replace(/var\((--(?:crT|lift|trt|y)),0\)/g,'var($1,0px)'); const [min,cc]=splitCold(min0,HOT,COLD); coldCss+=cc; const [core0,it]=splitCss(min); items+=it; const [core,pg]=splitPages(core0); pagesCss+=pg; return '<style>'+core+'</style>'; });
   { const hc=md5(coldCss); fs.writeFileSync(path.join(outDir,'cold.css'),coldCss); s=s.replace('@@COLDCSS',hc); console.log('cold.css',coldCss.length); }
   { const hp2=md5(pagesCss); fs.writeFileSync(path.join(outDir,'pages.css'),pagesCss); s=s.replace(/<\/body>(?![\s\S]*<\/body>)/,'<link rel="stylesheet" href="pages.css?v='+hp2+'" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="pages.css?v='+hp2+'"></noscript></body>'); console.log('pages.css',pagesCss.length); }
   const hs=md5(items); fs.writeFileSync(path.join(outDir,'skins.css'),items);
