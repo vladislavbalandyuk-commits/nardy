@@ -1,0 +1,9 @@
+name: remdry
+# How many people would get the evening reminder now (numbers only, nothing is sent)
+on: workflow_dispatch
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sS -X POST https://zndzvicklrkxkrpmkybg.supabase.co/functions/v1/game -H 'Content-Type: application/json' -H 'apikey: sb_publishable_RN7RCyueFTrdIUyOllJKWA_wxMp2Bpz' -d '{"action":"push_tick","args":{"dry":1}}'
