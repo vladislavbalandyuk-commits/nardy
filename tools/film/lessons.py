@@ -110,18 +110,19 @@ def wall(y=34,w=108,z=9,k=1.0):
     M.use_nodes=True; nt=M.node_tree; b=nt.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(0,0,0,1); b.inputs['Roughness'].default_value=1; b.inputs['Specular IOR Level'].default_value=0; t=nt.nodes.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(f'/tmp/lf/bk_{WHAT}.png'); nt.links.new(t.outputs[0],b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value=k; M.cycles.emission_sampling='NONE'; o.visible_diffuse=False; o.visible_shadow=False
 if WHAT=='nd':
     # an oak board, wooden checkers, two dice: a throw of a double and the first move
-    OAK=wood('#D9A66B','#B57B42',(.25,3,3),r=.6,coat=0); FRM=wood('#6B3E20','#3A1E0E',(1,5,5)); DK=mat('#3A2114',.45,coat=.2); RD=mat('#8E2A1E',.45,coat=.2); LW=wood('#E6C392','#C99C62',(2,6,6)); DW=wood('#5E3620','#311A0D',(2,6,6))
+    OAK=mat('#1F8A7A',.85,bump=420,bs=.2,sheen=.25); FRM=mat('#141414',.4,coat=.4); DK=mat('#11483F',.7); RD=mat('#F0DEC0',.6); LW=mat('#F4EAD7',.34,coat=.45); DW=mat('#E2412C',.34,coat=.45)
     box((0,0,-.3),(24,19,.6),OAK,.05)
     for c,s in (((0,9.9,.35),(26,1.2,1.7)),((0,-9.9,.35),(26,1.2,1.7)),((12.4,0,.35),(1.2,21,1.7)),((-12.4,0,.35),(1.2,21,1.7)),((0,0,.3),(1.1,18.8,1.3))): box(c,s,FRM,.12)
+    for c,q in (((0,9.28,.62),(24,.12,.12)),((0,-9.28,.62),(24,.12,.12))): box(c,q,mat(RED,.4),.02)
     px=lambda i:(-10.6+i*1.8) if i<6 else (1.6+(i-6)*1.8)
     for sd in (1,-1):
         for i in range(12):
-            x=px(i); y=9.25*sd; L=7.2; pts=[(.78*(1-k/12)**.7,k/12) for k in range(13)]; v=[(x-w,y-sd*L*t,.012) for w,t in pts]+[(x+w,y-sd*L*t,.012) for w,t in reversed(pts)]; f=list(range(len(v))); mesh(v,[f if sd<0 else f[::-1]],DK if (i+(sd>0))%2 else RD)
+            x=px(i); y=9.25*sd; L=7.2; pts=[(.8*(1-k/12),k/12) for k in range(13)]; v=[(x-w,y-sd*L*t,.012) for w,t in pts]+[(x+w,y-sd*L*t,.012) for w,t in reversed(pts)]; f=list(range(len(v))); mesh(v,[f if sd<0 else f[::-1]],DK if (i+(sd>0))%2 else RD)
     def chk(m,g):
         o=cyl(.8,.36,m,64,.09)
-        for r,h in ((.6,.375),(.5,.35),(.3,.375),(.2,.35)): q=cyl(r,.02,g if h<.36 else m,48,.005); q.parent=o; q.location=(0,0,h-.005)
+        for r,h in ((.6,.35),(.53,.375)): q=cyl(r,.02,g if h<.36 else m,48,.005); q.parent=o; q.location=(0,0,h-.005)
         return o
-    G1=mat('#A9793F',.6); G2=mat('#1E0F07',.6); hero=None
+    G1=mat('#BFB08F',.5); G2=mat('#8F2417',.5); hero=None
     for k in range(15):
         a=chk(LW,G1); a.location=(px(11)+.03*math.sin(k*3),8.3-(k%5)*1.64,(k//5)*.365+.01); a.rotation_euler=(0,0,k)
         b=chk(DW,G2); b.location=(px(0)+.03*math.cos(k*3),-8.3+(k%5)*1.64,(k//5)*.365+.01); b.rotation_euler=(0,0,k*2)
@@ -151,10 +152,10 @@ if WHAT=='nd':
         dz=Vector(D1.location); fc=dz.lerp(Vector(p),eio((t-1.6)/.6)) if t<3.4 else Vector(p).lerp(Vector((0,0,0)),eio((t-3.4)/.8)); look(f,loc,tg,lerp(30,38,eio(t/4)),fc,lerp(2.0,7,eio((t-1.4)/2.2)))
 elif WHAT=='kz':
     # the cards are beaten one after another, and the goat jumps on the table
-    table('/tmp/lf/t_koza.png'); WL=mat('#EFE4D0',.85,bump=26,bs=.55,sheen=.4); HR=mat('#4A3426',.5,bump=30,bs=.3,coat=.15); HF=mat('#211611',.4,coat=.3); EY=mat('#0E0B0A',.12,coat=.8); PK=mat('#C98F7C',.6); RB=mat(RED,.5,coat=.2); BL=mat('#C8CCD0',.25,coat=.6); BL.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=1
-    deck=[card('koza','back') for _ in range(9)]
+    table('/tmp/lf/t_kz.png'); WL=mat('#B8763C',.85,bump=26,bs=.55,sheen=.4); HR=mat('#4A3426',.5,bump=30,bs=.3,coat=.15); HF=mat('#211611',.4,coat=.3); EY=mat('#0E0B0A',.12,coat=.8); PK=mat('#8A5230',.6); RB=mat(RED,.5,coat=.2); BL=mat('#C8CCD0',.25,coat=.6); BL.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=1
+    deck=[card('yar','back') for _ in range(9)]
     for i,o in enumerate(deck): o.location=(-5.6+.02*math.sin(i*7),.9+.03*math.cos(i*5),.02+i*.03); o.rotation_euler=(math.pi,0,.25+.03*math.sin(i*3))
-    c1,c2,c3=card('koza','9c'),card('koza','Kh'),card('koza','Ah')
+    c1,c2,c3=card('yar','9c'),card('yar','Kh'),card('yar','Ah')
     G=empty(); ball((1.45,.82,.86),WL,(0,0,2.25),(0,.08,0),G); ball((.85,.72,.86),WL,(1.0,0,2.35),(0,0,0),G); ball((.8,.76,.8),WL,(-.95,0,2.3),(0,0,0),G)
     for x,y in ((.95,.42),(.95,-.42),(-1.05,.42),(-1.05,-.42)):
         tube([(x,y,2.1,.36),(x+.04,y,1.3,.21),(x-.02,y,.7,.15),(x,y,.22,.15)],WL,G); q=cyl(.21,.26,HF,24,.05); q.parent=G; q.location=(x+.03,y,.0)
@@ -163,7 +164,7 @@ elif WHAT=='kz':
     H=empty(G,(1.75,0,3.85)); ball((.6,.42,.45),WL,(.1,0,.12),(0,.35,0),H); ball((.44,.3,.3),WL,(.62,0,-.12),(0,.42,0),H); ball((.13,.2,.12),PK,(1.0,0,-.22),(0,.3,0),H)
     for s in (1,-1):
         tube([(.02,s*.17,.42,.17),(-.02,s*.24,.95,.155),(-.35,s*.38,1.42,.125),(-.85,s*.56,1.45,.09),(-1.12,s*.68,1.08,.03)],HR,H); ball((.13,.34,.07),WL,(-.12,s*.56,.18),(s*.5,.2,0),H); ball(.085,EY,(.4,s*.3,.2),(0,0,0),H); ball(.024,mat('#ffffff',.2),(.47,s*.35,.245),(0,0,0),H)
-    tube([(.62,0,-.34,.13),(.6,0,-.62,.1),(.5,0,-.95,.02)],mat('#D8C6A8',.9),H)
+    tube([(.62,0,-.34,.13),(.6,0,-.62,.1),(.5,0,-.95,.02)],mat('#F0DEC0',.9),H)
     melt(G,WL); melt(H,WL,.035); wall()
     area((-4,-7,11),(0,0,1),4,1500,'#FFE3C6'); area((9,6,6),(1,1,2),4,1500,'#FF4A30'); area((-9,6,5),(0,1,2),4,900,'#46CDB8'); area((3,-11,4),(0,0,2),6,420,'#FFF0E0')
     def deal(o,t,t0,t1,x,y,z,rz,f,sp):
@@ -182,8 +183,8 @@ elif WHAT=='kz':
         fc=path(t,[(0,(-5.6,.9,.2)),(.6,(-.4,-2.2,0)),(2.2,(.4,-2.3,0)),(2.9,(.6,.4,3.2)),(4,(.6,.2,3.6))]); look(f,loc,tg,lerp(32,40,eio((t-2.4)/1.8)),fc,lerp(2.2,4.0,eio((t-2.3)/1)),sh)
 else:
     # the hand empties card by card; the last card gets the jester's cap
-    table('/tmp/lf/t_blaz.png'); fel=lambda h:mat(h,.82,bump=300,bs=.3,sheen=.5); BE=mat(CREAM,.3,coat=.6)
-    CD=[card('blaz',x) for x in ('6s','9d','Qc','10s','Kd')]; LAST=card('blaz','Jh')
+    table('/tmp/lf/t_dr.png'); fel=lambda h:mat(h,.82,bump=300,bs=.3,sheen=.5); BE=mat(CREAM,.3,coat=.6)
+    CD=[card('yar',x) for x in ('6s','9d','Qc','10s','Kd')]; LAST=card('yar','Jh')
     Hh=empty(); b=cyl(.78,.42,fel(CREAM),48,.1); b.parent=Hh; b.location=(0,0,-.05)
     tube([(0,.05,.1,.7),(0,.08,.9,.62),(.05,.1,1.7,.36),(.2,.05,2.35,.07)],fel(NAVY),Hh); ball(.2,BE,(.22,.05,2.5),(0,0,0),Hh)
     tube([(-.2,0,.12,.6),(-.75,0,1.05,.56),(-1.6,-.05,1.5,.36),(-2.25,-.1,.95,.17),(-2.35,-.1,.45,.05)],fel(RED),Hh); ball(.2,BE,(-2.36,-.1,.3),(0,0,0),Hh)
