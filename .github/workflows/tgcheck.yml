@@ -1,0 +1,23 @@
+name: tgcheck
+# Presses "Log in with Telegram" on the live site (computer and phone) and prints what Telegram's page says. Nobody is signed in.
+on: workflow_dispatch
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          npm i playwright@1 >/dev/null 2>&1
+          npx playwright install --with-deps chromium webkit >/dev/null 2>&1
+          cat > t.js <<'JS'
+          const pw=require('playwright');
+          (async()=>{ for(const [nm,eng,dev] of [['desktop','chromium',null],['android','chromium','Pixel 7'],['iphone','webkit','iPhone 14']]){ const b=await pw[eng].launch();
+            const c=await b.newContext(dev?{...pw.devices[dev]}:{viewport:{width:1440,height:900}}); const p=await c.newPage(); p.on('pageerror',e=>console.log(nm,'pageerror',e.message)); p.on('requestfailed',r=>/telegram/.test(r.url())&&console.log(nm,'failed',r.url(),r.failure().errorText));
+            await p.addInitScript(()=>{ try{ for(const k of ['yaOn','tutDone']) localStorage.setItem('nardy_'+k,'1'); localStorage.setItem('nardy_cin','false'); localStorage.setItem('nardy_lang','"uk"'); }catch(e){} });
+            await p.goto('https://kubyk-kozyr.com/',{waitUntil:'load'}); await p.waitForTimeout(6000);
+            await p.evaluate(()=>__yaOpen('me')); await p.waitForTimeout(3500);
+            console.log(nm,'buttons',await p.evaluate(()=>[...document.querySelectorAll('.tgbtn')].map(e=>e.innerText.trim()+' '+e.offsetWidth+'x'+e.offsetHeight).join(' | ')),'widget',await p.evaluate(()=>!!(window.Telegram&&Telegram.Login&&Telegram.Login.auth)));
+            const pop=c.waitForEvent('page',{timeout:12000}).catch(()=>null); const bt=p.locator('.tgbtn:visible').first(); await bt.click({timeout:5000}).catch(e=>console.log(nm,'click',e.message.slice(0,200)));
+            const w=await pop; if(!w) console.log(nm,'NO POPUP; url',p.url().slice(0,90)); else { await w.waitForLoadState().catch(()=>{}); await w.waitForTimeout(3000); console.log(nm,'popup',w.url().replace(/[?#].*/,'')); console.log(nm,'says',(await w.evaluate(()=>document.body.innerText).catch(e=>e.message)).replace(/\s+/g,' ').slice(0,500)); }
+            console.log(nm,'toast',await p.evaluate(()=>[...document.querySelectorAll('#toast,.toast')].map(e=>e.innerText).join('|'))); await b.close(); } })();
+          JS
+          node t.js
