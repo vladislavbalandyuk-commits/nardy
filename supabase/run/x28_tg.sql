@@ -1,0 +1,6 @@
+-- read-only: who could get a reminder (counts only)
+select json_build_object('ext',(select json_agg(extname) from pg_extension where extname in ('pg_net','pg_cron')),'jobs',(select json_agg(json_build_object('n',jobname,'s',schedule)) from cron.job),
+ 'tg',(select count(*) from profiles where ach ? 'tg'),'tg_off',(select count(*) from profiles where ach ? 'tg' and ach ? 'noRem'),'push',(select count(*) from profiles where ach ? 'push'),
+ 'seen',(select json_build_object('d1',count(*) filter (where d>=current_date-1),'d7',count(*) filter (where d>=current_date-7),'d30',count(*) filter (where d>=current_date-30),'older',count(*) filter (where d<current_date-30 or d is null)) from (select (select max(x)::date from jsonb_array_elements_text(case when jsonb_typeof(ach->'days')='array' then ach->'days' else '[]'::jsonb end) x) d from profiles where ach ? 'tg') q),
+ 'streak',(select json_object_agg(s,n) from (select coalesce(ach->'daily'->>'s','-') s,count(*) n from profiles where ach ? 'tg' group by 1) z),
+ 'live_games',(select json_build_object('all',count(*),'h1',count(*) filter (where updated_at<now()-interval '1 hour')) from games where state->>'phase'='play' and p2 is not null and updated_at>now()-interval '3 days')) r;
