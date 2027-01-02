@@ -8896,6 +8896,7 @@ html body.yar.gm2.ingame:not(#_a).pg41 #plTop>.gmpct:not(#_b){left:auto!importan
 @media (min-width:861px){#yaApp .yhome aside .yads1t b{white-space:normal!important;text-wrap:balance}#yaApp.f3 .yhome .ydly1{min-width:0;gap:6px!important}#yaApp.f3 .yhome .ydlyb{padding-left:12px!important;padding-right:12px!important;font-size:13px!important}}
 @media (min-width:861px) and (max-width:1400px){#yaApp.f1 .yhome aside .yads1t small{display:none!important}#yaApp.f1 .yhome aside .yads1{gap:8px}#yaApp.f1 .yhome aside .yads1 em{padding:10px 12px;font-size:13px}#yaApp.f1 .yhome aside .yads1t b{font-size:14px;line-height:1.15}#yaApp.f3 .yhome .ydlyi:not(:has(.mhth)){display:none!important}#yaApp .yhome aside .yh2{font-size:16px!important}}
 @media (min-width:861px) and (max-width:1400px){#yaApp .yhome aside .ydlyh .yh2{font-size:13.5px!important;white-space:normal;min-width:0}#yaApp .yhome aside .ydlyh .ymu{flex:none}}
+@media (min-width:861px){html body :is(#kzPg,#drPg) .kzroom.ya .ya-seats:is(.n5,.n6){grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}html body :is(#kzPg,#drPg) .kzroom.ya .ya-seats:is(.n5,.n6) .ya-seat.ya-seat{height:clamp(132px,20vh,200px);padding-top:10px;padding-bottom:12px}html body :is(#kzPg,#drPg) .kzroom.ya .ya-seats:is(.n5,.n6) .ya-seat.ya-seat .ya-av{--s:clamp(46px,8vh,92px);top:10px}html body :is(#kzPg,#drPg) .kzroom.ya .ya-seats:is(.n5,.n6) .ya-seat.emp.emp{gap:5px}html body :is(#kzPg,#drPg) .kzroom.ya .ya-seats:is(.n5,.n6) .ya-seat .ya-plus{width:44px;height:44px;font-size:28px}html body :is(#kzPg,#drPg) .kzroom.ya .ya-act.ya-act{position:sticky;bottom:-36px;background:#121212;z-index:2;padding-bottom:36px;margin-bottom:-36px}}
 @media (max-width:860px) and (max-height:700px){.kzroom.port .side>.funl{display:none!important}}
 @media (min-width:861px) and (max-width:1160px){#yaApp .yhome aside .yh2{font-size:13px!important}#yaApp .yhome aside .yads1i{display:none}#yaApp .yhome .ypzHr{gap:6px}#yaApp .yhome .ypzHr .ypzAr{font-size:12px}#yaApp.f3 .yhome .ydly{grid-template-columns:minmax(0,1fr)!important}#yaApp.f3 .yhome .ydlyb{width:100%!important}}
 #yaApp .ylook .ylkT small{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
@@ -12704,7 +12705,7 @@ prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.boar
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
 // 1.63.0: a preview check only — on *.pages.dev with ?autoplay=1 the bots also play your seat in Kozel and Durak, so a whole game can be watched
 window.__autoMe=()=>/\.pages\.dev$/.test(location.hostname)&&/[?&]autoplay=1/.test(location.search);
-const APP_VERSION='1.71.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.71.1';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -15015,6 +15016,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.71.1',d:'02.01.2027',uk:['Дурень: стіл на п’ятьох і шістьох вміщується на екран, кнопка «Почати» завжди видна.','На телефоні підписи вільних місць більше не налазять один на одного.'],en:['Durak: a table for five or six fits the screen, the Start button is always visible.','On phones the labels of free seats no longer overlap.']},
 {v:'1.71.0',d:'02.01.2027',uk:['Нарди: шашки, якими можна ходити, тепер видно й тоді, коли граєш червоними.','Козел: після «Закрити стіл» повертаєшся у звичайне меню гри.','Тексти більше не налазять і не обрізаються: головна, столи з друзями, довгі імена, вузькі екрани.'],en:['Nardy: the checkers you can move now stand out when you play red too.','Kozel: closing a table for friends takes you back to the normal game menu.','Texts no longer overlap or get cut: home page, tables with friends, long names, narrow screens.']},
 {v:'1.70.0',d:'02.01.2027',uk:['Уроки нардів, Козла і Дурня починаються з нових роликів: нова дошка, нові столи, нові карти.','Додали розділ «Статті й поради»: стратегія, шанси на кубиках, задачі з відповідями, довгі й короткі нарди.','Унизу головної тепер є посилання на правила, статті й новини.'],en:['The nardy, Kozel and Durak lessons open with new films: new board, new tables, new cards.','New section «Articles and tips»: strategy, dice odds, puzzles with solutions, long and short nardy.','The home page now links to the rules, the articles and the news.']},
 {v:'1.69.0',d:'02.01.2027',uk:['Нарди: дошка тепер на весь екран, фішки більші, твій хід і кроки видно збоку','Стрілка на дошці показує дорогу додому в перших трьох партіях','Безкоштовні фішки стали кремові й червоні'],en:['Backgammon: the board fills the screen, checkers are bigger, your turn and pips at the side','An arrow on the board shows the way home in your first three games','The free checkers are now cream and red']},
@@ -20180,7 +20182,7 @@ function paintRoomOld(st){ // (portrait / old layout)
  const myS=host?0:(NET&&NET.seat!=null?NET.seat:null); const n=seats.length;
  seats.forEach((x,i)=>{ const loc=myS==null?i:(i-myS+n)%n; const s=el('seat p'+n+'-'+loc+' k-'+x.kind+(K.phase==='search'&&x.kind==='empty'?' look':'')); const a=sH('span','kzav'); a.style.setProperty('--s','58px');
    if(x.kind==='empty'){ a.classList.add('emp'); a.textContent=K.phase==='search'?'…':'+'; } else { try{ avatarInto(a,x.av,x.name); }catch(e){} }
-   const nm=sH('b',null,x.kind==='empty'?(K.phase==='search'?NT('шукаємо…','searching…'):NT('вільне місце','free seat')):(i===myS?T('you'):x.name));
+   const nm=sH('b',null,x.kind==='empty'?(K.phase==='search'?NT('шукаємо…','searching…'):NT('вільно','free')):(i===myS?T('you'):x.name));
    const tag=sH('small',null,x.kind==='me'?(NET&&NET.solo?'':NT('господар столу','host')):x.kind==='friend'?NT('друг','friend'):x.kind==='bot'?NT('сідає за стіл','takes a seat'):(lob&&lob.n===4&&i===2?NT('твій партнер','your partner'):''));
    s.append(a,nm,tag); if(x.kind==='empty'&&host&&K.phase==='room'&&window.__pcOk&&__pcOk()){ nm.textContent=NT('покликати','invite'); s.classList.add('inv'); s.setAttribute('role','button'); s.tabIndex=0; s.onclick=()=>__pcAsk('kz',NET.room,()=>netShare(roomLink(NET.room))); } tbl.appendChild(s); });
  if(K.phase==='search'){ const sr=el('kzsrch'); sr.append(el('dice'), sH('b','tm',srchTime())); tbl.appendChild(sr); }
@@ -20705,7 +20707,7 @@ function paintRoomOld(st){
  const myS=host?0:(NET&&NET.seat!=null?NET.seat:null); const n=seats.length;
  seats.forEach((x,i)=>{ const loc=myS==null?i:(i-myS+n)%n; const s=el('seat p'+n+'-'+loc+' k-'+x.kind+(srch&&x.kind==='empty'?' look':'')); const a=sH('span','kzav'); a.style.setProperty('--s','58px');
    if(x.kind==='empty'){ a.classList.add('emp'); a.textContent=srch?'…':'+'; } else { try{ avatarInto(a,x.av,x.name); }catch(e){} }
-   const nm=sH('b',null,x.kind==='empty'?(srch?NT('шукаємо…','searching…'):NT('вільне місце','free seat')):(i===myS?NT('Ти','You'):x.name));
+   const nm=sH('b',null,x.kind==='empty'?(srch?NT('шукаємо…','searching…'):NT('вільно','free')):(i===myS?NT('Ти','You'):x.name));
    const tag=sH('small',null,x.kind==='me'?(NET&&NET.solo?'':NT('господар столу','host')):x.kind==='friend'?NT('друг','friend'):x.kind==='bot'?NT('сідає за стіл','takes a seat'):'');
    s.append(a,nm,tag); if(x.kind==='empty'&&host&&D.phase==='room'&&window.__pcOk&&__pcOk()){ nm.textContent=NT('покликати','invite'); s.classList.add('inv'); s.setAttribute('role','button'); s.tabIndex=0; s.onclick=()=>__pcAsk('dr',NET.room,()=>netShare(roomLink(NET.room))); } tbl.appendChild(s); });
  if(srch){ const sr=el('kzsrch'); sr.append(el('dice'), sH('b','tm',srchTime())); tbl.appendChild(sr); }
