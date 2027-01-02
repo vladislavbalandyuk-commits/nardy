@@ -8881,6 +8881,87 @@ body.yar :is(#kzPg,#drPg).v2.port .a2[data-n="2"] .kzbtn{font-size:26px!importan
 :is(#kzPg,#drPg).v2 .kzhand .kzc.can::after{background:#36B5A0!important;box-shadow:none!important}
 #drPg.v2.dend .m2,#drPg.v2.dend .a2{filter:brightness(.4) saturate(.6);pointer-events:none}
 @media (prefers-reduced-motion:reduce){:is(#kzPg,#drPg).v2 .k2.pulse .lb2 i,:is(#kzPg,#drPg).v2 .k2.got .lb2{animation:none}}
+/* 1.69.0 nardy: the whole screen is the board. The same slanted black panel and red line as at the card tables */
+.board[data-b=tri],.tray[data-b=tri],.mb[data-b=tri]{--frame:#17655A;--frame2:#145F54;--field:#1F8A7A;--field2:#1F8A7A;--p1:#F0DEC0;--p2:#14584E;--bar:#124F46;--num:rgba(244,234,215,.75);--edge:transparent;--trayIn:rgba(0,0,0,.22);--tc:#F4EAD7}
+.board[data-b=tri] .half:not(#_a),.mb[data-b=tri] .mf:not(#_a){background:linear-gradient(108deg,#1A7669 0 46%,#1F8A7A 46.2%)!important;box-shadow:none!important}.board[data-b=tri] #hR:not(#_a){background:#1F8A7A!important}
+.board[data-b=tri] .half::before,.board[data-b=tri] .half::after{content:none!important}
+.board[data-b=tri] .pt::before{top:0!important;bottom:3%!important;left:6%!important;right:6%!important;-webkit-mask:none!important;mask:none!important;transform:none!important;clip-path:polygon(0 0,100% 0,50% 100%)!important;background:var(--p1)!important}.board[data-b=tri] .prow.bot .pt::before{top:3%!important;bottom:0!important;clip-path:polygon(50% 0,100% 100%,0 100%)!important}.board[data-b=tri] .pt.alt::before{background:var(--p2)!important}
+.mb[data-b=tri] .mp{-webkit-mask:none!important;mask:none!important;clip-path:polygon(0 0,100% 0,50% 100%)}
+[data-ck=flat]{--ckwBg:#F4EAD7;--ckwEdge:#BFB08F;--ckwRing:inset 0 0 0 calc(var(--cs)*.03) #BFB08F;--ckwTx:#121212;--ckbBg:#E2412C;--ckbEdge:#8F2417;--ckbRing:inset 0 0 0 calc(var(--cs)*.03) #8F2417;--ckbTx:#fff;--ckIn:19%}
+[data-ck=flatk]{--ckwBg:#F4EAD7;--ckwEdge:#BFB08F;--ckwRing:inset 0 0 0 calc(var(--cs)*.03) #BFB08F;--ckwIn:transparent;--ckwTx:#121212;--ckbBg:#1B1B1B;--ckbEdge:#000;--ckbRing:inset 0 0 0 calc(var(--cs)*.03) #000;--ckbIn:transparent;--ckbTx:#F4EAD7;--ckIn:19%}body[data-ck=flat] .tslot i.b{background:#E2412C!important}body[data-ck=flat] .ck.b::before{border-color:#F4EAD7!important}body[data-ck=flat]:not(.nynd) .pl.nds .pav .chip.mini.b:not(#_a):not(#_b){--k:#E2412C!important}body[data-ck=flat]:not(.nynd) .hist .hd.b{background:#E2412C!important}
+body.yar.gm2.ingame{--ndP:clamp(310px,23vw,400px);--ndS:52px;--ndV:5px}
+html body.yar.gm2.ingame:not(#_a) #stage{padding:0!important;display:flex!important;align-items:stretch!important;justify-content:flex-start!important;overflow:hidden}
+html body.yar.gm2.ingame:not(#_a) #stage .bw{gap:0!important;width:100%;filter:none!important;align-items:stretch}
+html body.yar.gm2.ingame:not(#_a) #board,html body.yar.gm2.ingame:not(#_a) #tray{padding:0!important;border-radius:0!important;box-shadow:none!important;border:0!important;animation:none}
+html body.yar.gm2.ingame:not(#_a) #board{flex:none;align-self:center}
+html body.yar.gm2.ingame:not(#_a) #board .half{height:calc(var(--cs)*(var(--prow)*2 + 1) + var(--ndV)*2)!important;padding:var(--ndV) 0;box-sizing:border-box;border-radius:0!important}
+html body.yar.gm2.ingame:not(#_a) #board .stack:has(>:nth-child(4))>*+*{margin-top:min(0px,calc((var(--prow)*.97 - .95)*var(--cs)/3 - .92*var(--cs)))}
+html body.yar.gm2.ingame:not(#_a) #board .stack:has(>:nth-child(5))>*+*{margin-top:min(0px,calc((var(--prow)*.97 - .95)*var(--cs)/4 - .92*var(--cs)))}
+html body.yar.gm2.ingame:not(#_a) #board .prow.bot .stack:has(>:nth-child(4))>*+*{margin-top:0;margin-bottom:min(0px,calc((var(--prow)*.97 - .95)*var(--cs)/3 - .92*var(--cs)))}
+html body.yar.gm2.ingame:not(#_a) #board .prow.bot .stack:has(>:nth-child(5))>*+*{margin-top:0;margin-bottom:min(0px,calc((var(--prow)*.97 - .95)*var(--cs)/4 - .92*var(--cs)))}
+html body.yar.gm2.ingame:not(#_a) #board .prow.top .num{top:auto;bottom:calc(var(--cs)*-.24)}html body.yar.gm2.ingame:not(#_a) #board .prow.bot .num{bottom:auto;top:calc(var(--cs)*-.24)}html body.yar.gm2.ingame:not(#_a) #board .num{font:600 clamp(9px,calc(var(--cs)*.17),14px)/1 'Rubik',sans-serif;opacity:.8}
+html body.yar.gm2.ingame:not(#_a) #board .dice{top:50%!important;transform:translateY(-50%)!important}html body.yar.gm2.ingame:not(#_a).pg41 #board:has(#ndWay) #diceR{transform:translate(-36px,-50%)!important}
+html body.yar.gm2.ingame:not(#_a) #vGame:has(#coach:not(.hidden)) :is(.sec:has(>#histD),.sec:has(>.rules),#plTop .nst,#plBot .nst){display:none!important}
+html body.yar.gm2.ingame:not(#_a) #btnUndoB{display:none!important}html body.yar.gm2.ingame:not(#_a).pg41:has(#ndUndo.on) #plBot :is(.gmpct,.sc){visibility:hidden}
+#ndWay{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
+html body.yar.gm2.ingame:not(#_a) .hud,html body.yar.gm2.ingame:not(#_a) #vGame{background:none!important}
+/* computers and phones held sideways: the panel at the right */
+@media (min-width:861px),(orientation:landscape) and (max-height:540px){
+html body.yar.gm2.ingame:not(#_a):not(.pg41) .app{grid-template-columns:minmax(0,1fr) var(--ndP)!important;grid-template-rows:auto minmax(0,1fr)!important;position:relative}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) #stage{grid-column:1;grid-row:1/3;height:100vh!important;height:100dvh!important}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) .app>header{grid-column:2;grid-row:1;padding:22px 22px 0 14px!important;background:none!important;z-index:5;display:flex;align-items:flex-start;gap:8px;min-width:0}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) .app>.hud{grid-column:2;grid-row:2;position:relative;z-index:4;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:thin;min-height:0}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) .app::before,html body.yar.gm2.ingame:not(#_a):not(.pg41) .app::after{content:"";position:fixed;right:0;top:0;bottom:0;width:calc(var(--ndP) + var(--ndS));background:#E2412C;clip-path:polygon(var(--ndS) 0,100% 0,100% 100%,0 100%);z-index:3;pointer-events:none}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) .app::after{width:calc(var(--ndP) + var(--ndS) - 11px);background:#121212}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) #tray{flex:1 1 auto!important;width:auto!important;min-width:0;height:auto!important;flex-direction:column!important;gap:0!important;align-self:stretch}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) #tray .tslot{width:calc(var(--cs)*.8);flex:1;border-radius:0!important;padding:10px 0!important;box-sizing:border-box}html body.yar.gm2.ingame:not(#_a):not(.pg41) #tray .tslot.bot{border-top:2px solid rgba(0,0,0,.25)}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) #tray .tc{padding:5px 8px!important;font-size:15px!important}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) #vGame{display:flex!important;flex-direction:column;min-height:100%;box-sizing:border-box;padding:18px 22px 20px 14px!important;gap:0!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) #vGame.hidden{display:none!important}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) #vGame>.sec:has(>#plTop){display:contents!important}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) #qrBar{order:7;margin:0 0 10px!important;flex-wrap:wrap}html body.yar.gm2.ingame:not(#_a):not(.pg41) #plTop{order:1}html body.yar.gm2.ingame:not(#_a):not(.pg41) #coach{order:2}html body.yar.gm2.ingame:not(#_a):not(.pg41) #odds{order:3;margin:0 0 18px!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) #vGame>.sec{order:4;margin:0 0 8px!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) #ctlSec{order:6!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) #plBot{order:8;margin-top:auto!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) #vGame>.sec:has(>.share){order:9!important;margin:0!important}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) .pl.nds,html body.yar.gm2.ingame:not(#_a):not(.pg41) .pl.nds.turn{background:none!important;box-shadow:none!important;color:#F4EAD7!important;padding:0!important;margin:0 0 20px!important;grid-template-columns:84px minmax(0,1fr) auto!important;gap:0 14px!important}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) .pl.nds>.pav,html body.yar.gm2.ingame:not(#_a):not(.pg41) .pl.nds .pav :is(.frl,.av,img){width:84px!important;height:84px!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) .pl.nds.turn>.pav::before{background:#36B5A0!important;inset:-4px!important}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) .pl.nds .nm{font-size:20px!important;white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}html body.yar.gm2.ingame:not(#_a):not(.pg41) .pl.nds .sub,html body.yar.gm2.ingame:not(#_a):not(.pg41) .pl.nds.turn .sub{color:#CFC6B8!important;font-size:14px!important}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) .pl.nds .sc,html body.yar.gm2.ingame:not(#_a):not(.pg41) .pl.nds.turn .sc{background:#2C2C2C!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) .pl.nos .sc{display:none!important}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) .pl.nds .nst{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;gap:18px;align-items:center;margin-top:12px!important;padding:0!important;border:0!important}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) .nst span:first-child{flex-direction:row-reverse;align-items:center;gap:10px}html body.yar.gm2.ingame:not(#_a):not(.pg41) .nst span:first-child b{font:400 38px/1 'Dela Gothic One','Rubik',sans-serif}html body.yar.gm2.ingame:not(#_a):not(.pg41) .nst i{color:#CFC6B8!important;font-size:14px;line-height:1.15;max-width:76px}html body.yar.gm2.ingame:not(#_a):not(.pg41) .nst span.z{visibility:hidden}html body.yar.gm2.ingame:not(#_a):not(.pg41) .nst span:last-child{flex-wrap:wrap}html body.yar.gm2.ingame:not(#_a):not(.pg41) .nst u{background:linear-gradient(#36B5A0,#36B5A0) 0 0/var(--p) 100% no-repeat,rgba(244,234,215,.16)!important;flex:1 0 100%}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) #gm2Top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;flex:1;min-width:0;margin:0!important}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) #gm2Top .gm2t{flex:1;min-width:0;margin:0!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) #gm2Top .gm2t b{font-size:17px!important;line-height:1.15!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal!important}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) .gm2turn{display:flex!important;order:9;flex:0 0 calc(100% + var(--ndC,0px));height:50px;margin:6px 0 0!important;justify-content:center;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) .gm2turn.me{background:#36B5A0!important;color:#121212!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) .gm2turn b,html body.yar.gm2.ingame:not(#_a):not(.pg41) .gm2turn span{font:400 18px/1 'Dela Gothic One','Rubik',sans-serif!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) .gm2turn i{display:none}html body.yar.gm2.ingame:not(#_a):not(.pg41) .gm2turn.low{background:#E2412C!important;color:#fff!important}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) .app>header .hdr-r{position:absolute;right:22px;top:30px}html body.yar.gm2.ingame:not(#_a):not(.pg41):has(#coinPill.ready) #gm2Top .gm2t{padding-right:100px}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) #ndUndo{left:auto!important;right:22px;top:auto!important;bottom:20px;transform:none!important;width:calc(var(--ndP) - 40px);height:58px;justify-content:center;box-shadow:none!important;font:400 18px/1 'Dela Gothic One','Rubik',sans-serif!important;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}html body.yar.gm2.ingame:not(#_a):not(.pg41) #ndUndo>*{transform:none}
+}
+@media (min-width:861px) and (max-height:760px){html body.yar.gm2.ingame:not(#_a):not(.pg41) .pl.nds{margin-bottom:12px!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) .pl.nds>.pav,html body.yar.gm2.ingame:not(#_a):not(.pg41) .pl.nds .pav :is(.frl,.av,img){width:66px!important;height:66px!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) .pl.nds{grid-template-columns:66px minmax(0,1fr) auto!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) #odds{margin-bottom:12px!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) .gm2turn{height:42px}html body.yar.gm2.ingame:not(#_a):not(.pg41) .app>header{padding-top:14px!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) .app>header .hdr-r{top:22px}html body.yar.gm2.ingame:not(#_a):not(.pg41) .nst{margin-top:8px!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) .nst span:first-child b{font-size:30px}}
+/* a phone held sideways */
+@media (orientation:landscape) and (max-height:540px){
+body.yar.gm2.ingame{--ndP:clamp(214px,27vw,256px);--ndS:26px;--ndV:3px}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) .app{grid-template-rows:minmax(0,1fr)!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) #stage{grid-row:1;padding-left:env(safe-area-inset-left)!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) .app>.hud{grid-row:1;padding-right:env(safe-area-inset-right)!important}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) .app::after{width:calc(var(--ndP) + var(--ndS) - 6px)}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) #vGame{padding:10px 12px 10px 8px!important}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) #plTop.pl.nds,html body.yar.gm2.ingame:not(#_a):not(.pg41) #plBot.pl.nds{grid-template-columns:52px minmax(0,1fr) auto!important;gap:0 10px!important;margin-bottom:10px!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) .pl.nds>.pav,html body.yar.gm2.ingame:not(#_a):not(.pg41) .pl.nds .pav :is(.frl,.av,img){width:52px!important;height:52px!important}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) .pl.nds .nm{font-size:14px!important;-webkit-line-clamp:1}html body.yar.gm2.ingame:not(#_a):not(.pg41) .pl.nds .nst{display:none!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) .pl.nds .sub[data-m]{font-size:0!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) .pl.nds .sub[data-m]::after{font-size:14px!important;color:#CFC6B8}
+html body.yar.gm2.ingame:not(#_a):not(.pg41) #ndUndo{right:12px;bottom:10px;width:calc(var(--ndP) - 22px);height:44px;font-size:15px!important}html body.yar.gm2.ingame:not(#_a):not(.pg41) #tray .tc{font-size:11px!important;padding:3px 5px!important}
+}
+/* a phone held upright: black bands above and below, the board from edge to edge */
+@media (max-width:860px) and (orientation:portrait){
+body.yar.gm2.ingame.pg41{--ndV:19px}
+html body.yar.gm2.ingame:not(#_a).pg41 .app{background:#121212}
+html body.yar.gm2.ingame:not(#_a).pg41 #gTop{position:relative;z-index:6;background:#121212!important;padding:calc(8px + env(safe-area-inset-top)) 10px 2px 12px!important}
+html body.yar.gm2.ingame:not(#_a).pg41 #gTop::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V5L0 20Z' fill='%23E2412C'/%3E%3Cpath d='M0 0H100V0L0 14Z' fill='%23121212'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;pointer-events:none}
+html body.yar.gm2.ingame:not(#_a).pg41 #stage .bw{flex-direction:column;justify-content:center;align-items:center}
+html body.yar.gm2.ingame:not(#_a).pg41 #tray{width:100%!important;height:34px!important;flex:none;flex-direction:row;gap:10px!important;padding:5px 12px 3px!important;background:#121212!important;box-sizing:border-box;position:relative;z-index:4}
+html body.yar.gm2.ingame:not(#_a).pg41 #tray::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20L0 15L100 0V20Z' fill='%23E2412C'/%3E%3Cpath d='M0 20L100 5V20Z' fill='%23121212'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;pointer-events:none}
+html body.yar.gm2.ingame:not(#_a).pg41 #tray .tslot{background-color:#232323!important;border-radius:0!important}html body.yar.gm2.ingame:not(#_a).pg41 #tray .tc{padding:3px 7px!important;font-size:12px!important}
+html body.yar.gm2.ingame:not(#_a).pg41 .hud{background:#121212!important;padding:0 12px calc(12px + env(safe-area-inset-bottom))!important;border:0!important}
+html body.yar.gm2.ingame:not(#_a).pg41 #plTop.pl.nds,html body.yar.gm2.ingame:not(#_a).pg41 #plTop.pl.nds.turn{background:none!important;color:#F4EAD7!important;box-shadow:none!important;padding:0!important;grid-template-columns:54px minmax(0,1fr) auto auto!important}html body.yar.gm2.ingame:not(#_a).pg41 #plTop.pl.nds.turn .nm::after{content:"";display:inline-block;width:10px;height:10px;margin-left:8px;background:#36B5A0;transform:skewX(-12deg)}html body.yar.gm2.ingame:not(#_a).pg41 #plTop.pl.nds .sub{color:#CFC6B8!important}html body.yar.gm2.ingame:not(#_a).pg41 #plTop.turn>.pav::before{background:#36B5A0!important}
+html body.yar.gm2.ingame:not(#_a).pg41 #plTop .sub[data-m]::after{font-size:13.5px!important}html body.yar.gm2.ingame:not(#_a).pg41 #plTop .nm{font-size:16px!important}
+html body.yar.gm2.ingame:not(#_a).pg41 #plTop>.pav,html body.yar.gm2.ingame:not(#_a).pg41 #plTop .pav :is(.frl,.av,img){width:54px!important;height:54px!important}
+html body.yar.gm2.ingame:not(#_a).pg41 #plBot.pl.nds{grid-template-columns:62px minmax(0,1fr) auto auto!important;padding:10px 12px!important;box-shadow:none!important;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}html body.yar.gm2.ingame:not(#_a).pg41 #plBot.pl.nds:not(.turn){background:#1C1C1C!important}
+html body.yar.gm2.ingame:not(#_a).pg41 #plBot>.pav,html body.yar.gm2.ingame:not(#_a).pg41 #plBot .pav :is(.frl,.av,img){width:62px!important;height:62px!important}html body.yar.gm2.ingame:not(#_a).pg41 #plBot .nm{font-size:18px!important}
+html body.yar.gm2.ingame:not(#_a).pg41 #plBot .nst{display:none!important}html body.yar.gm2.ingame:not(#_a).pg41 #plBot .sub[data-m]{font-size:0!important}html body.yar.gm2.ingame:not(#_a).pg41 #plBot .sub[data-m]::after{content:attr(data-m);font:500 14px/1.35 'Rubik',sans-serif}
+html body.yar.gm2.ingame:not(#_a).pg41 #plBot .gmpct{position:static!important;grid-column:3;grid-row:1;margin:0!important;padding:9px 11px!important;font-size:16px!important;background:#121212!important;color:#F4EAD7!important}html body.yar.gm2.ingame:not(#_a).pg41 #plBot:not(.turn) .gmpct{background:#2C2C2C!important}html body.yar.gm2.ingame:not(#_a).pg41 .pl.nos .sc{display:none!important}
+html body.yar.gm2.ingame:not(#_a).pg41 #ndUndo{left:auto!important;right:24px;top:auto!important;bottom:calc(30px + env(safe-area-inset-bottom));transform:none!important;height:54px;padding:0 18px;box-shadow:none!important;background:#E2412C;color:#fff;font:400 16px/1 'Dela Gothic One','Rubik',sans-serif!important;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}html body.yar.gm2.ingame:not(#_a).pg41 #ndUndo>*{transform:none}
+}
 /* 1.56.0: in-game menu and the roll button in the «Ярмарок» style */
 body.yar .pgov{background:rgba(0,0,0,.62)}
 body.yar .pgsheet{width:min(560px,100%);gap:6px;padding:14px 14px calc(16px + env(safe-area-inset-bottom));border-radius:0;background:#121212;border:0;border-top:4px solid #E2412C;color:#F4EAD7;box-shadow:none}
@@ -9602,7 +9683,7 @@ function slotName(s){
   if(id===uid) return (profile.name || t('you')) + (lang==='uk'?' (ти)':lang==='ru'?' (вы)':' (you)');
   return nm || nameCache[id] || t('opp');
 }
-const colorName = c => t(c==='w'?'white':'black');
+const colorName = c => c==='b'&&typeof prefs!=='undefined'&&document.body.dataset.ck==='flat' ? (lang==='en'?'Red':lang==='ru'?'Красные':'Червоні') : t(c==='w'?'white':'black');   // 1.69.0: the free checkers are cream and red
 function viewColor(){ let v='w'; const me = (mode==='online' || mode==='bot') ? (mySlot() && gs.phase!=='opening' ? colorOfSlot(mySlot()) : (mySlot()==='p2'?'b':'w')) : 'w'; v=me; return prefs.flip ? OPP(v) : v; }
 
 // ================= sound =================
@@ -10165,7 +10246,7 @@ let STORY=[
 let story=null, storyTheme=null;
 const storyOn=()=> mode==='tutor' && !!tut && !tut.pz;
 function storyStart(){ story={i:-1, j:0, phase:'talk'};
-  if(!storyTheme){ storyTheme={board:prefs.board}; prefs.board='druzi'; try{ scene3d && scene3d.applyTheme(); }catch(e){} } }
+  if(!storyTheme){ storyTheme={board:prefs.board}; prefs.board='tri'; try{ scene3d && scene3d.applyTheme(); }catch(e){} } }
 function storyEnd(){ story=null; const o=$('storyOv'); if(o) o.remove(); document.querySelectorAll('.sthl,.stno').forEach(e=>e.classList.remove('sthl','stno'));
   if(storyTheme){ prefs.board=storyTheme.board; storyTheme=null; try{ scene3d && scene3d.applyTheme(); }catch(e){} } }
 function storyLine(){ const S=STORY[tut.i]; if(!S) return null; if(story.phase==='talk') return S.lines[story.j]; if(story.phase==='play') return S.play; if(story.phase==='react') return S.react[story.j]; if(story.phase==='fail') return S.fail[story.j]; return null; }
@@ -12603,7 +12684,7 @@ prefs.board = store.get('board2','classic'); if(!BOARDS[prefs.board]) prefs.boar
 // rarity of each look: the default one is "base", the rest "common" or "rare" (labels only for now)
 // 1.63.0: a preview check only — on *.pages.dev with ?autoplay=1 the bots also play your seat in Kozel and Durak, so a whole game can be watched
 window.__autoMe=()=>/\.pages\.dev$/.test(location.hostname)&&/[?&]autoplay=1/.test(location.search);
-const APP_VERSION='1.68.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
+const APP_VERSION='1.69.0';   // patch: small fixes · minor: new features · 1.0: the big redesign — history in CHANGELOG.md
 { const v=document.getElementById('appVer'); if(v) v.textContent='v'+APP_VERSION; }
 const RAR3={ board:{classic:'b', modern:'c', tri:'c'}, ck:{classic:'b', wood:'c', stone:'c', flat:'c'}, dice:{ivory:'b', onyx:'c', wood:'c'} };
 const rarOf=(cat,k)=> shopRar(cat,k)||'b';
@@ -12632,6 +12713,10 @@ function build2D(){
    '<div class="tray" id="tray"><div class="tslot" id="trayTop"></div><div class="tslot bot" id="trayBot"></div></div>';
   stage.appendChild(wrap);
   function fit(){
+    if(document.body.matches('.ingame.yar.gm2')){ // 1.69.0: in a game the board fills the screen — no frame; the cell width comes from the width, the length of the points from the height
+      const r=stage.getBoundingClientRect(), de=document.documentElement.style, st=getComputedStyle(document.body), v=k=>parseFloat(st.getPropertyValue(k))||0, sl=v('--ndS'), pv=v('--ndV');
+      if(r.width>60&&r.height>60){ let c,h; if(document.body.classList.contains('pg41')){ h=r.height-34-2*pv; c=Math.min(r.width/12.42,h/8.4); } else { h=r.height-2*pv; const pl=parseFloat(getComputedStyle(stage).paddingLeft)||0; c=Math.min((r.width-pl-sl)/13.22,h/7.6); }
+        const pr=Math.max(3.2,Math.min(10.5,(h/c-1)/2)); de.setProperty('--cs',c.toFixed(2)+'px'); de.setProperty('--prow',pr.toFixed(3)); return; } }
     const r=stage.getBoundingClientRect(), phoneLand = innerWidth>innerHeight && innerHeight<=540, narrow=innerWidth<=860 && !phoneLand;
     const land = phoneLand;
     const cs = land ? Math.max(16, Math.min((r.width-14)/14.35, (innerHeight-Math.max(0,r.top)-10)/12.15)) : narrow ? Math.min((r.width-8)/13.95, 56, Math.max(20,(innerHeight-70-170)/13.4)) : Math.max(24, Math.min((r.width-28)/14.35, (r.height-22)/12.15, 96));
@@ -12648,7 +12733,7 @@ function build2D(){
   function applyTheme(){
     const NYB=nyOn(), BB=NYB?'ny':(window._botBoard && BOARDS[window._botBoard]) ? window._botBoard : prefs.board; stage.dataset.b=BB;
     $('board').dataset.b=BB; $('tray').dataset.b=BB; $('board').dataset.shape=NYB?'ny':BOARDS[BB].shape||'lane';
-    document.body.dataset.ck=NYB?'ny':prefs.ck; { const bd=$('board'); let sp=bd.querySelector('.nysp'); if(NYB&&!sp){ sp=document.createElement('i'); sp.className='nysp'; bd.appendChild(sp); } else if(!NYB&&sp) sp.remove(); } document.body.dataset.dice=prefs.dice; document.body.dataset.table=window._campTbl||prefs.table;
+    document.body.dataset.ck=NYB?'ny':prefs.ck==='flat'&&typeof mode!=='undefined'&&gs&&!/^(bot|online|local)$/.test(mode)?'flatk':prefs.ck; { const bd=$('board'); let sp=bd.querySelector('.nysp'); if(NYB&&!sp){ sp=document.createElement('i'); sp.className='nysp'; bd.appendChild(sp); } else if(!NYB&&sp) sp.remove(); } document.body.dataset.dice=prefs.dice; document.body.dataset.table=window._campTbl||prefs.table;
     buildPickers();
   }
   function pickBtn(on,label,preview,onclick,rar){ const e=document.createElement('button'); e.className='pick'+(on?' on':''); const pv=document.createElement('div'); pv.className='pv'; pv.appendChild(preview); const l=document.createElement('span'); l.textContent=label; e.append(pv,l);
@@ -12752,6 +12837,7 @@ function build2D(){
     if(b<0){ const vc=viewColor(); const tr = col===vc ? $('trayBot') : $('trayTop'); const r=tr.getBoundingClientRect(); return {x:r.left+r.width/2-size/2, y:r.top+r.height/2-size/2, size}; }
     const pt=document.querySelector('.pt[data-b="'+b+'"]'); if(!pt) return null;
     const r=pt.getBoundingClientRect(), top=pt.parentElement.classList.contains('top'), kk=Math.min(k,4);
+    const sk=pt.querySelector('.stack'), ce=sk&&sk.children[kk]; if(ce&&ce.offsetHeight){ const q=sk.getBoundingClientRect(); return {x:r.left+(r.width-size)/2, y:q.top+ce.offsetTop, size}; }   // 1.69.0: high stacks overlap — ask the real place
     return {x:r.left+(r.width-size)/2, y: top ? r.top+2+kk*size : r.bottom-2-(kk+1)*size, size};
   }
   function runFlights(col, flat, finalBoard){
@@ -14909,6 +14995,7 @@ $('profOv').addEventListener('click',e=>{ if(e.target.id==='profOv') show('profO
 $('btnCreate').onclick=openLobbySetup; $('btnLocal').onclick=startLocal;
 // ---- 0.14.3: footer and the "What's new" window ----
 let NEWS=[
+{v:'1.69.0',d:'02.01.2027',uk:['Нарди: дошка тепер на весь екран, фішки більші, твій хід і кроки видно збоку','Стрілка на дошці показує дорогу додому в перших трьох партіях','Безкоштовні фішки стали кремові й червоні'],en:['Backgammon: the board fills the screen, checkers are bigger, your turn and pips at the side','An arrow on the board shows the way home in your first three games','The free checkers are now cream and red']},
 {v:'1.68.0',d:'02.01.2027',uk:['Нові столи в Козлі й Дурні: сукно на весь екран, знак козиря на столі, великі карти, кнопки завжди внизу','У суперників замість віяла карт одна карточка з числом'],en:['New Kozel and Durak tables: the cloth fills the screen, the trump sign is on the table, big cards, buttons always at the bottom','One small card with a number instead of a fan for the other players']},
 {v:'1.67.0',d:'02.01.2027',uk:['Три нові заставки при вході: плакат, кубик у коридорі з карт і коза. Вони змінюються по черзі'],en:['Three new opening films: a poster, a die in a corridor of cards, and the goat. They take turns']},
 {v:'1.66.1',d:'02.01.2027',uk:['Екран нового рангу вміщається й на телефоні боком'],en:['The new rank screen also fits a phone held sideways']},
@@ -22780,7 +22867,7 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  const ub=document.createElement('button'); ub.id='ndUndo'; ub.type='button'; ub.innerHTML='<span>↶</span><span class="t"></span>'; document.body.appendChild(ub);
  ub.addEventListener('click',e=>{ e.stopPropagation(); try{ undo(); }catch(_){ } });
  function tick(){ let show=false; try{ const b=document.getElementById('board'); const ing=document.body.classList.contains('ingame'); if(ing&&b&&b.offsetParent&&gs&&gs.rolled&&gs.snap&&canPlay()){ const full=gs.dice[0]===gs.dice[1]?4:2; if(gs.remaining.length<full&&gs.remaining.length>0&&!(document.body.classList.contains('arnstrict'))){ show=true; const r=b.getBoundingClientRect(); ub.style.left=(r.left+r.width/2)+'px'; ub.style.top=(r.top+r.height/2+44)+'px'; } } }catch(e){}
-  ub.classList.toggle('on',show); const t=ub.querySelector('.t'); const tx=en()?'Undo move':'Скасувати хід'; if(t&&t.textContent!==tx) t.textContent=tx;
+  ub.classList.toggle('on',show); const t=ub.querySelector('.t'); const tx=innerWidth<=860&&innerHeight>innerWidth?(en()?'Undo':lang==='ru'?'Отменить':'Скасувати'):en()?'Undo move':lang==='ru'?'Отменить ход':'Скасувати хід'; if(t&&t.textContent!==tx) t.textContent=tx;
   const c=document.getElementById('btnChat'); if(c&&!c.dataset.y){ c.dataset.y='1'; c.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="t"></span>'; }
   if(c){ const t2=c.querySelector('.t'); const tx2=en()?'Phrases':'Фрази'; if(t2&&t2.textContent!==tx2) t2.textContent=tx2; } }
  setInterval(tick,250); })();
@@ -22904,13 +22991,22 @@ setInterval(()=>{ try{ const A=window.__ndAd; if(!A||!gs||mode!=='bot') return; 
     document.querySelectorAll('#vGame details.rules>summary').forEach(x=>{ if(!x.querySelector('.yic')&&window.__ic) x.insertAdjacentHTML('afterbegin',__ic(x.id==='histS'?'log':'book',16)); }); };
   const _p=plCard; plCard=function(el,sl){ const r=_p.apply(this,arguments); try{ el.classList.add('nds'); icons();
     const c=gs.phase==='opening'?null:colorOfSlot(sl); if(c){ const L=(u,e,ru)=>lang==='en'?e:lang==='ru'?(ru||__ru(u)):u, off=gs.off[c]|0, rr=ratingOf(sl), sub=el.querySelector('.sub'), sc=el.querySelector('.sc');
-      if(sub){ sub.textContent=(rr!=null?rr+' · ':'')+colorName(c); sub.dataset.m=t('pips')+' '+pipCount(c)+' · '+off+'/15'; }
+      if(sub){ sub.textContent=(rr!=null?rr+' · ':'')+colorName(c); sub.dataset.m=pipCount(c)+' '+L('кроків','pips','шагов')+(off?' · '+off+'/15':''); }
       const st=document.createElement('div'); st.className='nst'; const cell=(k,v)=>{ const d=document.createElement('span'), a=document.createElement('i'), b=document.createElement('b'); a.textContent=k; b.textContent=v; d.append(a,b); st.appendChild(d); return d; };
-      cell(L('Піпів','Pips','Пипсов'),pipCount(c)); const o=cell(L('Викинуто','Borne off','Выброшено'),off+'/15'); const g=document.createElement('u'); g.style.setProperty('--p',(off/15*100).toFixed(0)+'%'); o.appendChild(g); (sc||el.lastChild).after(st); }
+      cell(L('кроків лишилось','pips left','шагов осталось'),pipCount(c)); const o=cell(L('Викинуто','Borne off','Выброшено'),off+'/15'); const g=document.createElement('u'); g.style.setProperty('--p',(off/15*100).toFixed(0)+'%'); o.appendChild(g); o.classList.toggle('z',!off); el.classList.toggle('nos',!gs.score||(!gs.score.p1&&!gs.score.p2)); (sc||el.lastChild).after(st); }
   }catch(e){} return r; };
   setInterval(()=>{ if(gs) icons(); },1000);
   const _h=renderHistory; renderHistory=function(){ const r=_h.apply(this,arguments); try{ icons(); }catch(e){} return r; }; })();
 { const x=$('togCin'); if(x){ const p=()=>x.classList.toggle('on',store.get('cin',true)!==false); p(); x.onclick=()=>{ store.set('cin',store.get('cin',true)===false); p(); }; } }
+// 1.69.0: the way home is drawn on the board in the first three games
+(function(){ let gid='', key=''; const Q='http://www.w3.org/2000/svg'; setInterval(()=>{ try{ const b=$('board'); if(!b) return; let w=$('ndWay'); const on=!!(gs&&gs.phase==='play'&&(mode==='bot'||mode==='online')&&mySlot()&&!gs.sim&&document.body.matches('.ingame.yar.gm2')&&!document.body.classList.contains('arnmir')); let n=store.get('ndWay',0)|0;
+   if(on){ const g=String(gameId||gs.start||gs.seed||'g')+mode; if(gid!==g){ if(n<3){ gid=g; store.set('ndWay',n+1); } else gid=''; } }
+   const show=on&&!!gid; if(!show){ if(w) w.remove(); key=''; return; }
+   const W=b.clientWidth, hl=$('hL'), hr=$('hR'), tl=$('rTL'), bl=$('rBL'); const y0=tl.offsetTop+tl.offsetHeight, y1=bl.offsetTop, cs=hl.offsetWidth/6, x0=hl.offsetLeft+cs*.5, x1=hr.offsetLeft+hr.offsetWidth-cs*.35, xh=hr.offsetLeft+hr.offsetWidth; const k=[W,y0,y1,lang,nyOn()].join(); if(k===key&&w) return; key=k; if(w) w.remove();
+   const t=Math.max(2.5,cs*.045), m=Math.max(4,cs*.07), fs=Math.max(10,Math.min(20,cs*.2)), th=fs*1.75, lb=lang==='en'?'your home':lang==='ru'?'твой дом':'твій дім', tw=fs*.72*lb.length+fs*1.2, ya=y0+m, yb=y1-m, xt=xh-tw-cs*.12, ah=Math.max(6,cs*.11);
+   w=document.createElementNS(Q,'svg'); w.id='ndWay'; w.setAttribute('aria-hidden','true'); w.setAttribute('width',W); w.setAttribute('height',b.clientHeight);
+   w.innerHTML='<path d="M'+x1+' '+ya+'H'+x0+'V'+yb+'H'+(xt-ah*1.7)+'" fill="none" stroke="#E2412C" stroke-width="'+t+'" stroke-dasharray="'+t*3+' '+t*2+'"/><path d="M'+(xt-ah*1.7)+' '+(yb-ah)+'L'+(xt-2)+' '+yb+'L'+(xt-ah*1.7)+' '+(yb+ah)+'Z" fill="#E2412C"/><rect x="'+xt+'" y="'+(yb-th/2-m*.4)+'" width="'+tw+'" height="'+th+'" fill="#E2412C"/><text x="'+(xt+tw/2)+'" y="'+(yb-m*.4+fs*.35)+'" text-anchor="middle" fill="#fff" font-family="Dela Gothic One,Rubik,sans-serif" font-size="'+fs+'">'+lb+'</text>'; b.appendChild(w); }catch(e){} },500); })();
+{ let was=null, mm=null; setInterval(()=>{ const on=document.body.matches('.ingame.yar.gm2'); if(on!==was){ was=on; try{ window._fitBoard&&_fitBoard(); }catch(e){} } const m=on?mode:''; if(m!==mm){ mm=m; try{ _applyTheme(); if(on&&gs&&gs.phase!=='over') renderHud(); }catch(e){} } },150); }
 /*ND2JEND*/
 </script>
 </body>

@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.69.0 (02.01.2027)
+- nardy: full-screen board (fit() by width and height, --ndP/--ndS/--ndV), slanted panel, #ndWay way home for the first 3 games, new free board and checkers, high stacks overlap, dice centred, the lesson uses the free board
+
 ## 1.68.0 (02.01.2027)
 - full-screen table for Kozel and Durak (.v2, window.__t2): desktop, phone, phone sideways; bought cloths and the New Year table fill the screen; the fan of the hand works again (build kept 0px in var fallbacks)
 
