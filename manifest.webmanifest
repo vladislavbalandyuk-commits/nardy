@@ -53,17 +53,6 @@
       ]
     },
     {
-      "name": "Задача дня",
-      "short_name": "Задача",
-      "url": "/?go=pz",
-      "icons": [
-        {
-          "src": "/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
       "name": "Подарунок дня",
       "short_name": "Подарунок",
       "url": "/?gift=1",
@@ -81,7 +70,7 @@
       "sizes": "780x1688",
       "type": "image/webp",
       "form_factor": "narrow",
-      "label": "Головна: гра онлайн, задача дня, подарунок"
+      "label": "Головна: гра онлайн, подарунок"
     },
     {
       "src": "/shots/game.webp",

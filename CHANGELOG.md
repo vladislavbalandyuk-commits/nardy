@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.74.0 (02.01.2027)
+- Nardy: way-home arrow shows for 2 s at the start of every game; puzzles of the day switched off (PZ_ON)
+
 ## 1.73.0 (02.01.2027)
 - Reminders: new rules and texts, database clock instead of GitHub's, earlier turn message for players who left, guest-at-your-table message, switch in Settings, /samples for the admin
 
