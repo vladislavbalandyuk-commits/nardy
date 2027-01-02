@@ -19823,7 +19823,7 @@ layout=(orig=>function(){ orig(); if(!(window.nyOn&&nyOn())&&!LAY.port) return L
 // 1.68.0: a game on the screen — the full-screen table; the lobby keeps its own stage
 layout=(orig=>function(){ if(!K||K.phase==='setup'||K.phase==='room'||K.phase==='search') return orig(); const L=__t2.lay(innerWidth,innerHeight,K.n-1,!!K.team,document.querySelectorAll('#kzPg .kztop .kzib').length||4); const S=L.seats2=[[L.hand[0],L.hand[1]+60]]; L.pl.forEach(([x,y,w,h])=>S.push([x+w/2,y+h/2])); return LAY=L; })(layout);
 function el(cls,txt){ return sH('div',cls,txt); }
-function avEl(p,sz){ const a=sH('span','kzav'); if(sz) a.style.setProperty('--s',sz+'px'); try{ avatarInto(a,K.pl[p].av,K.pl[p].name); }catch(e){ a.textContent=(K.pl[p].name||'?')[0]; } return a; }
+function avEl(p,sz){ const a=sH('span','kzav'); if(sz) a.style.setProperty('--s',sz+'px'); try{ avatarInto(a,window.__faceAt?__faceAt(K.pl,p):K.pl[p].av,K.pl[p].name); }catch(e){ a.textContent=(K.pl[p].name||'?')[0]; } return a; }
 function paint(){ try{ if(NET&&NET.role==='host') hostSnap(false); }catch(e){} const pg=$('kzPg'); if(!pg||!K) return; layout(); const L=LAY; pg.innerHTML=''; pg.classList.toggle('port',L.port); try{ const tb=window.kzTableNow?kzTableNow():'green'; pg.dataset.tb=tb; }catch(e){}
  const st=el('kzst'); st.style.width=L.sw+'px'; st.style.height=L.sh+'px'; st.style.transform=`translate(-50%,-50%) scale(${L.sc})`; pg.appendChild(st);
  pg.classList.remove('v2','land'); const fe=el('kzfelt'); if(L.v2) __t2.base(pg,st,L,K.trump); else { Object.assign(fe.style,{left:L.felt[0]+'px',top:L.felt[1]+'px',width:L.felt[2]+'px',height:L.felt[3]+'px'}); st.appendChild(fe); }
@@ -20417,7 +20417,7 @@ function layout(){ const W=innerWidth, H=innerHeight, port=H>W*1.05, n4=D&&D.n==
  return LAY; }
 layout=(orig=>function(){ if(!D||D.phase==='room'||D.phase==='search') return orig(); const L=__t2.lay(innerWidth,innerHeight,D.n-1,false,document.querySelectorAll('#drPg .kztop .kzib').length||4); const S=L.seats2=[[L.hand[0],L.hand[1]+60]]; L.pl.forEach(([x,y,w,h])=>S.push([x+w/2,y+h/2])); return LAY=L; })(layout);   // 1.68.0
 const seatPos=p=>LAY.v2?LAY.seats2[vi(p)]:LAY.seats[KEYS[D.n][vi(p)]];
-function avEl(p,sz){ const a=sH('span','kzav'); if(sz) a.style.setProperty('--s',sz+'px'); const P=D.pl[p]; try{ avatarInto(a,P.av,P.name); }catch(e){ a.textContent=(P.name||'?')[0]; } return a; }
+function avEl(p,sz){ const a=sH('span','kzav'); if(sz) a.style.setProperty('--s',sz+'px'); const P=D.pl[p]; try{ avatarInto(a,window.__faceAt?__faceAt(D.pl,p):P.av,P.name); }catch(e){ a.textContent=(P.name||'?')[0]; } return a; }
 function role(p){ const P=D.pl[p]; if(P.out) return NT('вийшов','out')+(P.place?' · '+P.place+NT('-й',['st','nd','rd','th'][Math.min(3,P.place-1)]):''); if(D.phase!=='play') return nCards(P.hand.length);
  if(p===D.def) return D.taking?NT('бере','takes'):NT('відбивається','defends'); if(D.step==='add'&&D.turn===p) return NT('підкидає','throwing in'); if(p===D.att) return NT('ходить','attacks'); return ''; }
 // the table: a pair is the attack card and the card that beat it, three pairs to a row
@@ -21407,6 +21407,8 @@ legEvery(()=>{ try{ build(); }catch(e){} },400);
  const PSX={f:[75,77,81,82,85,87,90,91],m:[76,78,79,80,83,84,86,88,92]};
  const psOf=(key,name)=>{ const k=String(key||'').split('~')[0].split('@')[0]; if(/^ps\d+$/.test(k)){ const n=+k.slice(2)%PSN; return PSM[n]??n; } let h=7; for(const c of (k||'')+'|'+(name||'')) h=(h*31+c.charCodeAt(0))>>>0; if(/^\s*(дід|дед)\s/i.test(name||'')) return [80,89,92][h%3]; const X=PSX[psSex(name)]; return X?X[h%X.length]:PS0+h%27; };
  window.__psOf=psOf;
+ // one table, different faces: a bot that got the face of somebody already sitting there takes another one
+ window.__faceAt=(pl,p)=>{ const isB=q=>!!(q.bot||q.ghost), P=pl[p]; if(!P||!isB(P)) return P&&P.av; const used=new Set(pl.filter(q=>!isB(q)).map(q=>psOf(q.av,q.name))); for(let i=0;i<=p;i++){ const q=pl[i]; if(!isB(q)) continue; let f=psOf(q.av,q.name); const g=psSex(q.name), X=PSX[g]||Array.from({length:27},(_,k)=>PS0+k); for(let t=0,k=Math.max(0,X.indexOf(f));used.has(f)&&t<X.length;t++) f=X[(k+t+1)%X.length]; used.add(f); if(i===p) return 'ps'+f; } return P.av; };
  const psImg=i=>'<img src="img/av/'+i+'.webp" alt="" draggable="false" decoding="async" loading="lazy" style="width:100%;height:100%;display:block;object-fit:cover">';
  try{ const _a=avatarSVG; avatarSVG=function(key,name){ try{ return avX(key)||psImg(psOf(key,name)); }catch(e){ return _a(key,name); } }; }catch(e){}
  window.__yaAv=(key,name)=>avX(key)||psImg(psOf(key,name));
