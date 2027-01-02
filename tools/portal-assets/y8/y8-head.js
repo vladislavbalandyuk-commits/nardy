@@ -22,11 +22,15 @@
   function early(){ try{ if(window.y8&&typeof y8.emitReadyEvent==='function') y8.emitReadyEvent(); }catch(e){} } early(); window.addEventListener('load',early);
   // an ad only after the player has pressed a button, and not more often than once in 3 minutes
   function ad(type,name){ if(!sdk||!ID.game||online()||Date.now()-lastAd<180000) return;
-    try{ var r=sdk.showAd({type:type,name:name,beforeAd:function(){ lastAd=Date.now(); why.ad=true; apply(); },afterAd:function(){ why.ad=false; apply(); },adBreakDone:function(){ if(why.ad){ why.ad=false; apply(); } }}); if(r&&r.catch) r.catch(function(){ if(why.ad){ why.ad=false; apply(); } }); }catch(e){} }
+    try{ var r=sdk.showAd({type:type,name:name,beforeAd:function(){ var n=lastAd=Date.now(); why.ad=true; apply(); st(function(){ if(why.ad&&lastAd===n){ why.ad=false; apply(); } },90000); },afterAd:function(){ why.ad=false; apply(); },adBreakDone:function(){ if(why.ad){ why.ad=false; apply(); } }}); if(r&&r.catch) r.catch(function(){ if(why.ad){ why.ad=false; apply(); } }); }catch(e){} }
   window.__y8={ad:ad,state:function(){ return {paused:paused,why:why,wait:wait.size,sdk:!!sdk}; }};
   document.addEventListener('click',function(e){ var b=e.target&&e.target.closest&&e.target.closest('button,a'); if(!b) return;
     if(b.tagName==='A'&&!/^#/.test(b.getAttribute('href')||'#')){ e.preventDefault(); e.stopPropagation(); return; }
     if(/^(next round|play again|new game|another game|rematch|наступний раунд|ще раз|ще партію|грати ще|нова гра|реванш|следующий раунд|ещё раз|ещё партию|новая игра)/i.test((b.innerText||'').trim())) ad('next','next-game'); },true);
+  // inside their page the very first press may only wake the frame up: a press on a button without a click after it is clicked here
+  (function(){ var d=null,got=false; document.addEventListener('pointerdown',function(e){ d=e.isPrimary&&e.button===0?{b:e.target.closest&&e.target.closest('button'),x:e.clientX,y:e.clientY}:null; got=false; },true);
+    document.addEventListener('click',function(){ got=true; },true);
+    document.addEventListener('pointerup',function(e){ var q=d; d=null; if(!q||!q.b||Math.abs(e.clientX-q.x)+Math.abs(e.clientY-q.y)>12) return; st(function(){ if(!got&&q.b.isConnected&&!q.b.disabled) q.b.click(); },120); },true); })();
   window.open=function(){ return null; };
   // the page around the game must not scroll
   window.addEventListener('keydown',function(e){ if(/^(Arrow(Up|Down)|Space| |PageUp|PageDown)$/.test(e.key)&&!/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||'')) e.preventDefault(); });
