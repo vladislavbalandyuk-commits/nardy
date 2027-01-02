@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.71.0 (02.01.2027)
+- Movable checkers marked white and red, old Kozel setup screen no longer reachable from the room, text overlap fixes
+
 ## 1.70.0 (02.01.2027)
 - Lesson films re-shot, articles and news pages, links on the home page, one page each for ru, ka, hy
 
