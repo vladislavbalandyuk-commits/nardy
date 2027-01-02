@@ -3,6 +3,9 @@
 Versions: **patch** (0.13.1) — small fixes; **minor** (0.14.0) — new features; **1.0** — the big redesign.
 The beta at `/beta` is not versioned until its features reach the main site.
 
+## 1.72.0 (02.01.2027)
+- Portals: own first screen (three games, one tap), rules in one line, card games reported as gameplay, first ad at a calm moment after 75 s instead of a refused one at the start
+
 ## 1.71.1 (02.01.2027)
 - Five and six seat rooms fit the screen, missing Russian strings
 

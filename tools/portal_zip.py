@@ -45,6 +45,7 @@ with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
         if not os.path.exists(p): continue
         if f == 'index.html':
             s = cdnify(open(p, encoding='utf-8').read()).replace('<head>', '<head>' + head, 1)
+            s = re.sub(r'(<div id="boot".*?<b style="white-space:nowrap">).*?</b>', r'\1Kubyk &amp; Kozyr</b>', s, count=1, flags=re.S)  # the loading screen in Latin letters
             z.writestr(f, s)
         elif lite and f.endswith(('.js', '.css')):
             z.writestr(f, cdnify(open(p, encoding='utf-8').read()))
